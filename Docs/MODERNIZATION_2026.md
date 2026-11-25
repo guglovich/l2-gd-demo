@@ -36,9 +36,9 @@ for every visual change.
 | Level geometry | Authentic level-Model node/surf walk **plus** reconstructed brush BSP; both render and collide | `tools/l2strict/levelbsp.py`, `bsp2.py`, `scripts/world.gd` |
 | Temple | Separate node-walked `TempleBsp` plus clean `temple_native.py` mesh | `tools/l2strict/temple_bsp.py`, `temple_native.py` |
 | Statics | UModel glTF, runtime UE basis/scale, optional baked variant | `tools/l2strict/staticmesh.py`, `baked_mesh.py`, `scripts/world.gd` |
-| Collision | Terrain/LevelBSP/brush trimeshes; static kDOP subsets; targeted exceptions; foliage trunk cylinders | `tools/l2strict/collision_extract.py`, `scripts/world.gd` |
+| Collision | Terrain/LevelBSP/brush trimeshes; authentic serialized static `CollisionTriangles`; older staged subsets pending re-extraction; targeted exceptions; foliage trunk cylinders | `tools/l2strict/collision_extract.py`, `scripts/world.gd` |
 | Materials | Source PNG + `pbr_albedo`/`pbr_normal` + sidecar; custom PBR/SPOM/analytic shaders; StandardMaterial placeholders | `tools/l2strict/texgen.py`, `scripts/l2_proc_tex.gd`, `assets/shaders/*` |
-| Lighting | Sun/moon + cave fade; 32 lantern shader-pool positions; two nearest lantern shadow carriers; 51 candle pool positions; two candle carriers; layer-2 placeholder omnis | `scripts/world.gd`, `scripts/l2_proc_tex.gd`, `assets/shaders/l2_surface_pbr.gdshader` |
+| Lighting | Sun/moon + cave fade; 32 lantern shader-pool positions; two nearest lantern shadow carriers; 35 persistent shadowed candle omnis with distance fade; diagnostic-only candle pool; layer-2 placeholder omnis | `scripts/world.gd`, `scripts/l2_proc_tex.gd`, `assets/shaders/l2_surface_pbr.gdshader` |
 | Character/camera | 1.7 m capsule, click-to-move, blocked-target killer, teleport step assist, ray camera collision | `scripts/player.gd` |
 | Pipeline | Strict decrypt/extract → UModel → sanitation → texgen → Godot import; JSON/glTF build artifacts | `tools/l2strict/`, `Docs/strict-pipeline.md` |
 
@@ -52,7 +52,7 @@ fixed shader pools remain the deterministic path.
 | ID | Remaining issue / hack | Evidence | Target replacement |
 |---|---|---|---|
 | G-01 | LevelBSP and brush BSP overlap; native `floor02` and common `floor01` both visible indoors | DEVLOG-165; `Polys154` vs `Polys348/353/3993` | One merged, provenance-tagged zone mesh; delete the native-floor mask |
-| G-02 | Static kDOP subsets can omit walkable render floors | DEVLOG-166; `O_DE_inlet` subset has no floor at -41.124 | Corrected collision extraction + automated render/collision coverage audit |
+| G-02 | Older staged static collision subsets can omit walkable render floors | DEVLOG-166/181; extractor corrected, `O_DE_Btm` regenerated, remaining meshes pending | Re-extract every static collision set + automated render/collision coverage audit |
 | G-03 | Runtime collision exceptions (`O_DE_inlet` horizontal merge, `store_17` visual-only) | DEVLOG-160/166 | Encode collision intent in the asset manifest; no key-specific runtime branches |
 | G-04 | Decorative/full-trimesh collision ambiguity | DEVLOG-160 | Separate render, collision and nav artifacts with explicit flags |
 | G-05 | Duplicate/coplanar BSP faces and stale CSG history | DEVLOG-85/165 diagnostics | Deduplicate at extraction; node-authority validation; overlap tests |
@@ -63,8 +63,8 @@ fixed shader pools remain the deterministic path.
 | M-04 | Per-texture/per-key material clones and runtime exceptions | `l2_plafond`, `l2_frame_pool`, `candle_glow`, floor mask | Imported material resources with standard parameters |
 | M-05 | StandardMaterial placeholder surfaces on render layer 2 | DEVLOG-147 | Convert all surfaces to the unified PBR/material path |
 | M-06 | Texture compression/import policy depends on headless vs GPU import | AGENTS reimport notes; BC7/S3TC split | Real-GPU import preset, BC7, mipmaps, anisotropy, streaming budget |
-| L-01 | Fixed 64-entry lantern/candle shader pools | DEVLOG-147/159 | Clustered/forward+ real lights or a general bounded light manager |
-| L-02 | Nearest-two shadow carriers replace pool indices | DEVLOG-150/162 | One shadow/light policy with explicit near/far LOD |
+| L-01 | Fixed 64-entry lantern shader pool; candle pool retained only for diagnostics | DEVLOG-147/182 | General bounded light manager; remove the diagnostic candle pool after regression coverage is archived |
+| L-02 | Nearest-two shadow carriers remain for lanterns; candles now use persistent shadowed omnis | DEVLOG-150/182 | One shadow/light policy with explicit near/far LOD |
 | L-03 | Layer-2 omni routing and render-layer twins | DEVLOG-147 | Single layer/material path; no duplicate mesh instances |
 | L-04 | Cave/day-night logic uses global `max(lamp_f, cave_f)` | `world.gd::_update_daynight` | Zone volumes with per-zone lighting profiles |
 | P-01 | Teleport step assist + blocked-target killer | DEVLOG-148..157 | Robust capsule step/snap controller driven by collision metadata |
@@ -191,7 +191,8 @@ verified, VRAM/texture budgets recorded, user-approved material screenshots.
 ### Phase 3 — lighting modernization
 
 1. Implement a general near/far light manager and one shadow policy.
-2. Replace lantern/candle pools and nearest-two carriers.
+2. Replace lantern pools and nearest-two carriers; candle pool/carriers are
+   already replaced by persistent shadowed omnis (DEVLOG-182).
 3. Remove layer-2 twins and per-material pool exceptions.
 4. Move cave/day-night behavior into zone volumes.
 
@@ -249,13 +250,13 @@ Runtime diagnostics remain env-gated and numeric:
 
 ## 7. Immediate backlog (next iterations)
 
-1. Re-extract `O_DE_inlet` collision with correct imported winding and walkable
-   floor coverage; remove the runtime merge.
-2. Run the render/collision coverage audit across every static collision subset.
+1. Re-extract every remaining static collision set with the corrected
+   `CollisionTriangles` extractor; remove the `O_DE_inlet` runtime exception.
+2. Run the render/collision coverage audit across every static collision set.
 3. Resolve the native/common floor source overlap and delete the floor mask.
 4. Add texgen alpha regression fixtures and the packed ORM output.
-5. Benchmark the current 32-lantern + 51-candle pools against a clustered or
-   bounded real-light prototype.
+5. Benchmark the 32-lantern pool against a clustered or bounded real-light
+   prototype; the 35-candle shadowed-omni baseline is recorded in DEVLOG-182.
 6. Remove/ retire `world_backup.gd` after a parity check.
 
 ## 8. Guardrails

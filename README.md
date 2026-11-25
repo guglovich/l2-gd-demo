@@ -13,6 +13,12 @@ m013 set), no server, no mobs. Runs natively on Linux.
   exact actor transforms, a 257×257 data-driven terrain mesh with the real
   heightmap, visibility holes, edge-turn diagonals, and all eight terrain
   color layers.
+- **Collision**: static meshes use the client's serialized
+  `CollisionTriangles` set; `O_DE_Btm` is restored to 690/690 authentic
+  triangles. Older staged subsets remain explicitly tracked for re-extraction.
+- **Candle lighting**: all 35 client-derived candle positions use persistent
+  shadow-casting `OmniLight3D` sources with distance fade. The old unshadowed
+  shader pool is diagnostic-only (`L2_CANDLE_POOL=1`).
 - **Character** stands in T-pose at the village spawn; third-person camera,
   WASD + mouse orbit, Shift to run, exact terrain-height following.
 - **Verified**: `python3 -m tools.l2strict verify ...` passes all gates
@@ -38,6 +44,10 @@ Debug switches (optional env vars):
   layout).
 - `L2_SPAWN="x,y,z"` — override spawn point, raw L2 units.
 - `L2_SCREENSHOT=/abs/dir` — write `shot1.png`/`shot2.png`, then quits.
+- `L2_CANDLE_POOL=1` — diagnostic-only restore of the old leaking candle pool.
+- `L2_NO_CANDLE_SHADOW=1` — candle shadow-off A/B.
+- `L2_CANDLE_FADE=0` — keep all 35 candle omnis active for worst-case testing.
+- `L2_CANDLE_ENERGY=<float>` — candle energy calibration (default `0.35`).
 
 Example: `L2_BRIGHT=1 godot --path .`
 

@@ -58,16 +58,12 @@ uniform float use_native_floor_mask = 0.0;
 uniform float emission_energy : hint_range(0.0, 8.0) = 0.0;
 uniform float emission_flat : hint_range(0.0, 4.0) = 0.0;
 // DEVLOG-147: the village lantern POOLS rendered IN THE SHADER. The audit
-// (L2_LIGHT_CAP_AUDIT=1, world.gd) proved the mechanism: the compat
-// renderer lights each object with at most 8 lights (a compile-time cap;
-// the max_lights_per_object project setting does not raise it) chosen from
-// the frustum-culled set — the plaza floor alone overlapped 32 lanterns,
-// so WHICH pools survived flipped with the camera angle ("отрубаются все
-// источники"). The omnis are gone; every PBR surface (the BSP floors, the
-// statics, the character body — all share this shader) accumulates the
-// pools from the fixed lantern-position array fed by world.gd. Zero
-// renderer light lists involved => zero camera dependence, always on.
-// lantern_count = 0 everywhere outside the village => inert there.
+// (L2_LIGHT_CAP_AUDIT=1, world.gd) exposed the Compatibility default 8-light
+// per-object selection on the big village meshes. project.godot now raises
+// the limit to 64, but the fixed pool remains the deterministic lantern path.
+// Every PBR surface (the BSP floors, the statics, the character body — all
+// share this shader) accumulates the pools from the fixed lantern-position
+// array fed by world.gd. lantern_count = 0 outside the village => inert there.
 uniform vec3 lantern_pos[64];       // world-space plafond centers, meters
 uniform int lantern_count = 0;
 uniform vec3 lantern_color = vec3(0.6, 0.75, 1.0);
@@ -101,14 +97,11 @@ uniform int lantern_shadow1 = -1;
 // crystal — the user's "нет оправы". GAIN > 1 brightens only surfaces
 // whose material explicitly sets it.
 uniform float lantern_pool_gain : hint_range(0.25, 32.0) = 1.0;
-// DEVLOG-159: the village CANDLES. Separate from the blue lantern pools:
-// warm local light, short range, always on, no renderer-light-cap and no
-// shadow maps. Positions are derived from the client candle geometry /
-// the door-panel UVs (world.gd), never synthetic actors.
+// DEVLOG-182: diagnostic-only candle pool. Production count is always zero;
+// all real candles use shadowed OmniLight3D nodes. No TIME here, so the PBR
+// material does not dirty positional shadow maps every frame.
 uniform vec3 candle_pos[64];
 uniform int candle_count = 0;
-uniform int candle_shadow0 = -1;
-uniform int candle_shadow1 = -1;
 uniform vec3 candle_color = vec3(1.0, 0.58, 0.22);
 uniform float candle_energy : hint_range(0.0, 8.0) = 0.75;
 uniform float candle_range : hint_range(0.5, 8.0) = 2.5;
@@ -371,19 +364,10 @@ void fragment() {
 	// DEVLOG-150: the overlap guard stays (2-3 lamps within a few meters
 	// still sum up); with the physical falloff it only bites close-in.
 	lant_sum = min(lant_sum, 1.3);
-	// DEVLOG-159: the warm candle pools. Same deterministic shader-side
-	// approach as the blue lanterns, but short-range and unshadowed (a
-	// candle cannot carve a hard shadow map). The phase is derived from
-	// the world position, so every candle flickers independently without
-	// a per-source uniform array; TIME gives the natural low+high tremor.
+	// DEVLOG-182 diagnostic-only candle pool. Production candle_count is zero;
+	// this branch exists only to reproduce the old wall leak for numeric A/B.
 	float cand_sum = 0.0;
 	for (int ci = 0; ci < candle_count; ci++) {
-		// The two player-nearest candles are carried by real shadowed
-		// omnis (world.gd); skip their pool contribution to avoid double
-		// light and, more importantly, to stop light leaking through walls.
-		if (ci == candle_shadow0 || ci == candle_shadow1) {
-			continue;
-		}
 		vec3 toc = candle_pos[ci] - wpos;
 		float cd = length(toc);
 		if (cd >= candle_range) {
@@ -394,15 +378,9 @@ void fragment() {
 		cnd *= cnd;
 		cnd = max(1.0 - cnd, 0.0);
 		cnd *= cnd;
-		// Small near-field cap: a candle catches its wax/holder brightly
-		// without a 1/d^2 blowout rectangle on the wall/table.
 		float catt = min(cnd * pow(max(cd, 0.05), -2.0), 0.65);
 		float cndl = mix(abs(dot(wn, toc / max(cd, 1e-4))), 1.0, 0.45);
-		float phase = fract(sin(dot(candle_pos[ci].xz, vec2(12.9898, 78.233)))
-				* 43758.5453);
-		float flick = 1.0 + 0.10 * sin(TIME * 6.7 + phase * 6.2831)
-				+ 0.045 * sin(TIME * 13.1 + phase * 12.5664);
-		cand_sum += catt * cndl * flick;
+		cand_sum += catt * cndl;
 	}
 	cand_sum = min(cand_sum, 0.8);
 	// DEVLOG-144: the lamp glass glows with its own blue (the albedo
@@ -414,17 +392,12 @@ void fragment() {
 			+ alb.rgb * lantern_color
 			* (lantern_energy * lantern_night * lant_sum);
 	if (candle_glow > 0.0) {
-		// source_color means albedo is linear here: the painted candle
-		// wax/flame sits around 0.2..0.6 linear, the dark holder/rails
-		// around 0.01..0.08. Color-derived mask — no new texture asset.
+		// Static wax/flame emission. The visible animation lives in the
+		// client-frame billboard and the real omni energy, not in this material.
 		float clum = max(max(alb.r, alb.g), alb.b);
 		float cwarm = smoothstep(0.01, 0.16, alb.r - alb.b);
 		float heat = smoothstep(0.14, 0.42, clum) * (0.35 + 0.65 * cwarm);
-		float phase = fract(sin(dot(wpos.xz, vec2(12.9898, 78.233)))
-				* 43758.5453);
-		float flick = 1.0 + 0.10 * sin(TIME * 6.7 + phase * 6.2831)
-				+ 0.045 * sin(TIME * 13.1 + phase * 12.5664);
-		EMISSION += candle_color * heat * candle_glow * flick;
+		EMISSION += candle_color * heat * candle_glow;
 	}
 	EMISSION += alb.rgb * candle_color * candle_energy * cand_sum;
 }

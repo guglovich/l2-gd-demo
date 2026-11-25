@@ -10916,3 +10916,52 @@ hypothesis for the 4 Pir02 towers); the user's observations recorded.
   `tmp/trace_182/floor_old_cam/shot1.png` (old collision A/B),
   `tmp/trace_182/final_spawn/shot1.png` (full 720-tick settle).
 - **Status:** awaiting the user's movement retest at `10982/16166`.
+
+## DEVLOG-182 — 2026-11-25 (GLM): all 35 candles use real shadowed lights
+
+- **User requirement:** candle light must have zero transmission through walls
+  and be physically correct.
+- **Root cause:** only the two player-nearest candles used shadowed omnis. The
+  other 33 still contributed through the distance-only shader pool, which adds
+  to `EMISSION` and cannot see occluders. The PBR shader itself is a normal lit
+  spatial shader, so real `OmniLight3D` diffuse and shadow maps do work.
+- **Fix:** create one persistent `OmniLight3D` at each of the 35 existing
+  client-derived candle positions. Production settings: range `2.5 m`, decay
+  `2.0`, energy `0.35`, cube shadows, opacity `1.0`, cull/caster mask `3`,
+  specular `0`, distance fade `14 + 6 m` with shadow cutoff `20 m`. Flicker now
+  modulates light energy only; changing energy does not dirty positional
+  shadow maps. Removed `TIME` from the PBR shader so its shadow-caster material
+  is no longer classified as animated. Client flame billboards remain unchanged.
+  The old pool is off by default and available only as `L2_CANDLE_POOL=1`.
+- **Verification (hidden gamescope, RX 6400, fixed door camera and time):**
+  - Boot: `candle pools: 0`, `candle lights: 35`, `35 shadowed`,
+    `candle flames: 35`.
+  - Production vs candles off: **12,598 px >8**, **4,477 px >30**. Exact ray
+    attribution of every changed pixel: **0** land on the traced leaking wall
+    `O_DE_SH / DE_V_wall05`; direct image delta on its 6,281 traced pixels is
+    exactly zero.
+  - Diagnostic pool restored: **268,620 px >8**, **83,342 px >30**; the same
+    wall receives **1,590 sampled hits** (6,281 exact pixels in the pool mask).
+    This is the old leak, reproduced numerically.
+  - Shadows OFF control: **29,424 px >8**, **1,147 px >30** elsewhere in the
+    scene, proving the real shadow maps are active. Energy `0.70` and `1.40`
+    sweeps still produce **0** changed pixels on the traced wall; even
+    `energy=1.40 + shadows OFF` produces **0** there because the visible wall
+    face is physically back-facing to the interior source.
+  - Frame benchmark, 120 frames: mean **16.667 -> 17.921 ms** (+7.5%),
+    p50 `16.668 -> 17.646`, p95 `18.316 -> 20.589`, max `19.747 -> 22.363`;
+    draw calls `8360 -> 9667`. Worst case with all 35 shadows active and fade
+    disabled: mean `16.944 ms`, p95 `16.701 ms`, 6,631 draw calls.
+  - Five fixed road cameras, production vs candles off: `2/5/0/1142/0`
+    changed px >8. Only the stairway plaza sees nearby candle light; road
+    geometry/materials are unchanged.
+  - Mandatory spawn repeat after the final full reimport: **2 px >8**, 0 px
+    >30 between identical runs.
+  - Zero shader compile errors in fixed/pool/shadow-off/road/spawn runs.
+- **Diagnostics:** `L2_CANDLE_POOL=1`, `L2_NO_CANDLE_SHADOW=1`,
+  `L2_CANDLE_FADE=0`, `L2_CANDLE_ENERGY=<float>`, `L2_NO_CANDLE_LIGHTS=1`.
+- **Shots:** `tmp/trace_182/candle_fixed/shot1.png`,
+  `candle_pool/shot1.png`, `candle_noshadow/shot1.png`,
+  `candle_energy140_noshadow/shot1.png`, `final_spawn_postimport/shot1.png`.
+- **Status:** awaiting the user's visual confirmation that the wall no longer
+  glows and the candle-lit openings still read correctly.

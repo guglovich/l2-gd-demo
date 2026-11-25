@@ -69,15 +69,15 @@ static var _cache := {}
 
 ## DEVLOG-147: the village lantern plafond centers (godot meters, world
 ## space) collected by world.gd during the mesh build. The pools render in
-## l2_surface_pbr.gdshader itself (the compat renderer's per-object 8-light
-## compile-time cap made the omni-driven pools an angle-dependent lottery on
-## the big village meshes). The uniform array is FIXED-SIZE (64) in the
+## l2_surface_pbr.gdshader itself. Compatibility defaults to 8 lights per
+## object; project.godot raises this to 64, but the fixed pool remains the
+## deterministic lantern path. The uniform array is FIXED-SIZE (64) in the
 ## shader — padded with zeros; lantern_count carries the real length.
 const LANTERN_ARRAY_MAX := 64
 static var _lanterns := PackedVector3Array()
-## DEVLOG-159: the village candles (47 client-derived sources: 16 door
-## sconces + 31 table candles). Separate warm shader pool — always on,
-## short range, deterministic, no real-omni light-cap involvement.
+## DEVLOG-182: canonical client-derived candle positions (35 real sources).
+## Production light comes from persistent shadowed omnis in world.gd; the
+## fixed array remains only for the opt-in diagnostic pool.
 const CANDLE_ARRAY_MAX := 64
 static var _candles := PackedVector3Array()
 ## DEVLOG-147 rev2: EVERY live PBR ShaderMaterial — the _cache originals AND
@@ -182,34 +182,24 @@ static func apply_lanterns() -> void:
 	print("lantern pools: ", _lanterns.size(), " positions -> ", live,
 			" tracked materials (pbr ", n_pbr, ", analytic ", n_an, ")")
 
-## DEVLOG-159: push the fixed candle positions into every live PBR material.
-## The flicker lives in the shader (TIME + a position-derived phase), so this
-## is a one-time push, exactly like the lantern pool bootstrap.
+## DEVLOG-182: the production candle pool is OFF. Every real candle is lit by
+## a persistent shadowed OmniLight3D in world.gd; L2_CANDLE_POOL=1 restores the
+## old distance-only pool solely for numeric leak A/B.
 static func apply_candles() -> void:
 	if _pbr_shader == null:
 		return
-	var arr := candle_uniform()
+	var pool_enabled := OS.get_environment("L2_CANDLE_POOL") == "1" \
+			and OS.get_environment("L2_NO_CANDLE_POOL") == ""
+	var arr := candle_uniform() if pool_enabled else PackedVector3Array()
+	var live_count: int = _candles.size() if pool_enabled else 0
 	var live := 0
 	for m in _tracked:
 		if is_instance_valid(m):
 			m.set_shader_parameter("candle_pos", arr)
-			m.set_shader_parameter("candle_count", _candles.size())
+			m.set_shader_parameter("candle_count", live_count)
 			live += 1
-	print("candle pools: ", _candles.size(), " positions -> ", live,
-			" tracked materials")
-
-## DEVLOG-162: the two player-nearest candles are carried by real shadowed
-## omnis; skip their shader-pool indices so the light cannot leak through walls.
-static var _candle_shadow_pair := Vector2i(-1, -1)
-static func set_candle_shadow(i0: int, i1: int) -> void:
-	var pair := Vector2i(i0, i1)
-	if pair == _candle_shadow_pair:
-		return
-	_candle_shadow_pair = pair
-	for m in _tracked:
-		if is_instance_valid(m):
-			m.set_shader_parameter("candle_shadow0", i0)
-			m.set_shader_parameter("candle_shadow1", i1)
+	print("candle pools: ", live_count, " positions -> ", live,
+			" tracked materials (diagnostic only)")
 
 ## TRUE transparency-mask textures (the lattice grates — the center-plaza
 ## floor and the fences). NOT a blanket rule: most L2 alphas are

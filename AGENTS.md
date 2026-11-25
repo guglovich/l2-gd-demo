@@ -194,7 +194,14 @@ Details: `Docs/craft-anything.md`.
 - `:=` cannot reassign an already-declared variable; use plain `=` after the
   first declaration (caused parse errors on `frac := ...` second write).
 - `Image.load()` is an instance method: `var img := Image.new()` then
-  `img.load(path) == OK`; `Image.load(path)` as a static call fails.
+  `img.load(path) == OK`; `Image.load(path)` as a static call fails. The same
+  applies to `Image.load_from_path()`.
+- GDScript has no global `fract()`; use `value - floor(value)`.
+- In a `SceneTree` script, use `root.world_3d.direct_space_state` and
+  `root.get_camera_3d()`; `get_world_3d()` / `get_viewport()` are Node methods.
+- Godot 4.7 Compatibility's `max_lights_per_object` is configurable in
+  `project.godot`; the old "compile-time 8-light cap cannot be raised" comments
+  were wrong.
 - `PackedByteArray` (from `Image.get_data()`) has no `get_pixel()`; use
   `Image.get_pixel(x, y)` directly on the `Image`.
 - GDScript has no accessible enum path for material blend modes

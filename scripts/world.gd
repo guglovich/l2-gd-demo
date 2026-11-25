@@ -141,10 +141,13 @@ var _static_split := {}
 # distance gate below (32 cube-shadow omnis overflow the compat shadow
 # atlas: the middle lanterns' shadows were silently dropped).
 var _lantern_omnis: Array[OmniLight3D] = []
-# DEVLOG-162: two real shadow-casting candle omnis track the player-nearest
-# candles. The shader pool skips those two indices, so nearby candle light is
-# occluded by walls instead of leaking through them.
-var _candle_carriers: Array[OmniLight3D] = []
+# DEVLOG-182: every real candle gets a persistent shadowed omni. The old
+# distance-only shader pool could not occlude walls and is diagnostic-only.
+var _candle_lights: Array[OmniLight3D] = []
+var _candle_t := 0.0
+var _candle_energy := 0.35 \
+		if OS.get_environment("L2_CANDLE_ENERGY") == "" \
+		else float(OS.get_environment("L2_CANDLE_ENERGY"))
 # DEVLOG-163: one billboard transform per candle for the client's five-frame
 # flame animation (FX_E_T flame_a01..a05).
 var _candle_flame_transforms: Array[Transform3D] = []
@@ -231,38 +234,22 @@ func _process(delta: float) -> void:
 		else:
 			c1.light_energy = 0.0
 		L2ProcTex.set_lantern_shadow(b0, b1)
-	# DEVLOG-162: candle carriers — same nearest-two swap, warm and short
-	# range. Their shadow maps occlude walls; the shader pool skips them.
-	if _player != null and _candle_carriers.size() == 2:
-		var cps := L2ProcTex.candle_positions()
-		var cb0 := -1
-		var cb1 := -1
-		var cd0 := 1e12
-		var cd1 := 1e12
-		var ppc := _player.global_position
-		for i in cps.size():
-			var dd := cps[i].distance_squared_to(ppc)
-			if dd < cd0:
-				cd1 = cd0
-				cb1 = cb0
-				cd0 = dd
-				cb0 = i
-			elif dd < cd1:
-				cd1 = dd
-				cb1 = i
-		var cc0: OmniLight3D = _candle_carriers[0]
-		var cc1: OmniLight3D = _candle_carriers[1]
-		if cb0 >= 0:
-			cc0.position = cps[cb0]
-			cc0.light_energy = 0.35
-		else:
-			cc0.light_energy = 0.0
-		if cb1 >= 0:
-			cc1.position = cps[cb1]
-			cc1.light_energy = 0.35
-		else:
-			cc1.light_energy = 0.0
-		L2ProcTex.set_candle_shadow(cb0, cb1)
+	# DEVLOG-182: flicker the real candle lights, not the PBR material. Energy
+	# changes do not dirty positional shadow maps; TIME in the surface shader
+	# did. L2_CANDLE_FIRE_FRAME freezes both the client billboard and the light.
+	if not _candle_lights.is_empty():
+		_candle_t += delta
+		var anim_time := _candle_t
+		var frame_env := OS.get_environment("L2_CANDLE_FIRE_FRAME")
+		if frame_env != "":
+			anim_time = float(clampi(int(frame_env), 0, 4)) / 8.0
+		for cl in _candle_lights:
+			var phase := sin(cl.position.x * 12.9898 + cl.position.z * 78.233) \
+					* 43758.5453
+			phase -= floor(phase)
+			var flick := 1.0 + 0.10 * sin(anim_time * 6.7 + phase * 6.2831) \
+					+ 0.045 * sin(anim_time * 13.1 + phase * 12.5664)
+			cl.light_energy = _candle_energy * flick
 	_lamp_timer += delta
 	if _lamp_timer < 0.5 or _player == null:
 		return
@@ -296,21 +283,38 @@ func _ready() -> void:
 	# count).
 	L2ProcTex.apply_lanterns()
 	L2ProcTex.apply_candles()
-	# DEVLOG-162: two nearest candles become real shadowed omnis. Their pool
-	# indices are skipped in l2_surface_pbr, so the warm light near the player
-	# is occluded by walls instead of leaking through them.
-	if L2ProcTex.candles_size() > 0 and OS.get_environment("L2_NO_CANDLE_CARRIERS") == "":
-		for i in range(2):
+	# DEVLOG-182: production candle light is physically occluded. Every real
+	# client-derived position owns a persistent shadowed omni; the old shader
+	# pool is opt-in only for numeric A/B. Distance fade culls whole lights, so
+	# a distant candle never falls back to unshadowed light.
+	if L2ProcTex.candles_size() > 0 \
+			and OS.get_environment("L2_NO_CANDLE_LIGHTS") == "" \
+			and OS.get_environment("L2_NO_CANDLE_CARRIERS") == "":
+		var cps := L2ProcTex.candle_positions()
+		var fade_enabled := OS.get_environment("L2_CANDLE_FADE") != "0"
+		for cp in cps:
 			var cl := OmniLight3D.new()
+			cl.position = cp
 			cl.light_color = Color(1.0, 0.58, 0.22)
-			cl.light_energy = 0.35
+			cl.light_energy = _candle_energy
 			cl.omni_range = 2.5
 			cl.omni_attenuation = 2.0
+			cl.omni_shadow_mode = OmniLight3D.SHADOW_CUBE
 			cl.shadow_enabled = OS.get_environment("L2_NO_CANDLE_SHADOW") == ""
+			cl.shadow_opacity = 1.0
 			cl.light_cull_mask = 3
+			cl.shadow_caster_mask = 3
+			cl.light_specular = 0.0
+			cl.distance_fade_enabled = fade_enabled
+			cl.distance_fade_begin = 14.0
+			cl.distance_fade_length = 6.0
+			# Keep shadows alive until the light itself is fully culled.
+			cl.distance_fade_shadow = 20.0
 			world.add_child(cl)
-			_candle_carriers.append(cl)
-		print("candle carriers: ", _candle_carriers.size(), " shadowed omnis ready")
+			_candle_lights.append(cl)
+		print("candle lights: ", _candle_lights.size(), " persistent omnis, ",
+				_candle_lights.size() if OS.get_environment("L2_NO_CANDLE_SHADOW") == ""
+				else 0, " shadowed, distance_fade=", fade_enabled)
 	_build_candle_flames()
 	for m in L2ProcTex.tracked_materials():
 		if m.has_meta("l2_plafond"):
@@ -1951,18 +1955,13 @@ func _build_meshes() -> void:
 		# order): a light at the blue plafond's center. The blue glass itself
 		# is emissive (l2_proc_tex). The client's Light actors inside the
 		# village are removed in _build_lights — the lanterns replace them.
-		# DEVLOG-147 rev4 (the audit trail: the omni alone hit the compat
-		# renderer's COMPILE-TIME 8-lights-per-object cap — the plaza floor
-		# alone overlapped 32 lanterns, the per-object selection flipped with
-		# the camera angle; the shader pools alone left the
-		# StandardMaterial3D placeholders dark — they cannot host shader
-		# code). THE FINAL SPLIT OF LABOR: the ShaderMaterial surfaces
-		# (layer 1) are lit exclusively by the DETERMINISTIC shader pools
-		# (l2_surface_pbr / l2_procedural, fed by the registered plafond
-		# positions); the StandardMaterial3D placeholders (layer 2) are lit
-		# exclusively by these omnis (cull_mask = 2 — they cannot double-
-		# light anything on layer 1). The omnis are small-range, always on,
-		# and their carriers are the small placeholder pieces — no lottery.
+		# DEVLOG-147 rev4 (the audit trail: the Compatibility default
+		# 8-lights-per-object selection flipped on the plaza floor, which
+		# overlapped 32 lanterns; project.godot later raised the limit to 64).
+		# THE FINAL SPLIT OF LABOR: ShaderMaterial surfaces (layer 1) use
+		# the deterministic lantern pools; StandardMaterial3D placeholders
+		# (layer 2) use these omnis (cull_mask = 2). Candle omnis are separate
+		# and affect both layers with real shadows.
 		if _plafond_center.has(key):
 			var lpos: Vector3 = inst.transform * _plafond_center[key]
 			L2ProcTex.register_lantern(lpos)
@@ -2001,7 +2000,7 @@ func _build_meshes() -> void:
 		var no_collision := key == "interior_B_delf_s:interior_B_delf_store_17"
 		if not no_collision:
 			if not _shape_cache.has(key):
-				# DEVLOG-160: use the client's kDOP-covered triangle subset
+				# DEVLOG-160/182: use the client's serialized CollisionTriangles
 				# when <mesh>.collision.json exists. The old direct render
 				# trimesh made decorative arch/lattice panels solid — the
 				# player could enter the shop but not leave through the
@@ -2208,21 +2207,19 @@ func _ue_basis(pitch: int, yaw: int, roll: int) -> Basis:
 		Vector3(y.x, y.z, y.y))
 
 
-## The engine-authentic collision: the L2 client collides only the triangles
-## covered by the mesh's kDOP leaf bboxes (the 29-B [01][XX][YY][81 81]+2
-## corners records, engine.dll finding fnd_6). tools/l2strict/
-## collision_extract.py writes <mesh>.collision.json (the covered triangles,
-## staged glTF frame) next to each glTF; meshes without it keep the full
-## trimesh. This is what removes the non-walkable Bridge lower deck.
+## The engine-authentic collision: CollisionTriangles is the complete static
+## collision set. tools/l2strict/collision_extract.py writes it to
+## <mesh>.collision.json in the staged glTF frame; meshes without it keep the
+## full render trimesh. DEVLOG-182 removed the erroneous kDOP centroid filter.
 func _collision_shape(key: String, mesh: Mesh) -> Shape3D:
-	# DEVLOG-178: the road ribbon's kDOP subset has no face at its raised
+	# DEVLOG-178: the road ribbon's collision set has no face at its raised
 	# west end. A 0.50 m capsule can slip under the 0.64 m riser; close that
-	# collision-only end cap from the real mesh AABB. The subset keeps the
+	# collision-only end cap from the real mesh AABB. The authentic set keeps the
 	# authored middle ramp. L2_BTM_FULL_COLLISION=0 restores the old A/B.
 	var btm_closed := key == "Oren_DEV_S:O_DE_Btm_Obj01" \
 			and OS.get_environment("L2_BTM_FULL_COLLISION") != "0"
-	# DEVLOG-168: the inlet kDOP subset covers only the upper rock shell; both
-	# the walkable floor and the lower tunnel walls are absent. A horizontal-
+	# DEVLOG-168: this older staged inlet collision file covers only the upper
+	# rock shell; both the walkable floor and the lower tunnel walls are absent.
 	# only merge fixed the floor but let the player run through the walls.
 	# The inlet is a closed tunnel shell, so use its complete render trimesh
 	# (winding-agnostic). L2_INLET_FULL_COLLISION=0 restores the old subset A/B.
@@ -2230,7 +2227,7 @@ func _collision_shape(key: String, mesh: Mesh) -> Shape3D:
 			and OS.get_environment("L2_INLET_FULL_COLLISION") != "0":
 		var full := mesh.create_trimesh_shape()
 		full.backface_collision = true
-		print("inlet collision: full render trimesh (kDOP subset incomplete)")
+		print("inlet collision: full render trimesh (staged subset incomplete)")
 		return full
 	var info = asset_map_data.get("meshes", {}).get(key)
 	if info != null:
@@ -2264,7 +2261,7 @@ func _collision_shape(key: String, mesh: Mesh) -> Shape3D:
 					]))
 				shape.set_faces(pv)
 				if btm_closed:
-					print("road collision: Btm_Obj01 kDOP subset + west end cap, ",
+					print("road collision: Btm_Obj01 authentic set + west end cap, ",
 							pv.size() / 3, " triangles")
 				return shape
 	return mesh.create_trimesh_shape()
