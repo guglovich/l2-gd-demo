@@ -217,6 +217,9 @@ Details: `Docs/craft-anything.md`.
   `condition ? a : b`.
 - Multi-variable typed declaration `var i0, i1, i2: int` is invalid; declare
   each separately.
+- `Vector4` has no `Vector4(Vector3, float)` constructor and no `.xyz`
+  swizzle in GDScript 4.7; build it from four scalars and use
+  `Vector3(v.x, v.y, v.z)`.
 
 ## Current strict pipeline (`tools/l2strict`)
 

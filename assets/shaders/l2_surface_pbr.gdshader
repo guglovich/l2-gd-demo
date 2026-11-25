@@ -105,6 +105,15 @@ uniform int candle_count = 0;
 uniform vec3 candle_color = vec3(1.0, 0.58, 0.22);
 uniform float candle_energy : hint_range(0.0, 8.0) = 0.75;
 uniform float candle_range : hint_range(0.5, 8.0) = 2.5;
+// DEVLOG-183: a very short, soft local fill that restores the candle-side
+// halo at grazing angles. A front-facing test plus the authentic collision
+// plane below confines it to the mounting side, so it cannot reach the far
+// wall face. The shadowed omni remains the primary physical light.
+uniform vec3 candle_local_pos[64];
+uniform int candle_local_count = 0;
+uniform vec4 candle_guard_plane[64];
+uniform float candle_local_range : hint_range(0.05, 1.5) = 0.80;
+uniform float candle_local_energy : hint_range(0.0, 2.0) = 0.50;
 // Per-material 0 = inert. The candle textures set this > 0; the emission
 // mask is COLOR-DERIVED (bright warm texels = flame/wax), so the metal
 // holder and the rest of the door panel never glow.
@@ -383,6 +392,34 @@ void fragment() {
 		cand_sum += catt * cndl;
 	}
 	cand_sum = min(cand_sum, 0.8);
+	// DEVLOG-183: local candle-side fill. The physical omni above remains the
+	// shadowed primary light; this only softens the immediate mount-facing
+	// halo. A collision-derived half-plane rejects the far side of the wall
+	// or tabletop, preventing the old shader-pool leak.
+	float candle_local_sum = 0.0;
+	for (int ci = 0; ci < candle_local_count; ci++) {
+		vec3 toc = candle_local_pos[ci] - wpos;
+		float cd = length(toc);
+		if (cd >= candle_local_range) {
+			continue;
+		}
+		vec4 guard = candle_guard_plane[ci];
+		if (length(guard.xyz) > 0.5 && dot(wpos, guard.xyz) < guard.w - 0.015) {
+			continue;
+		}
+		float facing = -dot(wn, toc / max(cd, 1e-4));
+		if (facing < 0.05) {
+			continue;
+		}
+		float nd = cd / candle_local_range;
+		nd *= nd; nd *= nd;
+		nd = max(1.0 - nd, 0.0);
+		nd *= nd;
+		float att = min(nd * pow(max(cd, 0.05), -2.0), 0.65);
+		float ndl = mix(max(facing, 0.0), 1.0, 0.65);
+		candle_local_sum += att * ndl;
+	}
+	candle_local_sum = min(candle_local_sum, 0.8);
 	// DEVLOG-144: the lamp glass glows with its own blue (the albedo
 	// pattern carries the plafond's glass/frame detail); DEVLOG-151 rev2:
 	// the flat lantern-colored term for the dark glass (the crystal
@@ -400,4 +437,5 @@ void fragment() {
 		EMISSION += candle_color * heat * candle_glow;
 	}
 	EMISSION += alb.rgb * candle_color * candle_energy * cand_sum;
+	EMISSION += alb.rgb * candle_color * candle_local_energy * candle_local_sum;
 }

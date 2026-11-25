@@ -10965,3 +10965,59 @@ hypothesis for the 4 Pir02 towers); the user's observations recorded.
   `candle_energy140_noshadow/shot1.png`, `final_spawn_postimport/shot1.png`.
 - **Status:** awaiting the user's visual confirmation that the wall no longer
   glows and the candle-lit openings still read correctly.
+
+## DEVLOG-183 — 2026-11-26 (HungerG): restore the candle-side halo without wall transmission
+
+- **User requirement:** keep the physically correct, attractive candle glow from
+  every interior camera angle; do not remove it, and do not let it pass through
+  building walls.
+- **Diagnosis before the fix:**
+  - Frustum-culling A/B (`instance_set_ignore_culling`) changed **0 px**.
+  - One-candle isolation, shadow-bias sweep, double-sided casters and shadow
+    atlas `4096/8192/16384` did not remove the reported angle dependence.
+  - A fixed-world-point metric on 142 points visible from 3–7 yaws found the
+    shadowed omni stable: only **2/142** points varied by more than 1/255,
+    worst spread **1.058/255**; disabling POM changed nothing.
+  - The perceived loss was the old pool's soft, angle-independent near halo,
+    not a disappearing omni. Restoring the old `abs(N·L)` pool directly failed
+    the wall gate: even range `0.50 m` changed **169 sampled wall pixels**.
+- **Fix:** keep all 35 persistent shadowed omnis as the primary physical light.
+  Add a separate short local fill (`range 0.80 m`, `energy 0.50`) that:
+  1. accepts only mount-facing surfaces (`N·L > 0.05`), and
+  2. rejects the far side of a collision-derived mounting half-plane.
+  `world.gd` derives one authentic plane per candle after the physics scene is
+  live, preferring architectural walls/roofs and otherwise horizontal support.
+  The long unshadowed pool remains diagnostic-only. No geometry, actor,
+  texture or client data was added.
+- **Verification (hidden gamescope, RX 6400, fixed time/frame):**
+  - Boot: `candle pools: 0`, `candle lights: 35`, `35 shadowed`,
+    `candle local guards: 35 collision-derived planes ready`.
+  - User camera B, local fill on vs off: **73,290 px >8**, **8,110 px >30**.
+    User camera C: **86,773 px >8**, **1,928 px >30**.
+  - Local-fill fixed-point metric: **99** points visible from at least 3 yaws,
+    **0** varying by more than 0.5/255, worst spread **0.106/255**.
+  - All 16 yaws completed with the production fill. The remaining per-yaw
+    average changes track different visible surface sets, not disappearance
+    at a fixed world point.
+  - Direct opposite-face wall gate, all 35 candles: every tested building-wall
+    center and 9×9 patch is **0 px >8**. `O_DE_SH / DE_V_wall05` is zero for
+    candle 10 through a **1.041 m** wall and candle 20 through a **0.0305 m**
+    wall. `O_DE_CH_body` candle 31 has center 0 (two edge px in 9×9). The only
+    nonzero center is a **10 mm decorative bowl** at candle 34 (20/255), not a
+    building wall.
+  - Five road cameras, local fill on vs off, sampled every 2 px:
+    `14/24/7/140/60` px >8 and `0/0/0/11/8` px >30 (upper street / entrance /
+    descent / stairway / spawn plaza). Road geometry and materials unchanged.
+  - Mandatory spawn screenshots after the final full reimport, production vs
+    candles off: shot1 **0 px >8**, shot2 **0 px >8**, 0 px >30.
+  - Frame benchmark, 120 frames: local fill on/off mean **16.667/16.667 ms**,
+    p95 **16.701/16.698 ms**, draw calls **397/397**.
+  - Zero shader compile errors and zero script parse errors in the production,
+    16-yaw, road, wall, benchmark and spawn logs.
+- **Diagnostics:** `L2_NO_CANDLE_LOCAL=1`, `L2_CANDLE_LOCAL_RANGE=<float>`,
+  `L2_CANDLE_LOCAL_ENERGY=<float>`; previous candle diagnostics remain.
+- **Shots:** `tmp/trace_183/production_b/{on,off}/shot1.png`,
+  `production_c/{on,off}/shot1.png`, `road_final/*/{on,off}/shot1.png`,
+  `final_spawn/shot1.png`, `final_spawn/shot2.png`.
+- **Status:** awaiting the user's visual confirmation at the reconstructed
+  interior cameras and an exterior wall. No push was performed.

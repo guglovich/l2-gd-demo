@@ -80,6 +80,9 @@ static var _lanterns := PackedVector3Array()
 ## fixed array remains only for the opt-in diagnostic pool.
 const CANDLE_ARRAY_MAX := 64
 static var _candles := PackedVector3Array()
+## DEVLOG-183: collision-derived mounting half-planes for the short local
+## candle-side fill. Vector4 = world normal + plane distance; zero disables.
+static var _candle_guards := PackedVector4Array()
 ## DEVLOG-147 rev2: EVERY live PBR ShaderMaterial — the _cache originals AND
 ## the per-BSP-surface duplicates. `_bsp_material` duplicates the cached
 ## material and a duplicate holds only the parameters set before it was
@@ -107,6 +110,18 @@ static func candle_uniform() -> PackedVector3Array:
 	var arr := PackedVector3Array(_candles)
 	while arr.size() < CANDLE_ARRAY_MAX:
 		arr.append(Vector3.ZERO)
+	return arr
+
+static func set_candle_guards(planes: PackedVector4Array) -> void:
+	_candle_guards = planes
+	for m in _tracked:
+		if is_instance_valid(m):
+			m.set_shader_parameter("candle_guard_plane", candle_guard_uniform())
+
+static func candle_guard_uniform() -> PackedVector4Array:
+	var arr := PackedVector4Array(_candle_guards)
+	while arr.size() < CANDLE_ARRAY_MAX:
+		arr.append(Vector4.ZERO)
 	return arr
 
 static func track_pbr_material(m: ShaderMaterial) -> void:
@@ -182,9 +197,9 @@ static func apply_lanterns() -> void:
 	print("lantern pools: ", _lanterns.size(), " positions -> ", live,
 			" tracked materials (pbr ", n_pbr, ", analytic ", n_an, ")")
 
-## DEVLOG-182: the production candle pool is OFF. Every real candle is lit by
-## a persistent shadowed OmniLight3D in world.gd; L2_CANDLE_POOL=1 restores the
-## old distance-only pool solely for numeric leak A/B.
+## DEVLOG-182/183: the long diagnostic pool remains opt-in. Production uses
+## shadowed omnis plus a short front-facing local fill; collision half-planes
+## are filled by world.gd after the physics scene is live.
 static func apply_candles() -> void:
 	if _pbr_shader == null:
 		return
@@ -192,14 +207,29 @@ static func apply_candles() -> void:
 			and OS.get_environment("L2_NO_CANDLE_POOL") == ""
 	var arr := candle_uniform() if pool_enabled else PackedVector3Array()
 	var live_count: int = _candles.size() if pool_enabled else 0
+	var local_enabled := OS.get_environment("L2_NO_CANDLE_LOCAL") == "" \
+			and not _candles.is_empty()
+	var local_arr := candle_uniform() if local_enabled else PackedVector3Array()
+	var local_count: int = _candles.size() if local_enabled else 0
+	var local_range := 0.8 if OS.get_environment("L2_CANDLE_LOCAL_RANGE") == "" \
+			else float(OS.get_environment("L2_CANDLE_LOCAL_RANGE"))
+	var local_energy := 0.50 if OS.get_environment("L2_CANDLE_LOCAL_ENERGY") == "" \
+			else float(OS.get_environment("L2_CANDLE_LOCAL_ENERGY"))
+	var guards := candle_guard_uniform()
 	var live := 0
 	for m in _tracked:
 		if is_instance_valid(m):
 			m.set_shader_parameter("candle_pos", arr)
 			m.set_shader_parameter("candle_count", live_count)
+			m.set_shader_parameter("candle_local_pos", local_arr)
+			m.set_shader_parameter("candle_local_count", local_count)
+			m.set_shader_parameter("candle_guard_plane", guards)
+			m.set_shader_parameter("candle_local_range", local_range)
+			m.set_shader_parameter("candle_local_energy", local_energy)
 			live += 1
 	print("candle pools: ", live_count, " positions -> ", live,
-			" tracked materials (diagnostic only)")
+			" tracked materials (diagnostic only); local fill: ", local_count,
+			" range=", local_range, " energy=", local_energy)
 
 ## TRUE transparency-mask textures (the lattice grates — the center-plaza
 ## floor and the fences). NOT a blanket rule: most L2 alphas are

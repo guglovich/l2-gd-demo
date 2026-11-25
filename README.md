@@ -17,8 +17,10 @@ m013 set), no server, no mobs. Runs natively on Linux.
   `CollisionTriangles` set; `O_DE_Btm` is restored to 690/690 authentic
   triangles. Older staged subsets remain explicitly tracked for re-extraction.
 - **Candle lighting**: all 35 client-derived candle positions use persistent
-  shadow-casting `OmniLight3D` sources with distance fade. The old unshadowed
-  shader pool is diagnostic-only (`L2_CANDLE_POOL=1`).
+  shadow-casting `OmniLight3D` sources with distance fade. A short
+  front-facing local fill, confined by collision-derived mounting planes,
+  preserves the close candle-side halo without reaching the far wall face.
+  The old unshadowed shader pool is diagnostic-only (`L2_CANDLE_POOL=1`).
 - **Character** stands in T-pose at the village spawn; third-person camera,
   WASD + mouse orbit, Shift to run, exact terrain-height following.
 - **Verified**: `python3 -m tools.l2strict verify ...` passes all gates
@@ -48,6 +50,9 @@ Debug switches (optional env vars):
 - `L2_NO_CANDLE_SHADOW=1` — candle shadow-off A/B.
 - `L2_CANDLE_FADE=0` — keep all 35 candle omnis active for worst-case testing.
 - `L2_CANDLE_ENERGY=<float>` — candle energy calibration (default `0.35`).
+- `L2_NO_CANDLE_LOCAL=1` — disable the close front-facing candle fill for A/B.
+- `L2_CANDLE_LOCAL_RANGE=<float>` — local fill radius (default `0.8 m`).
+- `L2_CANDLE_LOCAL_ENERGY=<float>` — local fill energy (default `0.50`).
 
 Example: `L2_BRIGHT=1 godot --path .`
 

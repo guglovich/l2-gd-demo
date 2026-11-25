@@ -145,6 +145,8 @@ var _lantern_omnis: Array[OmniLight3D] = []
 # distance-only shader pool could not occlude walls and is diagnostic-only.
 var _candle_lights: Array[OmniLight3D] = []
 var _candle_t := 0.0
+var _candle_guard_delay := 5
+var _candle_guards_ready := false
 var _candle_energy := 0.35 \
 		if OS.get_environment("L2_CANDLE_ENERGY") == "" \
 		else float(OS.get_environment("L2_CANDLE_ENERGY"))
@@ -250,6 +252,14 @@ func _process(delta: float) -> void:
 			var flick := 1.0 + 0.10 * sin(anim_time * 6.7 + phase * 6.2831) \
 					+ 0.045 * sin(anim_time * 13.1 + phase * 12.5664)
 			cl.light_energy = _candle_energy * flick
+	# DEVLOG-183: wait for the physics scene to contain the authentic static
+	# colliders, then derive one mounting half-plane per candle. The local
+	# shader fill uses it together with a front-facing test to stop at walls.
+	if not _candle_guards_ready and not _candle_lights.is_empty() \
+			and OS.get_environment("L2_NO_CANDLE_LOCAL") == "":
+		_candle_guard_delay -= 1
+		if _candle_guard_delay <= 0:
+			_build_candle_guard_planes()
 	_lamp_timer += delta
 	if _lamp_timer < 0.5 or _player == null:
 		return
@@ -261,6 +271,85 @@ func _process(delta: float) -> void:
 	# DEVLOG-151: the lantern shadow distance gate REMOVED — the lantern
 	# omnis are shadowless (see the creation comment); the carriers own
 	# the character shadows with guaranteed atlas slots.
+
+
+func _build_candle_guard_planes() -> void:
+	if _candle_guards_ready or _candle_lights.is_empty():
+		return
+	var space := world.get_world_3d().direct_space_state
+	var planes := PackedVector4Array()
+	var missing := 0
+	for cl in _candle_lights:
+		var plane := _candle_guard_for(cl.position, space)
+		if plane == Vector4.ZERO:
+			missing += 1
+		planes.append(plane)
+	if missing > 0:
+		# A freshly built physics scene can need a few more ticks. Never
+		# enable the local fill with an unguarded candle.
+		_candle_guard_delay = 30
+		print("candle local guards deferred, missing=", missing)
+		return
+	L2ProcTex.set_candle_guards(planes)
+	_candle_guards_ready = true
+	print("candle local guards: ", planes.size(), " collision-derived planes ready")
+
+
+func _candle_guard_for(origin: Vector3,
+		space: PhysicsDirectSpaceState3D) -> Vector4:
+	var hits := []
+	var elevations := [-PI / 2.0, -1.35, -1.13, -0.35, 0.0, 0.35]
+	for ai in range(16):
+		var az := TAU * float(ai) / 16.0
+		for el in elevations:
+			var dir := Vector3(cos(el) * cos(az), sin(el), cos(el) * sin(az))
+			var from := origin
+			for step in range(10):
+				var hit: Dictionary = space.intersect_ray(PhysicsRayQueryParameters3D.create(
+						from, from + dir * 0.10))
+				if hit.is_empty():
+					from += dir * 0.10
+					continue
+				var pos: Vector3 = hit.get("position")
+				var nrm: Vector3 = hit.get("normal")
+				var col: Variant = hit.get("collider")
+				var owner := "?"
+				var tex := "?"
+				if col is Node:
+					owner = str((col as Node).get_meta("mesh_key", (col as Node).name))
+					var fid := int(hit.get("face_index", -1))
+					var surf: int = _surface_for_face(owner, fid)
+					tex = _texture_for_surface(owner, surf)
+				if "candle01" in tex:
+					from = pos + dir * 0.005
+					continue
+				var dd := origin.distance_to(pos)
+				if dd <= 0.9 and nrm.dot((origin - pos).normalized()) > 0.1:
+					hits.append([dd, nrm, pos, owner, tex])
+				break
+	hits.sort_custom(func(a, b): return a[0] < b[0])
+	var chosen := -1
+	for hi in range(hits.size()):
+		var h: Array = hits[hi]
+		var hn: Vector3 = h[1]
+		var ho: String = h[3]
+		var ht: String = h[4]
+		if absf(hn.y) < 0.5 and (ho.begins_with("Oren_DEV_S:O_DE_") \
+				or "wall" in ht or "roof" in ht):
+			chosen = hi
+			break
+	if chosen < 0:
+		for hi in range(hits.size()):
+			if hits[hi][1].y > 0.5:
+				chosen = hi
+				break
+	if chosen < 0 and not hits.is_empty():
+		chosen = 0
+	if chosen < 0:
+		return Vector4.ZERO
+	var hn: Vector3 = hits[chosen][1]
+	var hp: Vector3 = hits[chosen][2]
+	return Vector4(hn.x, hn.y, hn.z, hn.dot(hp))
 
 
 func _ready() -> void:
