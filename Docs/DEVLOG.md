@@ -10869,3 +10869,50 @@ hypothesis for the 4 Pir02 towers); the user's observations recorded.
   `tmp/trace_179/final_spawn3/shot1.png` (full 720-tick settle).
 - **Status:** awaiting the user's visual confirmation of the grate and the
   previously blocked kiosk/floor/flame fixes.
+
+## DEVLOG-181 — 2026-11-25 (GLM): restore the complete O_DE_Btm collision set
+
+- **User report:** a new floor fall at HUD `X=10982 Y=16166 Z=-8231.6`; full
+  frame saved as `tmp/trace_182/user_fall.jpg`.
+- **Reproduction:** the point stands on `Oren_DEV_S:O_De_03` at Y `-82.35`.
+  A rendered `O_DE_Btm` triangle covers the same XZ at Y `-48.277`, but the
+  runtime downward ray reports `NO-HIT`. The gap reproduces with floor
+  unification disabled and with the old capsule, so it is not a recent BSP or
+  player-size regression.
+- **Root cause:** `tools/l2strict/collision_extract.py` treated whole-bulk
+  29-byte pattern matches as kDOP leaf boxes and kept only triangles whose
+  centroid fell inside one. Those byte matches include unrelated float data.
+  The serialized `CollisionTriangles` array itself is complete: `O_DE_Btm`
+  has **690/690 plane-valid records**, `O_DE_Bridge` **924/924**, and
+  `O_DE_inlet` **1524/1524**. The old filter reduced `O_DE_Btm` to 66 triangles
+  and `O_DE_inlet` to 55.
+- **Fix:** removed the centroid filter; export every plane-valid authentic
+  collision record. Regenerated only `O_DE_Btm.collision.json` for this task:
+  **66 -> 690 triangles**. An unordered triangle comparison against the glTF
+  matches all 690 render triangles with maximum vertex delta
+  `1.526e-6 m`; no synthetic geometry was added.
+- **Verification (hidden gamescope / headless physics):**
+  - Ray from Y `-48.0` now hits `O_DE_Btm` at **Y -48.36485**,
+    normal `(-0.029631,0.990932,-0.131056)`; before: `NO-HIT`.
+  - Player drop at the point settles at **`(109.82,-48.36,161.66)`**,
+    `floor=true`, `tgt=false`, stable for 10 s. The same hit remains with
+    `L2_NO_FLOOR_UNIFICATION=1`.
+  - Floor profile `10800..11200 / 16166` now reports the authentic lower
+    `O_DE_Btm` deck at Y `-48.447..-48.300` below the upper road.
+  - Regressions: road `(146.58,-44.86,160.00)`, user door
+    `(117.46,-46.01,160.52)`, shop `(119.77,-45.82,158.51)`, H02 stair
+    `(112.79,-45.87,186.67)`, tunnel `(167.81,-41.66,150.62)`, central grate
+    `(116.47,-46.89,168.50)` — all `floor=true/tgt=false`.
+  - User camera reconstruction: yaw `2.356194`, pitch `-0.35`, zoom `0.65`
+    gives 50 SIFT inliers, RMSE `1.40 px`. Old-vs-fixed collision render A/B:
+    **0 px >8**, **0 px >30** (collision-only change is visually invariant).
+  - Five fixed world cameras with candles off vs the previous approved state:
+    `73/105/2/349/1762` changed px >8 (upper street / entrance / descent /
+    stairway / spawn plaza). Excluding HUD and the character band:
+    `72/105/2/337/0`; the remaining differences are raster/character shadow
+    noise, not road geometry.
+  - Strict pipeline verify: **status ok**, 133 meshes, 211 textures.
+- **Shots:** `tmp/trace_182/cam_yaw/14/shot1.png` (reconstructed user camera),
+  `tmp/trace_182/floor_old_cam/shot1.png` (old collision A/B),
+  `tmp/trace_182/final_spawn/shot1.png` (full 720-tick settle).
+- **Status:** awaiting the user's movement retest at `10982/16166`.

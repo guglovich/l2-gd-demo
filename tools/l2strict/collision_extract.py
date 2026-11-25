@@ -22,36 +22,21 @@ staged glTF, whose vertex order is renumbered by the per-prim staging
 (the O_De_01 69+648 prim split). The winning stream is the one whose
 positions satisfy every record's face plane (plane·v = D).
 
-Output <mesh>.collision.json next to the glTF: {"units", "tris", "verts"}
+Output <mesh>.collision.json next to the glTF: {"tris", "verts"}
 in the staged glTF frame (meters, y-up) so world.gd builds a trimesh
-directly. The kDOP leaf bboxes (the 29-B [01][XX][YY][81 81]+2 corners
-records) gate which triangles the engine collides: only triangles whose
-centroid falls inside some leaf bbox are kept.
+directly. The serialized CollisionTriangles array is the complete collision
+set. The 29-B kDOP records are acceleration-tree data, not a triangle filter;
+the old whole-bulk byte scan matched unrelated float blocks and discarded
+most authentic triangles (O_DE_Btm 690 -> 66, O_DE_inlet 1524 -> 55).
 """
 import json
 import os
 import struct
 import sys
 
-import numpy as np
-
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from l2strict.package import Package
 from l2strict.properties import read_object
-
-
-def scan_units(d, start, end):
-    out = []
-    p = start
-    while p + 29 <= end:
-        if d[p] == 0x01 and d[p + 3] == 0x81 and d[p + 4] == 0x81:
-            vs = struct.unpack_from('<6f', d, p + 5)
-            p += 29
-            if all(abs(t) < 5000 for t in vs):
-                out.append(vs)
-        else:
-            p += 1
-    return out
 
 
 def read_compact(d, p):
@@ -182,7 +167,6 @@ def extract(pkg: Package, name: str, gltf_path: str) -> bool:
     bulk = e.serial_offset + obj.end
     end = e.serial_offset + e.serial_size
     seg = pkg.data[bulk:end]
-    units = scan_units(seg, 0, len(seg))
 
     arr = locate_array(seg)
     if not arr:
@@ -208,12 +192,6 @@ def extract(pkg: Package, name: str, gltf_path: str) -> bool:
         return False
     _, cnt, sp = st
 
-    boxes = []
-    for vs in units:
-        a = np.array(vs[:3], dtype=np.float64)
-        b = np.array(vs[3:], dtype=np.float64)
-        boxes.append((np.minimum(a, b), np.maximum(a, b)))
-
     verts = []
     kept = 0
     valid = 0
@@ -221,32 +199,24 @@ def extract(pkg: Package, name: str, gltf_path: str) -> bool:
         nx, ny, nz, D = planes[0]
         tri = []
         good = True
-        cent = [0.0, 0.0, 0.0]
         for k in idx[:3]:
             x, y, z = struct.unpack_from('<3f', seg, sp + k * 24)
             if abs(nx * x + ny * y + nz * z - D) > 2.0:
                 good = False
                 break
-            cent[0] += x / 3
-            cent[1] += y / 3
-            cent[2] += z / 3
             # staged glTF frame: (x, z-up→y, y-width→z) cm → m
             tri.extend([x * 0.01, z * 0.01, y * 0.01])
         if not good:
             continue
         valid += 1
-        if boxes:
-            c = np.array(cent)
-            if not any(np.all(c >= lo) and np.all(c <= hi) for lo, hi in boxes):
-                continue
         verts.extend(tri)
         kept += 1
 
     print(f"  {name}: {n} records, stream {cnt}v, {valid} plane-valid, "
-          f"{kept} kept by {len(units)} kDOP units")
+          f"{kept} authentic collision triangles")
     if not kept:
         return False
-    out = {"units": len(units), "tris": kept, "verts": verts}
+    out = {"tris": kept, "verts": verts}
     with open(gltf_path.rsplit("/", 1)[0] + f"/{name}.collision.json", "w") as f:
         json.dump(out, f)
     return True

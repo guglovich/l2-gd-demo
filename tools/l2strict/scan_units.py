@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""Scan a L2 static mesh bulk for the 29-B section units: [01][XX][YY]
-[81 81][2 verts x 12 B]. The units = the section rectangles (the diagonal
-corners), the plate's surface pieces. Usage:
+"""Diagnostic-only scanner for the raw 29-B [01][XX][YY][81 81]+two-corner
+byte pattern in a StaticMesh bulk. These matches are NOT a collision triangle
+filter: the whole-bulk pattern also matches unrelated float data. Authentic
+collision comes from the serialized CollisionTriangles array in
+``collision_extract.py``. Usage:
     python3 -m tools.l2strict.scan_units <usx> <MeshName>
 """
 import sys, struct
