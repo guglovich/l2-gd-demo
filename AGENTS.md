@@ -8,6 +8,9 @@ no server, no mobs. Native Linux target (no Wine), test machine: this Arch box.
 
 - **Source of truth for handoff is `Docs/DEVLOG.md`** — read it first,
   update it at the end of every session. Docs are in English.
+- **Never run `git push` without an explicit request from the user in the
+  current prompt.** Local commits per fix are expected; publishing to GitHub
+  is a separate, user-authorized action.
 - Original client lives at `/Games/ElmoreX3/` — **read-only**, never modify
   or copy wholesale (9.3 GB). Extract only what is needed.
 - `tmp/` inside the project holds decrypted packages and UModel exports —
