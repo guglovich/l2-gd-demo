@@ -120,6 +120,10 @@ uniform sampler2DArray candle_occlusion : filter_linear, repeat_disable;
 uniform int candle_baked_count = 0;
 uniform float candle_baked_range : hint_range(0.5, 8.0) = 2.5;
 uniform float candle_baked_energy : hint_range(0.0, 8.0) = 2.50;
+// DEVLOG-188: closed architectural wall/roof materials set this to 0.
+// The original client has no candle halo, and a wall must never become an
+// emissive bridge to its opposite face. Other surfaces keep the local glow.
+uniform float candle_receive : hint_range(0.0, 1.0) = 1.0;
 uniform float candle_time = 0.0;
 // Per-material 0 = inert. The candle textures set this > 0; the emission
 // mask is COLOR-DERIVED (bright warm texels = flame/wax), so the metal
@@ -446,7 +450,7 @@ void fragment() {
 	// DEVLOG-185: baked collision-occluded candle light. The cube distance is
 	// sampled in world space, so orbiting the camera cannot change visibility.
 	float candle_baked_sum = 0.0;
-	for (int ci = 0; ci < candle_baked_count; ci++) {
+	for (int ci = 0; ci < candle_baked_count && candle_receive > 0.5; ci++) {
 		vec3 toc = candle_local_pos[ci] - wpos;
 		float cd = length(toc);
 		if (cd >= candle_baked_range) {
@@ -500,7 +504,8 @@ void fragment() {
 		float heat = smoothstep(0.14, 0.42, clum) * (0.35 + 0.65 * cwarm);
 		EMISSION += candle_color * heat * candle_glow;
 	}
-	EMISSION += alb.rgb * candle_color * candle_energy * cand_sum;
-	EMISSION += alb.rgb * candle_color * candle_local_energy * candle_local_sum;
-	EMISSION += alb.rgb * candle_color * candle_baked_energy * candle_baked_sum;
+	EMISSION += alb.rgb * candle_color * candle_receive
+			* (candle_energy * cand_sum
+			+ candle_local_energy * candle_local_sum
+			+ candle_baked_energy * candle_baked_sum);
 }

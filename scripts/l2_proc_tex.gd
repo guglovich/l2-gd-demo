@@ -128,12 +128,19 @@ static func candle_guard_uniform() -> PackedVector4Array:
 
 static func set_candle_occlusion(tex: Texture2DArray) -> void:
 	_candle_occlusion = tex
-	var count := _candles.size() if OS.get_environment("L2_CANDLE_BAKED") != "0" else 0
+	var enabled := OS.get_environment("L2_CANDLE_BAKED") != "0"
+	var receiving := 0
 	for m in _tracked:
 		if is_instance_valid(m):
+			var receive: Variant = m.get_shader_parameter("candle_receive")
+			var material_enabled := enabled and (receive == null or float(receive) > 0.5)
 			m.set_shader_parameter("candle_occlusion", tex)
-			m.set_shader_parameter("candle_baked_count", count)
-	print("candle baked occlusion: ", count, " cubes, ", tex.get_layers(), " layers")
+			m.set_shader_parameter("candle_baked_count",
+					_candles.size() if material_enabled else 0)
+			if material_enabled:
+				receiving += 1
+	print("candle baked occlusion: ", receiving, " receiving materials, ",
+			tex.get_layers(), " layers")
 
 static func set_candle_time(t: float) -> void:
 	for m in _tracked:
@@ -471,6 +478,13 @@ static func _pbr_material(pkg_l: String, obj: String, key: String,
 			"interior_b_delf_t:interior_B_delf_desk_deco"]:
 		use_cutout = false
 	m.set_shader_parameter("use_alpha", use_cutout)
+	# DEVLOG-188: walls and roofs are closed architectural shells. They never
+	# receive candle emission, so an interior source cannot paint the opposite
+	# or exterior face. Floors, furniture and decoration keep the local glow.
+	var obj_l := obj.to_lower()
+	if "wall" in obj_l or "roof" in obj_l:
+		m.set_shader_parameter("candle_receive", 0.0)
+		m.set_meta("l2_candle_occluder", true)
 	if obj == "interior_B_delf_doordeco" \
 			and OS.get_environment("L2_PAINTED_FLAME_ERASE") == "1":
 		m.set_shader_parameter("erase_painted_flames", true)

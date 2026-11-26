@@ -11160,3 +11160,52 @@ hypothesis for the 4 Pir02 towers); the user's observations recorded.
   distance/normal data, and `abs(N·L)` plus wrap lighting back-facing exterior
   surfaces. The next candle fix must address these globally and rebake/version
   the cache; the earlier interior-only wall gate was insufficient.
+
+## DEVLOG-188 — 2026-11-26 (HungerG): wall/roof materials block candle emission
+
+- **User direction:** the original client has no candle halo, so postpone the
+  cubemap visibility repair and make house materials themselves opaque to
+  candle light. A closed wall must not become an emissive bridge to its
+  opposite/exterior face.
+- **Fix:** add per-material `candle_receive` to `l2_surface_pbr.gdshader`.
+  `l2_proc_tex.gd` sets it to `0` for every PBR texture whose object name
+  contains `wall` or `roof` (28 unique keys, 34 live ShaderMaterials in the
+  traced scene). Those materials also receive `candle_baked_count=0` from
+  `set_candle_occlusion`, and the shader loop has a second `candle_receive`
+  guard. All candle terms are multiplied by `candle_receive`; lantern lighting,
+  textures, geometry and collision are unchanged. Floors, furniture and
+  decoration retain the existing local candle glow.
+- **Trace before fix:** the interior user camera hits `O_DE_SH /
+  DE_V_wall05`, `DE_V_roof*`, `interior_B_delf_wall*` and
+  `interior_B_delf_roof_deco*`; all used the shared PBR shader. The spawn camera
+  faces the Shillien Temple, so it was not used as the house-material trace.
+- **Verification (hidden gamescope, RX 6400, fixed candle frame):**
+  - Runtime material audit: **34/34** wall/roof materials have
+    `candle_receive=0`, `bad_receive=0`.
+  - Stability control, two identical frames per camera: **0 px >8**, **0 >30**
+    on Vulkan and Compatibility.
+  - Gate D render mask (`candle_receive=0` surfaces tinted magenta, then the
+    debug line removed): **38,863** interior and **180,452** exterior wall/roof
+    pixels. Physics-ray attribution alone was misleading because render and
+    serialized-collision surfaces do not always coincide; the render mask is
+    the authoritative pixel owner here.
+  - Vulkan baked on/off: wall interior **0 px >8**, **0 >30**; wall-mask edge
+    pixels **42 >8** (mixed edge coverage only). Exterior wall interior
+    **0/0**, edge **6 >8**, and the direct opposite-face center 9×9 patch is
+    **0/0**, max delta **0/255** through the **1.041 m** wall.
+  - Compatibility baked on/off: wall interior **0/0** in both cameras; edge
+    pixels **33/6 >8**. Non-wall changed pixels remain, confirming floor and
+    decoration candle glow was preserved.
+  - Ordinary all-tiles Vulkan/Forward+ launch: world build **21.467 s**,
+    `loaded cached 35 cubes, 210 layers`, **165 receiving materials**, both
+    spawn screenshots saved, no Godot process remained.
+  - Zero shader compile errors and zero script parse errors in the final
+    import, Vulkan, Compatibility and spawn logs. Existing unrelated
+    `PagedAllocator` exit messages remain unchanged.
+- **Shots:** `tmp/trace_188/prod_interior/baked_on.png`,
+  `prod_exterior/baked_on.png`, `prod_interior/wall_mask.png`,
+  `prod_exterior/wall_mask.png`, `tmp/trace_188/final_spawn/shot1.png`,
+  `final_spawn/shot2.png`.
+- **Status:** material-level wall transmission gate is green on both renderers;
+  awaiting the user's visual confirmation. Cubemap math repair remains
+  postponed. No push was performed.

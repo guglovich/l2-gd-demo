@@ -21,7 +21,9 @@ m013 set), no server, no mobs. Runs natively on Linux.
   warm local light in world space, so frustum culling, shadow-atlas allocation,
   additive light passes and camera-distance fade cannot make it disappear.
   The 462 KB collision-derived cache is loaded at startup; runtime raycast
-  generation is only a fallback. The legacy real-time omni/carrier path remains
+  generation is only a fallback. Wall/roof materials are closed candle
+  occluders: they never receive candle emission, while floors, furniture and
+  decoration keep the local glow. The legacy real-time omni/carrier path remains
   available only with `L2_CANDLE_BAKED=0` for diagnostics.
 - **Character** stands in T-pose at the village spawn; third-person camera,
   WASD + mouse orbit, Shift to run, exact terrain-height following.
