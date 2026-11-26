@@ -11209,3 +11209,43 @@ hypothesis for the 4 Pir02 towers); the user's observations recorded.
 - **Status:** material-level wall transmission gate is green on both renderers;
   awaiting the user's visual confirmation. Cubemap math repair remains
   postponed. No push was performed.
+
+## DEVLOG-189 — 2026-11-26 (HungerG): block candle micro-leaks at architectural trim
+
+- **User report after DEVLOG-188:** small warm leaks remain at the decorated
+  house joins/cornices shown in the close-up screenshots; the user suspected
+  the marked golden trim textures.
+- **Trace before fix:** a temporary per-material RGB ID pass rendered 163 unique
+  PBR materials at the interior and opposite-wall cameras. Exact nearest-color
+  attribution identified `DE_V_ceiling`, `interior_B_delf_deco13`,
+  `interior_B_delf_deco12`, `DE_V_deco11` and related trim as the remaining
+  candle receivers. Physics-ray attribution alone was not sufficient because
+  serialized collision and render surfaces do not always coincide.
+- **Fix:** extend the DEVLOG-188 occluder rule with an explicit architectural
+  set: `DE_V_ceiling`, `DE_V_deco11`, `DE_V_deco12`, `DE_V_deco13`,
+  `interior_A_d_deco13`, `interior_B_delf_deco12`,
+  `interior_B_delf_deco13`, and `interior_B_delf_deco13_01`. These materials
+  get `candle_receive=0` and `candle_baked_count=0`; floors, furniture and
+  other decoration keep the local glow. The temporary ID uniform/debug output
+  was removed after tracing.
+- **Verification (hidden gamescope, RX 6400, fixed candle frame):**
+  - Before: `DE_V_ceiling` **280,771** changed pixels and
+    `interior_B_delf_deco13` **37,718** in the interior baked on/off capture.
+  - After, Vulkan: blocked architectural render mask **471,201** interior /
+    **324** exterior pixels; interior-of-mask changes **0 >8**, **0 >30**.
+    Only **235/42** mixed edge or screen-boundary pixels changed. Non-blocked
+    floor/furniture changes remain (**299,631/5,600** sampled full-res pixels).
+  - After, Compatibility: blocked interior changes **0/0**; edge/boundary
+    **256/42**; non-blocked changes **231,044/5,668**.
+  - Ordinary all-tiles Vulkan/Forward+ launch: world build **18.050 s**,
+    `loaded cached 35 cubes, 210 layers`, **157 receiving materials**, both
+    spawn screenshots saved, no Godot process remained.
+  - Zero shader compile errors and zero script parse errors in the final
+    import, Vulkan, Compatibility and spawn logs. Existing unrelated
+    `PagedAllocator` exit messages remain unchanged.
+- **Shots:** `tmp/trace_189/interior/baked_on.png`,
+  `tmp/trace_189/exterior/baked_on.png`, `tmp/trace_189/interior/material_ids.png`,
+  `tmp/trace_189/exterior/material_ids.png`,
+  `tmp/trace_189/final_spawn_trim/shot1.png`, `final_spawn_trim/shot2.png`.
+- **Status:** architectural micro-leak gate is green on both renderers;
+  awaiting the user's visual confirmation. No push was performed.

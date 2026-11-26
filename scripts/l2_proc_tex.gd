@@ -261,6 +261,20 @@ static func apply_candles() -> void:
 			" tracked materials (diagnostic only); baked=", baked_enabled,
 			" energy=", baked_energy, ", local fill=", local_count)
 
+## Architectural trim/ceiling materials that form the closed house shell.
+## DEVLOG-189: the material-ID pass showed these still carried candle emission
+## after the wall/roof rule, creating small warm bridges at joins and cornices.
+const CANDLE_ARCHITECTURE := [
+	"de_v_ceiling",
+	"de_v_deco11",
+	"de_v_deco12",
+	"de_v_deco13",
+	"interior_a_d_deco13",
+	"interior_b_delf_deco12",
+	"interior_b_delf_deco13",
+	"interior_b_delf_deco13_01",
+]
+
 ## TRUE transparency-mask textures (the lattice grates — the center-plaza
 ## floor and the fences). NOT a blanket rule: most L2 alphas are
 ## specular/blend masks (the carpet family must stay opaque).
@@ -478,11 +492,12 @@ static func _pbr_material(pkg_l: String, obj: String, key: String,
 			"interior_b_delf_t:interior_B_delf_desk_deco"]:
 		use_cutout = false
 	m.set_shader_parameter("use_alpha", use_cutout)
-	# DEVLOG-188: walls and roofs are closed architectural shells. They never
-	# receive candle emission, so an interior source cannot paint the opposite
-	# or exterior face. Floors, furniture and decoration keep the local glow.
+	# DEVLOG-188/189: walls, roofs, ceilings and architectural trim are closed
+	# shell materials. They never receive candle emission, so an interior source
+	# cannot paint joins, cornices or the opposite/exterior face. Floors,
+	# furniture and decoration keep the local glow.
 	var obj_l := obj.to_lower()
-	if "wall" in obj_l or "roof" in obj_l:
+	if "wall" in obj_l or "roof" in obj_l or obj_l in CANDLE_ARCHITECTURE:
 		m.set_shader_parameter("candle_receive", 0.0)
 		m.set_meta("l2_candle_occluder", true)
 	if obj == "interior_B_delf_doordeco" \
