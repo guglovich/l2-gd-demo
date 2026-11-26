@@ -11365,3 +11365,48 @@ hypothesis for the 4 Pir02 towers); the user's observations recorded.
 - **Status:** exterior floor shader-light patches are removed numerically on
   both renderers; awaiting the user's visual confirmation. The high-support
   climb remains pending exact path coordinates. No push was performed.
+
+## DEVLOG-193 — 2026-11-26 (HungerG): physical auto-step without teleports
+
+- **User direction:** the original character does not teleport or hop; it
+  physically crosses small obstacles below a fixed threshold. The previous
+  assist assigned `global_position` to a landing and had a `velocity.y=4.5`
+  hop fallback, so it was replaced rather than tuned.
+- **Fix (`scripts/player.gd`):**
+  1. Pre-move side and downward probes find a real riser and an up-facing
+     landing. The rise must be `0.02..0.75 m`; the landing must pass a full
+     capsule-shape clearance query.
+  2. Auto-step applies only upward velocity through `move_and_slide()`, capped
+     at `3.0 m/s` and shortened on the last frame to the measured remaining
+     rise. There is no direct character-position assignment, step-down warp or
+     hop fallback. Drops are handled by gravity and the real floor collider.
+  3. Removed the old terrain `position.y=t` snap. The rendered terrain already
+     has the same trimesh collider, so this was the last direct runtime Y
+     assignment in the movement path.
+  4. `O_DE_Pir01/02` remain explicitly non-walkable for auto-step
+     (`scripts/world.gd`); roads, curbs, house entries and tunnel surfaces keep
+     the physical behavior.
+- **Verification (hidden gamescope, RX 6400):**
+  - Pylon surface policy: **64/64 rejected**, `allowed=0`.
+  - Real-player pylon scan: **101 candidates, 0 high climbs**; maximum rise
+    **0.4175 m**. All-village high-support scan: **120 candidates, 0 climbs**;
+    maximum rise **0.1697 m**.
+  - Authentic `O_DE_Btm_Obj01` west road lip: measured rise **0.6420 m**,
+    final `(146.5108,-44.8757,159.9882)`, `floor=true`, `target=false`,
+    distance **0.5109 m**. Maximum upward movement in any physics frame
+    **0.05027 m**, consistent with the `3.0 m/s` cap at 60 Hz.
+  - Regression routes H02/user door/shop/road stairs/road lip/tunnel all reach
+    their targets and settle `floor=true`; final distances **0.511–0.546 m**.
+  - Fixed-camera step sequence records the physical transition:
+    `Y=-44.6805` before, `-44.2804` rising, `-44.0452` on the road top.
+  - Ordinary all-tiles Vulkan/Forward+ launch: world build **16.857 s**,
+    bridge full-collision path active, 720-tick settle and both spawn shots
+    saved; no Godot process remained.
+  - Zero script parse errors in player/world/gates and zero shader compile
+    errors in the final spawn log. Existing unrelated `PagedAllocator` exit
+    messages remain unchanged.
+- **Shots:** `tmp/trace_193/final_spawn/shot1.png`, `final_spawn/shot2.png`;
+  fixed-camera physical-step sequence `tmp/trace_193/step_frames/01_before.png`
+  through `06_after.png`.
+- **Status:** teleport/hop assist is removed and the numeric movement gates are
+  green; awaiting the user's visual/movement confirmation. No push was performed.

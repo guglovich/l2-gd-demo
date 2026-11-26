@@ -8,12 +8,18 @@ const WALK_SPEED := 2.6
 const RUN_SPEED := 6.4
 const GRAVITY := 14.0
 const ARRIVE_DIST := 0.6
+# DEVLOG-193: physical auto-step, not a teleport. The default preserves the
+# authentic 0.64 m road riser and 0.71 m H02 landing while rejecting taller
+# decorative supports.
+const STEP_HEIGHT := 0.75
+const STEP_RISE_SPEED := 3.0
 
 var terrain: Node3D
 var yaw := 0.0
 var _last_title_ms := 0
 # DEVLOG-150: the step-probe cadence print (where does the walk time go).
 var _probe_t := 0.0
+var _step_target_y := -INF
 var _coord_label: Label
 var move_target: Vector3
 var has_target := false
@@ -89,6 +95,7 @@ func _ready() -> void:
 	# Set initial camera rotation to avoid first-frame wrong orientation
 	cam_pivot.rotation = Vector3(pitch, yaw, 0)
 	var body := CollisionShape3D.new()
+	body.name = "CollisionShape3D"
 	var cap := CapsuleShape3D.new()
 	# Match the ~0.44 m visible character. The old 1.7 m capsule could not
 	# clear the village door lintels and made entry/exit asymmetric.
@@ -480,6 +487,58 @@ func _unhandled_input(event: InputEvent) -> void:
 			_scale_hold_ms = Time.get_ticks_msec() + 2500
 			print("CHAR_SCALE %.2f (height ~%.2f m)" % [rig.scale.x, 0.444 * rig.scale.x])
 
+func _probe_step(dir: Vector3) -> Dictionary:
+	var fwd := Vector3(dir.x, 0.0, dir.z).normalized()
+	var space := get_world_3d().direct_space_state
+	var from := global_position + Vector3.UP * maxf(0.05, _capsule_height * 0.25)
+	var side_q := PhysicsRayQueryParameters3D.create(from, from + fwd * 0.55)
+	side_q.exclude = [get_rid()]
+	var side_hit := space.intersect_ray(side_q)
+	if side_hit.is_empty() or side_hit["normal"].y > 0.55:
+		return {}
+	if not _step_allowed(side_hit):
+		return {}
+	for raw_dist in [0.30, 0.45, 0.60]:
+		var dist: float = raw_dist
+		var column := global_position + fwd * dist
+		var down_q := PhysicsRayQueryParameters3D.create(
+				column + Vector3.UP * (STEP_HEIGHT + 0.05),
+				column - Vector3.UP * 0.05)
+		down_q.exclude = [get_rid()]
+		var landing_hit := space.intersect_ray(down_q)
+		if landing_hit.is_empty() or landing_hit["normal"].y <= 0.55:
+			continue
+		var rise: float = landing_hit["position"].y - global_position.y
+		if rise <= 0.02 or rise > STEP_HEIGHT or not _step_allowed(landing_hit):
+			continue
+		var landing: Vector3 = landing_hit["position"]
+		if not _step_clearance(landing):
+			continue
+		var col: Variant = landing_hit.get("collider")
+		var owner := str(col.get_meta("mesh_key", col.name)) if col is Node else "unknown"
+		return {"target_y": landing.y, "owner": owner}
+	return {}
+
+
+func _step_clearance(landing: Vector3) -> bool:
+	var body := get_node_or_null("CollisionShape3D") as CollisionShape3D
+	if body == null or body.shape == null:
+		return false
+	var query := PhysicsShapeQueryParameters3D.new()
+	query.shape = body.shape
+	var xform := global_transform * body.transform
+	xform.origin = landing + Vector3.UP * 0.02 + global_transform.basis * body.position
+	query.transform = xform
+	query.exclude = [get_rid()]
+	return get_world_3d().direct_space_state.intersect_shape(query, 1).is_empty()
+
+
+func _step_allowed(hit: Dictionary) -> bool:
+	if terrain == null or not terrain.has_method("step_assist_allowed"):
+		return true
+	return terrain.step_assist_allowed(hit)
+
+
 func _physics_process(delta: float) -> void:
 	if _diag_cam_active:
 		cam.global_position = _diag_cam_pos
@@ -532,137 +591,49 @@ func _physics_process(delta: float) -> void:
 			moving = false
 			velocity.x = 0.0
 			velocity.z = 0.0
-		# DEVLOG (step regression): do NOT kill the target here — the step
-		# assist (after move_and_slide) needs a chance to climb. The
-		# blocked-target killer runs after the step assist below.
+		# DEVLOG (step regression): do NOT kill the target here — the
+		# pre-move physical auto-step needs a chance to climb. The
+		# blocked-target killer runs after move_and_slide below.
 	if not moving:
 		velocity.x = move_toward(velocity.x, 0, 20 * delta)
 		velocity.z = move_toward(velocity.z, 0, 20 * delta)
-	if is_on_floor():
-		velocity.y = 0
-	else:
+	if _step_target_y > global_position.y + 0.001:
+		# Finish only the measured rise. The last frame uses exactly the
+		# remaining height, so the assist cannot turn into a ballistic hop.
+		velocity.y = minf(STEP_RISE_SPEED,
+				(_step_target_y - global_position.y) / maxf(delta, 0.0001))
+	elif moving and is_on_floor() and dir.length_squared() > 0.01:
+		# Probe BEFORE move_and_slide: a real low riser plus a clear landing
+		# starts a short physical upward motion. No position is assigned.
+		var step := _probe_step(dir)
+		if not step.is_empty():
+			_step_target_y = step["target_y"]
+			velocity.y = minf(STEP_RISE_SPEED,
+					(_step_target_y - global_position.y) / maxf(delta, 0.0001))
+			if OS.get_environment("L2_STEP_DEBUG") != "":
+				print("STEP_AUTO body=", global_position, " target_y=", _step_target_y,
+						" owner=", step["owner"], " vy=", velocity.y)
+		else:
+			_step_target_y = -INF
+	if _step_target_y <= global_position.y + 0.001:
+		_step_target_y = -INF
+	if is_on_floor() and _step_target_y == -INF:
+		velocity.y = 0.0
+	elif _step_target_y == -INF:
 		velocity.y -= GRAVITY * delta
 	move_and_slide()
-	# DEVLOG-148: the STEP ASSIST (the user's report: the character cannot
-	# walk over the curbs and the stairs). DEVLOG-151 REWRITE — the FEET
-	# BUG: the capsule (radius 0.3, height 1.7) sits at the local +0.85,
-	# so the BODY ORIGIN IS THE FEET; the old feet_y = body - 0.9 measured
-	# every rise 0.9 m too high (the 1.05 limit passed only rises <= 0.15
-	# — the plaza rim and the stairs never climbed), shifted the step-down
-	# window (only drops >= 0.92 fired), popped the teleports 0.92 m into
-	# the air, and ran the ankle ray 0.78 m UNDERGROUND (hit_from_inside =
-	# false => garbage/no hits) while the "knee" ray actually ran at
-	# feet+0.25 (ankle height — the stair faces blocked it, the veto
-	# stalled every stairway).
-	var step_landed := false
-	if moving and is_on_floor():
-		var fwd2 := Vector3(dir.x, 0.0, dir.z)
-		if fwd2.length_squared() > 0.01:
-			fwd2 = fwd2.normalized()
-			var space := get_world_3d().direct_space_state
-			var feet_y := global_position.y   # the origin IS the feet
-			var step_dbg := OS.get_environment("L2_STEP_DEBUG") != ""
-			# the assist acts only on the actual PRESS (rv < 0.5 = the
-			# blocked-target killer's own threshold) — never mid-stride on
-			# slopes (a free-running slope crossing would teleport-pop).
-			var blocked := get_real_velocity().length() < 0.5
-			var ankle_from := global_position + Vector3(0, _capsule_height * 0.30, 0)
-			var ankle_q := PhysicsRayQueryParameters3D.create(
-					ankle_from, ankle_from + fwd2 * 0.55)
-			ankle_q.exclude = [get_rid()]
-			var ankle_hit := space.intersect_ray(ankle_q)
-			var knee_from := global_position + Vector3(0, _capsule_height * 0.70, 0)
-			var knee_q := PhysicsRayQueryParameters3D.create(
-					knee_from, knee_from + fwd2 * 0.55)
-			knee_q.exclude = [get_rid()]
-			var knee_hit := space.intersect_ray(knee_q)
-			if step_dbg and (ankle_hit or blocked):
-				print("STEP body=", global_position,
-						" rv=%.2f" % get_real_velocity().length(),
-						" ankle=", ankle_hit.is_empty() == false,
-						" knee_clear=", knee_hit.is_empty())
-			# DEVLOG-151: the UNIFIED landing search — one deep column per
-			# distance (feet+1.15 down to feet-1.25) serves BOTH the climb
-			# (a tread 0.02..1.05 above) and the step-down (a floor
-			# 0.02..1.15 below, the sunken plaza rim the shallow casts
-			# could not see). A real tread has an UP normal; the wall-face
-			# garbage is filtered by normal.y > 0.55 (the knee veto's old
-			# job). The teleport puts the FEET ON the landing (no pop).
-			if blocked:
-				var landed := false
-				for dist in [0.40, 0.50, 0.65]:
-					var down_q := PhysicsRayQueryParameters3D.create(
-							global_position + fwd2 * dist + Vector3(0, 1.15, 0),
-							global_position + fwd2 * dist + Vector3(0, -1.25, 0))
-					down_q.exclude = [get_rid()]
-					var down_hit := space.intersect_ray(down_q)
-					if down_hit and down_hit.get("normal").y > 0.55:
-						var floor_y2: float = down_hit.get("position").y
-						var dy: float = floor_y2 - feet_y
-						if step_dbg:
-							print("STEP dist=", dist, " dy=%.2f" % dy,
-									" n_y=%.2f" % down_hit.get("normal").y,
-									" landed=", down_hit.get("position"))
-						var climb := dy > 0.02 and dy <= 1.05
-						var descend := dy < -0.02 and dy >= -1.15
-						if climb or descend:
-							# Place feet ON the landing (not just lift Y at
-							# current XZ — that leaves the player floating
-							# above the old floor and they fall back into a
-							# step-assist loop). Clamp forward advance so we
-							# don't overshoot the click target.
-							var lp: Vector3 = down_hit.get("position")
-							var step_fwd := Vector3(lp.x - global_position.x,
-									0.0, lp.z - global_position.z)
-							if has_target:
-								var to_tgt := move_target - Vector3(
-										global_position.x, 0.0, global_position.z)
-								var tgt_d := to_tgt.length()
-								if step_fwd.length() > maxf(tgt_d - ARRIVE_DIST * 0.5, 0.0):
-									var clamped := maxf(tgt_d - ARRIVE_DIST * 0.5, 0.0)
-									if step_fwd.length() > 0.001:
-										step_fwd = step_fwd.normalized() * clamped
-									lp.x = global_position.x + step_fwd.x
-									lp.z = global_position.z + step_fwd.z
-							# The clearance ray runs above the rise, so a stair
-							# riser remains climbable while a full-height wall
-							# vetoes the teleport.
-							var clearance := maxf(_capsule_height * 0.70,
-									dy + _capsule_height * 0.70)
-							var clear_from := global_position + Vector3(0, clearance, 0)
-							var clear_to := Vector3(lp.x, floor_y2 + clearance, lp.z)
-							var clear_q := PhysicsRayQueryParameters3D.create(clear_from, clear_to)
-							clear_q.exclude = [get_rid()]
-							var clear_hit := space.intersect_ray(clear_q)
-							if clear_hit and clear_hit.get("normal").y < 0.55:
-								continue
-							global_position = Vector3(lp.x, floor_y2, lp.z)
-							velocity.y = 0.0
-							landed = true
-							step_landed = true
-							# DEVLOG-176: assisted forward progress is not a
-							# stuck target. Reset the killer timer so a long
-							# sequence of 4 cm rises cannot cancel the exit.
-							_target_time = 0.0
-							break
-				# DEVLOG-149 rev2: the hop fallback — a genuinely low
-				# odd-shaped face (ankle probe at 30% capsule height, knee
-				# clear at 70%) with no usable landing.
-				if not landed and ankle_hit and knee_hit.is_empty():
-					velocity.y = 4.5
-	# DEVLOG (step regression): blocked-target killer moved here so the step
-	# assist above gets a chance to climb. If we are still blocked after the
-	# assist (and it didn't land us), drop the target.
+	# DEVLOG (step regression): blocked-target killer runs after the physical
+	# move so auto-step has a chance to climb. An active measured rise is not
+	# a stuck target.
 	var still_blocked := get_real_velocity().length() < 0.5
-	if moving and _target_time > 0.5 and still_blocked \
-			and (not step_landed or _target_time > 3.0):
+	if moving and _target_time > 0.5 and still_blocked and _step_target_y == -INF:
 		has_target = false
 		_target_time = 0.0
 		dest_marker.visible = false
 		velocity.x = 0
 		velocity.z = 0
 		moving = false
-	# Re-check arrival after step assist teleport (may have advanced us).
+	# Re-check arrival after the physical move.
 	if has_target:
 		var _to_t2 := move_target - Vector3(global_position.x, 0.0, global_position.z)
 		if _to_t2.length() <= ARRIVE_DIST:
@@ -705,18 +676,6 @@ func _physics_process(delta: float) -> void:
 				if terrain != null and terrain.has_method("tod_label"):
 					txt += "   " + terrain.tod_label()
 				_coord_label.text = txt
-	if terrain:
-		var game_x: float = position.x / 0.01
-		var game_y: float = position.z / 0.01
-		if terrain.has_terrain_surface(game_x, game_y):
-			var t: float = terrain.terrain_height(game_x, game_y)
-			# Ground snap ONLY when the heightfield is close above the player.
-			# The canyon tunnel passes UNDER solid terrain: without the
-			# distance window the clamp teleported the camera up into the
-			# rock (the buried-in-tunnel bug, DEVLOG 2026-11-12).
-			if position.y < t and t - position.y < 0.8:
-				position.y = t
-				velocity.y = 0
 	# DEVLOG-150: the step-probe cadence print — the walk's position, the
 	# real speed and the target state every 0.5 s (the time-sink locator).
 	if OS.get_environment("L2_STEP_TEST") != "" and OS.get_environment("L2_STEP_DEBUG") != "":

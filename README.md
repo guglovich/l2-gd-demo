@@ -32,8 +32,11 @@ m013 set), no server, no mobs. Runs natively on Linux.
   reject the shader lantern pool on decorative `win/deco/metal/fence` surfaces;
   `O_DE_Lamp01/02` keep their approved frame glow. The legacy real-time
   omni/carrier path remains available only with `L2_CANDLE_BAKED=0` for diagnostics.
-- **Character** stands in T-pose at the village spawn; third-person camera,
-  WASD + mouse orbit, Shift to run, exact terrain-height following.
+- **Character** uses third-person click-to-move/WASD, physical capsule
+  collision and terrain-following. Low obstacles up to `0.75 m` use a smooth
+  `3.0 m/s` auto-step through `move_and_slide()`; there is no position
+  teleport, step-down warp or hop fallback. Decorative `O_DE_Pir01/02`
+  pylons are explicitly excluded from auto-step.
 - **Verified**: `python3 -m tools.l2strict verify ...` passes all gates
   (actor counts, terrain counts/hashes, 129 meshes, 211 textures, staged
   hashes, no unresolved materials).
@@ -74,6 +77,8 @@ Debug switches (optional env vars):
 - `L2_NO_CANDLE_LOCAL=1` — disable the close front-facing candle fill for A/B.
 - `L2_CANDLE_LOCAL_RANGE=<float>` — local fill radius (default `0.8 m`).
 - `L2_CANDLE_LOCAL_ENERGY=<float>` — local fill energy (default `0.50`).
+- `L2_STEP_DEBUG=1` — print physical auto-step probes/targets during
+  `L2_STEP_TEST` or scripted movement diagnostics.
 
 Example: `L2_BRIGHT=1 godot --path .`
 

@@ -2549,6 +2549,18 @@ func _is_architectural_trim(obj: String) -> bool:
 			or o in ["de_v_metal01", "de_v_fence"]
 
 
+## DEVLOG-193: decorative village pylons are not walkable steps. Their ledges
+## passed the generic up-facing step test and are not legitimate roads/stairs.
+## Roads, curbs, house stairs and tunnel surfaces keep physical auto-step.
+func step_assist_allowed(hit: Dictionary) -> bool:
+	var col: Variant = hit.get("collider")
+	if col is Node:
+		var key := str((col as Node).get_meta("mesh_key", (col as Node).name))
+		if key in ["Oren_DEV_S:O_DE_Pir01", "Oren_DEV_S:O_DE_Pir02"]:
+			return false
+	return true
+
+
 ## Foliage (vegetation) package keys: the tree packages and the field
 ## decoration grasses/bushes. CASE-INSENSITIVE: the old inline check
 ## (begins_with "Field_Deco") missed the lowercase "field_deco_S" package,
