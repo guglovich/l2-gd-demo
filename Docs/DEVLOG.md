@@ -11021,3 +11021,52 @@ hypothesis for the 4 Pir02 towers); the user's observations recorded.
   `final_spawn/shot1.png`, `final_spawn/shot2.png`.
 - **Status:** awaiting the user's visual confirmation at the reconstructed
   interior cameras and an exterior wall. No push was performed.
+
+## DEVLOG-184 — 2026-11-26 (HungerG): remove camera-dependent candle selection and fade
+
+- **User report after DEVLOG-183:** the interior light still depends on the
+  camera angle. New reference: HUD `X=12151 Y=15952 Z=-4582.1`, time `07:47`;
+  the two doorway torches project nearest candles 10 and 20 at yaw `1.963495`.
+- **Root cause found only after matching the production flags:**
+  - Previous diagnostics used `L2_CANDLE_FADE=0`, while production used
+    camera-distance fade. A 16-yaw A/B showed fade-dependent changes up to
+    **112/255** (61 sampled px >8 at yaw 5).
+  - Frustum culling removed light from sources just outside the frame whose
+    volumes still reached visible walls. At the new camera, ignore-culling
+    changed **307 full-frame px >8**; attribution found mostly `DE_V_wall05`
+    and floor pixels.
+  - Keeping all 35 shadowed omnis active made Compatibility list/atlas
+    allocation camera-dependent. A controlled 12-source player-distance set
+    reproduced the 35-source frame while removing that dependency.
+- **Fix:** all 35 positions keep the guarded local fill. Real shadowed omnis
+  are active only for the **12 nearest to the player**, not the camera:
+  - production distance fade is off (`L2_CANDLE_FADE=1` is diagnostic only),
+  - the nearest **4** active sources ignore frustum culling,
+  - inactive sources are invisible, never unshadowed fallbacks,
+  - selection refreshes with player movement and is invariant under orbit.
+- **Verification (hidden gamescope, RX 6400, time 07:47):**
+  - Controlled 12 active + ignore 8 vs all 35: **355 sampled px >8**,
+    **10 px >30**; radial warm profiles around both torches are identical.
+    Production 12 + ignore 4 has the same torch radial profiles.
+  - Production fixed-world-point metric, candles 10/20: **60/56** stable
+    points, `onoff=0`, worst spread **0.650/0.715** of 255.
+  - Ignore-4 vs ignore-16 across 16 yaws: at most **75 sampled px >8**;
+    fixed-point lighting remains stable. Ignore 8 cost 53 ms, so 4 is used.
+  - Direct `O_DE_SH / DE_V_wall05` opposite-face gate: candle 10 through
+    **1.041 m** and candle 20 through **0.0305 m** both **0 px >8** in the
+    center and 9×9 patch.
+  - Frame benchmark, 120 frames: mean **32.916 ms**, p50 **33.333 ms**,
+    p95 **33.349 ms**, draw calls **1262**. The daytime base scene itself is
+    much heavier than the earlier night spawn benchmark.
+  - Mandatory spawn screenshots saved after the final script state:
+    `tmp/trace_184/final_spawn/shot1.png` and `shot2.png`.
+  - Zero shader compile errors and zero script parse errors in the final
+    production, fixed-point, wall, benchmark and spawn logs.
+- **Diagnostics:** `L2_CANDLE_ALL=1`, `L2_CANDLE_CARRIERS=<1..35>`,
+  `L2_CANDLE_IGNORE=<0..35>`, `L2_CANDLE_FADE=1`; DEVLOG-183 local-fill flags
+  remain available.
+- **Shots:** `tmp/trace_184/production_new/shot1.png`,
+  `carrier_carrier12_ignore8/shot1.png`, `final_spawn/shot1.png`,
+  `final_spawn/shot2.png`.
+- **Status:** awaiting the user's visual confirmation at the reported camera
+  and while orbiting. No push was performed.

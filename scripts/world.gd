@@ -147,6 +147,7 @@ var _candle_lights: Array[OmniLight3D] = []
 var _candle_t := 0.0
 var _candle_guard_delay := 5
 var _candle_guards_ready := false
+var _candle_active_key := ""
 var _candle_energy := 0.35 \
 		if OS.get_environment("L2_CANDLE_ENERGY") == "" \
 		else float(OS.get_environment("L2_CANDLE_ENERGY"))
@@ -265,12 +266,45 @@ func _process(delta: float) -> void:
 		return
 	_lamp_timer = 0.0
 	var pp := _player.global_position
+	_update_candle_carriers()
 	var d2 := LAMP_ACTIVE_DIST * LAMP_ACTIVE_DIST
 	for lamp in _lamps:
 		lamp.visible = lamp.global_position.distance_squared_to(pp) < d2
 	# DEVLOG-151: the lantern shadow distance gate REMOVED — the lantern
 	# omnis are shadowless (see the creation comment); the carriers own
 	# the character shadows with guaranteed atlas slots.
+
+
+func _update_candle_carriers() -> void:
+	if _player == null or _candle_lights.is_empty():
+		return
+	var all_active := OS.get_environment("L2_CANDLE_ALL") == "1"
+	var limit := 12
+	if OS.get_environment("L2_CANDLE_CARRIERS") != "":
+		limit = clampi(int(OS.get_environment("L2_CANDLE_CARRIERS")), 1, 35)
+	var ignore_limit := 4
+	if OS.get_environment("L2_CANDLE_IGNORE") != "":
+		ignore_limit = clampi(int(OS.get_environment("L2_CANDLE_IGNORE")), 0, 35)
+	var order := []
+	for ci in range(_candle_lights.size()):
+		var d2 := _candle_lights[ci].position.distance_squared_to(_player.position)
+		order.append([d2, ci])
+	order.sort_custom(func(a, b): return a[0] < b[0])
+	var key := ""
+	for rank in range(order.size()):
+		var ci: int = order[rank][1]
+		var active: bool = all_active or rank < limit
+		var cl := _candle_lights[ci]
+		cl.visible = active
+		cl.distance_fade_enabled = active and OS.get_environment("L2_CANDLE_FADE") == "1"
+		RenderingServer.instance_set_ignore_culling(cl.get_instance(), active and rank < ignore_limit)
+		if active:
+			key += str(ci) + ","
+	if key != _candle_active_key:
+		_candle_active_key = key
+		print("candle carriers: ", limit if not all_active else _candle_lights.size(),
+				" active, ignore-culling nearest ", ignore_limit,
+				", player-distance selection")
 
 
 func _build_candle_guard_planes() -> void:
@@ -372,15 +406,15 @@ func _ready() -> void:
 	# count).
 	L2ProcTex.apply_lanterns()
 	L2ProcTex.apply_candles()
-	# DEVLOG-182: production candle light is physically occluded. Every real
-	# client-derived position owns a persistent shadowed omni; the old shader
-	# pool is opt-in only for numeric A/B. Distance fade culls whole lights, so
-	# a distant candle never falls back to unshadowed light.
+	# DEVLOG-182/184: every candle owns a persistent shadowed omni, but only
+	# the 12 nearest to the PLAYER are active. Selection is independent of the
+	# camera; inactive sources cannot fall back to an unshadowed omni. The
+	# guarded local fill remains active at all 35 authentic positions.
 	if L2ProcTex.candles_size() > 0 \
 			and OS.get_environment("L2_NO_CANDLE_LIGHTS") == "" \
 			and OS.get_environment("L2_NO_CANDLE_CARRIERS") == "":
 		var cps := L2ProcTex.candle_positions()
-		var fade_enabled := OS.get_environment("L2_CANDLE_FADE") != "0"
+		var fade_enabled := OS.get_environment("L2_CANDLE_FADE") == "1"
 		for cp in cps:
 			var cl := OmniLight3D.new()
 			cl.position = cp
@@ -394,16 +428,17 @@ func _ready() -> void:
 			cl.light_cull_mask = 3
 			cl.shadow_caster_mask = 3
 			cl.light_specular = 0.0
-			cl.distance_fade_enabled = fade_enabled
+			cl.distance_fade_enabled = false
 			cl.distance_fade_begin = 14.0
 			cl.distance_fade_length = 6.0
-			# Keep shadows alive until the light itself is fully culled.
 			cl.distance_fade_shadow = 20.0
+			cl.visible = false
 			world.add_child(cl)
 			_candle_lights.append(cl)
 		print("candle lights: ", _candle_lights.size(), " persistent omnis, ",
 				_candle_lights.size() if OS.get_environment("L2_NO_CANDLE_SHADOW") == ""
-				else 0, " shadowed, distance_fade=", fade_enabled)
+				else 0, " shadowed, player-distance carriers, distance_fade=",
+				fade_enabled)
 	_build_candle_flames()
 	for m in L2ProcTex.tracked_materials():
 		if m.has_meta("l2_plafond"):
@@ -429,6 +464,7 @@ func _ready() -> void:
 		_carrier_lights.append(carrier)
 	print("shadow carriers: 2 omnis ready (the nearest-lantern tracking)")
 	_spawn_player()
+	_update_candle_carriers()
 	print("world built in ", (Time.get_ticks_msec() - started) / 1000.0, " s")
 	if OS.get_environment("L2_FLOOR_PROFILE") != "":
 		_floor_profile_flow()
