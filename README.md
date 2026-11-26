@@ -27,8 +27,10 @@ m013 set), no server, no mobs. Runs natively on Linux.
   occluders: they never receive candle emission, while floors, furniture and
   decoration keep the local glow. Architectural ceilings and trim
   (`ceiling`, `deco11`, `deco12`, `deco13`) are occluders too, so cornices and
-  panel joins cannot transmit micro-leaks. The legacy real-time omni/carrier
-  path remains available only with `L2_CANDLE_BAKED=0` for diagnostics.
+  panel joins cannot transmit micro-leaks. The same closed shell materials
+  reject the shader lantern pool on decorative `win/deco/metal/fence` surfaces;
+  `O_DE_Lamp01/02` keep their approved frame glow. The legacy real-time
+  omni/carrier path remains available only with `L2_CANDLE_BAKED=0` for diagnostics.
 - **Character** stands in T-pose at the village spawn; third-person camera,
   WASD + mouse orbit, Shift to run, exact terrain-height following.
 - **Verified**: `python3 -m tools.l2strict verify ...` passes all gates

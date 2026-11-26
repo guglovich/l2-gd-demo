@@ -73,6 +73,10 @@ uniform vec3 lantern_color = vec3(0.6, 0.75, 1.0);
 // far field finally dies (the roofs, the far plaza stay dark).
 uniform float lantern_energy = 10.0;
 uniform float lantern_range = 22.0;
+// DEVLOG-191: closed house-shell materials set this to 0 so the shader lantern
+// pool cannot paint interior/exterior walls, roofs or trim. Roads and floors
+// keep the authored lamp wash.
+uniform float lantern_receive : hint_range(0.0, 1.0) = 1.0;
 // DEVLOG-148 rev3: the N*L softening for the BODY materials (the player
 // sets 0.5 + energy 4.0): half-flat diffuse makes the black suit readable
 // at night. 0 = the approved full-N*L ground pools everywhere else.
@@ -366,7 +370,7 @@ void fragment() {
 	// undersides it would reach are void in the village.
 	float lant_sum = 0.0;
 	vec3 wn = normalize(cross(dFdx(wpos), dFdy(wpos))) * ff;
-	for (int li = 0; li < lantern_count; li++) {
+	for (int li = 0; li < lantern_count && lantern_receive > 0.5; li++) {
 		// DEVLOG-150: the shadow-carrier lanterns are skipped — their
 		// light comes through the real omnis (with the shadow maps).
 		if (li == lantern_shadow0 || li == lantern_shadow1) {
@@ -495,7 +499,7 @@ void fragment() {
 	EMISSION = alb.rgb * emission_energy
 			+ lantern_color * emission_flat * emission_energy
 			+ alb.rgb * lantern_color
-			* (lantern_energy * lantern_night * lant_sum);
+			* (lantern_energy * lantern_night * lant_sum * lantern_receive);
 	if (candle_glow > 0.0) {
 		// Static wax/flame emission. The visible animation lives in the
 		// client-frame billboard and the candle_time-driven baked light.

@@ -11285,3 +11285,47 @@ hypothesis for the 4 Pir02 towers); the user's observations recorded.
   the user at `7482,17753` and `7682,17689`.
 - **Status:** bridge collision gap is closed numerically; awaiting the user's
   diagonal-run retest at the reported road edge. No push was performed.
+
+## DEVLOG-191 — 2026-11-26 (HungerG): block lantern-pool spill on house shells
+
+- **User report after DEVLOG-190:** the diagonal fall is gone, but lighting
+  still spills outside the buildings. A separate report also found a path that
+  climbs onto a very high support; exact start/end coordinates were requested
+  because the screenshot has no HUD position and direct bridge-target scans did
+  not reproduce that climb.
+- **Trace before fix:** a four-state exterior capture (`all`, `candle_off`,
+  `lantern_pool_off`, `blue_off`) plus a temporary material-ID pass at
+  `7482,17753` and `7682,17689` separated the sources. Candle on/off changed
+  only **275–496** pixels; real blue OmniLights **~1.0–1.6k**; the shader lantern
+  pool changed **~130k**, dominated by `wall05`, `roof`, `deco03`, `deco10`,
+  `win`, `win02`, `deco`, `metal01`, `fence` and `deco01`.
+- **Fix:** add per-material `lantern_receive`. Wall/roof/ceiling/trim materials
+  set it to `0`, and the shader skips the lantern loop for them. Decorative
+  house/bridge/pylon/fence/store surfaces receive per-mesh material duplicates
+  with `lantern_receive=0` and `candle_receive=0`. `O_DE_Lamp01/02` are excluded
+  from the per-mesh trim rule, preserving their approved frame glow. The
+  temporary material-ID uniform/debug output was removed after tracing.
+- **Verification (hidden gamescope, RX 6400, fixed candle frame):**
+  - Exterior lantern-pool delta: Vulkan **130,338 -> 25,215** (upper street),
+    **130,142 -> 25,038** (entrance); Compatibility **17,511/17,301** after the
+    final per-mesh shell pass. The remaining dominant changes are road/floor
+    textures (`DE_V_floor01`, `capet`, `capet01`), i.e. the intended lamp wash.
+  - Former house-shell leaders `deco03`, `win`, `win02`, `deco`, `metal01` and
+    `fence` no longer dominate the pool delta; only small lamp/edge residuals
+    remain (`deco03` 36, `deco10` 38, `win` 29–31, `win02` 29–31 sampled pixels).
+  - Candle delta remains small (**296–454** pixels) and warm; blue OmniLight
+    delta remains **1.2–1.7k** and blue. No debug code remains in production.
+  - Ordinary all-tiles Vulkan/Forward+ launch: world build **17.756 s**,
+    bridge full-collision path active, both spawn screenshots saved, no Godot
+    process remained.
+  - Zero shader compile errors and zero script parse errors in the final
+    import, Vulkan, Compatibility and spawn logs. Existing unrelated
+    `PagedAllocator` exit messages remain unchanged.
+- **Shots:** `tmp/trace_191/upper_street/all.png`,
+  `tmp/trace_191/entrance_road/all.png`,
+  `tmp/trace_191/upper_street/lantern_pool_off.png`,
+  `tmp/trace_191/entrance_road/lantern_pool_off.png`,
+  `tmp/trace_191/final_spawn/shot1.png`, `final_spawn/shot2.png`.
+- **Status:** shader lantern-pool spill on traced house shells is closed on both
+  renderers; awaiting the user's visual confirmation. The high-support climb
+  remains pending exact path coordinates. No push was performed.

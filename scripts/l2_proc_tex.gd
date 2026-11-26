@@ -499,6 +499,7 @@ static func _pbr_material(pkg_l: String, obj: String, key: String,
 	var obj_l := obj.to_lower()
 	if "wall" in obj_l or "roof" in obj_l or obj_l in CANDLE_ARCHITECTURE:
 		m.set_shader_parameter("candle_receive", 0.0)
+		m.set_shader_parameter("lantern_receive", 0.0)
 		m.set_meta("l2_candle_occluder", true)
 	if obj == "interior_B_delf_doordeco" \
 			and OS.get_environment("L2_PAINTED_FLAME_ERASE") == "1":

@@ -2525,6 +2525,30 @@ func _collision_shape(key: String, mesh: Mesh) -> Shape3D:
 	return mesh.create_trimesh_shape()
 
 
+## DEVLOG-191: architectural shells whose decorative surfaces must not carry
+## shader pool/candle emission. The lamp keys are deliberately excluded: their
+## approved frame glow shares DE_V_deco10 with these shells.
+func _is_architectural_shell_key(key: String) -> bool:
+	return key in [
+		"Oren_DEV_S:O_DE_SH", "Oren_DEV_S:O_DE_SH_Set", "Oren_DEV_S:O_DE_WH",
+		"Oren_DEV_S:O_DE_Azit01", "Oren_DEV_S:O_DE_Azit02",
+		"Oren_DEV_S:O_DE_Bank", "Oren_DEV_S:O_DE_Bank_Set",
+		"Oren_DEV_S:O_DE_Bridge", "Oren_DEV_S:O_DE_Pir01",
+		"Oren_DEV_S:O_DE_Pir02", "Oren_DEV_S:O_DE_Etc_Bridge01",
+		"Oren_DEV_S:O_DE_Etc_Bridge02", "Oren_DEV_S:O_DE_fence01",
+		"Oren_DEV_S:O_DE_fence02", "Oren_DEV_S:O_DE_fence03",
+		"Oren_DEV_S:O_DE_fence04", "Oren_DEV_S:O_DE_H01",
+		"Oren_DEV_S:O_DE_H02", "Oren_DEV_S:O_DE_H03", "Oren_DEV_S:O_DE_H04",
+	] or key.begins_with("Oren_DEV_S:O_DE_CH_") \
+			or key.begins_with("interior_B_delf_s:interior_B_delf_store_")
+
+
+func _is_architectural_trim(obj: String) -> bool:
+	var o := obj.to_lower()
+	return o.begins_with("de_v_deco") or o.begins_with("de_v_win") \
+			or o in ["de_v_metal01", "de_v_fence"]
+
+
 ## Foliage (vegetation) package keys: the tree packages and the field
 ## decoration grasses/bushes. CASE-INSENSITIVE: the old inline check
 ## (begins_with "Field_Deco") missed the lowercase "field_deco_S" package,
@@ -2660,7 +2684,20 @@ func _get_mesh(key: String) -> Mesh:
 				L2ProcTex.track_pbr_material(frame_m)
 				mesh.surface_set_material(si, frame_m)
 				continue
-			mesh.surface_set_material(si, pm)
+			# DEVLOG-191: decorative house/bridge shells use per-mesh material
+			# duplicates. This blocks pool/candle emission on win/deco/metal/fence
+			# surfaces without disabling the approved lamp-frame glow on the
+			# O_DE_Lamp keys that share some of the same textures.
+			if pm is ShaderMaterial and _is_architectural_shell_key(key) \
+					and _is_architectural_trim(tobj):
+				var shell_m: ShaderMaterial = (pm as ShaderMaterial).duplicate()
+				shell_m.set_shader_parameter("lantern_receive", 0.0)
+				shell_m.set_shader_parameter("candle_receive", 0.0)
+				shell_m.set_meta("l2_architectural_shell", true)
+				L2ProcTex.track_pbr_material(shell_m)
+				mesh.surface_set_material(si, shell_m)
+			else:
+				mesh.surface_set_material(si, pm)
 			continue
 		var tp: String = "%s/textures/%s/Texture/%s.png" % [active_dir, tpkg, tobj]
 		if not FileAccess.file_exists(tp):
