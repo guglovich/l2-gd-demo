@@ -492,14 +492,17 @@ static func _pbr_material(pkg_l: String, obj: String, key: String,
 			"interior_b_delf_t:interior_B_delf_desk_deco"]:
 		use_cutout = false
 	m.set_shader_parameter("use_alpha", use_cutout)
-	# DEVLOG-188/189: walls, roofs, ceilings and architectural trim are closed
-	# shell materials. They never receive candle emission, so an interior source
-	# cannot paint joins, cornices or the opposite/exterior face. Floors,
-	# furniture and decoration keep the local glow.
+	# DEVLOG-188/189/191/192: walls, roofs, ceilings, architectural trim and
+	# ground/floor/carpet materials reject shader pool/candle emission. This
+	# prevents joins/cornices and exterior floor patches from reading as light
+	# escaping a house. Real OmniLight3D/sun/moon lighting is unchanged.
 	var obj_l := obj.to_lower()
-	if "wall" in obj_l or "roof" in obj_l or obj_l in CANDLE_ARCHITECTURE:
+	var architectural := "wall" in obj_l or "roof" in obj_l or obj_l in CANDLE_ARCHITECTURE
+	var ground := "floor" in obj_l or "capet" in obj_l or "carpet" in obj_l
+	if architectural or ground:
 		m.set_shader_parameter("candle_receive", 0.0)
 		m.set_shader_parameter("lantern_receive", 0.0)
+	if architectural:
 		m.set_meta("l2_candle_occluder", true)
 	if obj == "interior_B_delf_doordeco" \
 			and OS.get_environment("L2_PAINTED_FLAME_ERASE") == "1":

@@ -23,11 +23,12 @@ m013 set), no server, no mobs. Runs natively on Linux.
   warm local light in world space, so frustum culling, shadow-atlas allocation,
   additive light passes and camera-distance fade cannot make it disappear.
   The 462 KB collision-derived cache is loaded at startup; runtime raycast
-  generation is only a fallback. Wall/roof materials are closed candle
-  occluders: they never receive candle emission, while floors, furniture and
-  decoration keep the local glow. Architectural ceilings and trim
-  (`ceiling`, `deco11`, `deco12`, `deco13`) are occluders too, so cornices and
-  panel joins cannot transmit micro-leaks. The same closed shell materials
+  generation is only a fallback. Wall/roof/ceiling/trim materials are closed
+  candle occluders, and floor/carpet materials reject shader candle/lantern
+  emission so exterior ground patches cannot read as house-light spill.
+  Furniture and non-architectural decoration keep the local glow.
+  Architectural trim (`ceiling`, `deco11`, `deco12`, `deco13`) also blocks
+  micro-leaks at cornices and panel joins. The same closed shell materials
   reject the shader lantern pool on decorative `win/deco/metal/fence` surfaces;
   `O_DE_Lamp01/02` keep their approved frame glow. The legacy real-time
   omni/carrier path remains available only with `L2_CANDLE_BAKED=0` for diagnostics.

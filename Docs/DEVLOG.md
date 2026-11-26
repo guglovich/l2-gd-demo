@@ -11329,3 +11329,39 @@ hypothesis for the 4 Pir02 towers); the user's observations recorded.
 - **Status:** shader lantern-pool spill on traced house shells is closed on both
   renderers; awaiting the user's visual confirmation. The high-support climb
   remains pending exact path coordinates. No push was performed.
+
+## DEVLOG-192 — 2026-11-26 (HungerG): remove exterior floor light patches
+
+- **User report after DEVLOG-191:** warm patches still appear on the exterior
+  floor in front of houses, including a second building; the user reads them as
+  reflections/spill from the houses.
+- **Trace before fix:** the exterior four-state material-ID capture showed the
+  remaining dominant lantern-pool delta on `DE_V_floor01` (**14,417** pixels),
+  `DE_V_capet01` (**3,202**) and `DE_V_capet` (**3,089**) at upper street. These
+  are shader emission on the ground, not geometry or a real reflection.
+- **Fix:** `l2_proc_tex.gd` now gives `candle_receive=0` and `lantern_receive=0`
+  to every PBR material whose object name contains `floor`, `capet` or
+  `carpet`, in addition to the architectural occluders. Real OmniLight3D,
+  sun/moon, textures, geometry and collision are unchanged. The architectural
+  meta remains limited to shells; ground materials are blocked by their receive
+  uniforms.
+- **Verification (hidden gamescope, RX 6400, fixed candle frame):**
+  - Vulkan upper-street lantern-pool delta: **25,215 -> 3,341**;
+    `DE_V_floor01` **14,417 -> 0**. Entrance-road delta **25,038 -> 3,147**.
+  - Compatibility upper-street/entrance deltas **2,423/2,203**.
+  - Remaining pool changes are small decor/chain/statue/stair/lamp-edge areas;
+    broad exterior floor patches are gone. Candle delta also falls to
+    **129–329** pixels.
+  - Ordinary all-tiles Vulkan/Forward+ launch: world build **17.513 s**,
+    bridge full-collision path active, both spawn screenshots saved, no Godot
+    process remained.
+  - Zero shader compile errors and zero script parse errors in the final
+    Vulkan, Compatibility, parse and spawn logs. Existing unrelated
+    `PagedAllocator` exit messages remain unchanged.
+- **Shots:** `tmp/trace_191/upper_street/all.png`,
+  `tmp/trace_191/entrance_road/all.png`,
+  `tmp/trace_191/upper_street/lantern_pool_off.png`,
+  `tmp/trace_192/final_spawn/shot1.png`, `final_spawn/shot2.png`.
+- **Status:** exterior floor shader-light patches are removed numerically on
+  both renderers; awaiting the user's visual confirmation. The high-support
+  climb remains pending exact path coordinates. No push was performed.
