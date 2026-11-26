@@ -182,6 +182,23 @@ probes the world origin and produces plausible but irrelevant terrain hits.
 `/Games/ElmoreX3/system/` (`l2.exe`, `engine.dll`, …) — native RE targets
 exist there (engine.dll already mined for `AActor::LocalToWorld`).
 Details: `Docs/craft-anything.md`.
+- **External-tool subagents (2026-11-26):** project-local
+  `.opencode/agents/craft-anything.md` and `.opencode/agents/re-tools.md` run on
+  `opencode-go/hy4-flash-free`. `.opencode/opencode.json` registers the
+  project-scoped `craft-anything` and `rea` MCP servers with 600 s execution
+  timeouts. Use them for bounded Craft Anything / Ghidra / REA / binutils work;
+  the parent session keeps source edits, commits and DEVLOG writes.
+- **OpenCode tool-catalog trap:** after adding custom agents, `opencode debug
+  agents` and `opencode run --agent <name>` see them immediately, but an
+  already-running session may keep the old `subagent` catalog and return
+  `Unknown agent`. Start a new session to use the named agents through the
+  `subagent` tool. Do not use a broad `deny *` before MCP `allow` rules: it can
+  hide MCP tools even when the server is connected. The working pattern is
+  `allow *`, then narrow `edit`/`subagent`/`question` denies.
+- **Jev is not an agent model:** `opencode-go/jev-1.14` is a System One
+  `decision` model for structured yes/no/choice/score requests, not a chat/tool
+  model. It cannot power a subagent. No Jev pre-router is configured because
+  this machine has no `OPENCODE_API_KEY`/Jev credential in the environment.
 - `_ue_basis(pitch, yaw, roll)` in `scripts/world.gd` is the UE2
   FRotationMatrix closed form; the naive `Roll*Pitch*Yaw` Euler product is
   NOT equivalent — never replace it. Angles wrap with `& 0xFFFF`.

@@ -11140,3 +11140,23 @@ hypothesis for the 4 Pir02 towers); the user's observations recorded.
     `det == 0` and missing character-texture warnings remain unchanged.
 - **Status:** startup hang resolved; awaiting the user's normal-launch retest.
   No push was performed.
+
+## Tooling note — 2026-11-26 (HungerG): external-tool subagents
+
+- Added project-local OpenCode agents `craft-anything` and `re-tools`, both on
+  `opencode-go/hy4-flash-free`, for bounded Craft Anything / REA / Ghidra /
+  binutils work. Source edits, commits and DEVLOG writes remain with the parent.
+- Added project-scoped MCP entries for Craft Anything (`analysis/l2-godot.cany`,
+  deep mode) and REA 6.10.1 (Ghidra 12.2 headless provider, 600 s execution
+  timeout). Smoke tests passed: Craft `core_session_show` returned project
+  `l2-godot`, 77 evidence records, 0 targets; REA namespace and
+  `binary_session` responded through Code Mode.
+- Jev is a System One decision model, not a chat/tool model, so it cannot power
+  a subagent. No Jev router was configured without a separate System One
+  credential.
+- Pending candle issue (not changed in this tooling session): the read-only
+  audit found the production visibility expression inverted, 15,524 cached hit
+  texels without usable plane normals, linear filtering of incoherent
+  distance/normal data, and `abs(N·L)` plus wrap lighting back-facing exterior
+  surfaces. The next candle fix must address these globally and rebake/version
+  the cache; the earlier interior-only wall gate was insufficient.

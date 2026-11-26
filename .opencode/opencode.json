@@ -1,0 +1,45 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "timeout": {
+      "startup": 45000,
+      "catalog": 60000,
+      "execution": 600000
+    },
+    "servers": {
+      "craft-anything": {
+        "type": "local",
+        "command": [
+          "/usr/bin/craft-anything-cli",
+          "mcp",
+          "--project",
+          "/home/jinseoyeon/Projects/Lineage 2 Godot/analysis/l2-godot.cany",
+          "--deep"
+        ],
+        "cwd": "."
+      },
+      "rea": {
+        "type": "local",
+        "command": [
+          "npx",
+          "-y",
+          "rea-agents@6.10.1",
+          "mcp"
+        ],
+        "cwd": ".",
+        "environment": {
+          "GHIDRA_INSTALL_DIR": "/opt/ghidra",
+          "JAVA_HOME": "/usr/lib/jvm/java-21-openjdk",
+          "REA_ANALYSIS_PROVIDER": "ghidra",
+          "REA_GHIDRA_STARTUP_TIMEOUT_MS": "600000",
+          "REA_MCP_CWD": "/home/jinseoyeon/Projects/Lineage 2 Godot/tmp/re-tools"
+        },
+        "timeout": {
+          "startup": 60000,
+          "catalog": 60000,
+          "execution": 600000
+        }
+      }
+    }
+  }
+}
