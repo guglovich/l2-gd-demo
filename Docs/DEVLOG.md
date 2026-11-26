@@ -11410,3 +11410,48 @@ hypothesis for the 4 Pir02 towers); the user's observations recorded.
   through `06_after.png`.
 - **Status:** teleport/hop assist is removed and the numeric movement gates are
   green; awaiting the user's visual/movement confirmation. No push was performed.
+
+## DEVLOG-194 — 2026-11-27 (HungerG): remove the floating village curb layer
+
+- **User report:** low-angle HUD `X=13021 Y=16094 Z=-4612` shows a thin layer
+  over the old curb, partially unsupported. The user explicitly required
+  fixing that layer before any movement adaptation.
+- **Trace before fix:** the visible skin is `BSP:Polys348`, top `Y=-46.0134`,
+  bottom `Y=-46.0734`. At the attributed foreground points it is **2.433 m**
+  above the authentic lower `O_DE_Btm` floor (`Y=-48.4469`). The player point
+  itself is on `Polys3993` at `Y=-46.1200`. Whole-brush removal was rejected:
+  the user-door route also uses `Polys348` and fell to `Y=-47.886` without it.
+- **Fix:** `tools/l2strict/clip_bsp_floating_curb.py` subtracts a local polygon
+  from the floor-unified `Polys348` triangles, interpolating the original UVs.
+  The polygon is the convex hull of the render-attributed floating fragments,
+  expanded to remove the unsupported local deck; a small east/south corner is
+  protected after the collision-grid audit. `world.gd` applies the generated
+  `bsp_floating_curb_clip.json` after floor unification and before both render
+  and trimesh-collision creation. No actor, texture, material, road UV or
+  synthetic replacement geometry is involved. `L2_NO_FLOATING_CURB_CLIP=1`
+  restores the previous brush for A/B.
+- **Verification (hidden gamescope, RX 6400):**
+  - User-camera A/B: **53,772 px >8**, **10,953 px >30**, bbox
+    `x0..1104/y653..900`; the strong-delta bbox is `x0..345/y719..896`.
+  - Collision grid `12000..14000 / 15000..17000`, `41×41`: only **77/1681**
+    points change, all from `Polys348` to authentic `O_DE_Btm`; **0 new gaps**,
+    **1604 points unchanged**. The protected corner removes the four holes
+    found by the first clip attempt.
+  - H02/user door/shop/road stairs/road lip/tunnel all reach their targets and
+    settle `floor=true`; pylon policy remains **64/64 rejected**.
+  - Five approved road cameras, clipped vs unclipped: upper street **11 px >8**,
+    entrance **10**, descent **3**, stairway **4**, spawn **5**; **0 px >30** in
+    every view (raster/character noise only).
+  - Clip generator is deterministic; all five replacement surfaces have
+    matching vertex/UV counts and finite coordinates. Strict pipeline verify:
+    `status ok`, 133 meshes, 211 textures.
+  - Ordinary all-tiles Vulkan/Forward+ launch: world build **16.636 s**,
+    `Polys348` clip active, 720-tick settle and both spawn shots saved; no Godot
+    process remained. Zero shader compile and script parse errors.
+- **Shots:** `tmp/trace_194/curb_ab/base/shot1.png`,
+  `tmp/trace_194/curb_ab/local_clip/shot1.png`,
+  `tmp/trace_194/final_spawn/shot1.png`, `final_spawn/shot2.png`.
+- **Status:** the redundant floating curb skin is removed locally with no new
+  collision holes; awaiting the user's visual confirmation. The separate
+  down/up movement report remains to be retested after this geometry fix. No
+  push was performed.
