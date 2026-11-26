@@ -97,23 +97,30 @@ uniform int lantern_shadow1 = -1;
 // crystal — the user's "нет оправы". GAIN > 1 brightens only surfaces
 // whose material explicitly sets it.
 uniform float lantern_pool_gain : hint_range(0.25, 32.0) = 1.0;
-// DEVLOG-182: diagnostic-only candle pool. Production count is always zero;
-// all real candles use shadowed OmniLight3D nodes. No TIME here, so the PBR
-// material does not dirty positional shadow maps every frame.
+// DEVLOG-182/185: diagnostic-only candle pool. Production uses the baked
+// collision-occluded path below; the legacy real-time omni path is available
+// with L2_CANDLE_BAKED=0. No TIME here, so materials do not dirty shadow maps.
 uniform vec3 candle_pos[64];
 uniform int candle_count = 0;
 uniform vec3 candle_color = vec3(1.0, 0.58, 0.22);
 uniform float candle_energy : hint_range(0.0, 8.0) = 0.75;
 uniform float candle_range : hint_range(0.5, 8.0) = 2.5;
-// DEVLOG-183: a very short, soft local fill that restores the candle-side
-// halo at grazing angles. A front-facing test plus the authentic collision
-// plane below confines it to the mounting side, so it cannot reach the far
-// wall face. The shadowed omni remains the primary physical light.
+// DEVLOG-183/185: legacy short local fill for L2_CANDLE_BAKED=0 diagnostics.
+// Production uses the baked collision-occluded light below.
 uniform vec3 candle_local_pos[64];
 uniform int candle_local_count = 0;
 uniform vec4 candle_guard_plane[64];
 uniform float candle_local_range : hint_range(0.05, 1.5) = 0.80;
 uniform float candle_local_energy : hint_range(0.0, 2.0) = 0.50;
+// DEVLOG-185: camera-independent candle lighting. Each cube texel stores the
+// nearest authentic collision distance and normal from that candle; the
+// fragment checks both before applying world-space light. No Godot light list,
+// frustum, shadow atlas or additive pass is involved.
+uniform sampler2DArray candle_occlusion : filter_linear, repeat_disable;
+uniform int candle_baked_count = 0;
+uniform float candle_baked_range : hint_range(0.5, 8.0) = 2.5;
+uniform float candle_baked_energy : hint_range(0.0, 8.0) = 2.50;
+uniform float candle_time = 0.0;
 // Per-material 0 = inert. The candle textures set this > 0; the emission
 // mask is COLOR-DERIVED (bright warm texels = flame/wax), so the metal
 // holder and the rest of the door panel never glow.
@@ -131,6 +138,22 @@ varying vec3 wpos;
 
 void vertex() {
 	wpos = VERTEX;
+}
+
+// Cube-face lookup shared with scripts/world.gd's baked collision directions.
+void candle_cube_uv(vec3 d, out vec2 uv, out float face) {
+	vec3 a = abs(d);
+	if (a.x >= a.y && a.x >= a.z) {
+		if (d.x > 0.0) { face = 0.0; uv = vec2(-d.z / a.x, -d.y / a.x); }
+		else { face = 1.0; uv = vec2(d.z / a.x, -d.y / a.x); }
+	} else if (a.y >= a.z) {
+		if (d.y > 0.0) { face = 2.0; uv = vec2(d.x / a.y, d.z / a.y); }
+		else { face = 3.0; uv = vec2(d.x / a.y, -d.z / a.y); }
+	} else {
+		if (d.z > 0.0) { face = 4.0; uv = vec2(d.x / a.z, -d.y / a.z); }
+		else { face = 5.0; uv = vec2(-d.x / a.z, -d.y / a.z); }
+	}
+	uv = vec2(uv.x * 0.5 + 0.5, 0.5 - uv.y * 0.5);
 }
 // DEVLOG-90 baked-mesh route: the *_baked.glTF variants carry UV2 + the
 // Blender-baked tangent-space normal and AO (from the displaced high-poly).
@@ -420,6 +443,47 @@ void fragment() {
 		candle_local_sum += att * ndl;
 	}
 	candle_local_sum = min(candle_local_sum, 0.8);
+	// DEVLOG-185: baked collision-occluded candle light. The cube distance is
+	// sampled in world space, so orbiting the camera cannot change visibility.
+	float candle_baked_sum = 0.0;
+	for (int ci = 0; ci < candle_baked_count; ci++) {
+		vec3 toc = candle_local_pos[ci] - wpos;
+		float cd = length(toc);
+		if (cd >= candle_baked_range) {
+			continue;
+		}
+		vec3 dir = toc / max(cd, 1e-4);
+		vec2 cube_uv;
+		float face;
+		candle_cube_uv(-dir, cube_uv, face);
+		vec4 occlusion = texture(candle_occlusion,
+				vec3(cube_uv, float(ci) * 6.0 + face));
+		float blocker = occlusion.r * candle_baked_range;
+		vec3 blocker_normal = occlusion.gba;
+		if (length(blocker_normal) > 0.5) {
+			vec3 blocker_pos = candle_local_pos[ci] - dir * blocker;
+			if (dot(wpos - blocker_pos, blocker_normal) < -0.001) {
+				continue;
+			}
+		}
+		float visibility = smoothstep(blocker + 0.01, blocker + 0.08, cd + 0.05);
+		if (visibility <= 0.0) {
+			continue;
+		}
+		float facing = abs(dot(wn, dir));
+		float nd = cd / candle_baked_range;
+		nd *= nd; nd *= nd;
+		nd = max(1.0 - nd, 0.0);
+		nd *= nd;
+		float att = min(nd * pow(max(cd, 0.05), -2.0), 0.65);
+		float ndl = mix(facing, 1.0, 0.45);
+		float phase = fract(sin(dot(candle_local_pos[ci].xz,
+				vec2(12.9898, 78.233))) * 43758.5453);
+		float flick = 1.0 + 0.10 * sin(candle_time * 6.7 + phase * 6.2831)
+				+ 0.045 * sin(candle_time * 13.1 + phase * 12.5664);
+		candle_baked_sum += att * ndl * visibility * flick;
+	}
+	candle_baked_sum = min(candle_baked_sum, 1.2);
 	// DEVLOG-144: the lamp glass glows with its own blue (the albedo
 	// pattern carries the plafond's glass/frame detail); DEVLOG-151 rev2:
 	// the flat lantern-colored term for the dark glass (the crystal
@@ -430,7 +494,7 @@ void fragment() {
 			* (lantern_energy * lantern_night * lant_sum);
 	if (candle_glow > 0.0) {
 		// Static wax/flame emission. The visible animation lives in the
-		// client-frame billboard and the real omni energy, not in this material.
+		// client-frame billboard and the candle_time-driven baked light.
 		float clum = max(max(alb.r, alb.g), alb.b);
 		float cwarm = smoothstep(0.01, 0.16, alb.r - alb.b);
 		float heat = smoothstep(0.14, 0.42, clum) * (0.35 + 0.65 * cwarm);
@@ -438,4 +502,5 @@ void fragment() {
 	}
 	EMISSION += alb.rgb * candle_color * candle_energy * cand_sum;
 	EMISSION += alb.rgb * candle_color * candle_local_energy * candle_local_sum;
+	EMISSION += alb.rgb * candle_color * candle_baked_energy * candle_baked_sum;
 }

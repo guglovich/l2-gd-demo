@@ -11070,3 +11070,48 @@ hypothesis for the 4 Pir02 towers); the user's observations recorded.
   `final_spawn/shot2.png`.
 - **Status:** awaiting the user's visual confirmation at the reported camera
   and while orbiting. No push was performed.
+
+## DEVLOG-185 — 2026-11-26 (HungerG): baked collision-occluded candle light
+
+- **User report after DEVLOG-184:** many angles still lose the effect; the user
+  requested a global solution rather than per-angle workarounds.
+- **Global cause:** every real-time candle omni still depended on Godot's
+  camera-visible light list. Compatibility added frustum culling, distance
+  fade, per-object additive passes and shadow-atlas/`shadow_id` allocation;
+  Forward+ removed some limits but still culled off-screen sources and did not
+  eliminate fixed-point on/off jumps.
+- **Fix:** replace production candle omnis with a world-space baked lighting
+  path. For each of the 35 authentic candle positions, `world.gd` raycasts a
+  16×16 six-face cube through the real static collision and stores the nearest
+  distance plus normal in a 210-layer `Texture2DArray` (`RGBAH`). The PBR
+  shader samples that cube from the fragment-to-candle direction, checks the
+  local occluder plane, then applies inverse-square warm light and soft NDL.
+  Flicker uses a CPU-driven `candle_time` uniform, not shader `TIME`.
+  Production creates **zero** candle `OmniLight3D` nodes. The previous
+  omni/carrier/local-fill path remains only behind `L2_CANDLE_BAKED=0`.
+  No geometry, actor, client texture or synthetic art was added.
+- **Verification (hidden gamescope, RX 6400, time 10:15):**
+  - Boot: `baked=true energy=2.5`, `35 cubes, 210 layers`; bake time **2.7–2.8 s**.
+  - Fixed-world-point metric, candles 10/20: **60/56** stable points,
+    **33/34** nonzero, `varying=0`, `onoff=0`, worst spread
+    **0.447/0.245** of 255. Camera orbit cannot change the sampled world data.
+  - Direct opposite-face wall gate: candle 10 through a **1.041 m** wall and
+    candle 20 through a **0.0305 m** wall both have **0 px >8** in the center
+    and 9×9 patch.
+  - Frame benchmark, 120 frames: mean **16.666 ms**, p50 **16.665 ms**,
+    p95 **16.700 ms**, draw calls **963**, candle lights **0**.
+  - Five road cameras, baked on/off sampled every 2 px:
+    `221/164/4/1676/2028` px >8 and `45/57/0/320/468` px >30 (upper street /
+    entrance / descent / stairway / spawn plaza). These are candle-light
+    changes only; road geometry/materials are untouched.
+  - Mandatory spawn screenshots after the final production switch:
+    `tmp/trace_185/final_spawn/shot1.png` and `shot2.png`.
+  - Zero shader compile errors and zero script parse errors in the final
+    production, fixed-point, wall, benchmark, road and spawn logs.
+- **Diagnostics:** `L2_CANDLE_BAKED_ENERGY=<float>` (default `2.5`);
+  `L2_CANDLE_BAKED=0` restores the legacy real-time path. Previous pool,
+  carrier, fade and local-fill flags apply only to that legacy path.
+- **Shots:** `tmp/trace_184/production_new/shot1.png` (reconstructed user
+  camera), `tmp/trace_185/final_spawn/shot1.png`, `final_spawn/shot2.png`.
+- **Status:** awaiting the user's visual confirmation at the reported camera
+  and while orbiting. No push was performed.

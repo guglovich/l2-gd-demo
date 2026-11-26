@@ -141,13 +141,17 @@ var _static_split := {}
 # distance gate below (32 cube-shadow omnis overflow the compat shadow
 # atlas: the middle lanterns' shadows were silently dropped).
 var _lantern_omnis: Array[OmniLight3D] = []
-# DEVLOG-182: every real candle gets a persistent shadowed omni. The old
-# distance-only shader pool could not occlude walls and is diagnostic-only.
+# DEVLOG-182/185: legacy real-time candle omnis. Production uses the baked
+# collision-occluded shader path; these nodes exist only with
+# L2_CANDLE_BAKED=0 for diagnostics.
 var _candle_lights: Array[OmniLight3D] = []
 var _candle_t := 0.0
+var _candle_baked_t := 0.0
 var _candle_guard_delay := 5
 var _candle_guards_ready := false
 var _candle_active_key := ""
+var _candle_occlusion_delay := 5
+var _candle_occlusion_ready := false
 var _candle_energy := 0.35 \
 		if OS.get_environment("L2_CANDLE_ENERGY") == "" \
 		else float(OS.get_environment("L2_CANDLE_ENERGY"))
@@ -237,6 +241,13 @@ func _process(delta: float) -> void:
 		else:
 			c1.light_energy = 0.0
 		L2ProcTex.set_lantern_shadow(b0, b1)
+	if OS.get_environment("L2_CANDLE_BAKED") != "0":
+		_candle_baked_t += delta
+		var anim_time := _candle_baked_t
+		var frame_env := OS.get_environment("L2_CANDLE_FIRE_FRAME")
+		if frame_env != "":
+			anim_time = float(clampi(int(frame_env), 0, 4)) / 8.0
+		L2ProcTex.set_candle_time(anim_time)
 	# DEVLOG-182: flicker the real candle lights, not the PBR material. Energy
 	# changes do not dirty positional shadow maps; TIME in the surface shader
 	# did. L2_CANDLE_FIRE_FRAME freezes both the client billboard and the light.
@@ -256,11 +267,17 @@ func _process(delta: float) -> void:
 	# DEVLOG-183: wait for the physics scene to contain the authentic static
 	# colliders, then derive one mounting half-plane per candle. The local
 	# shader fill uses it together with a front-facing test to stop at walls.
-	if not _candle_guards_ready and not _candle_lights.is_empty() \
-			and OS.get_environment("L2_NO_CANDLE_LOCAL") == "":
+	if not _candle_guards_ready and L2ProcTex.candles_size() > 0 \
+			and OS.get_environment("L2_NO_CANDLE_LOCAL") == "" \
+			and OS.get_environment("L2_CANDLE_BAKED") == "0":
 		_candle_guard_delay -= 1
 		if _candle_guard_delay <= 0:
 			_build_candle_guard_planes()
+	if OS.get_environment("L2_CANDLE_BAKED") != "0" \
+			and not _candle_occlusion_ready:
+		_candle_occlusion_delay -= 1
+		if _candle_occlusion_delay <= 0:
+			_build_candle_occlusion()
 	_lamp_timer += delta
 	if _lamp_timer < 0.5 or _player == null:
 		return
@@ -307,14 +324,100 @@ func _update_candle_carriers() -> void:
 				", player-distance selection")
 
 
+func _build_candle_occlusion() -> void:
+	if _candle_occlusion_ready:
+		return
+	const CUBE_SIZE := 16
+	var positions := L2ProcTex.candle_positions()
+	if positions.is_empty():
+		return
+	var space := world.get_world_3d().direct_space_state
+	var player_rid := RID()
+	if _player != null:
+		player_rid = _player.get_rid()
+	var images := []
+	var started := Time.get_ticks_msec()
+	for ci in range(positions.size()):
+		for face in range(6):
+			var img := Image.create_empty(CUBE_SIZE, CUBE_SIZE, false, Image.FORMAT_RGBAH)
+			for py in range(CUBE_SIZE):
+				var v := 1.0 - 2.0 * (float(py) + 0.5) / float(CUBE_SIZE)
+				for px in range(CUBE_SIZE):
+					var u := 2.0 * (float(px) + 0.5) / float(CUBE_SIZE) - 1.0
+					var dir := _candle_cube_direction(face, u, v)
+					var sample := _candle_occlusion_sample(positions[ci], dir, space, player_rid)
+					img.set_pixel(px, py, Color(sample.x / 2.5, sample.y, sample.z, sample.w))
+			images.append(img)
+	var tex := Texture2DArray.new()
+	var err := tex.create_from_images(images)
+	if err != OK:
+		push_error("candle occlusion texture array creation failed: " + str(err))
+		_candle_occlusion_delay = 30
+		return
+	L2ProcTex.set_candle_occlusion(tex)
+	_candle_occlusion_ready = true
+	print("candle baked occlusion: ", positions.size(), " cubes x 6 faces, ",
+			Time.get_ticks_msec() - started, " ms")
+
+
+func _candle_cube_direction(face: int, u: float, v: float) -> Vector3:
+	if face == 0: return Vector3(1.0, -v, -u).normalized()
+	if face == 1: return Vector3(-1.0, -v, u).normalized()
+	if face == 2: return Vector3(u, 1.0, v).normalized()
+	if face == 3: return Vector3(u, -1.0, -v).normalized()
+	if face == 4: return Vector3(u, -v, 1.0).normalized()
+	return Vector3(-u, -v, -1.0).normalized()
+
+
+func _candle_occlusion_sample(origin: Vector3, dir: Vector3,
+		space: PhysicsDirectSpaceState3D, player_rid: RID) -> Vector4:
+	var from := origin
+	for step in range(6):
+		var remaining := 2.5 - origin.distance_to(from)
+		if remaining <= 0.01:
+			return Vector4(2.5, 0.0, 0.0, 0.0)
+		var q := PhysicsRayQueryParameters3D.create(from, from + dir * remaining)
+		if player_rid.is_valid():
+			q.exclude = [player_rid]
+		var hit: Dictionary = space.intersect_ray(q)
+		if hit.is_empty():
+			return Vector4(2.5, 0.0, 0.0, 0.0)
+		var pos: Vector3 = hit.get("position")
+		var nrm: Vector3 = hit.get("normal")
+		var col: Variant = hit.get("collider")
+		var owner := "?"
+		var tex := "?"
+		if col is Node:
+			owner = str((col as Node).get_meta("mesh_key", (col as Node).name))
+			var fid := int(hit.get("face_index", -1))
+			var surf: int = _surface_for_face(owner, fid)
+			tex = _texture_for_surface(owner, surf)
+		var dd := origin.distance_to(pos)
+		var architectural := owner.begins_with("Oren_DEV_S:O_DE_") \
+				or "wall" in tex or "roof" in tex
+		if "candle01" in tex or (dd < 0.12 and not architectural):
+			from = pos + dir * 0.005
+			continue
+		return Vector4(minf(dd, 2.5), nrm.x, nrm.y, nrm.z)
+	return Vector4(2.5, 0.0, 0.0, 0.0)
+
+
+func _candle_occlusion_distance(origin: Vector3, dir: Vector3,
+		space: PhysicsDirectSpaceState3D, player_rid: RID) -> float:
+	return _candle_occlusion_sample(origin, dir, space, player_rid).x
+
+
 func _build_candle_guard_planes() -> void:
-	if _candle_guards_ready or _candle_lights.is_empty():
+	if _candle_guards_ready:
+		return
+	var positions := L2ProcTex.candle_positions()
+	if positions.is_empty():
 		return
 	var space := world.get_world_3d().direct_space_state
 	var planes := PackedVector4Array()
 	var missing := 0
-	for cl in _candle_lights:
-		var plane := _candle_guard_for(cl.position, space)
+	for cp in positions:
+		var plane := _candle_guard_for(cp, space)
 		if plane == Vector4.ZERO:
 			missing += 1
 		planes.append(plane)
@@ -406,13 +509,12 @@ func _ready() -> void:
 	# count).
 	L2ProcTex.apply_lanterns()
 	L2ProcTex.apply_candles()
-	# DEVLOG-182/184: every candle owns a persistent shadowed omni, but only
-	# the 12 nearest to the PLAYER are active. Selection is independent of the
-	# camera; inactive sources cannot fall back to an unshadowed omni. The
-	# guarded local fill remains active at all 35 authentic positions.
+	# DEVLOG-182/185: legacy diagnostic path. Every candle owns a persistent
+	# shadowed omni only when L2_CANDLE_BAKED=0; production uses baked cubes.
 	if L2ProcTex.candles_size() > 0 \
 			and OS.get_environment("L2_NO_CANDLE_LIGHTS") == "" \
-			and OS.get_environment("L2_NO_CANDLE_CARRIERS") == "":
+			and OS.get_environment("L2_NO_CANDLE_CARRIERS") == "" \
+			and OS.get_environment("L2_CANDLE_BAKED") == "0":
 		var cps := L2ProcTex.candle_positions()
 		var fade_enabled := OS.get_environment("L2_CANDLE_FADE") == "1"
 		for cp in cps:
