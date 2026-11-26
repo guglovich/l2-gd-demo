@@ -328,9 +328,29 @@ func _build_candle_occlusion() -> void:
 	if _candle_occlusion_ready:
 		return
 	const CUBE_SIZE := 16
+	const CACHE_PATH := "res://assets/maps/20_18/candle_occlusion.res"
 	var positions := L2ProcTex.candle_positions()
 	if positions.is_empty():
 		return
+	if OS.get_environment("L2_CANDLE_BAKED_REBUILD") != "1" \
+			and ResourceLoader.exists(CACHE_PATH):
+		# Production loads the committed collision-derived cache. The previous
+		# runtime bake blocked the main thread for minutes on the all-tiles BVH.
+		var cached := ResourceLoader.load(CACHE_PATH) as Texture2DArray
+		var cached_positions: PackedVector3Array = cached.get_meta("l2_candle_positions", PackedVector3Array()) if cached != null else PackedVector3Array()
+		var matches := cached != null and cached.get_layers() == positions.size() * 6 \
+				and cached_positions.size() == positions.size()
+		if matches:
+			for ci in range(positions.size()):
+				if not cached_positions[ci].is_equal_approx(positions[ci]):
+					matches = false
+					break
+		if matches:
+			L2ProcTex.set_candle_occlusion(cached)
+			_candle_occlusion_ready = true
+			print("candle baked occlusion: loaded cached ", positions.size(),
+					" cubes, ", cached.get_layers(), " layers")
+			return
 	var space := world.get_world_3d().direct_space_state
 	var player_rid := RID()
 	if _player != null:

@@ -11115,3 +11115,28 @@ hypothesis for the 4 Pir02 towers); the user's observations recorded.
   camera), `tmp/trace_185/final_spawn/shot1.png`, `final_spawn/shot2.png`.
 - **Status:** awaiting the user's visual confirmation at the reported camera
   and while orbiting. No push was performed.
+
+## DEVLOG-186 — 2026-11-26 (HungerG): cache baked candle occlusion to fix startup hang
+
+- **User report:** the project hangs after launch; check rebuild errors.
+- **Root cause:** the normal launch uses Vulkan/Forward+ and loads all built
+  tiles. The DEVLOG-185 cubemap fallback performed over 300k physics raycasts
+  against the multi-tile BVH on the main thread. The live process reached
+  `world built in 16.8 s` but never printed `candle baked occlusion`; it used
+  ~34% CPU and stayed alive. Single-tile diagnostics completed in 2.7 s, which
+  had hidden the all-tiles startup cost.
+- **Fix:** bake once from the authentic `20_18` collision and commit
+  `assets/maps/20_18/candle_occlusion.res` (**472,868 bytes**, 35 cubes × 6
+  faces, `RGBAH` distance + normal). Production validates layer count and
+  candle positions, then loads the cache. Runtime raycasting is fallback-only;
+  `L2_CANDLE_BAKED_REBUILD=1` forces regeneration after collision changes.
+- **Verification (ordinary all-tiles Vulkan/Forward+ launch):**
+  - World build **17.905 s**; cache log:
+    `loaded cached 35 cubes, 210 layers`.
+  - Screenshot flow completed the full 720-tick settle and saved both shots;
+    no Godot process remained afterward.
+  - `tmp/trace_186/all_tiles_spawn/shot1.png` and `shot2.png` created.
+  - Zero shader compile errors and zero script parse errors. Existing unrelated
+    `det == 0` and missing character-texture warnings remain unchanged.
+- **Status:** startup hang resolved; awaiting the user's normal-launch retest.
+  No push was performed.

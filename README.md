@@ -16,12 +16,13 @@ m013 set), no server, no mobs. Runs natively on Linux.
 - **Collision**: static meshes use the client's serialized
   `CollisionTriangles` set; `O_DE_Btm` is restored to 690/690 authentic
   triangles. Older staged subsets remain explicitly tracked for re-extraction.
-- **Candle lighting**: all 35 client-derived candle positions use a baked,
+- `Candle lighting**: all 35 client-derived candle positions use a baked,
   camera-independent collision-occlusion cubemap. The PBR shader computes the
   warm local light in world space, so frustum culling, shadow-atlas allocation,
   additive light passes and camera-distance fade cannot make it disappear.
-  The legacy real-time omni/carrier path remains available only with
-  `L2_CANDLE_BAKED=0` for diagnostics.
+  The 462 KB collision-derived cache is loaded at startup; runtime raycast
+  generation is only a fallback. The legacy real-time omni/carrier path remains
+  available only with `L2_CANDLE_BAKED=0` for diagnostics.
 - **Character** stands in T-pose at the village spawn; third-person camera,
   WASD + mouse orbit, Shift to run, exact terrain-height following.
 - **Verified**: `python3 -m tools.l2strict verify ...` passes all gates
@@ -50,6 +51,8 @@ Debug switches (optional env vars):
 - `L2_CANDLE_BAKED=0` — diagnostic-only restore of the legacy real-time
   omni/carrier/local-fill path.
 - `L2_CANDLE_BAKED_ENERGY=<float>` — baked candle light energy (default `2.5`).
+- `L2_CANDLE_BAKED_REBUILD=1` — ignore the cached cubemap and raycast it again
+  after collision changes.
 - `L2_CANDLE_POOL=1` — diagnostic-only restore of the old leaking candle pool.
 - `L2_NO_CANDLE_SHADOW=1` — candle shadow-off A/B.
 - `L2_CANDLE_FADE=1` — legacy diagnostic camera-distance fade.
