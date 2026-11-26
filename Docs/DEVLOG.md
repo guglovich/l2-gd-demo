@@ -11249,3 +11249,39 @@ hypothesis for the 4 Pir02 towers); the user's observations recorded.
   `tmp/trace_189/final_spawn_trim/shot1.png`, `final_spawn_trim/shot2.png`.
 - **Status:** architectural micro-leak gate is green on both renderers;
   awaiting the user's visual confirmation. No push was performed.
+
+## DEVLOG-190 — 2026-11-26 (HungerG): close O_DE_Bridge collision gaps
+
+- **User report:** left of the road, a diagonal run can pass through visible
+  textures and fall. Reference cameras: `7482,17753,-4404.5` and
+  `7682,17689,-4404.5`.
+- **Trace before fix:** render-triangle vs physics-ray comparison at both road
+  cameras found **11** `O_DE_Bridge -> NO_HIT` groups on visible curb/railing
+  decorations (`DE_V_wall06`, `DE_V_deco10/11`, `DE_V_win`, `DE_V_metal01`,
+  `DE_V_roof_deco*`, `O_chain`). The staged `O_DE_Bridge.collision.json` has
+  **387** triangles while the render mesh has **924**. A full up-facing triangle
+  audit found **107/116** render triangles without downward collision.
+- **Fix:** `world.gd` now uses the complete `O_DE_Bridge` render trimesh with
+  backface collision, matching the existing closed-shell inlet policy.
+  `L2_BRIDGE_FULL_COLLISION=0` restores the old staged subset for diagnostics.
+  No render geometry, texture, UV or material changed.
+- **Verification (hidden gamescope, RX 6400):**
+  - Road-camera render/physics comparison after the fix:
+    `O_DE_Bridge -> NO_HIT` groups **11 -> 0**; upper-street mismatches
+    **799 -> 663**, entrance-road **855 -> 684**.
+  - Up-facing triangle coverage: missing downward collision **107/116 -> 0/116**.
+  - Capsule dropped over exact formerly missing triangles: old subset falls
+    **4.28–38.63 m**; full mesh catches the flat `wall05` and `roof_deco3a`
+    surfaces. One steep metal/deco triangle lets the capsule slide, but its
+    collision is present and the triangle is not a missing-collision hole.
+  - Ordinary all-tiles Vulkan/Forward+ launch: world build **16.567 s**,
+    `bridge collision: full render trimesh`, both spawn screenshots saved,
+    no Godot process remained.
+  - Zero shader compile errors and zero script parse errors in the final
+    parse, road comparison, triangle, capsule and spawn logs. Existing
+    unrelated `PagedAllocator` exit messages remain unchanged.
+- **Shots:** `tmp/trace_189/final_spawn_bridge/shot1.png`,
+  `final_spawn_bridge/shot2.png`; road-camera reference captures supplied by
+  the user at `7482,17753` and `7682,17689`.
+- **Status:** bridge collision gap is closed numerically; awaiting the user's
+  diagonal-run retest at the reported road edge. No push was performed.

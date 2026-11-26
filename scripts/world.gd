@@ -2476,6 +2476,17 @@ func _collision_shape(key: String, mesh: Mesh) -> Shape3D:
 		full.backface_collision = true
 		print("inlet collision: full render trimesh (staged subset incomplete)")
 		return full
+	# DEVLOG-190: the staged bridge collision has 387 triangles against 924
+	# render triangles. The missing strips include the visible left/right curb
+	# and railing decorations, so a diagonal step can pass through them and
+	# fall. The bridge is a closed walkable shell; use its complete render
+	# trimesh. L2_BRIDGE_FULL_COLLISION=0 restores the old subset for A/B.
+	if key == "Oren_DEV_S:O_DE_Bridge" \
+			and OS.get_environment("L2_BRIDGE_FULL_COLLISION") != "0":
+		var bridge_full := mesh.create_trimesh_shape()
+		bridge_full.backface_collision = true
+		print("bridge collision: full render trimesh (staged subset incomplete)")
+		return bridge_full
 	var info = asset_map_data.get("meshes", {}).get(key)
 	if info != null:
 		var gp: String = info["gltf"]
