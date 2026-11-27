@@ -1421,10 +1421,10 @@ func _build_terrain() -> void:
 ## DEVLOG-201: the east tunnel exit has a 0.501 m source clearance between the
 ## rising terrain and the Polys3991 underside. The 0.50 m capsule wedges there.
 ## Clamp only the centreline terrain intrusion to Y=-44.73 (0.56 m below the
-## -44.15 underside); the authored terrain outside this 7 x 3 m corridor is
+## -44.15 underside); the authored terrain outside this 3 x 3 m corridor is
 ## unchanged. Render and collision use the same corrected triangles.
-const TUNNEL_EXIT_CLIP := AABB(Vector3(149.0, -50.0, 159.0),
-		Vector3(7.0, 10.0, 3.0))
+const TUNNEL_EXIT_CLIP := AABB(Vector3(153.0, -50.0, 159.0),
+		Vector3(3.0, 10.0, 3.0))
 const TUNNEL_EXIT_FLOOR_Y := -44.73
 
 

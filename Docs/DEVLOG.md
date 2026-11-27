@@ -11766,3 +11766,27 @@ hypothesis for the 4 Pir02 towers); the user's observations recorded.
 - **Status:** the east tunnel exit is passable with the original capsule and
   road geometry; awaiting the user's movement confirmation. No push was
   performed.
+
+## DEVLOG-202 — 2026-11-28 (HungerG): isolate the old westbound tunnel drop
+
+- **User report:** on the same tunnel-to-village route the character sometimes
+  drops about 1 m and then climbs back out; the user noted it is an old bug.
+- **Reproduction:** westbound lane `Z=160.75`, start `(158,-44.32,160.75)` to
+  `(146,160.75)`, remains `floor=true` but descends to
+  `(146.52,-45.676,160.717)`. The source seam is the known **0.68 m**
+  `O_DE_Btm_Obj01 -> O_DE_Bridge` ledge (`-44.045` road top to about `-45.166`
+  bridge deck), documented since the 2026-11-07 road-composition work.
+- **Rejected movement/geometry A/Bs:** full Btm boundary walls close the
+  under-pass but block the east tunnel mouth; local seam flattening removes the
+  drop but creates a new stop on the adjoining Btm slope; longer floor snap
+  regresses eastbound lanes; slope-velocity probes can attach to an overhead
+  plate; a shorter capsule deepens other road falls. None is committed.
+- **Committed refinement (`scripts/world.gd`):** narrow the DEVLOG-201 terrain
+  clip from `X=149..156` to `X=153..156`, leaving the westbound approach
+  untouched. Changed terrain triangles **18 -> 13**; the east exit still reaches
+  `(155.7849,-44.72995,160.8392)`, `floor=true`, `target=false`, distance
+  **0.545 m**. The 26-path capsule road sweep remains **0/26 failures**.
+- **Status:** the east wedge fix no longer modifies the old west drop. The
+  remaining 0.68 m authored seam is diagnosed but not falsely declared fixed;
+  a custom ramp versus accepting the original drop needs the user's decision.
+  No push was performed.
