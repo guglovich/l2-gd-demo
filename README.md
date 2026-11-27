@@ -61,6 +61,8 @@ Debug switches (optional env vars):
   after collision changes.
 - `L2_BRIDGE_FULL_COLLISION=0` — diagnostic-only restore of the incomplete
   staged `O_DE_Bridge` collision subset.
+- `L2_NO_OTM_CURB_CLIP=1` — restore the authentic raised `O_DE_Btm` curb for A/B;
+  production removes only its local cap/riser approved in DEVLOG-199.
 - `L2_LANTERN_POOL=1` — diagnostic-only shader lantern pool.
 - `L2_LANTERNS_OFF=1` — disable real village lanterns for A/B.
 - `L2_LANTERN_ENERGY=<float>` — lantern energy calibration (default `6.0`).

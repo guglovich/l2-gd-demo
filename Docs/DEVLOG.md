@@ -11614,3 +11614,52 @@ hypothesis for the 4 Pir02 towers); the user's observations recorded.
   `final_spawn_lighting/shot1.png`.
 - **Status:** global source selection no longer drops village lights in the full
   world; awaiting the user's visual confirmation. No push was performed.
+
+## DEVLOG-199 — 2026-11-27 (HungerG): flatten the approved O_DE_Btm curb
+
+- **User report:** the marked transition at HUD `13057,16849,-4612.0`, `16:23`
+  shows an extra curb/two-level gap. After the numeric trace showed authentic
+  house/road geometry rather than a collider step, the user explicitly approved
+  removing the `O_DE_Btm` curb.
+- **Trace before fix:** the player floor remains `BSP:Polys3993` at
+  `Y=-46.120`. The visible `O_DE_Btm` cap is at `Y=-46.017`, its riser reaches
+  `Y=-46.117`, and the lower deck is `Y=-48.447`. Exactly **20** cap/riser
+  triangles lie in the local house region (`X=118..142`, `Z=166..178`). The
+  house shell itself is package-authentic; no house-floor raise was found.
+- **Fix (`scripts/world.gd`, `README.md`):** flatten those 20 `O_DE_Btm`
+  cap/riser triangles to `Y=-46.120` while preserving every XZ footprint,
+  material, UV, normal/tangent and the lower deck. Collision is built from the
+  same filtered render trimesh (**690 triangles**, unchanged count).
+  `L2_NO_OTM_CURB_CLIP=1` restores the authored curb for A/B.
+- **Rejected intermediate:** deleting the 20 triangles opened a new grid gap at
+  `13800,17000` and exposed the lower deck at six samples. It was replaced by
+  the footprint-preserving flattening; no triangle deletion remains.
+- **Verification (hidden gamescope, RX 6400):**
+  - Exact matched camera (`yaw=-2.228871`, `pitch=0.35`, `zoom=0.5`, time
+    `16.3833`): Vulkan A/B **30,187 px >8 / 5,560 px >30**; Compatibility
+    **36,785 / 13,968**. The delta follows the marked diagonal curb band.
+  - Runtime branch: **20** triangles flattened; collision **690 -> 690**.
+  - Floor grid `12000..14000 / 15000..17000`, `41x41`: **196 gaps before and
+    after**, **0 new gaps**. Eight sampled cap/riser points now report the flush
+    `Y=-46.120` surface instead of `-46.017..-46.116`.
+  - Movement: user door, shop, H02, road lip, tunnel and central grate all end
+    `floor=true`, `target=false`, within **0.470..0.546 m** of their targets.
+    The marked curb run is unchanged at `(130.5047,-46.11955,161.0322)`.
+  - Five approved road cameras, unclipped -> flattened: upper street **52 px
+    >8**, entrance **74**, descent **2** (raster/lighting noise); stairway
+    **2,379 / 98** and spawn plaza **2,452 / 146**, localized to the user-approved
+    curb. No road texture, UV or unrelated geometry changed.
+  - Benchmark at the exact camera: Vulkan **16.665 ms mean**, p95 **17.345 ms**.
+  - Strict pipeline: `status=ok`, **133 meshes**, **211 textures**.
+  - Mandatory all-tiles spawn: world build **16.662 s**, 720-tick settle, both
+    shots saved, **0 hot-pink pixels**. Final Vulkan/Compatibility logs have
+    **0** shader compile or script parse errors; existing unrelated resource,
+    tangent and allocator warnings remain unchanged.
+- **Shots:** `tmp/trace_198/curb_otm_{unclip,flatten}/shot1.png`,
+  `curb_otm_{unclip,flatten}_compat/shot1.png`, `curb_otm_diff.png`,
+  `road_otm_flatten/<view>/shot1.png`, `floor_grid_otm_{unclip,flatten_all}.log`,
+  `movement_regression_otm.log`, `bench_otm_flatten.log`,
+  `final_spawn_otm/shot1.png`.
+- **Status:** the approved curb is flush with the road and the collision grid
+  has no new holes; awaiting the user's visual/movement confirmation. No push
+  was performed.
