@@ -177,8 +177,8 @@ var _lamp_f := 1.0
 var _lantern_energy := 6.0 \
 	if OS.get_environment("L2_LANTERN_ENERGY") == "" \
 	else float(OS.get_environment("L2_LANTERN_ENERGY"))
-# DEVLOG-197: production keeps every real source active without camera fade.
-# Lanterns use dual-paraboloid shadows so all 33 shadow maps stay affordable.
+# DEVLOG-197/198: production keeps every real source active without camera fade.
+# Forward+ uses dual-paraboloid shadows; Compatibility requires cube maps.
 # DEVLOG-149: the lantern day/night state + the crystal-pulse materials.
 var _lamp_f_prev := -1.0
 var _plafond_mats: Array[Material] = []
@@ -2226,14 +2226,12 @@ func _build_meshes() -> void:
 			lantern.omni_range = 22.0
 			lantern.omni_attenuation = 2.0
 			# Every village surface receives constant real light with every
-			# shadow active. Dual-paraboloid uses two passes instead of cube's
-			# six; lamp hardware cannot shadow its embedded emitter.
+			# shadow active. Forward+ uses two-pass dual-paraboloid; Compatibility
+			# uses cube maps. Lamp hardware cannot shadow its embedded emitter.
 			lantern.shadow_enabled = OS.get_environment("L2_NO_LANTERN_SHADOW") == ""
 			lantern.light_cull_mask = 3
 			lantern.shadow_caster_mask = 3
-			lantern.omni_shadow_mode = OmniLight3D.SHADOW_CUBE \
-					if OS.get_environment("L2_LANTERN_SHADOW_MODE") == "cube" \
-					else OmniLight3D.SHADOW_DUAL_PARABOLOID
+			lantern.omni_shadow_mode = _production_lantern_shadow_mode()
 			var legacy_light_fade := OS.get_environment("L2_LANTERN_FADE") == "1"
 			lantern.distance_fade_enabled = legacy_light_fade
 			lantern.distance_fade_begin = 16.0
@@ -2977,6 +2975,20 @@ var _down_floor_meshes := [
 ]
 
 
+## DEVLOG-198: dual-paraboloid omni shadows are Forward+ only. The Compatibility
+## renderer rejects that mode, so production selects cube maps there while keeping
+## every source and shadow active. The environment override remains an A/B tool.
+func _production_lantern_shadow_mode() -> int:
+	var mode := OS.get_environment("L2_LANTERN_SHADOW_MODE")
+	if mode == "cube":
+		return OmniLight3D.SHADOW_CUBE
+	if mode == "dp":
+		return OmniLight3D.SHADOW_DUAL_PARABOLOID
+	return OmniLight3D.SHADOW_CUBE \
+			if RenderingServer.get_current_rendering_method() == "gl_compatibility" \
+			else OmniLight3D.SHADOW_DUAL_PARABOLOID
+
+
 func _build_lights() -> void:
 	# DEVLOG-110: the non-root lamps are created as before and hidden by
 	# the proximity gate (the skip variant changed the rendered look —
@@ -3384,6 +3396,15 @@ func _light_cap_audit() -> void:
 		if c is OmniLight3D and c.visible:
 			lights.append(c)
 	print("LIGHT CAP AUDIT: ", lights.size(), " visible omni lights")
+	var clustered_cap: int = ProjectSettings.get_setting(
+			"rendering/limits/cluster_builder/max_clustered_elements", 512)
+	var renderable_cap: int = ProjectSettings.get_setting(
+			"rendering/limits/opengl/max_renderable_lights", 256)
+	var global_cap := renderable_cap \
+			if RenderingServer.get_current_rendering_method() == "gl_compatibility" \
+			else clustered_cap
+	print("LIGHT CAP AUDIT: global cap=", global_cap, " clustered_cap=", clustered_cap,
+			" renderable_cap=", renderable_cap, " global_over=", maxi(0, lights.size() - global_cap))
 	var rows := []
 	for c in world.get_children():
 		if c is MeshInstance3D and c.visible and c.mesh != null:

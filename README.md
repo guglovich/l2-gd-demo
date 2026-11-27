@@ -21,7 +21,8 @@ m013 set), no server, no mobs. Runs natively on Linux.
 - **Candle/lantern lighting**: all 35 client-derived candles use real shadowed
   `OmniLight3D` sources that stay active without camera fade. Village lanterns
   use one real light per plafond surface (33 total), illuminating both PBR and
-  placeholder layers with real dual-paraboloid shadows and no camera fade.
+  placeholder layers with real shadows and no camera fade. Forward+ uses
+  dual-paraboloid shadows; Compatibility uses cube maps.
   Shader candle/lantern pools and the baked candle cube are diagnostic-only
   (`L2_LANTERN_POOL=1`, `L2_CANDLE_BAKED=1`). Wall/roof/ceiling/trim and
   floor/carpet shader receive guards remain for those diagnostics; production
@@ -65,8 +66,9 @@ Debug switches (optional env vars):
 - `L2_LANTERN_ENERGY=<float>` — lantern energy calibration (default `6.0`).
 - `L2_NO_LANTERN_SHADOW=1` — lantern shadow-off A/B.
 - `L2_LANTERN_FADE=1` — diagnostic-only restoration of the old light fade.
-- `L2_LANTERN_SHADOW_MODE=cube` — diagnostic cube shadows instead of the
-  production dual-paraboloid mode.
+- `L2_LANTERN_SHADOW_MODE=cube|dp` — force a lantern shadow mode for A/B;
+  production automatically uses cube maps on Compatibility and dual-paraboloid
+  on Forward+.
 - `L2_CANDLES_OFF=1` — omit candle positions, flames and real lights for A/B.
 - `L2_CANDLE_POOL=1` — diagnostic-only restore of the old leaking candle pool.
 - `L2_NO_CANDLE_SHADOW=1` — candle shadow-off A/B.

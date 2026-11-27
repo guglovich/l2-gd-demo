@@ -221,6 +221,11 @@ Details: `Docs/craft-anything.md`.
   were wrong. `ProjectSettings.get_setting()` needs the full
   `rendering/limits/opengl/...` path; the section-less `limits/opengl/...`
   lookup silently returns the fallback.
+- Global light caps apply before the per-object cap: Forward+ uses
+  `rendering/limits/cluster_builder/max_clustered_elements`, Compatibility uses
+  `rendering/limits/opengl/max_renderable_lights`. The seven-tile village camera
+  has 713 visible omnis; leaving the global defaults at 512/256 drops real village
+  lights even when every node is visible and the per-object cap is already high.
 - `PackedByteArray` (from `Image.get_data()`) has no `get_pixel()`; use
   `Image.get_pixel(x, y)` directly on the `Image`.
 - GDScript has no accessible enum path for material blend modes

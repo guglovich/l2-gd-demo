@@ -11559,3 +11559,58 @@ hypothesis for the 4 Pir02 towers); the user's observations recorded.
 - **Status:** all production sources are camera-independent and the numeric
   renderer/road/spawn gates are green; awaiting the user's visual confirmation.
   No push was performed.
+
+## DEVLOG-198 — 2026-11-27 (HungerG): raise global light caps and fix Compatibility shadows
+
+- **User report after DEVLOG-197:** lanterns again worked only at some camera
+  positions. The supplied frame is HUD `13190,16401,-4610.9`, `16:15`.
+- **Root cause:** the single-tile diagnostic rendered all lanterns correctly,
+  while the ordinary seven-tile production world reproduced the dark user frame.
+  The full world had **713 visible omni sources** (33 lanterns, 35 candles and
+  nearby client `Light` actors), but Forward+ still had
+  `rendering/limits/cluster_builder/max_clustered_elements=512` and Compatibility
+  had `rendering/limits/opengl/max_renderable_lights=256`. Both renderers selected
+  a global subset before the already-raised per-object limit applied. A further
+  all-tiles AABB overlapped all 713 sources, exceeding the old per-object cap 96.
+  Thus every lantern node remained visible/energy `6.0`/shadowed while its rendered
+  contribution was omitted depending on the camera's cluster/list selection.
+- **Fix (`project.godot`, `scripts/world.gd`, `README.md`):**
+  1. Raise clustered elements and Compatibility renderable lights to **2048**,
+     and Compatibility per-object lights to **1024**, above the measured 713.
+     No source, range, energy, fade or visibility distance is reduced.
+  2. Select lantern cube shadows automatically on `gl_compatibility`; Forward+
+     keeps dual-paraboloid. The previous unconditional DP mode emitted 33 engine
+     errors on Compatibility. `L2_LANTERN_SHADOW_MODE=cube|dp` remains an A/B
+     override.
+- **Verification (hidden gamescope, RX 6400, seven-tile production):**
+  - Reproduction at the exact reconstructed user camera (`yaw=28672`,
+    `pitch=-0.15`, `zoom=1.0`): old all-tiles mean luminance **13.613**, controlled
+    lantern-off **13.319**, user frame **13.325**. Hiding only client lights and
+    candles restored lanterns to **22.128**, proving global light selection was
+    the blocker rather than source state/range.
+  - Cap fix Vulkan: mean luminance **13.613 -> 25.286**,
+    **699,819 px >8 / 140,605 px >30**. Compatibility with cube shadows:
+    **404,702 / 152,671** versus the old frame and **0** dual-paraboloid errors.
+  - Final cap audit: **713** visible omnis, global cap **2048 / over 0**,
+    and **0** of 4,517 mesh instances above the new per-object cap 1024. The
+    audit now checks the global renderer cap as well as per-object overlap.
+  - Benchmarks in the exact camera: Vulkan **16.665 ms mean**, p95 **17.407 ms**;
+    Compatibility **159.087 ms**, p95 **164.117 ms**. Compatibility is materially
+    slower with every required cube shadow/source retained; no correctness light
+    was removed to hide that cost.
+  - Five approved road cameras, old cap -> new cap: upper street **2 px >8**,
+    entrance **12**, stairway **2**, spawn **7**. Descent changes
+    **122,933 / 17,462** because the previously dropped village lantern light is
+    now present; with `L2_LANTERNS_OFF=1` it matches the old frame at **1 px >8 /
+    0 px >30**. Geometry, UVs, authored road textures and curbs are unchanged.
+  - Mandatory all-tiles spawn: world build **16.709 s**, 720-tick settle, both
+    shots saved, **0 hot-pink pixels**. Final Vulkan/Compatibility and audit logs
+    have **0** shader compile or script parse errors; existing unrelated resource,
+    tangent and allocator warnings remain unchanged.
+- **Shots:** `tmp/trace_198/lamp_normal_alltiles/shot1.png`,
+  `lamp_cap_audit_final/shot1.png`, `lamp_final_compat/shot1.png`,
+  `alltiles_light_state/{baseline,only_lanterns,all_off}.png`,
+  `road_cap_fixed/<view>/shot1.png`, `bench_fixed_{vulkan,compat}.log`,
+  `final_spawn_lighting/shot1.png`.
+- **Status:** global source selection no longer drops village lights in the full
+  world; awaiting the user's visual confirmation. No push was performed.

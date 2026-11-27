@@ -34,9 +34,12 @@ godot_ai=true
 [rendering]
 
 anti_aliasing/quality/msaa_3d=2
-; DEVLOG-146/197: Compatibility selects lights per object. The village now
-; keeps all 33 lanterns + 35 candles active, and the largest cave AABB overlaps
-; 79 real omnis. Raise the per-object cap above that measured maximum so the
-; renderer cannot drop a camera-angle-dependent subset.
-limits/opengl/max_renderable_lights=256
-limits/opengl/max_lights_per_object=96
+; DEVLOG-146/197/198: the all-tiles village camera has 713 visible omni sources
+; (33 lanterns + 35 candles + nearby client Light actors). Forward+ clustered
+; lighting and Compatibility both select a global subset before the per-object
+; limit applies, so the old 512/256 caps made real lantern light camera-dependent.
+; Keep every source and raise both global caps above the measured maximum;
+; the per-object cap also covers the one all-tiles AABB that overlaps all 713.
+limits/cluster_builder/max_clustered_elements=2048
+limits/opengl/max_renderable_lights=2048
+limits/opengl/max_lights_per_object=1024
