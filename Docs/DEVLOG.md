@@ -11790,3 +11790,65 @@ hypothesis for the 4 Pir02 towers); the user's observations recorded.
   remaining 0.68 m authored seam is diagnosed but not falsely declared fixed;
   a custom ramp versus accepting the original drop needs the user's decision.
   No push was performed.
+
+## DEVLOG-203 — 2026-11-28 (HungerG): remove the curb and level the village floor
+
+- **User decision:** after the original-source comparison the user explicitly
+  chose **remove the curb and level the floor**, accepting a deliberate
+  deviation from the original two-level geometry.
+- **Source geometry:** `Polys353` is a connected 6 cm slab with top
+  `Y=-46.013447`, underside `Y=-46.073447`; `Polys3993` road top is
+  `Y=-46.120`. The marked `O_DE_Btm` component has 20 wall-material cap/riser
+  triangles at `Y=-46.017236..-46.116944`.
+- **Fix (`scripts/world.gd`, `README.md`):**
+  1. Rebuild the full `Polys353` top from the underside footprint, lower the
+     complete slab by **0.1065527 m**, and set the top to **Y=-46.120**,
+     underside to **Y=-46.180**. This fills the native-floor subtraction holes
+     instead of exposing the underside. Runtime collision remains **152
+     triangles**.
+  2. Apply the `Polys3993` canonical `DE_V_floor01` world-texel UV projection
+     to the new top, removing the old floor/road UV-phase seam.
+  3. Remove the 20 `O_DE_Btm` wall triangles from their original surfaces and
+     add an up-normal `DE_V_floor01` patch at **Y=-46.118** over the same XZ
+     footprint. Every other `O_DE_Btm` triangle and the lower deck stay
+     unchanged; render/collision count remains **690**.
+  4. Collision uses the final patched render mesh. `L2_NO_FLOOR_LEVEL=1` and
+     `L2_NO_OTM_CURB_CLIP=1` provide independent A/B restores.
+- **Verification (hidden gamescope, RX 6400):**
+  - Exact HUD point `13083,16871`: before `O_DE_Btm` slope `Y=-46.113`; after
+    the floor patch is the top hit at **Y=-46.118**, normal `Y=1.00`, with the
+    road underside at `-46.220` and lower deck at `-48.447`.
+  - Broad floor grid `12000..14000 / 15000..17000`, `41x41`: **1,681 rows**,
+    gaps **196 -> 196**, **0 new gaps**, **98 changed rows** confined to the
+    approved floor/curb area. `Polys353` samples now report **-46.120** instead
+    of `-46.013`; the patch reports `-46.118`.
+  - `O_DE_Btm` runtime branch: **20** wall triangles replaced; collision
+    **690 -> 690**. `Polys353`: full top **63**, underside **63**, sides **26**.
+  - User camera reconstructed from the supplied frame
+    (`player=130.83,-46.084,168.71`, `yaw=-2.228871`, `pitch=0.35`, `zoom=0.5`,
+    time `13.8`): **53 SIFT inliers, RMSE 0.404 px** against the user frame.
+    Before/after pixel diff: **331,769 px >8 / 38,414 px >30**, concentrated on
+    the floor and marked seam; the raised curb/wall band is gone.
+  - Compatibility at the same camera renders the same continuous floor with
+    **0** shader compile or script parse errors.
+  - DEVLOG-178 capsule road sweep: **0/26 failures**. Pylon audit remains
+    **64 rejected / 0 allowed**. Six movement routes and the step gate all end
+    `floor=true`, `target=false`, within **0.470..0.546 m** of their targets.
+  - Five road cameras versus the pre-DEVLOG-199 state: upper street **99 px
+    >8**, entrance **167**, descent **1** (noise); stairway **8,637 / 421** and
+    spawn plaza **7,982 / 461**, localized to the approved floor region. Road
+    textures, unrelated geometry and the lower deck are unchanged.
+  - Mandatory all-tiles spawn: world build **17.107 s**, 720-tick settle, both
+    shots saved, **0 hot-pink pixels**, **0** shader compile or script parse
+    errors.
+  - Strict pipeline: `status=ok`, **133 meshes**, **211 textures**.
+- **Shots:** `tmp/trace_202/user_camera_{baseline,candidate}/shot.png`,
+  `user_camera_floor_level_compat/shot.png`, `curb_floor_level/shot1.png`,
+  `road_floor_level/<view>/shot1.png`, `final_spawn_floor_level/shot1.png`,
+  `floor_grid_floor_level_fulltop.log`, `polys353_collision_fulltop3.log`,
+  `movement_regression_floor_level.log`, `step_gate_floor_level.log`,
+  `road_sweep_floor_level.log`, `strict_verify_floor_level.log`.
+- **Status:** the marked curb is removed and the floor is one continuous
+  `DE_V_floor01` plane at the road level; awaiting the user's visual/movement
+  confirmation. The separate westbound 0.68 m tunnel seam remains as documented
+  in DEVLOG-202. No push was performed.

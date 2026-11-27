@@ -14,10 +14,11 @@ m013 set), no server, no mobs. Runs natively on Linux.
   heightmap, visibility holes, edge-turn diagonals, and all eight terrain
   color layers.
 - **Collision**: static meshes use the client's serialized
-  `CollisionTriangles` set; `O_DE_Btm` is restored to 690/690 authentic
-  triangles. `O_DE_Bridge` uses its complete render trimesh because the staged
-  subset omits visible curb/railing surfaces. Older staged subsets remain
-  explicitly tracked for re-extraction.
+  `CollisionTriangles` set. The approved village floor/curb repair keeps
+  `O_DE_Btm` at 690 render/collision triangles, with the marked curb replaced
+  by a floor patch and `Polys353` leveled to the road. `O_DE_Bridge` uses its
+  complete render trimesh because the staged subset omits visible curb/railing
+  surfaces. Older staged subsets remain explicitly tracked for re-extraction.
 - **Candle/lantern lighting**: all 35 client-derived candles use real shadowed
   `OmniLight3D` sources that stay active without camera fade. Village lanterns
   use one real light per plafond surface (33 total), illuminating both PBR and
@@ -63,6 +64,9 @@ Debug switches (optional env vars):
   staged `O_DE_Bridge` collision subset.
 - `L2_NO_TERRAIN_TUNNEL_CLIP=1` — diagnostic-only restore of the pre-DEVLOG-201
   terrain heightfield at the east tunnel exit.
+- `L2_NO_FLOOR_LEVEL=1` — restore the authored raised `Polys353` slab.
+- `L2_NO_OTM_CURB_CLIP=1` — restore the authentic `O_DE_Btm` curb instead of
+  the approved floor-patch replacement.
 - `L2_LANTERN_POOL=1` — diagnostic-only shader lantern pool.
 - `L2_LANTERNS_OFF=1` — disable real village lanterns for A/B.
 - `L2_LANTERN_ENERGY=<float>` — lantern energy calibration (default `6.0`).
