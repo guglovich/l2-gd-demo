@@ -2010,86 +2010,6 @@ func _build_candle_flames() -> void:
 	print("candle flames: ", _candle_flame_transforms.size(),
 			" client-frame billboards (5 frames)")
 
-## DEVLOG-199: the user approved removing the raised O_DE_Btm curb at the
-## marked house transition. Keep every footprint triangle, but flatten the
-## -46.017 cap and its 10 cm riser to the flush -46.120 road level.
-func _otm_curb_enabled() -> bool:
-	return OS.get_environment("L2_NO_OTM_CURB_CLIP") == ""
-
-
-func _otm_curb_triangle(a: Vector3, b: Vector3, c: Vector3) -> bool:
-	var lo := minf(a.y, minf(b.y, c.y))
-	var hi := maxf(a.y, maxf(b.y, c.y))
-	if hi <= -46.05 or lo < -46.13:
-		return false
-	var center := (a + b + c) / 3.0
-	return center.x >= 118.0 and center.x <= 142.0 \
-			and center.z >= 166.0 and center.z <= 178.0
-
-
-func _strip_otm_curb(inst: MeshInstance3D) -> int:
-	if not _otm_curb_enabled():
-		return 0
-	var out := ArrayMesh.new()
-	var flattened := 0
-	var inv := inst.global_transform.affine_inverse()
-	for si in range(inst.mesh.get_surface_count()):
-		var src: Array = inst.mesh.surface_get_arrays(si)
-		var verts: PackedVector3Array = src[Mesh.ARRAY_VERTEX]
-		var normals: PackedVector3Array = src[Mesh.ARRAY_NORMAL]
-		var tangents: PackedFloat32Array = src[Mesh.ARRAY_TANGENT]
-		var uvs: PackedVector2Array = src[Mesh.ARRAY_TEX_UV]
-		var indices: Variant = src[Mesh.ARRAY_INDEX]
-		var count := int(indices.size() / 3) if indices != null else int(verts.size() / 3)
-		var nv := PackedVector3Array()
-		var nn := PackedVector3Array()
-		var nt := PackedFloat32Array()
-		var nu := PackedVector2Array()
-		var ni := PackedInt32Array()
-		for ti in range(count):
-			var ids := [int(indices[ti * 3]) if indices != null else ti * 3,
-					int(indices[ti * 3 + 1]) if indices != null else ti * 3 + 1,
-					int(indices[ti * 3 + 2]) if indices != null else ti * 3 + 2]
-			var a: Vector3 = inst.global_transform * verts[ids[0]]
-			var b: Vector3 = inst.global_transform * verts[ids[1]]
-			var c: Vector3 = inst.global_transform * verts[ids[2]]
-			var flatten := _otm_curb_triangle(a, b, c)
-			if flatten:
-				flattened += 1
-			for vi in ids:
-				var local := verts[vi]
-				if flatten:
-					var wp: Vector3 = inst.global_transform * local
-					wp.y = -46.12
-					local = inv * wp
-				nv.append(local)
-				if not normals.is_empty():
-					nn.append(normals[vi])
-				if not tangents.is_empty():
-					var to: int = vi * 4
-					nt.append_array(tangents.slice(to, to + 4))
-				if not uvs.is_empty():
-					nu.append(uvs[vi])
-				ni.append(nv.size() - 1)
-		if ni.is_empty():
-			continue
-		var arrays := []
-		arrays.resize(Mesh.ARRAY_MAX)
-		arrays[Mesh.ARRAY_VERTEX] = nv
-		arrays[Mesh.ARRAY_NORMAL] = nn
-		arrays[Mesh.ARRAY_TANGENT] = nt
-		arrays[Mesh.ARRAY_TEX_UV] = nu
-		arrays[Mesh.ARRAY_INDEX] = ni
-		out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
-		out.surface_set_material(out.get_surface_count() - 1,
-				inst.mesh.surface_get_material(si))
-	if flattened > 0:
-		inst.mesh = out
-		print("O_DE_Btm curb clip: flattened ", flattened,
-				" cap/riser triangles to Y=-46.120")
-	return flattened
-
-
 func _build_meshes() -> void:
 	var placed := 0
 	var skipped: Array[String] = []
@@ -2251,8 +2171,6 @@ func _build_meshes() -> void:
 		if is_placeholder:
 			inst.layers = 2
 		world.add_child(inst)
-		if key == "Oren_DEV_S:O_DE_Btm":
-			_strip_otm_curb(inst)
 		var gi2: MeshInstance3D = null
 		var pi2: MeshInstance3D = null
 		var li2: MeshInstance3D = null
@@ -2335,9 +2253,7 @@ func _build_meshes() -> void:
 				# trimesh made decorative arch/lattice panels solid — the
 				# player could enter the shop but not leave through the
 				# doorway (O_DE_SH_Set). Fallback stays the full trimesh.
-				var collision_mesh: Mesh = inst.mesh \
-						if key == "Oren_DEV_S:O_DE_Btm" else mesh
-				var mshape: Shape3D = _collision_shape(key, collision_mesh)
+				var mshape: Shape3D = _collision_shape(key, mesh)
 				if mshape is ConcavePolygonShape3D:
 					(mshape as ConcavePolygonShape3D).backface_collision = true
 				_shape_cache[key] = mshape
@@ -2544,14 +2460,6 @@ func _ue_basis(pitch: int, yaw: int, roll: int) -> Basis:
 ## <mesh>.collision.json in the staged glTF frame; meshes without it keep the
 ## full render trimesh. DEVLOG-182 removed the erroneous kDOP centroid filter.
 func _collision_shape(key: String, mesh: Mesh) -> Shape3D:
-	# DEVLOG-199: collision follows the user-approved visible curb flattening.
-	# The filtered render trimesh keeps every footprint triangle.
-	if key == "Oren_DEV_S:O_DE_Btm" and _otm_curb_enabled():
-		var otm_full := mesh.create_trimesh_shape()
-		otm_full.backface_collision = true
-		print("O_DE_Btm collision: filtered render trimesh, ",
-				otm_full.get_faces().size() / 3, " triangles")
-		return otm_full
 	# DEVLOG-178: the road ribbon's collision set has no face at its raised
 	# west end. A 0.50 m capsule can slip under the 0.64 m riser; close that
 	# collision-only end cap from the real mesh AABB. The authentic set keeps the

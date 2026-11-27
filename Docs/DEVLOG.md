@@ -11663,3 +11663,49 @@ hypothesis for the 4 Pir02 towers); the user's observations recorded.
 - **Status:** the approved curb is flush with the road and the collision grid
   has no new holes; awaiting the user's visual/movement confirmation. No push
   was performed.
+
+## DEVLOG-200 — 2026-11-27 (HungerG): restore the authentic floor/road curb
+
+- **User clarification:** the marked defect is not the intended height
+  difference between the side road and the plaza. In the original client the
+  **floor is one plane**, the **road is slightly lower**, and a **curb separates
+  them**. The supplied original frame confirms that relationship.
+- **Original-source audit (`tmp/trace_200/source_height_audit.py`, raw decrypted
+  `20_18.unr` plus the untouched staged glTF exported from `O_DE_Btm.usx`):**
+  - `Polys353` floor top: **Z=-4601.344727**; underside `Z=-4607.344727`.
+  - `Polys3993` road top: **Z=-4612.000000**; underside `Z=-4622.000000`.
+  - Authored floor-to-road delta: **10.655273 raw units = 10.655273 cm**.
+  - `O_DE_Btm` curb cap: **Z=-4601.7236**; riser bottom:
+    **Z=-4611.6944**. These are within 0.38 cm and 0.31 cm of the floor/road
+    planes, so the mesh is the original curb/transition, not an extra slab.
+  - The `O_DE_Btm` lower deck at **Z=-4844.695** is 2.327 m below the road and
+    is not the marked floor/road step.
+- **Correction (`scripts/world.gd`, `README.md`):** DEVLOG-199 misidentified the
+  lower road as a second floor and flattened the authentic curb. Remove that
+  runtime triangle filter and its collision override. Production now renders
+  the untouched **690-triangle** `O_DE_Btm` mesh and uses its authentic
+  **690-triangle** serialized collision set. The obsolete
+  `L2_NO_OTM_CURB_CLIP` switch is removed.
+- **Verification (hidden gamescope, RX 6400):**
+  - Exact matched camera (`yaw=-2.228871`, `pitch=0.35`, `zoom=0.5`, time
+    `16.3833`): restored versus DEVLOG-199 Vulkan **30,179 px >8 / 5,548 px
+    >30**; Compatibility **37,008 / 14,020**. Restored versus the earlier
+    authentic A/B is noise only: Vulkan **48 / 20**, Compatibility **391 / 114**.
+  - Runtime branch: no curb-flatten log; `O_DE_Btm` collision **690 triangles**.
+  - Floor grid `12000..14000 / 15000..17000`, `41x41`: **1,681 rows**, **196
+    gaps before and after**, **0 changed rows** versus the authentic unclipped
+    grid and **0 new gaps**.
+  - Movement: user door, shop, H02, road lip, tunnel and central grate all end
+    `floor=true`, `target=false`, within **0.470..0.546 m** of their targets;
+    positions are identical to the authentic A/B.
+  - Strict pipeline: `status=ok`, **133 meshes**, **211 textures**.
+  - Mandatory all-tiles spawn: world build **16.686 s**, 720-tick settle, both
+    shots saved, **0 hot-pink pixels**. Spawn versus the pre-DEVLOG-199 state:
+    **3 px >8 / 1 px >30** (noise). Final Vulkan/Compatibility/spawn logs have
+    **0** shader compile or script parse errors.
+- **Shots:** `tmp/trace_200/curb_otm_restored/shot1.png`,
+  `curb_otm_restored_compat/shot1.png`, `final_spawn_restored/shot1.png`,
+  `source_height_audit.log`, `floor_grid_otm_restored.log`,
+  `movement_regression_otm_restored.log`, `strict_verify_restored.log`.
+- **Status:** the original one-plane floor, lower road and separating curb are
+  restored; awaiting the user's visual confirmation. No push was performed.
