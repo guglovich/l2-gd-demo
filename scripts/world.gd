@@ -76,6 +76,8 @@ var terrain_origin := Vector2.ZERO
 var terrain_cell := Vector2(128.0, 128.0)
 var terrain_heights: PackedFloat32Array
 var terrain_present: PackedByteArray = PackedByteArray()
+var _terrain_mesh: MeshInstance3D
+var _terrain_body: StaticBody3D
 # DEVLOG-132 A/B diagnostic: L2_TERRAIN_FLATNORM=1 rebuilds the terrain with
 # the OLD per-face flat normals (generate_normals()) instead of the smooth
 # heightfield grid — one launch localizes whether the missing sun on the
@@ -520,6 +522,7 @@ func _ready() -> void:
 		_build_terrain()
 		_build_meshes()
 		_build_bsp()
+		_clip_terrain_tunnel_exit()
 		_build_lights()
 		print("tile %s built (origin %s)" % [t["dir"], t["origin"]])
 	_activate(tiles[0])
@@ -1383,6 +1386,7 @@ func _build_terrain() -> void:
 		st.generate_normals()
 	var mi := MeshInstance3D.new()
 	mi.mesh = st.commit()
+	_terrain_mesh = mi
 	# DEVLOG-135: the runtime proof of the terrain mesh's normal state (the
 	# night shot shows the terrain receiving NO light at all — the classic
 	# zero-normal signature: NdotL=0 kills the sun AND the moon, and the
@@ -1400,6 +1404,7 @@ func _build_terrain() -> void:
 		print("TERRAIN NORMALS [%s]: NO NORMAL ARRAY (fmt=%d)" % [
 				active_dir, mi.mesh.surface_get_format(0)])
 	var body := StaticBody3D.new()
+	_terrain_body = body
 	var col := CollisionShape3D.new()
 	var tshape := mi.mesh.create_trimesh_shape()
 	# UE2 collision is winding-agnostic; many L2 deck faces point DOWN.
@@ -1411,6 +1416,83 @@ func _build_terrain() -> void:
 	body.set_meta("mesh_key", "terrain")
 	world.add_child(body)
 	print("terrain: ", quads, " quads")
+
+
+## DEVLOG-201: the east tunnel exit has a 0.501 m source clearance between the
+## rising terrain and the Polys3991 underside. The 0.50 m capsule wedges there.
+## Clamp only the centreline terrain intrusion to Y=-44.73 (0.56 m below the
+## -44.15 underside); the authored terrain outside this 7 x 3 m corridor is
+## unchanged. Render and collision use the same corrected triangles.
+const TUNNEL_EXIT_CLIP := AABB(Vector3(149.0, -50.0, 159.0),
+		Vector3(7.0, 10.0, 3.0))
+const TUNNEL_EXIT_FLOOR_Y := -44.73
+
+
+func _clip_terrain_tunnel_exit() -> void:
+	if not active_root or OS.get_environment("L2_NO_TERRAIN_TUNNEL_CLIP") != "" \
+			or _terrain_mesh == null or _terrain_body == null:
+		return
+	var out := ArrayMesh.new()
+	var faces := PackedVector3Array()
+	var changed := 0
+	var inv := _terrain_mesh.global_transform.affine_inverse()
+	for si in range(_terrain_mesh.mesh.get_surface_count()):
+		var src: Array = _terrain_mesh.mesh.surface_get_arrays(si)
+		var verts: PackedVector3Array = src[Mesh.ARRAY_VERTEX]
+		var normals: PackedVector3Array = src[Mesh.ARRAY_NORMAL]
+		var uvs: PackedVector2Array = src[Mesh.ARRAY_TEX_UV]
+		var indices: Variant = src[Mesh.ARRAY_INDEX]
+		var count := int(indices.size() / 3) if indices != null else int(verts.size() / 3)
+		var nv := PackedVector3Array()
+		var nn := PackedVector3Array()
+		var nu := PackedVector2Array()
+		var ni := PackedInt32Array()
+		for ti in range(count):
+			var ids := [int(indices[ti * 3]) if indices != null else ti * 3,
+					int(indices[ti * 3 + 1]) if indices != null else ti * 3 + 1,
+					int(indices[ti * 3 + 2]) if indices != null else ti * 3 + 2]
+			var wp: Array[Vector3] = [_terrain_mesh.global_transform * verts[ids[0]],
+					_terrain_mesh.global_transform * verts[ids[1]],
+					_terrain_mesh.global_transform * verts[ids[2]]]
+			var center: Vector3 = (wp[0] + wp[1] + wp[2]) / 3.0
+			var top := maxf(wp[0].y, maxf(wp[1].y, wp[2].y))
+			var clamp := TUNNEL_EXIT_CLIP.has_point(center) and top > TUNNEL_EXIT_FLOOR_Y
+			if clamp:
+				changed += 1
+			for k in range(3):
+				var vi: int = ids[k]
+				var local := verts[vi]
+				if clamp:
+					wp[k].y = minf(wp[k].y, TUNNEL_EXIT_FLOOR_Y)
+					local = inv * wp[k]
+				nv.append(local)
+				faces.append(local)
+				if not normals.is_empty():
+					nn.append(normals[vi])
+				if not uvs.is_empty():
+					nu.append(uvs[vi])
+				ni.append(nv.size() - 1)
+		var arrays := []
+		arrays.resize(Mesh.ARRAY_MAX)
+		arrays[Mesh.ARRAY_VERTEX] = nv
+		arrays[Mesh.ARRAY_NORMAL] = nn
+		arrays[Mesh.ARRAY_TEX_UV] = nu
+		arrays[Mesh.ARRAY_INDEX] = ni
+		out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+		out.surface_set_material(out.get_surface_count() - 1,
+				_terrain_mesh.mesh.surface_get_material(si))
+	if changed == 0:
+		return
+	_terrain_mesh.mesh = out
+	for child in _terrain_body.get_children():
+		if child is CollisionShape3D:
+			var shape := ConcavePolygonShape3D.new()
+			shape.backface_collision = true
+			shape.set_faces(faces)
+			(child as CollisionShape3D).shape = shape
+			break
+	print("terrain/tunnel exit clip: ", changed,
+			" triangles clamped to Y=-44.73")
 
 
 ## Emit one terrain triangle. Normals come from the smooth heightfield

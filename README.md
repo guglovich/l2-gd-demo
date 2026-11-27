@@ -61,6 +61,8 @@ Debug switches (optional env vars):
   after collision changes.
 - `L2_BRIDGE_FULL_COLLISION=0` — diagnostic-only restore of the incomplete
   staged `O_DE_Bridge` collision subset.
+- `L2_NO_TERRAIN_TUNNEL_CLIP=1` — diagnostic-only restore of the pre-DEVLOG-201
+  terrain heightfield at the east tunnel exit.
 - `L2_LANTERN_POOL=1` — diagnostic-only shader lantern pool.
 - `L2_LANTERNS_OFF=1` — disable real village lanterns for A/B.
 - `L2_LANTERN_ENERGY=<float>` — lantern energy calibration (default `6.0`).

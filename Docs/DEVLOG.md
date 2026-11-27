@@ -11709,3 +11709,60 @@ hypothesis for the 4 Pir02 towers); the user's observations recorded.
   `movement_regression_otm_restored.log`, `strict_verify_restored.log`.
 - **Status:** the original one-plane floor, lower road and separating curb are
   restored; awaiting the user's visual confirmation. No push was performed.
+
+## DEVLOG-201 — 2026-11-27 (HungerG): clear the east tunnel-exit terrain wedge
+
+- **User report:** the character is stuck in the textures immediately after the
+  tunnel, HUD `X=15133 Y=16084 Z=-4481.5`, time `08:04`; the supplied frame is
+  `tmp/trace_201/user/1.jpg`.
+- **Trace before fix:** the exact start `(151.33,-44.815,160.84)` is on the
+  `O_DE_Bridge` deck with no initial capsule overlap. Eastbound movement stops
+  at `(154.0351,-44.6503,160.8403)`, **2.295 m short**, and the blocked-target
+  killer cancels the click. At `X=15403`, the vertical stack is
+  `BSP:Polys3991` underside `Y=-44.150`, terrain `Y=-44.651`, then no lower
+  hit: only **0.499 m** of headroom for the **0.50 m** capsule. The terrain is
+  the floor/ceiling wedge; the bridge deck has already ended at that X.
+- **Rejected A/Bs:** removing the `O_DE_Btm_Obj01` end cap does not change the
+  eastbound result; disabling all terrain collision opens the route but drops
+  the player through the world; a 0.45 m capsule passes this point but deepens
+  several existing westbound road-sweep falls, so player size was not changed.
+  A bridge-AABB-only clamp also misses the wedge because the real bridge deck
+  ends before the low Polys3991 ceiling.
+- **Fix (`scripts/world.gd`, `README.md`):** clamp only the centreline terrain
+  intrusion in the source-derived `X=149..156 / Z=159..162` corridor to
+  **Y=-44.73**. Exactly **18 terrain triangles** change in both render and
+  collision; terrain outside the corridor is untouched. The new headroom under
+  the `-44.15` underside is **0.58 m**. `L2_NO_TERRAIN_TUNNEL_CLIP=1` restores
+  the pre-fix heightfield for A/B.
+- **Verification (hidden gamescope / headless physics, RX 6400):**
+  - Exact all-tiles eastbound run: before `(154.0351,-44.6503,160.8403)`,
+    target canceled, distance **2.295 m**; after
+    `(155.7973,-44.7298,160.8402)`, `floor=true`, `target=false`, distance
+    **0.533 m** (inside the 0.60 m arrival radius).
+  - Floor profile at `15403,16084`: terrain **-44.651 -> -44.730**, underside
+    remains **-44.150**, clearance **0.499 -> 0.580 m**.
+  - Interior floor grid `14900..15650 / 15900..16200`, `31x16`: **496 rows**,
+    gaps **39 -> 8**, **0 new gaps**; 229 samples change only inside the clip.
+  - DEVLOG-178 capsule road sweep: **0/26 failures** at the unchanged 0.50 m
+    capsule. Pylon audit remains **64 rejected / 0 allowed**.
+  - Step gate: H02, user door, shop, road stairs, road lip and tunnel all end
+    `floor=true`, `target=false`, within **0.497..0.546 m** of their targets.
+  - Six-route movement regression: all `floor=true`, `target=false`, within
+    **0.470..0.546 m**. The marked run is the new exact-point case above.
+  - Reconstructed user camera (`yaw=-0.65`, `pitch=0.35`, `zoom=1.2`, time
+    `8.0667`): clip on/off is **0 px >8 / 0 px >30** at 1600x900. The corrected
+    triangles are hidden by the road at this view, so the fix is visually
+    invariant rather than a texture/road restyle.
+  - Mandatory all-tiles spawn: world build **16.909 s**, 720-tick settle, both
+    shots saved, **0 hot-pink pixels**, **0** shader compile or script parse
+    errors.
+  - Strict pipeline: `status=ok`, **133 meshes**, **211 textures**.
+- **Shots:** `tmp/trace_201/tunnel_camera_{clip,unclip}/shot.png`,
+  `final_spawn/shot1.png`, `user_viewport.png`, `stuck_probe_tunnel_clip.log`,
+  `stuck_probe_tunnel_clip_alltiles.log`, `floor_profile_tunnel_clip.log`,
+  `floor_grid_tunnel_{unclip,clip}.log`, `road_sweep_tunnel_clip.log`,
+  `step_gate_tunnel_clip.log`, `movement_regression_tunnel_clip.log`,
+  `strict_verify.log`.
+- **Status:** the east tunnel exit is passable with the original capsule and
+  road geometry; awaiting the user's movement confirmation. No push was
+  performed.
