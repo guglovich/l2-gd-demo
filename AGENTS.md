@@ -218,7 +218,9 @@ Details: `Docs/craft-anything.md`.
   `root.get_camera_3d()`; `get_world_3d()` / `get_viewport()` are Node methods.
 - Godot 4.7 Compatibility's `max_lights_per_object` is configurable in
   `project.godot`; the old "compile-time 8-light cap cannot be raised" comments
-  were wrong.
+  were wrong. `ProjectSettings.get_setting()` needs the full
+  `rendering/limits/opengl/...` path; the section-less `limits/opengl/...`
+  lookup silently returns the fallback.
 - `PackedByteArray` (from `Image.get_data()`) has no `get_pixel()`; use
   `Image.get_pixel(x, y)` directly on the `Image`.
 - GDScript has no accessible enum path for material blend modes

@@ -129,18 +129,17 @@ var _candle_local_positions := {
 		Vector3(-0.0420, -0.0562, 0.0195),
 	],
 }
-# DEVLOG-147 rev4: the static mesh keys whose surfaces are ALL
-# StandardMaterial3D placeholders (no staged PBR/analytic set) — they move
-# to RENDER LAYER 2, lit exclusively by the lantern omnis (cull_mask = 2);
-# the pool-capable ShaderMaterial surfaces stay on layer 1 lit only by the
-# shader pools. Mixed keys get a per-key split (main / grey meshes).
+# DEVLOG-147/197: placeholder surfaces keep their separate layer-2 twins,
+# but production lantern/candle omnis use cull_mask=3 and light both layers.
+# Mixed keys get a per-key split (main / grey / glass / lamp hardware).
 var _placeholder_keys := {}
 var _static_split := {}
-# DEVLOG-196: real village lantern omnis illuminate every layer. Cube shadows
-# use camera-distance fade; the old layer-2-only/shader-pool split is retired.
+# DEVLOG-196/197: real village lantern omnis illuminate every layer. Every
+# dual-paraboloid shadow stays active without camera fade; the old
+# layer-2-only/shader-pool split is retired.
 var _lantern_omnis: Array[OmniLight3D] = []
-# DEVLOG-196: production candle omnis. The nearest eight are active with real
-# cube shadows and distance fade; baked shader lighting is opt-in.
+# DEVLOG-196/197: all 35 production candle omnis stay active with real cube
+# shadows and no camera fade. Nearest-N/fade are opt-in diagnostics only.
 var _candle_lights: Array[OmniLight3D] = []
 var _candle_t := 0.0
 var _candle_baked_t := 0.0
@@ -178,6 +177,8 @@ var _lamp_f := 1.0
 var _lantern_energy := 6.0 \
 	if OS.get_environment("L2_LANTERN_ENERGY") == "" \
 	else float(OS.get_environment("L2_LANTERN_ENERGY"))
+# DEVLOG-197: production keeps every real source active without camera fade.
+# Lanterns use dual-paraboloid shadows so all 33 shadow maps stay affordable.
 # DEVLOG-149: the lantern day/night state + the crystal-pulse materials.
 var _lamp_f_prev := -1.0
 var _plafond_mats: Array[Material] = []
@@ -287,20 +288,22 @@ func _process(delta: float) -> void:
 	var d2 := LAMP_ACTIVE_DIST * LAMP_ACTIVE_DIST
 	for lamp in _lamps:
 		lamp.visible = lamp.global_position.distance_squared_to(pp) < d2
-	# DEVLOG-196: every real lantern omni owns its cube shadow; camera-distance
-	# fade limits shadow work. The two-carrier path above is diagnostic-only.
+	# DEVLOG-197: every real lantern omni owns its dual-paraboloid shadow
+	# without camera fade. The two-carrier path above is diagnostic-only.
 
 
 func _update_candle_carriers() -> void:
 	if _player == null or _candle_lights.is_empty():
 		return
-	var all_active := OS.get_environment("L2_CANDLE_ALL") == "1"
-	var limit := 8
+	# DEVLOG-197: production keeps every real source active. Camera-distance
+	# selection/fade are diagnostic-only because they made visible light depend
+	# on viewpoint instead of geometry and occluders.
+	var limit := _candle_lights.size()
 	if OS.get_environment("L2_CANDLE_CARRIERS") != "":
-		limit = clampi(int(OS.get_environment("L2_CANDLE_CARRIERS")), 1, 35)
-	var ignore_limit := 4
+		limit = clampi(int(OS.get_environment("L2_CANDLE_CARRIERS")), 1, _candle_lights.size())
+	var ignore_limit := 0
 	if OS.get_environment("L2_CANDLE_IGNORE") != "":
-		ignore_limit = clampi(int(OS.get_environment("L2_CANDLE_IGNORE")), 0, 35)
+		ignore_limit = clampi(int(OS.get_environment("L2_CANDLE_IGNORE")), 0, _candle_lights.size())
 	var order := []
 	for ci in range(_candle_lights.size()):
 		var d2 := _candle_lights[ci].position.distance_squared_to(_player.position)
@@ -309,18 +312,17 @@ func _update_candle_carriers() -> void:
 	var key := ""
 	for rank in range(order.size()):
 		var ci: int = order[rank][1]
-		var active: bool = all_active or rank < limit
+		var active: bool = rank < limit
 		var cl := _candle_lights[ci]
 		cl.visible = active
-		cl.distance_fade_enabled = active and OS.get_environment("L2_NO_CANDLE_FADE") == ""
+		cl.distance_fade_enabled = active and OS.get_environment("L2_CANDLE_FADE") == "1"
 		RenderingServer.instance_set_ignore_culling(cl.get_instance(), active and rank < ignore_limit)
 		if active:
 			key += str(ci) + ","
 	if key != _candle_active_key:
 		_candle_active_key = key
-		print("candle carriers: ", limit if not all_active else _candle_lights.size(),
-				" active, ignore-culling nearest ", ignore_limit,
-				", player-distance selection")
+		print("candle lights: ", limit, " active, ignore-culling ", ignore_limit,
+				", camera_fade=", OS.get_environment("L2_CANDLE_FADE") == "1")
 
 
 func _build_candle_occlusion() -> void:
@@ -534,7 +536,7 @@ func _ready() -> void:
 			and OS.get_environment("L2_NO_CANDLE_CARRIERS") == "" \
 			and OS.get_environment("L2_CANDLE_BAKED") != "1":
 		var cps := L2ProcTex.candle_positions()
-		var fade_enabled := OS.get_environment("L2_NO_CANDLE_FADE") == ""
+		var fade_enabled := OS.get_environment("L2_CANDLE_FADE") == "1"
 		for cp in cps:
 			var cl := OmniLight3D.new()
 			cl.position = cp
@@ -548,17 +550,16 @@ func _ready() -> void:
 			cl.light_cull_mask = 3
 			cl.shadow_caster_mask = 3
 			cl.light_specular = 0.0
-			cl.distance_fade_enabled = OS.get_environment("L2_NO_CANDLE_FADE") == ""
+			cl.distance_fade_enabled = OS.get_environment("L2_CANDLE_FADE") == "1"
 			cl.distance_fade_begin = 10.0
 			cl.distance_fade_length = 6.0
 			cl.distance_fade_shadow = 12.0
-			cl.visible = false
+			cl.visible = true
 			world.add_child(cl)
 			_candle_lights.append(cl)
 		print("candle lights: ", _candle_lights.size(), " persistent omnis, ",
 				_candle_lights.size() if OS.get_environment("L2_NO_CANDLE_SHADOW") == ""
-				else 0, " shadowed, player-distance carriers, distance_fade=",
-				fade_enabled)
+				else 0, " shadowed, all active, camera_fade=", fade_enabled)
 	_build_candle_flames()
 	for m in L2ProcTex.tracked_materials():
 		if m.has_meta("l2_plafond"):
@@ -2224,13 +2225,17 @@ func _build_meshes() -> void:
 			lantern.light_specular = 0.0
 			lantern.omni_range = 22.0
 			lantern.omni_attenuation = 2.0
-			# Every village surface receives the real light. Cube shadows are
-			# active with camera-distance fade; lamp hardware is excluded from
-			# shadow casting below so the emitter cannot shadow itself.
+			# Every village surface receives constant real light with every
+			# shadow active. Dual-paraboloid uses two passes instead of cube's
+			# six; lamp hardware cannot shadow its embedded emitter.
 			lantern.shadow_enabled = OS.get_environment("L2_NO_LANTERN_SHADOW") == ""
 			lantern.light_cull_mask = 3
 			lantern.shadow_caster_mask = 3
-			lantern.distance_fade_enabled = OS.get_environment("L2_NO_LANTERN_FADE") == ""
+			lantern.omni_shadow_mode = OmniLight3D.SHADOW_CUBE \
+					if OS.get_environment("L2_LANTERN_SHADOW_MODE") == "cube" \
+					else OmniLight3D.SHADOW_DUAL_PARABOLOID
+			var legacy_light_fade := OS.get_environment("L2_LANTERN_FADE") == "1"
+			lantern.distance_fade_enabled = legacy_light_fade
 			lantern.distance_fade_begin = 16.0
 			lantern.distance_fade_length = 8.0
 			lantern.distance_fade_shadow = 18.0
@@ -3366,14 +3371,12 @@ func _spawn_player() -> void:
 	print("player spawned at ", player.position, " terrain_height=", floor_y * UNIT_SCALE)
 
 
-## DEVLOG-146 diagnostic: L2_LIGHT_CAP_AUDIT=1 — the compat renderer lights
-## each object with at most 8 lights (a compile-time cap; the
-## max_lights_per_object project setting does not raise it), chosen from the
-## lights whose range sphere intersects the OBJECT's AABB. Objects
-## overlapping MORE than 8 lights get an angle-dependent subset (the
-## frustum-cull order decides) — "the pools disconnect at whole camera
-## angles". The audit counts, for every visible MeshInstance3D, the visible
-## omni lights intersecting its world AABB, and prints the objects past 8.
+## DEVLOG-146/197 diagnostic: L2_LIGHT_CAP_AUDIT=1. Compatibility's
+## max_lights_per_object setting is configurable; project.godot raises it to
+## 96 because the largest village/cave AABB overlaps 79 real omnis. The audit
+## counts visible omni lights intersecting each world AABB and prints the
+## heaviest objects so a future source increase cannot silently recreate an
+## angle-dependent subset.
 func _light_cap_audit() -> void:
 	await get_tree().create_timer(1.2).timeout  # the lamp gate's first toggle
 	var lights: Array[OmniLight3D] = []
@@ -3393,12 +3396,14 @@ func _light_cap_audit() -> void:
 					n += 1
 			rows.append([n, aabb])
 	rows.sort_custom(func(a, b): return a[0] > b[0])
+	var light_cap: int = ProjectSettings.get_setting(
+			"rendering/limits/opengl/max_lights_per_object", 64)
 	var over := 0
 	for r in rows:
-		if r[0] > 8:
+		if r[0] > light_cap:
 			over += 1
 	print("LIGHT CAP AUDIT: ", rows.size(), " mesh instances, ", over,
-			" overlap more than 8 lights")
+			" overlap more than ", light_cap, " lights")
 	for r in rows.slice(0, 40):
 		var ab: AABB = r[1]
 		print("  lights=%3d  aabb pos=(%.1f, %.1f, %.1f) size=(%.1f, %.1f, %.1f)"

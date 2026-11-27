@@ -11494,3 +11494,68 @@ hypothesis for the 4 Pir02 towers); the user's observations recorded.
 - **Status:** numeric renderer, lighting, road and movement gates are green;
   awaiting the user's visual confirmation against the supplied frames. No push
   was performed.
+
+## DEVLOG-197 — 2026-11-27 (HungerG): remove camera-dependent light loss
+
+- **User report after DEVLOG-196:** the lantern physics and left-house candles
+  now look correct, but lantern light still switches off at certain camera
+  positions; candles in the right house have a short visible range. The user
+  explicitly ruled out penny-pinching light optimizations.
+- **Root causes confirmed at the reported HUD cameras:**
+  1. Lanterns had camera-distance fade beginning at `16 m`; **23/33** sources
+     were already beyond that threshold at `13590,16289,-4610.9`.
+  2. Only **8/35** candle omnis were active. In the right-side `O_DE_SH` house
+     this left **2/10** candles visible and put both active sources into fade.
+  3. With every source active, the largest cave AABB overlapped **79** omnis,
+     exceeding Compatibility's per-object limit of `64`.
+  4. Keeping all 33 lantern cube shadows made Compatibility drop to
+     **97.642 ms** in the reported camera. Disabling only lantern shadows
+     restored **17.300 ms**, proving the cost was shadow passes, not light.
+- **Fix (`scripts/world.gd`, `project.godot`):**
+  1. All **35** candle omnis stay active with real cube shadows and no camera
+     fade. Nearest-N, forced culling and fade are opt-in diagnostics only.
+  2. All **33** lantern omnis stay active with no camera fade. Production uses
+     dual-paraboloid shadows (two passes) instead of cube shadows (six passes);
+     every real shadow remains enabled. Cube is available with
+     `L2_LANTERN_SHADOW_MODE=cube` for A/B.
+  3. Compatibility `max_lights_per_object` is raised from `64` to `96`, above
+     the measured maximum of 79. The audit now reads the correct full
+     `rendering/limits/opengl/...` setting path.
+  4. Normal engine frustum/range culling is retained; no light range, energy or
+     visible distance is reduced.
+- **Verification (hidden gamescope, RX 6400, production code):**
+  - State audit: **33/33** lanterns visible, shadowed, layer `3`,
+    dual-paraboloid, `fade=0`; **35/35** candles active and shadowed,
+    `fade=0`; both central anchors remain present.
+  - Exact HUD A/B, old diagnostic vs production: `13590,16249` view
+    **191,641 px >8** / **30,541 px >30**, mean luminance **9.598 -> 13.275**;
+    `13590,16289` view **243,882 px >8** / **51,868 px >30**, mean
+    **13.119 -> 18.111**. The old diagnostic reproduced the pre-fix captures
+    within **145/121 px >8**.
+  - Right house `O_DE_SH`: old **2/10** active candles with fade; production
+    **10/10** active, **10/10** shadowed, `fade=0`. Close facade A/B:
+    **24,637 px >8**, **1,698 px >30**, mean **8.679 -> 9.176**.
+  - Light-cap audit: **79** visible omnis, **0** objects above the new cap 96.
+  - Cube vs dual-paraboloid visual A/B: user camera **3,879 px >8** /
+    **791 px >30**, plaza **5,010 / 599**, door **0 / 0**. All shadows remain.
+  - Production benchmark in the exact user camera: Vulkan **16.668 ms mean**,
+    p95 **17.062 ms**; Compatibility **19.838 ms mean**, p95 **21.561 ms**.
+    External spawn: **16.668 / 16.667 ms mean**.
+  - Final Vulkan and Compatibility door/cave/plaza/grate/right-house/user
+    captures: **0** shader compile or script parse errors.
+  - Five road cameras, HEAD -> production: upper street **47,318 px >8**,
+    entrance **63,469**, descent **314**; mean luminance **13.74 -> 14.51**,
+    **13.85 -> 14.85**, **12.97 -> 12.92**. Plaza changes are the intended
+    stronger real lighting; the previous flat-ambient guard remains the proof
+    that geometry, UVs, authored road textures and curbs are untouched.
+  - Mandatory all-tiles spawn: world build **16.308 s**, 720-tick settle,
+    both shots saved, **0 hot-pink pixels**, no Godot process left. Existing
+    unrelated allocator/export warnings remain unchanged.
+- **Shots:** `tmp/trace_197/final_vulkan/*.png`, `final_compat/*.png`,
+  `after/*.png`, `repro_old/*.png`, `omni_visual/*.png`,
+  `right_house_SH_{new,old}.log`, `lighting_state_final.log`,
+  `light_cap_final.log`, `bench_final_user_{vulkan,compat}.log`,
+  `final_roads/<view>/shot1.png`, `final_spawn/shot1.png`.
+- **Status:** all production sources are camera-independent and the numeric
+  renderer/road/spawn gates are green; awaiting the user's visual confirmation.
+  No push was performed.

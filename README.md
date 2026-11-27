@@ -18,16 +18,16 @@ m013 set), no server, no mobs. Runs natively on Linux.
   triangles. `O_DE_Bridge` uses its complete render trimesh because the staged
   subset omits visible curb/railing surfaces. Older staged subsets remain
   explicitly tracked for re-extraction.
-- **Candle/lantern lighting**: the 35 client-derived candles use the nearest
-  eight real shadowed `OmniLight3D` sources with distance fade. Village lanterns
+- **Candle/lantern lighting**: all 35 client-derived candles use real shadowed
+  `OmniLight3D` sources that stay active without camera fade. Village lanterns
   use one real light per plafond surface (33 total), illuminating both PBR and
-  placeholder layers with camera-distance shadow fade. Shader candle/lantern
-  pools and the baked candle cube are diagnostic-only (`L2_LANTERN_POOL=1`,
-  `L2_CANDLE_BAKED=1`). Wall/roof/ceiling/trim and floor/carpet shader receive
-  guards remain for those diagnostics; production light is blocked by real
-  shadow maps. Lattice grates receive real light only and never emit a pool.
-  Inside the cave the sun/moon are off and ambient has a `0.16` night floor;
-  the exterior day/night cycle is unchanged.
+  placeholder layers with real dual-paraboloid shadows and no camera fade.
+  Shader candle/lantern pools and the baked candle cube are diagnostic-only
+  (`L2_LANTERN_POOL=1`, `L2_CANDLE_BAKED=1`). Wall/roof/ceiling/trim and
+  floor/carpet shader receive guards remain for those diagnostics; production
+  light is blocked by real shadow maps. Lattice grates receive real light only
+  and never emit a pool. Inside the cave the sun/moon are off and ambient has
+  a `0.16` night floor; the exterior day/night cycle is unchanged.
 - **Character** uses third-person click-to-move/WASD, physical capsule
   collision and terrain-following. Low obstacles up to `0.75 m` use a smooth
   `3.0 m/s` auto-step through `move_and_slide()`; there is no position
@@ -64,14 +64,16 @@ Debug switches (optional env vars):
 - `L2_LANTERNS_OFF=1` — disable real village lanterns for A/B.
 - `L2_LANTERN_ENERGY=<float>` — lantern energy calibration (default `6.0`).
 - `L2_NO_LANTERN_SHADOW=1` — lantern shadow-off A/B.
-- `L2_NO_LANTERN_FADE=1` — disable lantern camera-distance fade.
+- `L2_LANTERN_FADE=1` — diagnostic-only restoration of the old light fade.
+- `L2_LANTERN_SHADOW_MODE=cube` — diagnostic cube shadows instead of the
+  production dual-paraboloid mode.
 - `L2_CANDLES_OFF=1` — omit candle positions, flames and real lights for A/B.
 - `L2_CANDLE_POOL=1` — diagnostic-only restore of the old leaking candle pool.
 - `L2_NO_CANDLE_SHADOW=1` — candle shadow-off A/B.
-- `L2_NO_CANDLE_FADE=1` — disable candle camera-distance fade.
-- `L2_CANDLE_ALL=1` — diagnostic: activate all 35 shadowed candle omnis.
-- `L2_CANDLE_CARRIERS=<1..35>` — active shadowed candle count (default `8`).
-- `L2_CANDLE_IGNORE=<0..35>` — frustum-culling override count.
+- `L2_CANDLE_FADE=1` — diagnostic-only candle camera-distance fade.
+- `L2_CANDLE_CARRIERS=<1..35>` — diagnostic active candle count (default `35`).
+- `L2_CANDLE_IGNORE=<0..35>` — diagnostic frustum-culling override count
+  (default `0`, normal engine culling).
 - `L2_CANDLE_ENERGY=<float>` — candle energy calibration (default `1.2`).
 - `L2_CANDLE_LOCAL=1` — diagnostic-only close front-facing candle fill.
 - `L2_NO_CANDLE_LOCAL=1` — disable the diagnostic local candle fill.
