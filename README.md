@@ -18,20 +18,16 @@ m013 set), no server, no mobs. Runs natively on Linux.
   triangles. `O_DE_Bridge` uses its complete render trimesh because the staged
   subset omits visible curb/railing surfaces. Older staged subsets remain
   explicitly tracked for re-extraction.
-- `Candle lighting**: all 35 client-derived candle positions use a baked,
-  camera-independent collision-occlusion cubemap. The PBR shader computes the
-  warm local light in world space, so frustum culling, shadow-atlas allocation,
-  additive light passes and camera-distance fade cannot make it disappear.
-  The 462 KB collision-derived cache is loaded at startup; runtime raycast
-  generation is only a fallback. Wall/roof/ceiling/trim materials are closed
-  candle occluders, and floor/carpet materials reject shader candle/lantern
-  emission so exterior ground patches cannot read as house-light spill.
-  Furniture and non-architectural decoration keep the local glow.
-  Architectural trim (`ceiling`, `deco11`, `deco12`, `deco13`) also blocks
-  micro-leaks at cornices and panel joins. The same closed shell materials
-  reject the shader lantern pool on decorative `win/deco/metal/fence` surfaces;
-  `O_DE_Lamp01/02` keep their approved frame glow. The legacy real-time
-  omni/carrier path remains available only with `L2_CANDLE_BAKED=0` for diagnostics.
+- **Candle/lantern lighting**: the 35 client-derived candles use the nearest
+  eight real shadowed `OmniLight3D` sources with distance fade. Village lanterns
+  use one real light per plafond surface (33 total), illuminating both PBR and
+  placeholder layers with camera-distance shadow fade. Shader candle/lantern
+  pools and the baked candle cube are diagnostic-only (`L2_LANTERN_POOL=1`,
+  `L2_CANDLE_BAKED=1`). Wall/roof/ceiling/trim and floor/carpet shader receive
+  guards remain for those diagnostics; production light is blocked by real
+  shadow maps. Lattice grates receive real light only and never emit a pool.
+  Inside the cave the sun/moon are off and ambient has a `0.16` night floor;
+  the exterior day/night cycle is unchanged.
 - **Character** uses third-person click-to-move/WASD, physical capsule
   collision and terrain-following. Low obstacles up to `0.75 m` use a smooth
   `3.0 m/s` auto-step through `move_and_slide()`; there is no position
@@ -54,27 +50,31 @@ godot --path .          # or: godot --path . --rendering-driver opengl3
 
 Debug switches (optional env vars):
 - `L2_DEBUG_CAM=1` — top-down camera; `L2_DEBUG_CAM=down` — 6 m straight down.
-- `L2_BRIGHT=1` — bright verification lighting (default placeholder
-  lighting untouched; final lighting is a separate task).
-- `L2_UNSHADED=1` — render raw albedo without lighting (verifies texture
-  layout).
+- `L2_BRIGHT=1` — flat white ambient with the sun shadowless; the normal
+  scene is unchanged.
 - `L2_SPAWN="x,y,z"` — override spawn point, raw L2 units.
 - `L2_SCREENSHOT=/abs/dir` — write `shot1.png`/`shot2.png`, then quits.
-- `L2_CANDLE_BAKED=0` — diagnostic-only restore of the legacy real-time
-  omni/carrier/local-fill path.
+- `L2_CANDLE_BAKED=1` — diagnostic-only baked candle cube instead of real omnis.
 - `L2_CANDLE_BAKED_ENERGY=<float>` — baked candle light energy (default `2.5`).
 - `L2_CANDLE_BAKED_REBUILD=1` — ignore the cached cubemap and raycast it again
   after collision changes.
 - `L2_BRIDGE_FULL_COLLISION=0` — diagnostic-only restore of the incomplete
   staged `O_DE_Bridge` collision subset.
+- `L2_LANTERN_POOL=1` — diagnostic-only shader lantern pool.
+- `L2_LANTERNS_OFF=1` — disable real village lanterns for A/B.
+- `L2_LANTERN_ENERGY=<float>` — lantern energy calibration (default `6.0`).
+- `L2_NO_LANTERN_SHADOW=1` — lantern shadow-off A/B.
+- `L2_NO_LANTERN_FADE=1` — disable lantern camera-distance fade.
+- `L2_CANDLES_OFF=1` — omit candle positions, flames and real lights for A/B.
 - `L2_CANDLE_POOL=1` — diagnostic-only restore of the old leaking candle pool.
 - `L2_NO_CANDLE_SHADOW=1` — candle shadow-off A/B.
-- `L2_CANDLE_FADE=1` — legacy diagnostic camera-distance fade.
-- `L2_CANDLE_ALL=1` — legacy diagnostic: activate all 35 shadowed omnis.
-- `L2_CANDLE_CARRIERS=<1..35>` — legacy active shadowed candle count.
-- `L2_CANDLE_IGNORE=<0..35>` — legacy frustum-culling override count.
-- `L2_CANDLE_ENERGY=<float>` — candle energy calibration (default `0.35`).
-- `L2_NO_CANDLE_LOCAL=1` — disable the close front-facing candle fill for A/B.
+- `L2_NO_CANDLE_FADE=1` — disable candle camera-distance fade.
+- `L2_CANDLE_ALL=1` — diagnostic: activate all 35 shadowed candle omnis.
+- `L2_CANDLE_CARRIERS=<1..35>` — active shadowed candle count (default `8`).
+- `L2_CANDLE_IGNORE=<0..35>` — frustum-culling override count.
+- `L2_CANDLE_ENERGY=<float>` — candle energy calibration (default `1.2`).
+- `L2_CANDLE_LOCAL=1` — diagnostic-only close front-facing candle fill.
+- `L2_NO_CANDLE_LOCAL=1` — disable the diagnostic local candle fill.
 - `L2_CANDLE_LOCAL_RANGE=<float>` — local fill radius (default `0.8 m`).
 - `L2_CANDLE_LOCAL_ENERGY=<float>` — local fill energy (default `0.50`).
 - `L2_STEP_DEBUG=1` — print physical auto-step probes/targets during

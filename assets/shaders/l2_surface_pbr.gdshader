@@ -57,13 +57,9 @@ uniform float use_native_floor_mask = 0.0;
 // "the crystals unchanged"; the flat term makes the crystal itself burn.
 uniform float emission_energy : hint_range(0.0, 8.0) = 0.0;
 uniform float emission_flat : hint_range(0.0, 4.0) = 0.0;
-// DEVLOG-147: the village lantern POOLS rendered IN THE SHADER. The audit
-// (L2_LIGHT_CAP_AUDIT=1, world.gd) exposed the Compatibility default 8-light
-// per-object selection on the big village meshes. project.godot now raises
-// the limit to 64, but the fixed pool remains the deterministic lantern path.
-// Every PBR surface (the BSP floors, the statics, the character body — all
-// share this shader) accumulates the pools from the fixed lantern-position
-// array fed by world.gd. lantern_count = 0 outside the village => inert there.
+// DEVLOG-147/196: diagnostic shader lantern pool. Production uses real
+// shadowed OmniLight3D sources on every layer; L2_LANTERN_POOL=1 restores this
+// fixed array for A/B. lantern_count = 0 in the normal scene.
 uniform vec3 lantern_pos[64];       // world-space plafond centers, meters
 uniform int lantern_count = 0;
 uniform vec3 lantern_color = vec3(0.6, 0.75, 1.0);
@@ -101,25 +97,23 @@ uniform int lantern_shadow1 = -1;
 // crystal — the user's "нет оправы". GAIN > 1 brightens only surfaces
 // whose material explicitly sets it.
 uniform float lantern_pool_gain : hint_range(0.25, 32.0) = 1.0;
-// DEVLOG-182/185: diagnostic-only candle pool. Production uses the baked
-// collision-occluded path below; the legacy real-time omni path is available
-// with L2_CANDLE_BAKED=0. No TIME here, so materials do not dirty shadow maps.
+// DEVLOG-196: diagnostic-only candle pool. Production uses real shadowed
+// omnis; the baked collision-occluded path below is opt-in with
+// L2_CANDLE_BAKED=1. No TIME here, so materials do not dirty shadow maps.
 uniform vec3 candle_pos[64];
 uniform int candle_count = 0;
 uniform vec3 candle_color = vec3(1.0, 0.58, 0.22);
 uniform float candle_energy : hint_range(0.0, 8.0) = 0.75;
 uniform float candle_range : hint_range(0.5, 8.0) = 2.5;
-// DEVLOG-183/185: legacy short local fill for L2_CANDLE_BAKED=0 diagnostics.
-// Production uses the baked collision-occluded light below.
+// DEVLOG-196: legacy short local fill, opt-in with L2_CANDLE_LOCAL=1.
+// Production uses real shadowed omnis.
 uniform vec3 candle_local_pos[64];
 uniform int candle_local_count = 0;
 uniform vec4 candle_guard_plane[64];
 uniform float candle_local_range : hint_range(0.05, 1.5) = 0.80;
 uniform float candle_local_energy : hint_range(0.0, 2.0) = 0.50;
-// DEVLOG-185: camera-independent candle lighting. Each cube texel stores the
-// nearest authentic collision distance and normal from that candle; the
-// fragment checks both before applying world-space light. No Godot light list,
-// frustum, shadow atlas or additive pass is involved.
+// DEVLOG-196: diagnostic baked collision-occluded candle light (opt-in with
+// L2_CANDLE_BAKED=1). Production uses real shadowed OmniLight3D sources.
 uniform sampler2DArray candle_occlusion : filter_linear, repeat_disable;
 uniform int candle_baked_count = 0;
 uniform float candle_baked_range : hint_range(0.5, 8.0) = 2.5;

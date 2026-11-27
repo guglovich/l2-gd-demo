@@ -95,10 +95,9 @@ var _shape_cache := {}
 # key rendered as one MultiMeshInstance3D, plus the trunk AABBs (the bark
 # surfaces only) for the tree cylinder colliders.
 var _veg_batch := {}
-# DEVLOG-144: the DE village lantern plafond centers (the mesh-local AABB
-# center of the DE_V_cube_deco3 surface) — the omni anchors for the
-# lantern lights; keyed by the mesh key.
-var _plafond_center := {}
+# DEVLOG-144/196: every DE_V_cube_deco3 surface contributes its own local AABB
+# center. The old single-center-per-key map overwrote the second central lamp.
+var _plafond_centers := {}
 # DEVLOG-165: derived native-floor coverage mask (client DE_V_floor02 geometry).
 var _native_floor_mask: Texture2D = null
 # DEVLOG-159: exact client-derived candle light positions in mesh-local
@@ -137,13 +136,11 @@ var _candle_local_positions := {
 # shader pools. Mixed keys get a per-key split (main / grey meshes).
 var _placeholder_keys := {}
 var _static_split := {}
-# DEVLOG-148: the lantern omnis (always-on, layer-2-only) — for the shadow
-# distance gate below (32 cube-shadow omnis overflow the compat shadow
-# atlas: the middle lanterns' shadows were silently dropped).
+# DEVLOG-196: real village lantern omnis illuminate every layer. Cube shadows
+# use camera-distance fade; the old layer-2-only/shader-pool split is retired.
 var _lantern_omnis: Array[OmniLight3D] = []
-# DEVLOG-182/185: legacy real-time candle omnis. Production uses the baked
-# collision-occluded shader path; these nodes exist only with
-# L2_CANDLE_BAKED=0 for diagnostics.
+# DEVLOG-196: production candle omnis. The nearest eight are active with real
+# cube shadows and distance fade; baked shader lighting is opt-in.
 var _candle_lights: Array[OmniLight3D] = []
 var _candle_t := 0.0
 var _candle_baked_t := 0.0
@@ -152,7 +149,7 @@ var _candle_guards_ready := false
 var _candle_active_key := ""
 var _candle_occlusion_delay := 5
 var _candle_occlusion_ready := false
-var _candle_energy := 0.35 \
+var _candle_energy := 1.2 \
 		if OS.get_environment("L2_CANDLE_ENERGY") == "" \
 		else float(OS.get_environment("L2_CANDLE_ENERGY"))
 # DEVLOG-163: one billboard transform per candle for the client's five-frame
@@ -178,6 +175,9 @@ var _carrier_lights: Array[OmniLight3D] = []
 var _carrier_parked := false
 # DEVLOG-150: the last applied lamp day/night factor (the carriers ride it).
 var _lamp_f := 1.0
+var _lantern_energy := 6.0 \
+	if OS.get_environment("L2_LANTERN_ENERGY") == "" \
+	else float(OS.get_environment("L2_LANTERN_ENERGY"))
 # DEVLOG-149: the lantern day/night state + the crystal-pulse materials.
 var _lamp_f_prev := -1.0
 var _plafond_mats: Array[Material] = []
@@ -202,10 +202,9 @@ func _process(delta: float) -> void:
 		var glow := 1.35 + 0.45 * sin(_plafond_t * 1.7)
 		for m in _plafond_mats:
 			m.set_shader_parameter("emission_energy", glow)
-	# DEVLOG-150: the shadow carriers retarget EVERY frame (two distance
-	# scans over ~32 lanterns; the skip push is cached inside
-	# L2ProcTex.set_lantern_shadow). The curve/energy match makes the
-	# retarget invisible; only the shadow map presence changes.
+	# DEVLOG-196: the old two-carrier retarget is diagnostic-only. Production
+	# uses every real lantern omni directly; this block runs only when
+	# L2_LANTERN_CARRIERS=1 and must not double the normal light.
 	if _player != null and _carrier_lights.size() == 2:
 		var lps := L2ProcTex.lantern_positions()
 		var n := lps.size()
@@ -228,7 +227,7 @@ func _process(delta: float) -> void:
 		var c1: OmniLight3D = _carrier_lights[1]
 		if b0 >= 0:
 			c0.position = lps[b0]
-			c0.light_energy = 10.0 * _lamp_f
+			c0.light_energy = _lantern_energy * _lamp_f
 			if not _carrier_parked:
 				_carrier_parked = true
 				print("shadow carriers parked at ", lps[b0],
@@ -237,11 +236,11 @@ func _process(delta: float) -> void:
 			c0.light_energy = 0.0
 		if b1 >= 0:
 			c1.position = lps[b1]
-			c1.light_energy = 10.0 * _lamp_f
+			c1.light_energy = _lantern_energy * _lamp_f
 		else:
 			c1.light_energy = 0.0
 		L2ProcTex.set_lantern_shadow(b0, b1)
-	if OS.get_environment("L2_CANDLE_BAKED") != "0":
+	if OS.get_environment("L2_CANDLE_BAKED") == "1":
 		_candle_baked_t += delta
 		var anim_time := _candle_baked_t
 		var frame_env := OS.get_environment("L2_CANDLE_FIRE_FRAME")
@@ -268,12 +267,13 @@ func _process(delta: float) -> void:
 	# colliders, then derive one mounting half-plane per candle. The local
 	# shader fill uses it together with a front-facing test to stop at walls.
 	if not _candle_guards_ready and L2ProcTex.candles_size() > 0 \
+			and OS.get_environment("L2_CANDLE_LOCAL") == "1" \
 			and OS.get_environment("L2_NO_CANDLE_LOCAL") == "" \
-			and OS.get_environment("L2_CANDLE_BAKED") == "0":
+			and OS.get_environment("L2_CANDLE_BAKED") != "1":
 		_candle_guard_delay -= 1
 		if _candle_guard_delay <= 0:
 			_build_candle_guard_planes()
-	if OS.get_environment("L2_CANDLE_BAKED") != "0" \
+	if OS.get_environment("L2_CANDLE_BAKED") == "1" \
 			and not _candle_occlusion_ready:
 		_candle_occlusion_delay -= 1
 		if _candle_occlusion_delay <= 0:
@@ -287,16 +287,15 @@ func _process(delta: float) -> void:
 	var d2 := LAMP_ACTIVE_DIST * LAMP_ACTIVE_DIST
 	for lamp in _lamps:
 		lamp.visible = lamp.global_position.distance_squared_to(pp) < d2
-	# DEVLOG-151: the lantern shadow distance gate REMOVED — the lantern
-	# omnis are shadowless (see the creation comment); the carriers own
-	# the character shadows with guaranteed atlas slots.
+	# DEVLOG-196: every real lantern omni owns its cube shadow; camera-distance
+	# fade limits shadow work. The two-carrier path above is diagnostic-only.
 
 
 func _update_candle_carriers() -> void:
 	if _player == null or _candle_lights.is_empty():
 		return
 	var all_active := OS.get_environment("L2_CANDLE_ALL") == "1"
-	var limit := 12
+	var limit := 8
 	if OS.get_environment("L2_CANDLE_CARRIERS") != "":
 		limit = clampi(int(OS.get_environment("L2_CANDLE_CARRIERS")), 1, 35)
 	var ignore_limit := 4
@@ -313,7 +312,7 @@ func _update_candle_carriers() -> void:
 		var active: bool = all_active or rank < limit
 		var cl := _candle_lights[ci]
 		cl.visible = active
-		cl.distance_fade_enabled = active and OS.get_environment("L2_CANDLE_FADE") == "1"
+		cl.distance_fade_enabled = active and OS.get_environment("L2_NO_CANDLE_FADE") == ""
 		RenderingServer.instance_set_ignore_culling(cl.get_instance(), active and rank < ignore_limit)
 		if active:
 			key += str(ci) + ","
@@ -523,26 +522,25 @@ func _ready() -> void:
 		print("tile %s built (origin %s)" % [t["dir"], t["origin"]])
 	_activate(tiles[0])
 	print("world built in ", (Time.get_ticks_msec() - started) / 1000.0, " s")
-	# DEVLOG-147: every tile's meshes registered their lantern plafonds by
-	# now — push the pool uniforms into every tracked PBR material (the
-	# cache originals, the per-BSP duplicates; apply_lanterns prints the
-	# count).
+	# DEVLOG-147/196: every tile's meshes registered their lantern plafonds.
+	# Production uses real omnis; apply_lanterns keeps the fixed shader array
+	# available only for the L2_LANTERN_POOL=1 diagnostic.
 	L2ProcTex.apply_lanterns()
 	L2ProcTex.apply_candles()
-	# DEVLOG-182/185: legacy diagnostic path. Every candle owns a persistent
-	# shadowed omni only when L2_CANDLE_BAKED=0; production uses baked cubes.
+	# DEVLOG-196: real shadowed candle omnis are the production path. The
+	# baked cube shader is opt-in with L2_CANDLE_BAKED=1 for diagnostics.
 	if L2ProcTex.candles_size() > 0 \
 			and OS.get_environment("L2_NO_CANDLE_LIGHTS") == "" \
 			and OS.get_environment("L2_NO_CANDLE_CARRIERS") == "" \
-			and OS.get_environment("L2_CANDLE_BAKED") == "0":
+			and OS.get_environment("L2_CANDLE_BAKED") != "1":
 		var cps := L2ProcTex.candle_positions()
-		var fade_enabled := OS.get_environment("L2_CANDLE_FADE") == "1"
+		var fade_enabled := OS.get_environment("L2_NO_CANDLE_FADE") == ""
 		for cp in cps:
 			var cl := OmniLight3D.new()
 			cl.position = cp
 			cl.light_color = Color(1.0, 0.58, 0.22)
 			cl.light_energy = _candle_energy
-			cl.omni_range = 2.5
+			cl.omni_range = 3.0
 			cl.omni_attenuation = 2.0
 			cl.omni_shadow_mode = OmniLight3D.SHADOW_CUBE
 			cl.shadow_enabled = OS.get_environment("L2_NO_CANDLE_SHADOW") == ""
@@ -550,10 +548,10 @@ func _ready() -> void:
 			cl.light_cull_mask = 3
 			cl.shadow_caster_mask = 3
 			cl.light_specular = 0.0
-			cl.distance_fade_enabled = false
-			cl.distance_fade_begin = 14.0
+			cl.distance_fade_enabled = OS.get_environment("L2_NO_CANDLE_FADE") == ""
+			cl.distance_fade_begin = 10.0
 			cl.distance_fade_length = 6.0
-			cl.distance_fade_shadow = 20.0
+			cl.distance_fade_shadow = 12.0
 			cl.visible = false
 			world.add_child(cl)
 			_candle_lights.append(cl)
@@ -566,25 +564,22 @@ func _ready() -> void:
 		if m.has_meta("l2_plafond"):
 			_plafond_mats.append(m)
 	print("lantern crystals: ", _plafond_mats.size(), " glass materials (the emissive pulse)")
-	# DEVLOG-150: the two shadow carriers (see the state comment + _process).
-	# omni_attenuation = 2.0 = the pool's curve (Godot's
-	# get_omni_attenuation decay 2) — pool and omni are one function.
-	# L2_NO_CARRIER_SHADOW=1 = the numeric A/B diagnostic (the shadow
-	# pixel-diff against the same camera; the normal scene is untouched).
-	for ci in 2:
-		var carrier := OmniLight3D.new()
-		carrier.light_color = Color(0.6, 0.75, 1.0)
-		carrier.omni_range = 22.0
-		carrier.omni_attenuation = 2.0
-		carrier.shadow_enabled = OS.get_environment("L2_NO_CARRIER_SHADOW") == ""
-		# DEVLOG-151 rev2: the specular ZERO — 0.15 still read as "блики от
-		# фонарей" at the plaza camera angles (the user's verdict).
-		carrier.light_specular = 0.0
-		carrier.light_cull_mask = 3  # layers 1|2 — the PBR surfaces AND the placeholders
-		carrier.light_energy = 0.0
-		world.add_child(carrier)
-		_carrier_lights.append(carrier)
-	print("shadow carriers: 2 omnis ready (the nearest-lantern tracking)")
+	# DEVLOG-196: the old two-carrier/pool-swap path is diagnostic-only. Real
+	# lantern omnis below light every layer directly, so carriers would double
+	# the light and recreate the angle-dependent uneven brightness.
+	if OS.get_environment("L2_LANTERN_CARRIERS") == "1":
+		for ci in 2:
+			var carrier := OmniLight3D.new()
+			carrier.light_color = Color(0.6, 0.75, 1.0)
+			carrier.omni_range = 22.0
+			carrier.omni_attenuation = 2.0
+			carrier.shadow_enabled = OS.get_environment("L2_NO_CARRIER_SHADOW") == ""
+			carrier.light_specular = 0.0
+			carrier.light_cull_mask = 3
+			carrier.light_energy = 0.0
+			world.add_child(carrier)
+			_carrier_lights.append(carrier)
+		print("shadow carriers: 2 diagnostic omnis ready")
 	_spawn_player()
 	_update_candle_carriers()
 	print("world built in ", (Time.get_ticks_msec() - started) / 1000.0, " s")
@@ -2050,12 +2045,10 @@ func _build_meshes() -> void:
 					Vector3(loc[0] * UNIT_SCALE, pos_z * UNIT_SCALE, loc[1] * UNIT_SCALE)))
 			continue
 		var inst := MeshInstance3D.new()
-		# DEVLOG-147 rev4: the render-layer routing for the lantern lighting.
-		# All-placeholder keys (every surface = StandardMaterial3D) move to
-		# LAYER 2 — lit exclusively by the lantern omnis (cull_mask = 2).
-		# Mixed keys split per key: the ShaderMaterial surfaces stay on
-		# layer 1 (the shader pools), the placeholder surfaces ride a twin
-		# inst on layer 2 (omni-lit). Pool-capable keys unchanged.
+		# DEVLOG-147/196: placeholder surfaces keep their separate layer-2
+		# twins, but production lantern/candle omnis use cull_mask=3 and light
+		# both layers. The split also isolates glass and emitter hardware so
+		# those small parts do not cast self-shadows.
 		var is_placeholder: bool = _placeholder_keys.get(key, false)
 		var sp: Variant = null
 		if not is_placeholder:
@@ -2063,11 +2056,14 @@ func _build_meshes() -> void:
 			for si in range(mesh.get_surface_count()):
 				if mesh.surface_get_material(si) is StandardMaterial3D:
 					std_cnt += 1
-			if std_cnt > 0:
+			if std_cnt > 0 or key in [
+					"Oren_DEV_S:O_DE_Lamp01", "Oren_DEV_S:O_DE_Lamp02",
+					"Oren_DEV_S:O_DE_Center_obj"]:
 				if not _static_split.has(key):
 					var main_am := ArrayMesh.new()
 					var grey_am := ArrayMesh.new()
 					var plaf_am := ArrayMesh.new()
+					var lamp_am := ArrayMesh.new()
 					for si in range(mesh.get_surface_count()):
 						var sm: Material = mesh.surface_get_material(si)
 						var sarrs: Array = mesh.surface_get_arrays(si)
@@ -2077,14 +2073,17 @@ func _build_meshes() -> void:
 							grey_am.surface_set_material(
 									grey_am.get_surface_count() - 1, sm)
 						elif sm is ShaderMaterial and sm.has_meta("l2_plafond"):
-							# DEVLOG-149: the translucent glass does not cast
-							# (its shadow would blob the ground under the
-							# lamp); the metal cage/ledges around it DO cast —
-							# the physical light clipping the user ordered.
 							plaf_am.add_surface_from_arrays(
 									Mesh.PRIMITIVE_TRIANGLES, sarrs)
 							plaf_am.surface_set_material(
 									plaf_am.get_surface_count() - 1, sm)
+						elif sm is ShaderMaterial and sm.has_meta("l2_lamp_hardware"):
+							# The emitter cage/lattice must not shadow its own
+							# embedded omni; the platform below still casts.
+							lamp_am.add_surface_from_arrays(
+									Mesh.PRIMITIVE_TRIANGLES, sarrs)
+							lamp_am.surface_set_material(
+									lamp_am.get_surface_count() - 1, sm)
 						else:
 							main_am.add_surface_from_arrays(
 									Mesh.PRIMITIVE_TRIANGLES, sarrs)
@@ -2094,7 +2093,9 @@ func _build_meshes() -> void:
 							"grey": grey_am if grey_am.get_surface_count() > 0
 							else null,
 							"plaf": plaf_am
-							if plaf_am.get_surface_count() > 0 else null}
+							if plaf_am.get_surface_count() > 0 else null,
+							"lamp": lamp_am
+							if lamp_am.get_surface_count() > 0 else null}
 				sp = _static_split[key]
 		inst.mesh = sp["main"] if sp != null else mesh
 		# Village floor slabs (O_De_01/02/03) read at Z -5541 but their top
@@ -2171,6 +2172,7 @@ func _build_meshes() -> void:
 		world.add_child(inst)
 		var gi2: MeshInstance3D = null
 		var pi2: MeshInstance3D = null
+		var li2: MeshInstance3D = null
 		if sp != null and sp["grey"] != null:
 			gi2 = MeshInstance3D.new()
 			gi2.mesh = sp["grey"]
@@ -2183,9 +2185,17 @@ func _build_meshes() -> void:
 			pi2.mesh = sp["plaf"]
 			pi2.position = inst.position
 			pi2.transform.basis = inst.transform.basis
-			pi2.layers = 1  # the pools/emission apply (the ShaderMaterial)
+			pi2.layers = 1
 			pi2.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			world.add_child(pi2)
+		if sp != null and sp.get("lamp") != null:
+			li2 = MeshInstance3D.new()
+			li2.mesh = sp["lamp"]
+			li2.position = inst.position
+			li2.transform.basis = inst.transform.basis
+			li2.layers = 1
+			li2.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			world.add_child(li2)
 		# DEVLOG-151: a mirrored basis flips the triangle winding — a
 		# backface-culled StandardMaterial3D surface would render its
 		# INSIDES. Culling the FRONT restores the same visible side. The
@@ -2197,46 +2207,34 @@ func _build_meshes() -> void:
 				_flip_cull_for_mirrored(gi2)
 			if pi2 != null:
 				_flip_cull_for_mirrored(pi2)
+			if li2 != null:
+				_flip_cull_for_mirrored(li2)
 		placed += 1
-		# DEVLOG-144: the street lanterns = the light sources (the user's
-		# order): a light at the blue plafond's center. The blue glass itself
-		# is emissive (l2_proc_tex). The client's Light actors inside the
-		# village are removed in _build_lights — the lanterns replace them.
-		# DEVLOG-147 rev4 (the audit trail: the Compatibility default
-		# 8-lights-per-object selection flipped on the plaza floor, which
-		# overlapped 32 lanterns; project.godot later raised the limit to 64).
-		# THE FINAL SPLIT OF LABOR: ShaderMaterial surfaces (layer 1) use
-		# the deterministic lantern pools; StandardMaterial3D placeholders
-		# (layer 2) use these omnis (cull_mask = 2). Candle omnis are separate
-		# and affect both layers with real shadows.
-		if _plafond_center.has(key):
-			var lpos: Vector3 = inst.transform * _plafond_center[key]
+		# DEVLOG-144/196: the blue plafonds are the village light sources; the
+		# client's original Light actors inside the village remain removed.
+		# One real light per plafond surface avoids the old single-center map
+		# overwriting the second central crystal.
+		for local_lpos in _plafond_centers.get(key, []):
+			var lpos: Vector3 = inst.transform * local_lpos
 			L2ProcTex.register_lantern(lpos)
 			var lantern := OmniLight3D.new()
 			lantern.position = lpos
 			lantern.light_color = Color(0.6, 0.75, 1.0)
-			lantern.light_energy = 2.6
-			# DEVLOG-148 rev5: the range 22 m — the CLIENT's plaza is lit
-			# wall-to-wall by its lamps (the user's reference shot), while
-			# our 7 m hand-set value left the plaza center beyond every
-			# lantern ("фонари посередине нерабочие"). The range also brings
-			# the omni shadow maps over the whole plaza grid (the two weak
-			# character shadows).
+			lantern.light_energy = _lantern_energy * _lamp_f
+			lantern.light_specular = 0.0
 			lantern.omni_range = 22.0
-			# DEVLOG-150: the physical falloff — attenuation 2.0 makes the
-			# omni use Godot's true inverse-square curve (the same function
-			# the shader pools now use). The old 0.25 was nearly no decay —
-			# the placeholder wash part of the "переосвещение".
 			lantern.omni_attenuation = 2.0
-			# DEVLOG-151: the omni shadows OFF. The carrier omnis own the
-			# character shadows now; ~10-15 shadow cubes (the 25 m gate)
-			# were filling the compat shadow atlas and could evict the
-			# carriers' own slots — "теней так и нету". The placeholders
-			# lose their cosmetic shadows; near the player the carriers
-			# (cull mask 3) still shadow them correctly.
-			lantern.shadow_enabled = false
-			lantern.light_cull_mask = 2  # layer 2 = the placeholder surfaces
-			lantern.visible = true       # always on, no gate, no camera dependence
+			# Every village surface receives the real light. Cube shadows are
+			# active with camera-distance fade; lamp hardware is excluded from
+			# shadow casting below so the emitter cannot shadow itself.
+			lantern.shadow_enabled = OS.get_environment("L2_NO_LANTERN_SHADOW") == ""
+			lantern.light_cull_mask = 3
+			lantern.shadow_caster_mask = 3
+			lantern.distance_fade_enabled = OS.get_environment("L2_NO_LANTERN_FADE") == ""
+			lantern.distance_fade_begin = 16.0
+			lantern.distance_fade_length = 8.0
+			lantern.distance_fade_shadow = 18.0
+			lantern.visible = true
 			_lantern_omnis.append(lantern)
 			world.add_child(lantern)
 		# DEVLOG-160: the store_17 doordeco panel is a flat decorative
@@ -2662,7 +2660,9 @@ func _get_mesh(key: String) -> Mesh:
 				var paabb := AABB(pverts[0], Vector3.ZERO)
 				for pv in pverts:
 					paabb = paabb.expand(pv)
-				_plafond_center[key] = paabb.get_center()
+				if not _plafond_centers.has(key):
+					_plafond_centers[key] = []
+				(_plafond_centers[key] as Array).append(paabb.get_center())
 		# MODERN-PORT RULE: the client-derived PBR shader for every texture
 		# with a generated set (generic lookup). Foliage is EXCLUDED — it
 		# needs the alpha-scissor StandardMaterial3D path below (the PBR
@@ -2672,15 +2672,13 @@ func _get_mesh(key: String) -> Mesh:
 		if not is_foliage_pkg:
 			pm = L2ProcTex.material_for(tpkg, tobj, false)
 		if pm != null:
-			# DEVLOG-158 rev2 (GLM): the lamp frame/socket surfaces keep the
-			# PBR pool path (layer 1, cast_shadow ON — the approved plaza
-			# shadow look depends on it; the DEVLOG-158 rerouting to
-			# layer-2 StandardMaterial twins wiped the carriers' lamp
-			# shadows and brightened the whole plaza floor 2x). Instead the
-			# head hardware textures (the collar/socket ring + the cage
-			# arch over the crystal) get per-key CLONES of the same cached
-			# material with a softened pool N*L and a raised pool gain:
-			# the collar reads as lit metal, the hood/pole/houses untouched.
+			# DEVLOG-158/196: the lamp frame/socket surfaces keep their PBR
+			# material and are split from the emitter glass. Production light
+			# comes from the real omni; pool gain remains diagnostic-only.
+			# The collar reads as lit metal, the hood/pole/houses untouched.
+			if key == "Oren_DEV_S:O_DE_Center_obj" and tobj == "DE_V_new_deco3" \
+					and pm is ShaderMaterial:
+				pm.set_meta("l2_lamp_hardware", true)
 			var is_lamp_head := key in [
 				"Oren_DEV_S:O_DE_Lamp01", "Oren_DEV_S:O_DE_Lamp02"
 			] and tobj in ["DE_V_deco10", "DE_V_roof_deco"]
@@ -2688,11 +2686,10 @@ func _get_mesh(key: String) -> Mesh:
 				var frame_m: ShaderMaterial = (pm as ShaderMaterial).duplicate()
 				frame_m.set_shader_parameter("lantern_ndl_soft", 0.5)
 				frame_m.set_shader_parameter("lantern_pool_gain", _frame_pool_gain)
-				# The frame's own lantern pool must never be skipped: at the
-				# two player-nearest lanterns the pool skip + the carrier
-				# trapped inside the hood left the collar black (the
-				# user's "нет оправы" on the central eight).
+				# The frame must stay in the diagnostic pool when that mode
+				# is explicitly enabled; production uses the real omni.
 				frame_m.set_meta("l2_frame_pool", true)
+				frame_m.set_meta("l2_lamp_hardware", true)
 				L2ProcTex.track_pbr_material(frame_m)
 				mesh.surface_set_material(si, frame_m)
 				continue
@@ -3253,26 +3250,28 @@ func _update_daynight() -> void:
 	# lanterns own the cave lighting, and inside the cave they burn around
 	# the clock (there is no day in a cave — this also fixes the "middle
 	# lanterns do not work" daytime reports).
+	var cave_ambient := 0.0
 	if wcam != null:
 		var ppos := wcam.global_position / UNIT_SCALE
 		var ddx := maxf(maxf(5888.0 - ppos.x, ppos.x - 14976.0), 0.0)
 		var ddz := maxf(maxf(11904.0 - ppos.z, ppos.z - 21504.0), 0.0)
 		var outside := sqrt(ddx * ddx + ddz * ddz)
 		var cave_f := 1.0 - smoothstep(0.0, 15.0, outside)
+		cave_ambient = 0.16 * cave_f
 		_sun.light_energy *= (1.0 - cave_f)
 		_sun.visible = _sun.light_energy > 0.02
 		if _moon != null:
 			_moon.light_energy *= (1.0 - cave_f)
 			_moon.visible = _moon.light_energy > 0.02
 		lamp_f = maxf(lamp_f, cave_f)
+	if OS.get_environment("L2_LANTERNS_OFF") == "1":
+		lamp_f = 0.0
 	if absf(lamp_f - _lamp_f_prev) > 0.004:
 		_lamp_f_prev = lamp_f
 		for l in _lantern_omnis:
-			# DEVLOG-150: 10.0 = the pool's lantern_energy (the physical
-			# inverse-square falloff dims ~25x faster than the old curve —
-			# the energy is rebalanced so a lamp at 2-3 m matches the old
-			# brightness and the far field dies).
-			l.light_energy = 10.0 * lamp_f
+			# DEVLOG-196: calibrated real-source energy (default 6.0) with
+			# inverse-square falloff; L2_LANTERN_ENERGY is the A/B override.
+			l.light_energy = _lantern_energy * lamp_f
 		L2ProcTex.set_lantern_night(lamp_f)
 	_lamp_f = lamp_f
 	# the moon disc follows the camera (the sky object, depth-tested so the
@@ -3283,10 +3282,12 @@ func _update_daynight() -> void:
 			var to_moon := -to_sun
 			_moon_quad.position = cam.global_position + to_moon * 700.0
 			_moon_quad.visible = to_moon.y > 0.02 and night_f > 0.02
-	# the zone ambient (the COLOR source): the night floors to 12% of the
-	# tuned day value — one ambient for the whole world
+	# The zone ambient drives the exterior cycle. The cave keeps a 0.16 night
+	# floor so lantern light remains readable without flattening the approved
+	# daytime road look; directional sun/moon are already faded above.
 	_env_ref.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	_env_ref.ambient_light_energy = 0.47 * (0.12 + 0.88 * maxf(day_f, dusk_f * 0.8))
+	_env_ref.ambient_light_energy = maxf(
+			0.47 * (0.12 + 0.88 * maxf(day_f, dusk_f * 0.8)), cave_ambient)
 	_env_ref.ambient_light_color = Color(0.395, 0.395, 0.395).lerp(
 			Color(0.33, 0.35, 0.42), night_f)
 	# the ONE dome: follows the camera; the cloud density = the geographic

@@ -128,7 +128,7 @@ static func candle_guard_uniform() -> PackedVector4Array:
 
 static func set_candle_occlusion(tex: Texture2DArray) -> void:
 	_candle_occlusion = tex
-	var enabled := OS.get_environment("L2_CANDLE_BAKED") != "0"
+	var enabled := OS.get_environment("L2_CANDLE_BAKED") == "1"
 	var receiving := 0
 	for m in _tracked:
 		if is_instance_valid(m):
@@ -208,21 +208,23 @@ static func apply_lanterns() -> void:
 	var live := 0
 	var n_pbr := 0
 	var n_an := 0
+	var pool_enabled := OS.get_environment("L2_LANTERN_POOL") == "1"
 	for m in _tracked:
 		if is_instance_valid(m):
 			m.set_shader_parameter("lantern_pos", arr)
-			m.set_shader_parameter("lantern_count", _lanterns.size())
+			m.set_shader_parameter("lantern_count", _lanterns.size() if pool_enabled else 0)
 			live += 1
 			if m.shader == _pbr_shader:
 				n_pbr += 1
 			elif _an_shader != null and m.shader == _an_shader:
 				n_an += 1
-	print("lantern pools: ", _lanterns.size(), " positions -> ", live,
-			" tracked materials (pbr ", n_pbr, ", analytic ", n_an, ")")
+	print("lantern pools: ", _lanterns.size() if pool_enabled else 0,
+			" positions -> ", live, " tracked materials (diagnostic-only; pbr ",
+			n_pbr, ", analytic ", n_an, ")")
 
-## DEVLOG-185: production uses baked collision-occluded candle light. The
-## long pool, local fill and real omni carriers remain available only with
-## L2_CANDLE_BAKED=0 for diagnostics.
+## DEVLOG-196: production uses real shadowed candle omnis. The baked cube,
+## long pool and local fill are opt-in diagnostics with L2_CANDLE_BAKED=1,
+## L2_CANDLE_POOL=1 and L2_CANDLE_LOCAL=1.
 static func apply_candles() -> void:
 	if _pbr_shader == null:
 		return
@@ -230,8 +232,9 @@ static func apply_candles() -> void:
 			and OS.get_environment("L2_NO_CANDLE_POOL") == ""
 	var arr := candle_uniform() if pool_enabled else PackedVector3Array()
 	var live_count: int = _candles.size() if pool_enabled else 0
-	var baked_enabled := OS.get_environment("L2_CANDLE_BAKED") != "0"
+	var baked_enabled := OS.get_environment("L2_CANDLE_BAKED") == "1"
 	var local_enabled := not baked_enabled \
+			and OS.get_environment("L2_CANDLE_LOCAL") == "1" \
 			and OS.get_environment("L2_NO_CANDLE_LOCAL") == "" \
 			and not _candles.is_empty()
 	var local_arr := candle_uniform() if local_enabled or baked_enabled \
@@ -492,6 +495,12 @@ static func _pbr_material(pkg_l: String, obj: String, key: String,
 			"interior_b_delf_t:interior_B_delf_desk_deco"]:
 		use_cutout = false
 	m.set_shader_parameter("use_alpha", use_cutout)
+	# Cutout grates/lattice are geometry, never light sources. They receive
+	# real OmniLight3D illumination only; shader pools/baked emission would
+	# make bright metal read as self-lit at night.
+	if use_cutout:
+		m.set_shader_parameter("candle_receive", 0.0)
+		m.set_shader_parameter("lantern_receive", 0.0)
 	# DEVLOG-188/189/191/192: walls, roofs, ceilings, architectural trim and
 	# ground/floor/carpet materials reject shader pool/candle emission. This
 	# prevents joins/cornices and exterior floor patches from reading as light

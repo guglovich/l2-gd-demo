@@ -11410,3 +11410,87 @@ hypothesis for the 4 Pir02 towers); the user's observations recorded.
   through `06_after.png`.
 - **Status:** teleport/hop assist is removed and the numeric movement gates are
   green; awaiting the user's visual/movement confirmation. No push was performed.
+
+## DEVLOG-196 — 2026-11-27 (HungerG): real shadowed candle and lantern sources
+
+- **User report after DEVLOG-193:** the night either changes the village or the
+  lighting is broken; candles are still not fixed; grates in house passages
+  stay bright in darkness instead of following light; the middle lamps are
+  uneven; curbs remain unchanged. Five reference frames were supplied at HUD
+  positions `14790,16094,-4456.1`, `13793,16277,-4610.8`,
+  `12026,16621,-4621.8`, `12115,15951,-4582.1`, and a close central-grate view.
+- **Root causes confirmed before the fix:**
+  1. The 32 lantern omnis used `cull_mask=2`, had no shadows, and a single
+     per-key center map overwrote the second central crystal. The PBR surfaces
+     instead received overlapping shader pools, so the apparent light changed
+     with camera angle and the middle lamps could be missing or uneven.
+  2. Production candles were baked shader emission. The real candle omnis were
+     diagnostic-only, weak (`0.35`), and inactive by default.
+  3. Cutout grates/lattice still accepted shader candle/lantern emission, so
+     they read as self-lit metal even with every real source off.
+- **Fix (`scripts/world.gd`, `scripts/l2_proc_tex.gd`):**
+  1. All 35 client-derived candles now own persistent real `OmniLight3D`
+     sources. The nearest eight are active, shadowed, specular-free and use
+     distance fade. Default energy is `1.2`, range `3.0 m`.
+  2. One real lantern omni is created per plafond surface: **33 total**,
+     including both central crystals. Every source uses layer mask `3`,
+     inverse-square falloff, energy `6.0`, zero specular and cube shadows with
+     camera-distance fade. The old two-carrier/pool swap is diagnostic-only.
+  3. Shader lantern/candle pools, the baked candle cube and local fill are
+     opt-in diagnostics (`L2_LANTERN_POOL=1`, `L2_CANDLE_BAKED=1`,
+     `L2_CANDLE_LOCAL=1`). Production light is blocked by real shadow maps.
+  4. Every village cutout material gets `candle_receive=0` and
+     `lantern_receive=0`; grates receive real `OmniLight3D` light only.
+  5. Lamp statics are split into architecture, glass and emitter hardware.
+     Architecture keeps casting shadows; only glass/hardware are shadowless,
+     preventing self-shadow without removing the cap/ledge occlusion.
+  6. Cave ambient keeps the accepted `0.16` night floor. A fixed `0.16`
+     experiment was rejected because it darkened the approved daytime roads
+     from `13.7–17.3` to `3.9–4.5` mean luminance. Sun/moon remain off inside
+     the cave; the exterior cycle is unchanged.
+- **Verification (fresh full import, hidden gamescope, RX 6400):**
+  - Gate A: candidate and detached-HEAD imports, parse gates, all final
+    Vulkan/Compatibility captures, benchmarks and movement gate report **0**
+    shader compile/script parse errors.
+  - State audit: **33/33** lanterns visible, shadowed and on layer `3`;
+    **35** candle omnis with **8** active shadowed sources; both central
+    anchors present; baked production path inactive.
+  - Cutout audit: **18/18** village/temple cutout materials block shader
+    emission. The other three tracked alpha materials belong to the character.
+  - Central grate trace: **213,648** `Iron_net` pixels. Lights on/off mean
+    luminance **15.75 -> 6.54**, p95 **47.17 -> 10.36**; **87,027** grate pixels
+    change by more than 8 and **23,374** by more than 30.
+  - Door candle A/B: **891,646 px >8**, mean luminance **39.66 -> 18.35**.
+    Candle shadow-off A/B: **259,676 px >8**. The room is warm and the candle
+    shadows are real.
+  - Plaza lights on/off: **709,863 px >8**, mean **16.29 -> 3.72**.
+    Shadow-off A/B: **389,205 px >8**, mean **16.29 -> 23.45**.
+  - HEAD day/night cave diff: **1,079,124 px >8**; candidate cave day/night:
+    **530,596 px >8** but only **57 px >30**, the expected ambient-floor
+    change. Plaza candidate day/night: **328,007 px >8**, only **16 px >30**.
+    This is a readable cave at night, not a broken directional-light cycle.
+  - Five road cameras, normal HEAD -> candidate: upper street
+    **14,100 px >8**, entrance **7,185**, descent **330**; plaza views change
+    strongly as intended. Mean road luminance outside the plaza stays
+    **13.74 -> 13.74**, **13.85 -> 13.70**, **12.97 -> 12.92**.
+  - Flat-ambient/no-light/no-emission guard, HEAD -> candidate: maximum
+    **10 px >8** and **1 px >30** across all five road cameras. Geometry, UVs,
+    authored road textures and curbs are unchanged.
+  - Vulkan benchmark, all tiles: **16.666 ms mean**, p95 **17.059 ms**,
+    465 draw calls. Compatibility: **16.667 ms mean**, p95 **16.825 ms**.
+  - Physical-step regression: pylon policy **64/64 rejected**; H02, user door,
+    shop, road stairs, west road lip and tunnel all settle `floor=true` with
+    final distances **0.511–0.546 m**. No teleport/hop path returned.
+  - Strict pipeline: `status=ok`, 29 checks, 133 meshes, 211 textures.
+  - Mandatory all-tiles spawn: world build **16.699 s**, 720-tick settle,
+    `shot1.png`/`shot2.png` saved, **0 hot-pink pixels**, no Godot process left.
+    Existing unrelated allocator/export warnings remain unchanged.
+- **Shots:** `tmp/trace_196/final_candidate/{door,cave,plaza,grate,overview}_on.png`,
+  matching `*_off`/`*_noshadow` A/B frames, `final_compat/*.png`,
+  `final_roads/<view>/shot1.png`, `final_spawn/shot1.png`,
+  `albedo_{baseline,candidate}/*.png`, `lighting_state_final.log`,
+  `grate_surface_map.log`, `lighting_bench_{final,compat}.log`,
+  `step_regression_final.log`.
+- **Status:** numeric renderer, lighting, road and movement gates are green;
+  awaiting the user's visual confirmation against the supplied frames. No push
+  was performed.
