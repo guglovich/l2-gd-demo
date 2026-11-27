@@ -11410,3 +11410,48 @@ hypothesis for the 4 Pir02 towers); the user's observations recorded.
   through `06_after.png`.
 - **Status:** teleport/hop assist is removed and the numeric movement gates are
   green; awaiting the user's visual/movement confirmation. No push was performed.
+
+## DEVLOG-195 — 2026-11-27 (HungerG): remove only the curb-overlap skin
+
+- **Rejected attempt:** DEVLOG-194 (`73b0d70`) clipped an arbitrary `Polys348`
+  floor polygon. The user found a pit, the old curb still present, and a candle
+  lighting regression. It was reverted by `ae31339`; none of that clip remains.
+- **Correct attribution:** at `13497/16039`, `Polys348` is a 6 cm deck
+  (`Y=-46.0134/-46.0734`) directly over the authentic `O_DE_Btm` curb
+  (`Y=-46.0172`). Its vertical face 133 is the floating lip seen from below.
+  The player floor outside that overlap is `Polys3993` at `Y=-46.1200` and must
+  remain intact.
+- **Fix:** `tools/l2strict/clip_bsp_curb_overlap.py` subtracts the exact
+  up-facing `O_DE_Btm` curb footprint from the floor-unified `Polys348`
+  triangles, interpolating original UVs. Vertical `Polys348` faces within 1 m
+  of that curb are removed as the floating lip; horizontal floor outside the
+  exact overlap is preserved. `world.gd` applies the generated sidecar before
+  both render and trimesh-collision creation. No actor, texture, material or
+  synthetic replacement mesh is involved. `L2_NO_CURB_OVERLAP_CLIP=1` is A/B.
+- **Verification (hidden gamescope, RX 6400):**
+  - Exact user camera (`yaw=28672`, `pitch=0.35`, `zoom=0.5`): vertical
+    `Polys348` samples **157 -> 0**; curb-top sample changes from `Polys348` to
+    authentic `O_DE_Btm`; player-floor samples remain `Polys3993`.
+  - User-camera A/B: **809 px >8**, **3 px >30**, confined to the curb band
+    (`x792..1458/y672..900`). The small strong delta is expected: the old curb
+    underneath has the same height/texture family.
+  - Collision grid `41×41`: **39/1681** points change, all from `Polys348` to
+    `O_DE_Btm` with `-0.004 m` height delta; **0 new gaps**, **1642 unchanged**.
+  - H02/user door/shop/road stairs/road lip/tunnel all reach targets and settle
+    `floor=true`; pylon policy remains **64/64 rejected**.
+  - Five approved road cameras: **0–5 px >8**, **0 px >30** in every view.
+  - Candle-door A/B: **56 px >8**, **0 px >30** (flame-edge raster noise only);
+    no doorway-light regression.
+  - Clip generator is deterministic; all 19 replacement surfaces have finite,
+    matching vertex/UV data. Strict pipeline verify: `status ok`, 133 meshes,
+    211 textures.
+  - Ordinary all-tiles Vulkan/Forward+ launch: world build **16.650 s**, clip
+    active, 720-tick settle and both spawn shots saved; no Godot process
+    remained. Zero shader compile and script parse errors.
+- **Shots:** `tmp/trace_195/overlap_base/shot1.png`,
+  `tmp/trace_195/overlap_camera/shot1.png`,
+  `tmp/trace_195/candle_base.png`, `candle_overlap.png`,
+  `tmp/trace_195/final_spawn/shot1.png`, `final_spawn/shot2.png`.
+- **Status:** the redundant over-curb skin and floating lip are removed without
+  cutting the player floor; awaiting the user's visual confirmation. No push
+  was performed.

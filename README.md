@@ -16,8 +16,10 @@ m013 set), no server, no mobs. Runs natively on Linux.
 - **Collision**: static meshes use the client's serialized
   `CollisionTriangles` set; `O_DE_Btm` is restored to 690/690 authentic
   triangles. `O_DE_Bridge` uses its complete render trimesh because the staged
-  subset omits visible curb/railing surfaces. Older staged subsets remain
-  explicitly tracked for re-extraction.
+  subset omits visible curb/railing surfaces. The redundant `Polys348` skin
+  over the authentic `O_DE_Btm` curb is subtracted from render and collision,
+  including its floating vertical lip; the player floor outside the overlap is
+  unchanged. Older staged subsets remain explicitly tracked for re-extraction.
 - `Candle lighting**: all 35 client-derived candle positions use a baked,
   camera-independent collision-occlusion cubemap. The PBR shader computes the
   warm local light in world space, so frustum culling, shadow-atlas allocation,
@@ -67,6 +69,8 @@ Debug switches (optional env vars):
   after collision changes.
 - `L2_BRIDGE_FULL_COLLISION=0` — diagnostic-only restore of the incomplete
   staged `O_DE_Bridge` collision subset.
+- `L2_NO_CURB_OVERLAP_CLIP=1` — diagnostic-only restore of the redundant
+  `Polys348` skin over the authentic `O_DE_Btm` curb.
 - `L2_CANDLE_POOL=1` — diagnostic-only restore of the old leaking candle pool.
 - `L2_NO_CANDLE_SHADOW=1` — candle shadow-off A/B.
 - `L2_CANDLE_FADE=1` — legacy diagnostic camera-distance fade.
