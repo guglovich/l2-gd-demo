@@ -19,6 +19,9 @@ m013 set), no server, no mobs. Runs natively on Linux.
   by a floor patch and `Polys353` leveled to the road. `O_DE_Bridge` uses its
   complete render trimesh because the staged subset omits visible curb/railing
   surfaces. Older staged subsets remain explicitly tracked for re-extraction.
+  A collision-only DEVLOG-204 catch plane at `Y=-44.740` covers the east
+  tunnel-exit seam around `X=155.35..157.15 / Z=158.40..159.35`; it sits below
+  the authored walkable surfaces and only catches a capsule that misses them.
 - **Candle/lantern lighting**: all 35 client-derived candles use real shadowed
   `OmniLight3D` sources that stay active without camera fade. Village lanterns
   use one real light per plafond surface (33 total), illuminating both PBR and
@@ -64,6 +67,8 @@ Debug switches (optional env vars):
   staged `O_DE_Bridge` collision subset.
 - `L2_NO_TERRAIN_TUNNEL_CLIP=1` — diagnostic-only restore of the pre-DEVLOG-201
   terrain heightfield at the east tunnel exit.
+- `L2_NO_TUNNEL_EXIT_SAFETY=1` — diagnostic-only restore of the original
+  collision without the DEVLOG-204 tunnel-exit catch plane.
 - `L2_NO_FLOOR_LEVEL=1` — restore the authored raised `Polys353` slab.
 - `L2_NO_OTM_CURB_CLIP=1` — restore the authentic `O_DE_Btm` curb instead of
   the approved floor-patch replacement.

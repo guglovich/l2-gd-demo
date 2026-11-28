@@ -11852,3 +11852,44 @@ hypothesis for the 4 Pir02 towers); the user's observations recorded.
   `DE_V_floor01` plane at the road level; awaiting the user's visual/movement
   confirmation. The separate westbound 0.68 m tunnel seam remains as documented
   in DEVLOG-202. No push was performed.
+
+## DEVLOG-204 — 2026-11-28 (HungerG): catch the east tunnel-exit seam fall
+
+- **User report / OCR:** the supplied frame's HUD is
+  `X=15603 Y=15884 Z=-4454.6`, time `17:44`; the user reports the character
+  falling head-down there and notes this is one of several existing bugs.
+  `scripts/player.gd` prints HUD as `X=world.x, Y=world.z, Z=world.y` in raw
+  units, so the exact Godot position is `(156.03, -44.546, 158.84)`.
+- **Trace before fix:** `L2_FLOOR_PROFILE` at the exact point finds
+  `O_DE_inlet Y=-44.553 / ny=0.98` above `terrain Y=-44.733`; a dense
+  `0.01 m` grid around `X=155.90..156.20 / Z=158.74..158.94` has **0 gaps**.
+  The full westbound route at `Z=158.84` ends on `BSP:Polys3995` with a
+  measured **0.252 m** descent, and +X is blocked by `O_DE_inlet`; a static
+  missing-floor hole was **not** reproduced at the HUD point.
+- **Fix (`scripts/world.gd`, `README.md`):** add a collision-only two-triangle
+  catch plane at **Y=-44.740**, rectangle
+  **X=155.35..157.15 / Z=158.40..159.35**. It is below every authored walkable
+  surface in the rectangle, so normal movement and rendering are unchanged;
+  it only catches a capsule that misses the inlet/terrain seam. This is a
+  defensive seam fix, not a claim that the whole rectangle is a hole.
+  `L2_NO_TUNNEL_EXIT_SAFETY=1` restores the original collision for A/B.
+- **Verification (hidden gamescope / headless physics, RX 6400):**
+  - Runtime branch prints **1** catch plane with **2 triangles** at
+    `Y=-44.740`; the mandatory spawn log has **0** shader compile/script parse
+    errors and **0** hot-pink pixels in both saved shots.
+  - Local 22-path capsule sweep around `Z=158.30..159.30`, both directions:
+    **0/22 failures**.
+  - DEVLOG-178 26-path road sweep: **0/26 failures**.
+  - Floor grid `X=15500..15700 / Z=15800..15950`, `21x16`, start `Y=-44.0`:
+    **0 gaps** before and after. A start at `Y=-44.5` was rejected because it
+    falsely labels the higher `terrain Y=-44.30` as a gap.
+  - Strict pipeline: `status=ok`, **133 meshes**, **211 textures**.
+- **Shots/logs:** `tmp/trace_202/user/latest_clipboard.png`,
+  `fall_hole_grid_start44.log`, `fall_dense_grid.log`, `local_sweep.log`,
+  `final_spawn_safety/shot1.png`, `final_spawn_safety/shot2.png`,
+  `final_spawn_safety.log`, `strict_verify_safety.log`.
+- **Status:** the reported east-exit coordinate is covered by a conservative
+  collision catch plane; the intermittent head-down event itself was not
+  reproduced in a static or scripted run, so this is a safety mitigation.
+  The separate authored westbound `X=146.5 / Z=160.75` 0.68 m seam remains
+  unchanged. No push was performed.

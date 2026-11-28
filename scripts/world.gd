@@ -1647,6 +1647,7 @@ func _build_bsp() -> void:
 		_build_bsp_brushes()
 		if active_dir == MAP_DIR:
 			_build_plaza_safety_floor()
+			_build_tunnel_exit_safety_floor()
 		return
 	var lb := _load_json(active_dir + "/levelbsp.json")
 	var gp := "%s/meshes_bsp/LevelBSP.gltf" % active_dir
@@ -1705,11 +1706,44 @@ func _build_bsp() -> void:
 	_build_bsp_brushes()
 	if active_dir == MAP_DIR:
 		_build_plaza_safety_floor()
+		_build_tunnel_exit_safety_floor()
 	# The Shillien Temple interior comes from the level BSP node walk
 	# (temple_bsp.py) — the client's own stone structure + the decoration
 	# static meshes. Its UVs = the client's baked section-stream tile
 	# coordinates (DEVLOG-82) — texel_uvs=false there.
 	_build_temple_native()
+
+## DEVLOG-204: collision-only catch plane for the intermittent head-down fall
+## reported at HUD X=15603 Y=15884 Z=-4454.6 (X=156.03 / Z=158.84 / Y=-44.546).
+## The exact ray has a floor, so this is a seam/capsule safety net, not a claim
+## that the whole region is a hole. It sits below every authored walkable
+## surface in the rectangle and only catches a capsule that misses the seam.
+## L2_NO_TUNNEL_EXIT_SAFETY=1 restores the original collision for A/B.
+func _build_tunnel_exit_safety_floor() -> void:
+	if OS.get_environment("L2_NO_TUNNEL_EXIT_SAFETY") != "":
+		return
+	var x0 := 155.35
+	var x1 := 157.15
+	var z0 := 158.40
+	var z1 := 159.35
+	var y := -44.740
+	var a := Vector3(x0, y, z0)
+	var b := Vector3(x1, y, z0)
+	var c := Vector3(x1, y, z1)
+	var d := Vector3(x0, y, z1)
+	var faces := PackedVector3Array([a, c, b, a, d, c])
+	var shape := ConcavePolygonShape3D.new()
+	shape.set_faces(faces)
+	shape.backface_collision = true
+	var body := StaticBody3D.new()
+	var col := CollisionShape3D.new()
+	col.shape = shape
+	body.add_child(col)
+	body.set_meta("mesh_key", "TunnelExitSafetyFloor")
+	world.add_child(body)
+	print("tunnel exit safety floor: 2 triangles at Y=-44.740, ",
+			"X=%.2f..%.2f Z=%.2f..%.2f" % [x0, x1, z0, z1])
+
 
 func _build_plaza_safety_floor() -> void:
 	if OS.get_environment("L2_NO_PLAZA_SAFETY") != "":
