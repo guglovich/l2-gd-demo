@@ -2800,6 +2800,17 @@ func _collision_shape(key: String, mesh: Mesh) -> Shape3D:
 		bridge_full.backface_collision = true
 		print("bridge collision: full render trimesh (staged subset incomplete)")
 		return bridge_full
+	# DEVLOG-205: O_DE_MT_Btm's staged collision has 39 triangles against 422
+	# render triangles. At HUD X=15604 Y=15884 the visible O_DE_MT_Btm ground is
+	# Y=-44.153 but its collider is absent, so the 0.44 m character sank to the
+	# head on the lower O_DE_inlet/terrain collision. Use the complete render
+	# trimesh. L2_MTB_FULL_COLLISION=0 restores the old subset for A/B.
+	if key == "Oren_DEV_S:O_DE_MT_Btm" \
+			and OS.get_environment("L2_MTB_FULL_COLLISION") != "0":
+		var mtb_full := mesh.create_trimesh_shape()
+		mtb_full.backface_collision = true
+		print("O_DE_MT_Btm collision: full render trimesh (staged subset incomplete)")
+		return mtb_full
 	var info = asset_map_data.get("meshes", {}).get(key)
 	if info != null:
 		var gp: String = info["gltf"]

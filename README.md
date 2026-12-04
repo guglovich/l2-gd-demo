@@ -19,6 +19,9 @@ m013 set), no server, no mobs. Runs natively on Linux.
   by a floor patch and `Polys353` leveled to the road. `O_DE_Bridge` uses its
   complete render trimesh because the staged subset omits visible curb/railing
   surfaces. Older staged subsets remain explicitly tracked for re-extraction.
+  `O_DE_MT_Btm` also uses its complete render trimesh (DEVLOG-205): the staged
+  39-triangle subset omitted the visible ground at the east tunnel exit, which
+  sank the 0.44 m character to head height.
   A collision-only DEVLOG-204 catch plane at `Y=-44.740` covers the east
   tunnel-exit seam around `X=155.35..157.15 / Z=158.40..159.35`; it sits below
   the authored walkable surfaces and only catches a capsule that misses them.
@@ -69,6 +72,8 @@ Debug switches (optional env vars):
   terrain heightfield at the east tunnel exit.
 - `L2_NO_TUNNEL_EXIT_SAFETY=1` — diagnostic-only restore of the original
   collision without the DEVLOG-204 tunnel-exit catch plane.
+- `L2_MTB_FULL_COLLISION=0` — diagnostic-only restore of the incomplete staged
+  `O_DE_MT_Btm` collision subset.
 - `L2_NO_FLOOR_LEVEL=1` — restore the authored raised `Polys353` slab.
 - `L2_NO_OTM_CURB_CLIP=1` — restore the authentic `O_DE_Btm` curb instead of
   the approved floor-patch replacement.

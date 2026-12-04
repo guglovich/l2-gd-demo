@@ -11893,3 +11893,42 @@ hypothesis for the 4 Pir02 towers); the user's observations recorded.
   reproduced in a static or scripted run, so this is a safety mitigation.
   The separate authored westbound `X=146.5 / Z=160.75` 0.68 m seam remains
   unchanged. No push was performed.
+
+## DEVLOG-205 — 2026-12-04 (HungerG): fix the head-deep sink at X=15604
+
+- **User report:** the fall/sink remains at HUD `X=15604 Y=15884 Z=-4454.4`,
+  with the character sunk to head height. This is the same point as DEVLOG-204.
+- **Root cause (render-vs-collision trace):** the point has three surfaces:
+  visible **`O_DE_MT_Btm` ground at `Y=-44.1533`**, `O_DE_inlet` collision at
+  `Y=-44.5477`, and terrain at `Y=-44.7324`. `O_DE_MT_Btm`'s staged collision
+  file has **39 triangles (117 verts)** against **422 render triangles**, so
+  its visible ground had **no collider** at this point. The 0.44 m character
+  therefore stood on the lower inlet/terrain collision and was buried up to the
+  head in the visible `O_DE_MT_Btm` ground.
+- **Fix (`scripts/world.gd`, `README.md`):** use the complete render trimesh
+  for `Oren_DEV_S:O_DE_MT_Btm` (the same policy already used for
+  `O_DE_Bridge`/`O_DE_inlet`), with backface collision. `L2_MTB_FULL_COLLISION=0`
+  restores the old staged subset for A/B. DEVLOG-204's lower catch plane stays
+  as a safety net.
+- **Verification (headless physics + hidden gamescope, RX 6400):**
+  - Floor profile at `X=15600..15610, Z=15884`: top walkable hit changes from
+    `O_DE_inlet -44.553` to **`O_DE_MT_Btm -44.151`**, `ny=1.00`; with
+    `L2_MTB_FULL_COLLISION=0` it reverts exactly to `-44.553`.
+  - Exact-point movement `Z=158.84`: **+X is no longer blocked** — final
+    `(157.5249,-44.2784,158.84)`, `floor=true`, `drop=0.178 m`, owner
+    `O_DE_MT_Btm`. The full westbound route still ends on `BSP:Polys3995`,
+    `floor=true`, `target=false`.
+  - Local 22-path capsule sweep `Z=158.30..159.30`, both directions:
+    **0/22 failures**. DEVLOG-178 road sweep: **0/26 failures**.
+  - Floor grid `X=15500..15700 / Z=15800..15950`, `21x16`, start `Y=-44.0`:
+    **0 gaps**.
+  - Mandatory all-tiles spawn and an exact-point side view: 4 shots, **0
+    hot-pink pixels**, **0** shader compile/script parse errors.
+  - Strict pipeline: `status=ok`, **133 meshes**, **211 textures**.
+- **Shots/logs:** `tmp/trace_202/exact_side_mtb/shot1.png`,
+  `final_spawn_mtb/shot1.png`, `final_spawn_mtb/shot2.png`,
+  `final_spawn_mtb.log`, `exact_side_mtb.log`, `strict_verify_mtb.log`.
+- **Status:** the visible `O_DE_MT_Btm` ground now has matching collision, so
+  the character stands on it instead of sinking to head height. The separate
+  authored westbound 0.68 m seam at `X=146.5 / Z=160.75` remains unchanged.
+  No push was performed.
