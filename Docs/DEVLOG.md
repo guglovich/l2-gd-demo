@@ -11932,3 +11932,40 @@ hypothesis for the 4 Pir02 towers); the user's observations recorded.
   the character stands on it instead of sinking to head height. The separate
   authored westbound 0.68 m seam at `X=146.5 / Z=160.75` remains unchanged.
   No push was performed.
+
+## DEVLOG-206 — 2026-12-05 (HungerG): remove the second extra curb segment
+
+- **User report / OCR:** after DEVLOG-205 the user confirmed the sink is fixed
+  and asked to remove the remaining extra curb. The frame HUD is
+  `X=12821 Y=16117 Z=-4608.9`, time `18:13`; the exact Godot point is
+  `(128.21, -46.089, 161.17)`.
+- **Trace before fix:** `L2_FLOOR_PROFILE` at `Z=16117` shows a sloped
+  `O_DE_Btm` strip (`ny=0.84`) from `X=127.60` (`Y=-46.026`) to `X=128.30`
+  (`Y=-46.110`), between the `Polys348` floor (`-46.013`) and the
+  `Polys3993` road (`-46.120`). It is a second low cap/riser segment of the
+  same `O_DE_Btm` curb family, outside the DEVLOG-203 `Z=166..178` region.
+- **Fix (`scripts/world.gd`):** extend the approved DEVLOG-203 curb-removal
+  region from `Z=166..178` to **`Z=157.5..178`** (same `X=118..142`, same
+  height filter, same `DE_V_floor01` patch at `Y=-46.118`). The replaced
+  triangle count rises from **20 to 26**; render/collision remains **690**.
+  `L2_NO_OTM_CURB_CLIP=1` restores both curb segments for A/B.
+- **Verification (headless physics + hidden gamescope, RX 6400):**
+  - Exact point profile: the `ny=0.84` curb is gone; the top hit is the flat
+    `O_DE_Btm` patch at **`Y=-46.118`, `ny=1.00`**, then the road at `-46.120`.
+  - Exact-point stand: `(128.2112, -46.11828, 161.1752)`, `floor=true`,
+    normal `(0,1,0)`. Movement +X final `(129.7044,-46.11969,161.1713)`;
+    -X final `(126.6324,-46.1171,161.5361)`; both `floor=true`,
+    `target=false`, no drop.
+  - Floor grid `X=12600..13000 / Z=15900..16300`, `21x21`, start `Y=-45.5`:
+    **0 gaps**.
+  - DEVLOG-178 road sweep: **0/26 failures**.
+  - Fixed top-down camera before/after (`L2_TIME=18.13`, `L2_TIME_SCALE=0`):
+    **104,960 px >8 / 49,253 px >30**, localized to the removed curb.
+  - Mandatory all-tiles spawn: 2 shots, **0 hot-pink pixels**, **0** shader
+    compile/script parse errors.
+  - Strict pipeline: `status=ok`, **133 meshes**, **211 textures**.
+- **Shots/logs:** `tmp/trace_202/curb_top_base/shot1.png`,
+  `curb_top_fix/shot1.png`, `final_spawn_curb/shot1.png`,
+  `curb_check.gd`, `curb_grid.log`, `strict_verify_curb.log`.
+- **Status:** the second extra curb segment is removed and the point is one
+  continuous flat `DE_V_floor01` surface. No push was performed.
