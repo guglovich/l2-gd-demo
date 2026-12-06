@@ -78,8 +78,8 @@ Debug switches (optional env vars):
   `O_DE_MT_Btm` collision subset.
 - `L2_FLOOR_LEVEL_REBUILD=1` — diagnostic-only DEVLOG-203 leveled `Polys353`
   floor (default: the authored raised slab).
-- `L2_OTM_CURB_PATCH=1` — diagnostic-only DEVLOG-203 `O_DE_Btm` curb patch
-  (default: the authentic curb).
+- `L2_NO_OTM_CURB_CLIP=1` — diagnostic-only raw `O_DE_Btm` curb (default:
+  the DEVLOG-209 rebuilt cap + thin face).
 - `L2_LANTERN_POOL=1` — diagnostic-only shader lantern pool.
 - `L2_LANTERNS_OFF=1` — disable real village lanterns for A/B.
 - `L2_LANTERN_ENERGY=<float>` — lantern energy calibration (default `6.0`).

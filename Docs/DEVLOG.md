@@ -12032,3 +12032,39 @@ hypothesis for the 4 Pir02 towers); the user's observations recorded.
   `curb_grid_original.log`, `strict_verify_curb_orig.log`.
 - **Status:** the original floor/curb relationship is the default; awaiting
   the user's visual confirmation. No push was performed.
+
+## DEVLOG-209 — 2026-12-05 (HungerG): rebuild the curb as one cap + a thin face
+
+- **User report:** *"у бордюра лишний слой как по высоте так и по ширине"* —
+  the curb carries an extra layer in both height and width.
+- **Diagnosis (measurements, not guesses):** the raw `O_DE_Btm` strip is a
+  ~0.5 m wide slanted wall sheet (`ny=0.84`, `-46.039..-46.109`) stacked
+  between the plaza floor (`-46.013`) and the road (`-46.120`). The client's
+  own numbers (`DEVLOG-200` audit) are cap `-46.017`, riser bottom
+  `-46.117`: one near-flat cap plus a thin vertical face, not a wide ramp.
+- **Fix (`scripts/world.gd`, `README.md`):** the marked `O_DE_Btm` cap/riser
+  triangles (`X=118..142`, `Z=157.5..178`, 26 triangles) are dropped and
+  rebuilt as **one floor-textured cap at Y=-46.017** plus a **thin vertical
+  face down to Y=-46.120** on the road-side edge. Everything else stays
+  byte-for-byte; collision is rebuilt from the final render mesh.
+  `L2_NO_OTM_CURB_CLIP=1` restores the raw curb for A/B.
+- **Verification (headless physics + hidden gamescope, RX 6400):**
+  - Profile at `Z=16117`: the wide slanted sheet is gone; the curb top is a
+    flat **`O_DE_Btm Y=-46.017`, `ny=1.00`** from `X=127.70` to `X=128.20`,
+    then the road at `-46.120`.
+  - Exact point `(128.21, 161.17)`: stands at `(128.21,-46.01721,161.17)`,
+    `floor=true`, normal `(0,1,0)`. +X final `(129.7077,-46.11916,161.1759)`;
+    -X final `(126.7172,-46.01264,161.1706)` (back up on the plaza floor).
+  - Curb grid `X=12600..13000 / Z=15900..16300`, `21x21`, start `Y=-45.5`:
+    **0 gaps**. DEVLOG-178 road sweep: **0/26 failures**.
+  - Mandatory all-tiles spawn: 2 shots, **0 hot-pink pixels**, **0** shader
+    compile/script parse errors. Strict pipeline: `status=ok`,
+    **133 meshes / 211 textures**.
+  - The VL render check was attempted but the vision model returned an empty
+    reading for this frame, so the visual gate stays with the user.
+- **Shots/logs:** `tmp/trace_202/curb_rebuild_eye/shot1.png`,
+  `final_spawn_curb_rebuild/shot1.png`, `curb_grid_rebuild.log`,
+  `strict_verify_curb_rebuild.log`.
+- **Status:** the curb is now the client's own profile — a flat cap at floor
+  level and a 10 cm thin face; awaiting the user's visual confirmation.
+  No push was performed.

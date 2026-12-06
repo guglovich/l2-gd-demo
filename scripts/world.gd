@@ -2216,14 +2216,16 @@ func _build_candle_flames() -> void:
 	print("candle flames: ", _candle_flame_transforms.size(),
 			" client-frame billboards (5 frames)")
 
-## DEVLOG-203: replace only the marked O_DE_Btm cap/riser with a DE_V_floor01
-## patch at the leveled road plane. The original 20 wall-material triangles are
-## removed from their surfaces; every other triangle stays byte-for-byte and the
-## lower deck is untouched. Collision is rebuilt from this final render mesh.
-## DEVLOG-208: off by default again (the original curb is the requested look);
-## L2_OTM_CURB_PATCH=1 brings the DEVLOG-203 patch back for A/B.
+## DEVLOG-209: the user reported that the curb carries an EXTRA LAYER in
+## height and width. The client's own numbers (`DEVLOG-200`) are: floor top
+## -46.013, curb cap -46.017, riser bottom -46.117, road -46.120. The raw
+## mesh instead shows a ~0.5 m wide slanted wall sheet stacked over the road.
+## This patch drops the marked cap/riser triangles and rebuilds them as one
+## light floor cap at Y=-46.017 plus a thin vertical face down to Y=-46.120,
+## exactly the source profile. Everything else stays byte-for-byte.
+## L2_NO_OTM_CURB_CLIP=1 restores the raw curb for A/B.
 func _otm_curb_enabled() -> bool:
-	return OS.get_environment("L2_OTM_CURB_PATCH") != ""
+	return OS.get_environment("L2_NO_OTM_CURB_CLIP") == ""
 
 
 func _otm_curb_triangle(a: Vector3, b: Vector3, c: Vector3) -> bool:
@@ -2233,7 +2235,7 @@ func _otm_curb_triangle(a: Vector3, b: Vector3, c: Vector3) -> bool:
 		return false
 	var center := (a + b + c) / 3.0
 	return center.x >= 118.0 and center.x <= 142.0 \
-			and center.z >= 166.0 and center.z <= 178.0
+			and center.z >= 157.5 and center.z <= 178.0
 
 
 func _replace_otm_curb(inst: MeshInstance3D) -> int:
@@ -2269,9 +2271,10 @@ func _replace_otm_curb(inst: MeshInstance3D) -> int:
 			var c: Vector3 = inst.global_transform * verts[ids[2]]
 			if _otm_curb_triangle(a, b, c):
 				changed += 1
+				# one light cap exactly at the client's cap height
 				var w: Array[Vector3] = [a, b, c]
 				for k in range(3):
-					w[k].y = -46.118
+					w[k].y = -46.017
 				if (w[1] - w[0]).cross(w[2] - w[0]).y < 0.0:
 					var swap: Vector3 = w[1]
 					w[1] = w[2]
@@ -2281,6 +2284,40 @@ func _replace_otm_curb(inst: MeshInstance3D) -> int:
 					fn.append(Vector3.UP)
 					fu.append(_road_floor_uv(w[k]))
 					fi.append(fv.size() - 1)
+				# the slanted sheet also gets a thin vertical face down to
+				# the road: build it on the road-side (lowest) edge
+				var span := maxf(a.y, maxf(b.y, c.y)) - minf(a.y, minf(b.y, c.y))
+				if span > 0.05:
+					var pts := [[a.y, a, ids[0]], [b.y, b, ids[1]], [c.y, c, ids[2]]]
+					pts.sort_custom(func(p, q): return p[0] < q[0])
+					var p0: Vector3 = pts[0][1]
+					var p1: Vector3 = pts[1][1]
+					var uv0 := Vector2.ZERO
+					var uv1 := Vector2.ZERO
+					if not uvs.is_empty():
+						uv0 = uvs[pts[0][2]]
+						uv1 = uvs[pts[1][2]]
+					var t0 := Vector3(p0.x, -46.017, p0.z)
+					var t1 := Vector3(p1.x, -46.017, p1.z)
+					var b0 := Vector3(p0.x, -46.120, p0.z)
+					var b1 := Vector3(p1.x, -46.120, p1.z)
+					var cap_c := (a + b + c) / 3.0
+					var quad := [t0, t1, b1, t0, b1, b0]
+					var quad_uv := [uv0, uv1, uv1, uv0, uv1, uv0]
+					var qn := (t1 - t0).cross(b1 - t0)
+					if qn.dot(cap_c - (t0 + t1) * 0.5) > 0.0:
+						quad = [t0, b1, t1, t0, b0, b1]
+						quad_uv = [uv0, uv1, uv1, uv0, uv0, uv1]
+						qn = -qn
+					qn = qn.normalized()
+					var qn_local: Vector3 = inv.basis * qn
+					for k in range(6):
+						var q: Vector3 = quad[k]
+						nv.append(inv * q)
+						nn.append(qn_local)
+						nt.append_array([qn_local.x, qn_local.y, qn_local.z, 1.0])
+						nu.append(quad_uv[k])
+						ni.append(nv.size() - 1)
 				continue
 			for vi in ids:
 				nv.append(verts[vi])
@@ -2315,8 +2352,8 @@ func _replace_otm_curb(inst: MeshInstance3D) -> int:
 		out.surface_set_material(out.get_surface_count() - 1, floor_material)
 	if changed > 0:
 		inst.mesh = out
-		print("O_DE_Btm curb replacement: ", changed,
-				" wall triangles -> floor patch at Y=-46.118")
+		print("O_DE_Btm curb rebuild: ", changed,
+				" cap/riser triangles -> cap Y=-46.017 + face to Y=-46.120")
 	return changed
 
 
