@@ -11969,3 +11969,28 @@ hypothesis for the 4 Pir02 towers); the user's observations recorded.
   `curb_check.gd`, `curb_grid.log`, `strict_verify_curb.log`.
 - **Status:** the second extra curb segment is removed and the point is one
   continuous flat `DE_V_floor01` surface. No push was performed.
+
+## DEVLOG-207 — 2026-12-05 (HungerG): restore the authentic curb at X=12821
+
+- **User direction:** after DEVLOG-206 the user supplied an original-client
+  frame and asked for the curb **as in the original**. The frame shows the
+  low curb/step in front of the building at the same village area.
+- **Fix (`scripts/world.gd`):** revert only the DEVLOG-206 region extension.
+  The approved DEVLOG-203 curb removal stays at **`Z=166..178`**; the
+  **`Z=157.5..166`** segment returns to the untouched authentic `O_DE_Btm`
+  cap/riser geometry. Replaced triangles return from **26 to 20**;
+  render/collision remains **690**.
+- **Verification (headless physics, RX 6400):**
+  - Profile at `Z=16117`: the authentic curb is back — `O_DE_Btm ny=0.84`
+    from `X=127.60` (`Y=-46.026`) to `X=128.20` (`Y=-46.110`), then the road
+    `Polys3993 Y=-46.120`.
+  - Exact-point stand `(128.21, -46.08889, 161.17)`, `floor=true`, normal
+    `(0.118, 0.844, 0.523)` — the character now stands on the original curb,
+    matching the user's HUD `Z=-4608.9`.
+  - Movement +X final `(129.7038,-46.11895,161.1703)`; -X final
+    `(126.6558,-46.08585,161.5184)`; both `floor=true`, `target=false`.
+  - DEVLOG-178 road sweep: **0/26 failures**; strict pipeline `status=ok`,
+    **133 meshes / 211 textures**.
+- **Status:** the authentic curb is restored at the shown location; the
+  DEVLOG-203 floor leveling remains in its approved `Z=166..178` region.
+  No push was performed.

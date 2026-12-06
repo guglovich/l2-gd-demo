@@ -17,7 +17,8 @@ m013 set), no server, no mobs. Runs natively on Linux.
   `CollisionTriangles` set. The approved village floor/curb repair keeps
   `O_DE_Btm` at 690 render/collision triangles, with the marked curb replaced
   by a floor patch and `Polys353` leveled to the road. The curb removal covers
-  both marked segments (`Z=157.5..178`, DEVLOG-203/206). `O_DE_Bridge` uses its
+  the marked `Z=166..178` segment (DEVLOG-203); the `Z=157.5..166` curb segment
+  stays authentic (DEVLOG-207). `O_DE_Bridge` uses its
   complete render trimesh because the staged subset omits visible curb/railing
   surfaces. Older staged subsets remain explicitly tracked for re-extraction.
   `O_DE_MT_Btm` also uses its complete render trimesh (DEVLOG-205): the staged
