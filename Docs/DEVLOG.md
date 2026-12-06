@@ -11994,3 +11994,41 @@ hypothesis for the 4 Pir02 towers); the user's observations recorded.
 - **Status:** the authentic curb is restored at the shown location; the
   DEVLOG-203 floor leveling remains in its approved `Z=166..178` region.
   No push was performed.
+
+## DEVLOG-208 — 2026-12-05 (HungerG): default back to the original floor/curb heights
+
+- **User direction:** after DEVLOG-207 the user rejected the result: *"это
+  старый бордюр с багом а не оригинал"* — they want the curb as the original
+  client shows it.
+- **Original reference read (VL model on `Docs/DE_village.png`):** the curb's
+  TOP is light cobble/stone (not dark wall), the vertical FACE is dark, and
+  there is a small step between plaza and road.
+- **Source heights (`DEVLOG-200` audit):** floor top `-46.013447`, `O_DE_Btm`
+  cap `-46.017236`, riser bottom `-46.116944`, road top `-46.120`. The light
+  top is only possible with the floor at its authored height; the DEVLOG-203
+  leveled floor (`-46.120`) leaves the curb sticking out as a dark ridge.
+- **Change (`scripts/world.gd`, `README.md`):** the authored floor
+  (`Polys353 -46.013`) and the authentic `O_DE_Btm` curb are the DEFAULT
+  again. The DEVLOG-203 variant stays available for A/B:
+  `L2_FLOOR_LEVEL_REBUILD=1` + `L2_OTM_CURB_PATCH=1` (the old
+  `L2_NO_FLOOR_LEVEL`/`L2_NO_OTM_CURB_CLIP` flags are superseded).
+- **Verification (headless physics + hidden gamescope, RX 6400):**
+  - Profile at `Z=16117`: floor `-46.013` (`Polys348`), curb face
+    `-46.039..-46.109` (`O_DE_Btm`), road `-46.120` (`Polys3993`) — the
+    **0.107 m** step matches the source numbers.
+  - Exact point `(128.21, 161.17)`: stands at `(128.21,-46.0888,161.17)`,
+    `floor=true`, normal `(0.118,0.844,0.523)`; +X final
+    `(129.7038,-46.11986,161.17)`; -X final `(126.688,-46.08586,161.5116)`;
+    both `floor=true`, `target=false`, no drop.
+  - Curb grid `X=12600..13000 / Z=15900..16300`, `21x21`, start `Y=-45.5`:
+    **0 gaps**. DEVLOG-178 road sweep: **0/26 failures**.
+  - Eye-level A/B, default versus the DEVLOG-203 variant
+    (`L2_TIME=18.13`, `L2_TIME_SCALE=0`): **983 px >8 / 198 px >30**.
+  - Mandatory all-tiles spawn: 2 shots, **0 hot-pink pixels**, **0** shader
+    compile/script parse errors. Strict pipeline: `status=ok`,
+    **133 meshes / 211 textures**.
+- **Shots/logs:** `tmp/trace_202/curb_eye_default/shot1.png`,
+  `curb_eye_dev203/shot1.png`, `final_spawn_curb_orig/shot1.png`,
+  `curb_grid_original.log`, `strict_verify_curb_orig.log`.
+- **Status:** the original floor/curb relationship is the default; awaiting
+  the user's visual confirmation. No push was performed.

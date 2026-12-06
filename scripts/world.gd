@@ -1841,8 +1841,15 @@ func _road_floor_uv(world: Vector3) -> Vector2:
 			ROAD_FLOOR_UV_V.dot(world) + ROAD_FLOOR_UV_C.y)
 
 
+## DEVLOG-208: the original floor/curb relationship is the default again
+## (the user asked for the curb as in the original client). The DEVLOG-203
+## leveled-floor variant stays available for A/B via L2_FLOOR_LEVEL_REBUILD=1.
+func _floor_level_rebuild_enabled() -> bool:
+	return OS.get_environment("L2_FLOOR_LEVEL_REBUILD") != ""
+
+
 func _level_polys353(mesh: Mesh, polys: String, loc: Array) -> Mesh:
-	if polys != "Polys353" or OS.get_environment("L2_NO_FLOOR_LEVEL") != "":
+	if polys != "Polys353" or not _floor_level_rebuild_enabled():
 		return mesh
 	var out := ArrayMesh.new()
 	var origin := Vector3(float(loc[0]) * UNIT_SCALE, float(loc[2]) * UNIT_SCALE,
@@ -2213,8 +2220,10 @@ func _build_candle_flames() -> void:
 ## patch at the leveled road plane. The original 20 wall-material triangles are
 ## removed from their surfaces; every other triangle stays byte-for-byte and the
 ## lower deck is untouched. Collision is rebuilt from this final render mesh.
+## DEVLOG-208: off by default again (the original curb is the requested look);
+## L2_OTM_CURB_PATCH=1 brings the DEVLOG-203 patch back for A/B.
 func _otm_curb_enabled() -> bool:
-	return OS.get_environment("L2_NO_OTM_CURB_CLIP") == ""
+	return OS.get_environment("L2_OTM_CURB_PATCH") != ""
 
 
 func _otm_curb_triangle(a: Vector3, b: Vector3, c: Vector3) -> bool:

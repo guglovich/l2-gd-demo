@@ -14,11 +14,11 @@ m013 set), no server, no mobs. Runs natively on Linux.
   heightmap, visibility holes, edge-turn diagonals, and all eight terrain
   color layers.
 - **Collision**: static meshes use the client's serialized
-  `CollisionTriangles` set. The approved village floor/curb repair keeps
-  `O_DE_Btm` at 690 render/collision triangles, with the marked curb replaced
-  by a floor patch and `Polys353` leveled to the road. The curb removal covers
-  the marked `Z=166..178` segment (DEVLOG-203); the `Z=157.5..166` curb segment
-  stays authentic (DEVLOG-207). `O_DE_Bridge` uses its
+  `CollisionTriangles` set. The village floor/curb uses the authentic
+  `O_DE_Btm` curb and the authored raised `Polys353` slab by default
+  (DEVLOG-208); the DEVLOG-203 leveled-floor/curb-patch variant is available
+  for A/B via `L2_FLOOR_LEVEL_REBUILD=1` + `L2_OTM_CURB_PATCH=1`.
+  `O_DE_Bridge` uses its
   complete render trimesh because the staged subset omits visible curb/railing
   surfaces. Older staged subsets remain explicitly tracked for re-extraction.
   `O_DE_MT_Btm` also uses its complete render trimesh (DEVLOG-205): the staged
@@ -76,9 +76,10 @@ Debug switches (optional env vars):
   collision without the DEVLOG-204 tunnel-exit catch plane.
 - `L2_MTB_FULL_COLLISION=0` — diagnostic-only restore of the incomplete staged
   `O_DE_MT_Btm` collision subset.
-- `L2_NO_FLOOR_LEVEL=1` — restore the authored raised `Polys353` slab.
-- `L2_NO_OTM_CURB_CLIP=1` — restore the authentic `O_DE_Btm` curb instead of
-  the approved floor-patch replacement.
+- `L2_FLOOR_LEVEL_REBUILD=1` — diagnostic-only DEVLOG-203 leveled `Polys353`
+  floor (default: the authored raised slab).
+- `L2_OTM_CURB_PATCH=1` — diagnostic-only DEVLOG-203 `O_DE_Btm` curb patch
+  (default: the authentic curb).
 - `L2_LANTERN_POOL=1` — diagnostic-only shader lantern pool.
 - `L2_LANTERNS_OFF=1` — disable real village lanterns for A/B.
 - `L2_LANTERN_ENERGY=<float>` — lantern energy calibration (default `6.0`).
