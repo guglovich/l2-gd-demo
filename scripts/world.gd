@@ -2235,7 +2235,7 @@ func _otm_curb_triangle(a: Vector3, b: Vector3, c: Vector3) -> bool:
 		return false
 	var center := (a + b + c) / 3.0
 	return center.x >= 118.0 and center.x <= 142.0 \
-			and center.z >= 157.5 and center.z <= 178.0
+			and center.z >= 140.0 and center.z <= 200.0
 
 
 func _replace_otm_curb(inst: MeshInstance3D) -> int:

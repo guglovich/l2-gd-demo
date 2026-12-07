@@ -12068,3 +12068,31 @@ hypothesis for the 4 Pir02 towers); the user's observations recorded.
 - **Status:** the curb is now the client's own profile — a flat cap at floor
   level and a 10 cm thin face; awaiting the user's visual confirmation.
   No push was performed.
+
+## DEVLOG-210 — 2026-12-06 (HungerG): rebuild the WHOLE curb run, not just the middle
+
+- **User report:** *"он всё равно высокий и не как в оригинале"* with a frame
+  that has no HUD, so it could not be pinned to a coordinate.
+- **Diagnosis:** the `O_DE_Btm` curb strip spans **Z≈147..196** along the
+  plaza edge (measured: 216 triangles in `X=118..142`). DEVLOG-209 rebuilt only
+  the `Z=157.5..178` window, so a frame taken elsewhere on the run still showed
+  the old wide slanted sheet.
+- **Fix (`scripts/world.gd`):** widen the rebuild window to the full run
+  (`Z=140..200`). Rebuilt cap/riser triangles: **26 → 84**. Same profile: one
+  floor-textured cap at `Y=-46.017` plus a thin vertical face to `Y=-46.120`.
+  `L2_NO_OTM_CURB_CLIP=1` still restores the raw curb for A/B.
+- **Verification (headless physics + hidden gamescope, RX 6400):**
+  - Broad curb grid `X=11800..14200 / Z=14700..19600`, `49x99`, start
+    `Y=-45.5`: **235 gaps raw and 235 rebuilt** (no new gaps). The rebuilt
+    O_DE_Btm top samples are **63 at exactly -46.017** (flat cap) versus the
+    raw spread `-46.021..-46.110`.
+  - Exact point `(128.21, 161.17)`: stands `(128.2106,-46.01715,161.1724)`,
+    `floor=true`, normal `(0,1,0)`; +X `(129.7084,-46.11916,161.1766)`;
+    -X `(126.7173,-46.01262,161.1708)`.
+  - DEVLOG-178 road sweep: **0/26 failures**.
+  - Mandatory all-tiles spawn: 2 shots, **0 hot-pink pixels**, **0** shader
+    compile/script parse errors. Strict pipeline: `status=ok`,
+    **133 meshes / 211 textures**.
+- **Status:** the whole curb run now uses the rebuilt cap+face profile. If the
+  user's frame is still wrong, its HUD coordinates are needed to locate it.
+  No push was performed.
