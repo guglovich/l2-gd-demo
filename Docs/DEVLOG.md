@@ -12282,3 +12282,58 @@ hypothesis for the 4 Pir02 towers); the user's observations recorded.
   with this entry (the climb); **no push**. The visual match to the original
   client is the user's call (pending 6).
 
+## DEVLOG-213 — 2026-12-11: the synthetic curb is removed — the authentic bevelled edge (DEVLOG-212 leveling reverted)
+
+- **User reports:** *"оба бага на месте. 0 изменений"* (the frames were of a
+  curb I had not touched); then *"какое нафиг выравнивание. ты … сам бордюр
+  кривой убери. а ты меняешь пол под бордюр"*.
+- **DEVLOG-212 reverted** (`b04f25d`): leveling the floor was not the task;
+  the floor slabs stay authored.
+- **What the "crooked curb" was:** the DEVLOG-209/210 rebuild flattened the
+  authentic `wall01` bevel ribbons into a floor01 cap, and DEVLOG-211 hung
+  vertical faces on their outer edges. The authentic edge along both long
+  plaza sides — plate 2 south `(119.04,163.09)-(139.76,158.41)`, plate 1
+  south-east `(120.86,171.10)-(141.57,166.42)`, the west edges — is a
+  **0.15 m wide, 33° bevel from Y=-46.017 to Y=-46.117**: the client's low
+  bevelled stone edge. The rebuild made it a flat plateau plus a 10.3 cm wall,
+  and gave the exposed `wall05` rim the floor's cobble: "an extra layer in
+  height and width".
+- **Fix (`scripts/world.gd`, `scripts/player.gd`, `README.md`):**
+  - `_replace_otm_curb` is OFF by default (`L2_OTM_CURB_REBUILD=1` = the
+    A/B): the authentic curb renders as imported — `wall05` rim, `wall01`
+    bevels, `wall05` faces, authored UVs.
+  - O_DE_Btm collision stays the FULL render trimesh (690 triangles). With
+    the client's `CollisionTriangles` subset the bevels have no collision
+    and the character sticks at Y=-46.086 — the "old curb with a bug",
+    reproduced (`L2_NO_OTM_CURB_CLIP=1`: 2 of 3 road→plaza climbs FAIL).
+  - The capsule (r=0.12) is wider than the 0.15 m bevel: it bridges the
+    ribbon and meets its top edge as a wall, while the probe saw a "slope"
+    (normal.y 0.84) and refused to step. The low probe now counts a steep
+    ribbon (normal.y ≤ 0.9) of `O_DE_Btm` as a riser; gentle slopes stay
+    smooth walks.
+- **Verification (headless + hidden gamescope, RX 6400; 0 shader/script
+  errors, 0 hot-pink in every capture):**
+  - Crossings both directions: `edge2_s x125` and `edge1_se x131.2` (the
+    bevels), `edge1_w z185` (stairs) — **6/6 PASS**.
+  - HungerG's `movement_regression_otm` 6/6 identical; the DEVLOG-178 road
+    sweep **26/26 identical**.
+  - The user's stand point with a closer camera (`L2_ZOOM=0.5`,
+    `L2_VIEW_PITCH=-0.75`): **90,616 px >8** against the synthetic state,
+    along the curb line (`k2_before_after.png`).
+  - Baseline cameras vs the HEAD-synthetic state: spawn 12/1, upper_street
+    157/33, entrance 286/73, descent 6/1, stairway 5802/1423 — the distant
+    curb line only. No fresh re-import this round (scripts only, no asset
+    change since the session's full import).
+- **Checked, NOT a defect:** the dark band on the road beside the curb keeps
+  a 0.80 brightness ratio in `L2_BRIGHT` (no shadows) and with the lantern
+  shadows off — it is a darker road plate (the approved texture variety),
+  not geometry and not a shadow.
+- **Still open:** the pylons (2/4), the night shadow polygons on BSP floors,
+  the north-edge fall, the curb west of X=118 (raw, unchanged).
+- **Shots/logs:** `tmp/trace_211/k2_before_after.png`, `k2_user/`,
+  `k2_spawn/`, `k2_band_diag.png`, `movement_curb_auth.log`,
+  `regression_otm_auth.log`, `road_player_sweep_auth.log`.
+- **Status:** the curb is the client's own geometry and textures again, and
+  it is walkable. Local commit, **no push**. The match to the original
+  client is the user's call.
+

@@ -2757,8 +2757,15 @@ func _otm_curb_triangle(a: Vector3, b: Vector3, c: Vector3) -> bool:
 			and center.z >= 140.0 and center.z <= 200.0
 
 
+## DEVLOG-213: the synthetic rebuild is OFF — the authentic curb renders as
+## imported (the wall05 rim, the wall01 bevels, the wall05 faces: the client's
+## own low bevelled edge). The flattened floor01 cap + the vertical faces hung
+## on the bevels turned that edge into a raised plateau with a step ("кривой
+## бордюр"). Collision still follows the full render trimesh (the client's
+## CollisionTriangles subset has no bevels: the character stuck on them).
+## L2_OTM_CURB_REBUILD=1 restores the synthetic rebuild for A/B.
 func _replace_otm_curb(inst: MeshInstance3D) -> int:
-	if not _otm_curb_enabled():
+	if not _otm_curb_enabled() or OS.get_environment("L2_OTM_CURB_REBUILD") == "":
 		return 0
 	var out := ArrayMesh.new()
 	var floor_material: Material = _otm_cap_floor_material()

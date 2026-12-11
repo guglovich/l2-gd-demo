@@ -511,15 +511,23 @@ func _probe_step(dir: Vector3) -> Dictionary:
 		side_q.exclude = [get_rid()]
 		side_hit = space.intersect_ray(side_q)
 		low_riser = not side_hit.is_empty()
-	if side_hit.is_empty() or side_hit["normal"].y > 0.55:
-		return {}
-	if not _step_allowed(side_hit):
+	if side_hit.is_empty():
 		return {}
 	if low_riser:
 		var rcol: Variant = side_hit.get("collider")
 		if not (rcol is Node) or not str((rcol as Node).get_meta("mesh_key",
 				(rcol as Node).name)) in LOW_RISER_KEYS:
 			return {}
+		# the authentic wall01 bevel is a 33 degree ribbon only 0.15 m wide —
+		# narrower than the capsule, which bridges it and meets its top edge as
+		# a wall. So for the low probe a steep ribbon counts as a riser too;
+		# gentler slopes (normal.y > 0.9) stay smooth walks.
+		if side_hit["normal"].y > 0.9:
+			return {}
+	elif side_hit["normal"].y > 0.55:
+		return {}
+	if not _step_allowed(side_hit):
+		return {}
 	for raw_dist in [0.30, 0.45, 0.60]:
 		var dist: float = raw_dist
 		var column := global_position + fwd * dist

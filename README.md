@@ -81,9 +81,11 @@ Debug switches (optional env vars):
   `O_DE_MT_Btm` collision subset.
 - `L2_FLOOR_LEVEL_REBUILD=1` — diagnostic-only DEVLOG-203 leveled `Polys353`
   floor (default: the authored raised slab).
-- `L2_NO_OTM_CURB_CLIP=1` — diagnostic-only raw `O_DE_Btm` curb (default:
-  the rebuilt cap + thin face; DEVLOG-211 fixed its winding, normals, material
-  and UVs — the cap continues the plaza floor's own authored mapping).
+- `L2_OTM_CURB_REBUILD=1` — diagnostic-only synthetic floor01 cap + thin face
+  over the `O_DE_Btm` curb (default: the authentic curb as imported, collision
+  from its full render trimesh — DEVLOG-213).
+- `L2_NO_OTM_CURB_CLIP=1` — diagnostic-only authentic curb with the client's
+  `CollisionTriangles` subset (no bevel collision: the character sticks).
 - `L2_NO_OTM_FLOOR_UV=1` — diagnostic-only: no plaza floor lookup, every cap
   vertex falls back to the DEVLOG-210 road-brush UV projection.
 - `L2_OTM_TOPS_DEBUG=1` — diagnostic-only cross-check of the glTF file reader
