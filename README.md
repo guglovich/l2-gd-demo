@@ -79,7 +79,16 @@ Debug switches (optional env vars):
 - `L2_FLOOR_LEVEL_REBUILD=1` — diagnostic-only DEVLOG-203 leveled `Polys353`
   floor (default: the authored raised slab).
 - `L2_NO_OTM_CURB_CLIP=1` — diagnostic-only raw `O_DE_Btm` curb (default:
-  the DEVLOG-209 rebuilt cap + thin face).
+  the rebuilt cap + thin face; DEVLOG-211 fixed its winding, normals, material
+  and UVs — the cap continues the plaza floor's own authored mapping).
+- `L2_NO_OTM_FLOOR_UV=1` — diagnostic-only: no plaza floor lookup, every cap
+  vertex falls back to the DEVLOG-210 road-brush UV projection.
+- `L2_OTM_TOPS_DEBUG=1` — diagnostic-only cross-check of the glTF file reader
+  against the imported BSP meshes (loads resources early: never combine with
+  screenshot captures).
+- `L2_TRI_DUMP="x1,z1,x2,z2,ylo,yhi"` — print every render triangle in the box
+  (x/z raw L2 units, y in metres; owner mesh, material, winding/vertex normal,
+  UV) and quit; runs with `godot --headless`.
 - `L2_LANTERN_POOL=1` — diagnostic-only shader lantern pool.
 - `L2_LANTERNS_OFF=1` — disable real village lanterns for A/B.
 - `L2_LANTERN_ENERGY=<float>` — lantern energy calibration (default `6.0`).

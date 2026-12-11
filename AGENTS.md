@@ -123,14 +123,35 @@ Reimport trap (both bit us): after regenerating glTFs delete
 `godot --headless --import` — the cache does not reliably refresh.
 
 Diagnostic coordinate units: `L2_STEP_TEST` uses Godot meters, but
-`L2_FLOOR_GRID`, `L2_FLOOR_PROFILE`, and `L2_TRACE_RAY` take raw L2 game
-units (for example `14825,16123`, not `148.25,161.23`). Mixing them silently
-probes the world origin and produces plausible but irrelevant terrain hits.
+`L2_FLOOR_GRID`, `L2_FLOOR_PROFILE`, `L2_TRACE_RAY`, and `L2_TRI_DUMP`
+(x/z) take raw L2 game units (for example `14825,16123`, not
+`148.25,161.23`). Mixing them silently probes the world origin and produces
+plausible but irrelevant terrain hits. `L2_SPAWN` takes the HUD order
+`X,Y,Z` where Y is the HORIZONTAL axis and Z the height
+(`12983,16818,-4611.9`, NOT `x,z,y`).
 - `FBspSurf.idx[4]` is `iBrushPoly`, NOT an index into `Model.Nodes`. The
   legacy `levelbsp.py` used it as a node index and stamped stale CSG floor
   records onto native interiors. The corrected generator drops
   `DE_V_floor01`/`Iron_net` entries when the node authority is `DE_V_floor02`,
   after canonical UV selection so surviving road UVs stay unchanged.
+
+## Runtime geometry face convention (PERMANENT rule — DEVLOG-211)
+
+- **Every imported surface is front-facing with the winding normal
+  `cross(B−A, C−A)` pointing AWAY from the viewer** (the road slab
+  `O_DE_Btm_Obj01` tops: `cross = −Y`, vertex normals `+Y`). The outward
+  normal is `−cross`.
+- A runtime top wound with `cross = +Y` is BACK-facing: Godot's two-sided
+  handling flips its normal DOWN — no sun and no lantern light, only the
+  lower-hemisphere ambient, with or without shadows. This is exactly why the
+  synthetic curb cap (DEVLOG-209/210) rendered as a pitch-black band.
+- New runtime geometry: tops `cross = −Y` with `vn = +Y`; vertical faces
+  `cross` pointing INWARD with `vn` outward (front side toward the open side).
+- Never `load()` / `instantiate()` BSP glTF scenes from the build path for
+  diagnostics: it reorders the engine's resource creation and flips
+  z-fight/shadow speckles across the baseline cameras (~11k stray pixels per
+  view). Read the glTF/JSON files with `FileAccess` instead.
+- Check winding numerically with `L2_TRI_DUMP` (`gn` vs `vn`), never by eye.
 
 ## Tool peculiarities (discovered the hard way)
 
@@ -244,6 +265,11 @@ Details: `Docs/craft-anything.md`.
 - `Vector4` has no `Vector4(Vector3, float)` constructor and no `.xyz`
   swizzle in GDScript 4.7; build it from four scalars and use
   `Vector3(v.x, v.y, v.z)`.
+- A `for h in [0.05, 0.125]` loop variable is a Variant: `var x := <expr with h>`
+  fails with "Cannot infer the type" — write `for h: float in [0.05, 0.125]`.
+- Read-all `FileAccess` is static: `FileAccess.get_file_as_string(path)` /
+  `FileAccess.get_file_as_bytes(path)` (there is no static `get_bytes()`; the
+  instance API is `open()` + `get_buffer()`).
 
 ## Current strict pipeline (`tools/l2strict`)
 

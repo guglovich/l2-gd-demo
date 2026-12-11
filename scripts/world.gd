@@ -589,6 +589,8 @@ func _ready() -> void:
 	print("world built in ", (Time.get_ticks_msec() - started) / 1000.0, " s")
 	if OS.get_environment("L2_FLOOR_PROFILE") != "":
 		_floor_profile_flow()
+	if OS.get_environment("L2_TRI_DUMP") != "":
+		_tri_dump_flow()
 	if OS.get_environment("L2_FLOOR_GRID") != "":
 		_floor_grid_flow()
 	if OS.get_environment("L2_GREEN_TRACE") != "":
@@ -909,6 +911,115 @@ func _floor_profile_flow() -> void:
 			cur_y = hit.get("position").y - 0.01
 			if n > 6:
 				break
+	get_tree().quit()
+
+
+func _tri_mat_info(mat: Material) -> String:
+	if mat == null:
+		return "mat=NONE"
+	if mat is ShaderMaterial:
+		var sm := mat as ShaderMaterial
+		var t: Variant = sm.get_shader_parameter("albedo_tex")
+		var tex := "-"
+		if t is Texture2D:
+			tex = str((t as Texture2D).resource_path).get_file()
+		var sh := "-"
+		if sm.shader != null:
+			sh = str(sm.shader.resource_path).get_file()
+		return "mat=S(%s,%s)" % [sh, tex]
+	if mat is BaseMaterial3D:
+		var bm := mat as BaseMaterial3D
+		var tex := "-"
+		if bm.albedo_texture != null:
+			tex = str(bm.albedo_texture.resource_path).get_file()
+		return "mat=B(%s)" % tex
+	return "mat=%s" % mat.get_class()
+
+
+## DEVLOG-211: runtime triangle dump — L2_TRI_DUMP="x1,y1,x2,y2,ylo,yhi"
+## (X/Y = raw L2 game units; the height band ylo..yhi in godot meters).
+## Walks every RENDER MeshInstance3D under `world` whose world AABB
+## overlaps the box and prints one line per triangle inside the height
+## band: the owner mesh key, the surface/face, the material class + its
+## albedo texture, the three world vertices and both normals (the
+## geometric one from the winding and the vertex one). The numeric
+## answer to "which surface is this band" — no eyeballing, no render.
+func _tri_dump_flow() -> void:
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	var p := OS.get_environment("L2_TRI_DUMP").split(",")
+	var lo := Vector3(float(p[0]) * UNIT_SCALE, float(p[4]), float(p[1]) * UNIT_SCALE)
+	var hi := Vector3(float(p[2]) * UNIT_SCALE, float(p[5]), float(p[3]) * UNIT_SCALE)
+	var box := AABB(lo, hi - lo)
+	print("TRI_DUMP box lo=", lo, " hi=", hi)
+	var n_tri := 0
+	var n_inst := 0
+	# the render instances carry no key: resolve them through the collider
+	# bodies (mesh_key meta) sharing their position
+	var body_keys := {}
+	for b in world.get_children():
+		if b is Node3D and b.has_meta("mesh_key"):
+			var bk: Vector3 = (b as Node3D).position.snapped(Vector3(0.01, 0.01, 0.01))
+			if not body_keys.has(bk):
+				body_keys[bk] = []
+			(body_keys[bk] as Array).append(str(b.get_meta("mesh_key")))
+	for node in world.find_children("*", "MeshInstance3D", true, false):
+		if node.get_class() != "MeshInstance3D":
+			continue
+		var mi := node as MeshInstance3D
+		if mi.mesh == null:
+			continue
+		var xf := mi.global_transform
+		var ab: AABB = xf * mi.get_aabb()
+		if not ab.intersects(box):
+			continue
+		n_inst += 1
+		var key := ",".join(PackedStringArray(body_keys.get(
+				mi.position.snapped(Vector3(0.01, 0.01, 0.01)), ["-"])))
+		print("INST ", key, " name=", mi.name, " visible=", mi.visible,
+				" layers=", mi.layers, " cast=", mi.cast_shadow, " basis=", xf.basis)
+		for si in range(mi.mesh.get_surface_count()):
+			var src: Array = mi.mesh.surface_get_arrays(si)
+			var verts: Variant = src[Mesh.ARRAY_VERTEX]
+			var normals: Variant = src[Mesh.ARRAY_NORMAL]
+			var uvs: Variant = src[Mesh.ARRAY_TEX_UV]
+			var idx: Variant = src[Mesh.ARRAY_INDEX]
+			var count: int = int(idx.size() / 3) if idx != null else int(verts.size() / 3)
+			var mat := mi.get_surface_override_material(si)
+			if mat == null:
+				mat = mi.mesh.surface_get_material(si)
+			var minfo := _tri_mat_info(mat)
+			var has_n: bool = normals != null and not normals.is_empty()
+			var has_uv: bool = uvs != null and not uvs.is_empty()
+			for ti in range(count):
+				var i0 := int(idx[ti * 3]) if idx != null else ti * 3
+				var i1 := int(idx[ti * 3 + 1]) if idx != null else ti * 3 + 1
+				var i2 := int(idx[ti * 3 + 2]) if idx != null else ti * 3 + 2
+				var a: Vector3 = xf * verts[i0]
+				var b: Vector3 = xf * verts[i1]
+				var c: Vector3 = xf * verts[i2]
+				var tlo: Vector3 = a.min(b).min(c)
+				var thi: Vector3 = a.max(b).max(c)
+				if thi.x < lo.x or tlo.x > hi.x or thi.z < lo.z or tlo.z > hi.z \
+						or thi.y < lo.y or tlo.y > hi.y:
+					continue
+				var gn: Vector3 = (b - a).cross(c - a)
+				if gn.length_squared() > 1e-12:
+					gn = gn.normalized()
+				var vn := Vector3.ZERO
+				if has_n:
+					vn = xf.basis * (normals[i0] + normals[i1] + normals[i2])
+					if vn.length_squared() > 1e-12:
+						vn = vn.normalized()
+				var uv0 := Vector2.ZERO
+				if has_uv:
+					uv0 = uvs[i0]
+				n_tri += 1
+				print("TRI %s s=%d f=%d %s | a=%.4f,%.4f,%.4f b=%.4f,%.4f,%.4f c=%.4f,%.4f,%.4f gn=%.2f,%.2f,%.2f vn=%.2f,%.2f,%.2f uv0=%.0f,%.0f" % [
+						key, si, ti, minfo,
+						a.x, a.y, a.z, b.x, b.y, b.z, c.x, c.y, c.z,
+						gn.x, gn.y, gn.z, vn.x, vn.y, vn.z, uv0.x, uv0.y])
+	print("TRI_DUMP done: ", n_inst, " instances, ", n_tri, " triangles")
 	get_tree().quit()
 
 
@@ -2224,6 +2335,414 @@ func _build_candle_flames() -> void:
 ## light floor cap at Y=-46.017 plus a thin vertical face down to Y=-46.120,
 ## exactly the source profile. Everything else stays byte-for-byte.
 ## L2_NO_OTM_CURB_CLIP=1 restores the raw curb for A/B.
+##
+## DEVLOG-211 (the user's pitch-black bands at 12983,16818): the rebuilt cap
+## was BACK-facing. Every imported surface here is front-facing with the
+## winding normal pointing AWAY from the viewer (the road slab O_DE_Btm_Obj01
+## tops: cross = -Y with +Y vertex normals), so Godot's two-sided handling
+## flipped the cap's normal DOWN: no sun, no lantern light — only the
+## lower-hemisphere ambient, with the lantern shadows on or off. The face
+## carried the same inverted winding, and the cap fed texel-space UVs into
+## the statics' 0..1-tile material. Now:
+##   - the cap is wound like every imported top (cross = -Y, +Y normal) and
+##     uses the BSP texel-UV DE_V_floor01 material (the plaza floor's own);
+##   - its UVs continue the authored mapping of the plaza floor triangle it
+##     borders — the cobbles run seamlessly from the floor onto the cap;
+##   - the face is built only on the road-side edge (the two bottom
+##     vertices; the old code also hung quads under the cap from the
+##     single-bottom triangles), front-facing toward the road, its texture
+##     mapping extrapolated from the raw triangle's authored UVs.
+const OTM_CAP_Y := -46.017
+const OTM_FACE_BOTTOM_Y := -46.120
+const OTM_RISER_SPLIT_Y := -46.05
+const OTM_PLAZA_FLOOR_Y := -46.0134
+
+var _otm_cap_mat: Material = null
+
+
+## The cap's material: the plaza floor's own texel-UV DE_V_floor01 route
+## (the same material the BSP floor brushes get), double-sided.
+func _otm_cap_floor_material() -> Material:
+	if _otm_cap_mat == null:
+		_otm_cap_mat = _bsp_material(["oren_dev_t", "DE_V_floor01"], {}, true, true)
+	return _otm_cap_mat
+
+
+## The plaza floor TOP triangles at the floor level, each with its authored
+## affine UV map over world XZ: uv = ua + du.d(p.xz - a.xz), dv likewise.
+## Sources = the floor01 faces of the nearby BSP brushes, exactly as
+## rendered (the DEVLOG-173 unification sidecar replacements included).
+## Each entry: a (Vector3), ua, du, dv (Vector2), pa/pb/pc (Vector2), box,
+## polys. The glTF files are read straight from disk: loading the brush
+## scenes through ResourceLoader here reordered the engine's resource
+## creation and flipped z-fight/shadow speckles all over the baseline
+## cameras (measured, DEVLOG-211) — 11k stray pixels per view.
+func _plaza_floor_tops() -> Array:
+	var tops: Array = []
+	# diagnostic-only A/B: no lookup — every cap vertex falls back to the road
+	# brush projection (the DEVLOG-210 mapping)
+	if OS.get_environment("L2_NO_OTM_FLOOR_UV") != "":
+		return tops
+	var brushes: Variant = _floor_unification_data.get("brushes", {})
+	var centre := Vector2(130.0, 170.0)
+	var used_brushes := {}
+	var parsed := {}
+	for br in bsp_data.get("brushes", []):
+		var polys: String = str((br as Dictionary).get("polys", ""))
+		var prims: Array[int] = []
+		for f in (br as Dictionary).get("faces", []):
+			var fd: Dictionary = f
+			var tex: Variant = fd.get("tex")
+			if fd.get("prim") != null and tex is Array and (tex as Array).size() == 2 \
+					and str((tex as Array)[1]).to_lower() == "de_v_floor01":
+				prims.append(int(fd["prim"]))
+		if prims.is_empty():
+			continue
+		var loc: Array = (br as Dictionary).get("location", [0, 0, 0])
+		var pos := Vector3(loc[0] * UNIT_SCALE, loc[2] * UNIT_SCALE, loc[1] * UNIT_SCALE)
+		if absf(pos.x - centre.x) > 60.0 or absf(pos.z - centre.y) > 60.0:
+			continue
+		var gp := "%s/meshes_bsp/BSP_%s.gltf" % [active_dir, polys]
+		var per_brush: Variant = (brushes as Dictionary).get(polys, {})
+		for si in prims:
+			var verts := PackedVector3Array()
+			var fuv := PackedVector2Array()
+			var idx := PackedInt32Array()
+			var replacement: Variant = null
+			if per_brush is Dictionary:
+				replacement = (per_brush as Dictionary).get(str(si))
+			if replacement is Dictionary:
+				var raw_verts: Array = (replacement as Dictionary).get("vertices", [])
+				var raw_uvs: Array = (replacement as Dictionary).get("texcoords", [])
+				for i in range(raw_verts.size() / 3):
+					verts.append(Vector3(float(raw_verts[i * 3]), float(raw_verts[i * 3 + 1]),
+							float(raw_verts[i * 3 + 2])))
+				for i in range(raw_uvs.size() / 2):
+					fuv.append(Vector2(float(raw_uvs[i * 2]), float(raw_uvs[i * 2 + 1])))
+			else:
+				var surf: Dictionary = _read_gltf_surface(gp, si)
+				if surf.is_empty():
+					if OS.get_environment("L2_OTM_TOPS_DEBUG") != "":
+						print("L2_OTM_TOPS_DEBUG: file read FAILED ", polys, " surf ", si, " -> ", gp)
+					continue
+				verts = surf["pos"]
+				fuv = surf["uv"]
+				idx = surf["idx"]
+				parsed[polys + "/" + str(si)] = [verts, fuv]
+			var count := int(idx.size() / 3) if not idx.is_empty() else int(verts.size() / 3)
+			for ti in range(count):
+				var i0: int = idx[ti * 3] if not idx.is_empty() else ti * 3
+				var i1: int = idx[ti * 3 + 1] if not idx.is_empty() else ti * 3 + 1
+				var i2: int = idx[ti * 3 + 2] if not idx.is_empty() else ti * 3 + 2
+				var a: Vector3 = pos + verts[i0]
+				var b: Vector3 = pos + verts[i1]
+				var c: Vector3 = pos + verts[i2]
+				if absf(a.y - OTM_PLAZA_FLOOR_Y) > 0.01 \
+						or absf(b.y - OTM_PLAZA_FLOOR_Y) > 0.01 \
+						or absf(c.y - OTM_PLAZA_FLOOR_Y) > 0.01:
+					continue
+				var e1 := Vector2(b.x - a.x, b.z - a.z)
+				var e2 := Vector2(c.x - a.x, c.z - a.z)
+				var det := e1.cross(e2)
+				if absf(det) < 1e-3:
+					continue
+				var ua: Vector2 = fuv[i0]
+				var d1: Vector2 = fuv[i1] - ua
+				var d2: Vector2 = fuv[i2] - ua
+				tops.append({
+					"a": a, "ua": ua,
+					"du": Vector2((d1.x * e2.y - d2.x * e1.y) / det,
+							(d2.x * e1.x - d1.x * e2.x) / det),
+					"dv": Vector2((d1.y * e2.y - d2.y * e1.y) / det,
+							(d2.y * e1.x - d1.y * e2.x) / det),
+					"pa": Vector2(a.x, a.z), "pb": Vector2(b.x, b.z), "pc": Vector2(c.x, c.z),
+					"box": AABB(a, Vector3.ZERO).expand(b).expand(c),
+					"polys": polys,
+				})
+				used_brushes[polys] = true
+	var lo := INF
+	var hi := 0.0
+	for t in tops:
+		for k in ["du", "dv"]:
+			var m: float = ((t as Dictionary)[k] as Vector2).length()
+			lo = minf(lo, m)
+			hi = maxf(hi, m)
+	print("curb cap uv source: ", tops.size(), " plaza floor top triangles from ",
+			used_brushes.size(), " brushes (", ", ".join(PackedStringArray(used_brushes.keys())),
+			"), |du|,|dv| ", snappedf(lo, 0.01), "..", snappedf(hi, 0.01),
+			" texels/m (the authored floor projection = 200)")
+	if OS.get_environment("L2_OTM_TOPS_DEBUG") != "":
+		_otm_tops_debug_check(parsed)
+	return tops
+
+
+## One surface of a staged BSP glTF, read straight from the source file
+## (the files are uniform: one mesh, float32 POSITION/TEXCOORD_0, uint32
+## indices, one bufferView per accessor, no strides). Returns
+## {pos: PackedVector3Array, uv: PackedVector2Array, idx: PackedInt32Array} or {}.
+func _read_gltf_surface(gltf_path: String, prim: int) -> Dictionary:
+	if not FileAccess.file_exists(gltf_path):
+		return {}
+	var gltf: Variant = JSON.parse_string(FileAccess.get_file_as_string(gltf_path))
+	if not (gltf is Dictionary):
+		return {}
+	var gd: Dictionary = gltf
+	var meshes: Variant = gd.get("meshes")
+	if not (meshes is Array) or (meshes as Array).is_empty():
+		return {}
+	var prims: Variant = ((meshes as Array)[0] as Dictionary).get("primitives")
+	if not (prims is Array) or prim < 0 or prim >= (prims as Array).size():
+		return {}
+	var pd: Dictionary = (prims as Array)[prim]
+	var attrs: Dictionary = pd.get("attributes", {})
+	var buffers: Variant = gd.get("buffers")
+	if not attrs.has("POSITION") or not attrs.has("TEXCOORD_0") \
+			or not (buffers is Array) or (buffers as Array).is_empty():
+		return {}
+	var uri: String = str(((buffers as Array)[0] as Dictionary).get("uri", ""))
+	if uri == "" or uri.begins_with("data:"):
+		return {}
+	var bin: PackedByteArray = FileAccess.get_file_as_bytes(gltf_path.get_base_dir().path_join(uri))
+	if bin.is_empty():
+		return {}
+	var pf := _read_gltf_floats(gd, bin, int(attrs["POSITION"]), 3)
+	var uf := _read_gltf_floats(gd, bin, int(attrs["TEXCOORD_0"]), 2)
+	if pf.size() % 3 != 0 or uf.size() % 2 != 0 or pf.size() / 3 != uf.size() / 2:
+		return {}
+	var pos := PackedVector3Array()
+	var fuv := PackedVector2Array()
+	for i in range(pf.size() / 3):
+		pos.append(Vector3(pf[i * 3], pf[i * 3 + 1], pf[i * 3 + 2]))
+	for i in range(uf.size() / 2):
+		fuv.append(Vector2(uf[i * 2], uf[i * 2 + 1]))
+	var idx := PackedInt32Array()
+	if pd.has("indices"):
+		idx = _read_gltf_indices(gd, bin, int(pd["indices"]))
+	if pos.size() < 3 or pos.size() != fuv.size():
+		return {}
+	return {"pos": pos, "uv": fuv, "idx": idx}
+
+
+func _read_gltf_floats(gd: Dictionary, bin: PackedByteArray, ai: int, comp: int) -> PackedFloat32Array:
+	var out := PackedFloat32Array()
+	var accs: Variant = gd.get("accessors")
+	var views: Variant = gd.get("bufferViews")
+	if not (accs is Array) or not (views is Array) or ai < 0 or ai >= (accs as Array).size():
+		return out
+	var ad: Dictionary = (accs as Array)[ai]
+	if int(ad.get("componentType", 0)) != 5126 or not ad.has("bufferView"):
+		return out
+	var vi: int = int(ad["bufferView"])
+	if vi < 0 or vi >= (views as Array).size():
+		return out
+	var view: Dictionary = (views as Array)[vi]
+	var offset: int = int(view.get("byteOffset", 0)) + int(ad.get("byteOffset", 0))
+	var stride: int = int(view.get("byteStride", comp * 4))
+	var count: int = int(ad.get("count", 0))
+	out.resize(count * comp)
+	for i in range(count):
+		var base: int = offset + i * stride
+		if base < 0 or base + comp * 4 > bin.size():
+			return PackedFloat32Array()
+		for c in range(comp):
+			out[i * comp + c] = bin.decode_float(base + c * 4)
+	return out
+
+
+func _read_gltf_indices(gd: Dictionary, bin: PackedByteArray, ai: int) -> PackedInt32Array:
+	var out := PackedInt32Array()
+	var accs: Variant = gd.get("accessors")
+	var views: Variant = gd.get("bufferViews")
+	if not (accs is Array) or not (views is Array) or ai < 0 or ai >= (accs as Array).size():
+		return out
+	var ad: Dictionary = (accs as Array)[ai]
+	var ct: int = int(ad.get("componentType", 0))
+	var size: int = 4 if ct == 5125 else (2 if ct == 5123 else (1 if ct == 5121 else 0))
+	if size == 0 or not ad.has("bufferView"):
+		return out
+	var vi: int = int(ad["bufferView"])
+	if vi < 0 or vi >= (views as Array).size():
+		return out
+	var view: Dictionary = (views as Array)[vi]
+	var offset: int = int(view.get("byteOffset", 0)) + int(ad.get("byteOffset", 0))
+	var stride: int = int(view.get("byteStride", size))
+	var count: int = int(ad.get("count", 0))
+	out.resize(count)
+	for i in range(count):
+		var base: int = offset + i * stride
+		if base < 0 or base + size > bin.size():
+			return PackedInt32Array()
+		out[i] = bin.decode_u32(base) if size == 4 else (bin.decode_u16(base) if size == 2 else bin.decode_u8(base))
+	return out
+
+
+## Diagnostic only (L2_OTM_TOPS_DEBUG=1): cross-check the file reader against
+## the IMPORTED meshes actually rendered — every parsed (position, uv) of the
+## non-replaced floor surfaces must exist in the imported surface arrays.
+func _otm_tops_debug_check(parsed: Dictionary) -> void:
+	var checked := 0
+	var matched := 0
+	var per_key := {}
+	for k in parsed.keys():
+		var parts: PackedStringArray = str(k).split("/")
+		var polys: String = parts[0]
+		var si := int(parts[1])
+		var gp := "%s/meshes_bsp/BSP_%s.gltf" % [active_dir, polys]
+		if not ResourceLoader.exists(gp):
+			continue
+		var scene: PackedScene = load(gp)
+		if scene == null:
+			continue
+		var root := scene.instantiate()
+		var mesh: Mesh = null
+		for ch in root.get_children():
+			if ch is MeshInstance3D:
+				mesh = (ch as MeshInstance3D).mesh
+				break
+		root.free()
+		if mesh == null or si >= mesh.get_surface_count():
+			continue
+		var src: Array = mesh.surface_get_arrays(si)
+		var iv: PackedVector3Array = src[Mesh.ARRAY_VERTEX]
+		var iuv: PackedVector2Array = src[Mesh.ARRAY_TEX_UV]
+		var lookup := {}
+		for i in range(iv.size()):
+			if i < iuv.size():
+				lookup["%.4f|%.4f|%.4f|%.2f|%.2f" % [iv[i].x, iv[i].y, iv[i].z, iuv[i].x, iuv[i].y]] = true
+		var pv: PackedVector3Array = (parsed[k] as Array)[0]
+		var pu: PackedVector2Array = (parsed[k] as Array)[1]
+		var ok := 0
+		for i in range(pv.size()):
+			checked += 1
+			if lookup.has("%.4f|%.4f|%.4f|%.2f|%.2f" % [pv[i].x, pv[i].y, pv[i].z, pu[i].x, pu[i].y]):
+				ok += 1
+				matched += 1
+		per_key[k] = [ok, pv.size(), iv.size()]
+	print("L2_OTM_TOPS_DEBUG: file reader vs imported meshes: ", matched, " / ", checked,
+			" parsed vertices found; per surface [matched, parsed, imported]: ", per_key)
+
+
+func _xz_seg_dist(p: Vector2, a: Vector2, b: Vector2) -> float:
+	var ab := b - a
+	var t := 0.0
+	if ab.length_squared() > 1e-12:
+		t = clampf((p - a).dot(ab) / ab.length_squared(), 0.0, 1.0)
+	return p.distance_to(a + ab * t)
+
+
+## World-XZ distance from p to the triangle (0 inside).
+func _xz_tri_dist(p: Vector2, a: Vector2, b: Vector2, c: Vector2) -> float:
+	var d1 := (b - a).cross(p - a)
+	var d2 := (c - b).cross(p - b)
+	var d3 := (a - c).cross(p - c)
+	var has_neg: bool = d1 < 0.0 or d2 < 0.0 or d3 < 0.0
+	var has_pos: bool = d1 > 0.0 or d2 > 0.0 or d3 > 0.0
+	if not (has_neg and has_pos):
+		return 0.0
+	return minf(_xz_seg_dist(p, a, b), minf(_xz_seg_dist(p, b, c), _xz_seg_dist(p, c, a)))
+
+
+## The plaza floor triangle the point borders (the nearest top in XZ).
+func _plaza_floor_top_at(tops: Array, p: Vector3) -> Dictionary:
+	var best: Dictionary = {}
+	var best_d := INF
+	var pp := Vector2(p.x, p.z)
+	for t in tops:
+		var td: Dictionary = t
+		var box: AABB = td["box"]
+		# the box distance is a lower bound — skip the far triangles cheaply
+		var lower := 0.0
+		if pp.x < box.position.x:
+			lower = box.position.x - pp.x
+		elif pp.x > box.end.x:
+			lower = pp.x - box.end.x
+		if pp.y < box.position.z:
+			lower = maxf(lower, box.position.z - pp.y)
+		elif pp.y > box.end.z:
+			lower = maxf(lower, pp.y - box.end.z)
+		if lower >= best_d:
+			continue
+		var dist := _xz_tri_dist(pp, td["pa"], td["pb"], td["pc"])
+		if dist < best_d:
+			best_d = dist
+			best = td
+	return best
+
+
+## The authored plaza floor UV of a world point (texels, the BSP texel-UV
+## convention). Falls back to the road projection when no floor borders it.
+func _plaza_floor_uv(top: Dictionary, p: Vector3) -> Vector2:
+	if top.is_empty():
+		return _road_floor_uv(p)
+	var a: Vector3 = top["a"]
+	var d := Vector2(p.x - a.x, p.z - a.z)
+	var ua: Vector2 = top["ua"]
+	return Vector2(ua.x + (top["du"] as Vector2).dot(d), ua.y + (top["dv"] as Vector2).dot(d))
+
+
+## The curb face for one raw curb triangle that carries the road-side edge
+## (its two bottom vertices): a vertical quad from the cap plane down to the
+## road on that edge. Front-facing toward the road (the winding normal points
+## INWARD, the vertex normal outward — the project's imported-surface
+## convention); the UVs continue the raw triangle's authored mapping.
+## Returns {} when the triangle has no road-side edge. World space.
+func _otm_face_quad(a: Vector3, b: Vector3, c: Vector3, ua: Vector2, ub: Vector2,
+		uc: Vector2) -> Dictionary:
+	var wp: Array[Vector3] = [a, b, c]
+	var bi: Array[int] = []
+	for k in range(3):
+		if wp[k].y <= OTM_RISER_SPLIT_Y:
+			bi.append(k)
+	if bi.size() < 2:
+		return {}
+	var gn3: Vector3 = (b - a).cross(c - a)
+	if gn3.length_squared() < 1e-12:
+		return {}
+	var out_dir := Vector3(-gn3.x, 0.0, -gn3.z)
+	if out_dir.length_squared() < 1e-10:
+		return {}
+	out_dir = out_dir.normalized()
+	var p0: Vector3 = wp[bi[0]]
+	var p1: Vector3 = wp[bi[1]]
+	if p0.distance_to(p1) < 1e-4:
+		return {}
+	var t0 := Vector3(p0.x, OTM_CAP_Y, p0.z)
+	var t1 := Vector3(p1.x, OTM_CAP_Y, p1.z)
+	var b0 := Vector3(p0.x, OTM_FACE_BOTTOM_Y, p0.z)
+	var b1 := Vector3(p1.x, OTM_FACE_BOTTOM_Y, p1.z)
+	var e: Vector3 = t1 - t0
+	var s: float = -e.z * out_dir.x + e.x * out_dir.z
+	var pts := PackedVector3Array()
+	if s <= 0.0:
+		pts = PackedVector3Array([t0, b0, b1, t0, b1, t1])
+	else:
+		pts = PackedVector3Array([t1, b1, b0, t1, b0, t0])
+	# the raw triangle's authored mapping as an affine map of world position
+	var e1: Vector3 = b - a
+	var e2: Vector3 = c - a
+	var em_inv: Basis = Basis(e1, e2, gn3.normalized()).inverse()
+	var d1: Vector2 = ub - ua
+	var d2: Vector2 = uc - ua
+	var quv := PackedVector2Array()
+	for q in pts:
+		var l: Vector3 = em_inv * (q - a)
+		quv.append(ua + d1 * l.x + d2 * l.y)
+	# the tangent frame from the same map: the world steps of +u / +v
+	var det: float = d1.x * d2.y - d1.y * d2.x
+	var t_world: Vector3 = e.normalized()
+	var b_world: Vector3 = Vector3.UP
+	if absf(det) > 1e-9:
+		var tu: Vector3 = e1 * (d2.y / det) - e2 * (d2.x / det)
+		var tv: Vector3 = e2 * (d1.x / det) - e1 * (d1.y / det)
+		if tu.length_squared() > 1e-10 and tv.length_squared() > 1e-10:
+			t_world = tu
+			b_world = tv
+	t_world = t_world - out_dir * out_dir.dot(t_world)
+	if t_world.length_squared() < 1e-10:
+		t_world = e.normalized()
+	return {"pts": pts, "uv": quv, "n": out_dir, "t": t_world.normalized(), "b": b_world}
+
+
 func _otm_curb_enabled() -> bool:
 	return OS.get_environment("L2_NO_OTM_CURB_CLIP") == ""
 
@@ -2242,13 +2761,22 @@ func _replace_otm_curb(inst: MeshInstance3D) -> int:
 	if not _otm_curb_enabled():
 		return 0
 	var out := ArrayMesh.new()
-	var floor_material: Material = inst.mesh.surface_get_material(3)
+	var floor_material: Material = _otm_cap_floor_material()
+	var floor_tops: Array = _plaza_floor_tops()
 	var fv := PackedVector3Array()
 	var fn := PackedVector3Array()
 	var fu := PackedVector2Array()
 	var fi := PackedInt32Array()
 	var changed := 0
+	var cap_tris := 0
+	var face_tris := 0
+	var uv_fallback := 0
+	var uv_checked := 0
+	var uv_err_max := 0.0
 	var inv := inst.global_transform.affine_inverse()
+	# normals/tangents go world -> local through the INVERSE-TRANSPOSE
+	var n_inv: Basis = inv.basis.transposed()
+	var up_local: Vector3 = (n_inv * Vector3.UP).normalized()
 	for si in range(inst.mesh.get_surface_count()):
 		var src: Array = inst.mesh.surface_get_arrays(si)
 		var verts: PackedVector3Array = src[Mesh.ARRAY_VERTEX]
@@ -2257,6 +2785,8 @@ func _replace_otm_curb(inst: MeshInstance3D) -> int:
 		var uvs: PackedVector2Array = src[Mesh.ARRAY_TEX_UV]
 		var indices: Variant = src[Mesh.ARRAY_INDEX]
 		var count := int(indices.size() / 3) if indices != null else int(verts.size() / 3)
+		var has_uv: bool = uvs != null and not uvs.is_empty()
+		var has_tangent: bool = tangents != null and not tangents.is_empty()
 		var nv := PackedVector3Array()
 		var nn := PackedVector3Array()
 		var nt := PackedFloat32Array()
@@ -2271,53 +2801,64 @@ func _replace_otm_curb(inst: MeshInstance3D) -> int:
 			var c: Vector3 = inst.global_transform * verts[ids[2]]
 			if _otm_curb_triangle(a, b, c):
 				changed += 1
-				# one light cap exactly at the client's cap height
+				# one light cap exactly at the client's cap height. Wound like
+				# every imported top (winding normal -Y, vertex normal +Y):
+				# the old +Y winding was BACK-facing and Godot flipped the
+				# normal down — the pitch-black strip (DEVLOG-211). A raw
+				# vertical-face triangle flattens to zero area: no cap.
 				var w: Array[Vector3] = [a, b, c]
 				for k in range(3):
-					w[k].y = -46.017
-				if (w[1] - w[0]).cross(w[2] - w[0]).y < 0.0:
-					var swap: Vector3 = w[1]
-					w[1] = w[2]
-					w[2] = swap
-				for k in range(3):
-					fv.append(inv * w[k])
-					fn.append(Vector3.UP)
-					fu.append(_road_floor_uv(w[k]))
-					fi.append(fv.size() - 1)
-				# the slanted sheet also gets a thin vertical face down to
-				# the road: build it on the road-side (lowest) edge
-				var span := maxf(a.y, maxf(b.y, c.y)) - minf(a.y, minf(b.y, c.y))
-				if span > 0.05:
-					var pts := [[a.y, a, ids[0]], [b.y, b, ids[1]], [c.y, c, ids[2]]]
-					pts.sort_custom(func(p, q): return p[0] < q[0])
-					var p0: Vector3 = pts[0][1]
-					var p1: Vector3 = pts[1][1]
-					var uv0 := Vector2.ZERO
-					var uv1 := Vector2.ZERO
-					if not uvs.is_empty():
-						uv0 = uvs[pts[0][2]]
-						uv1 = uvs[pts[1][2]]
-					var t0 := Vector3(p0.x, -46.017, p0.z)
-					var t1 := Vector3(p1.x, -46.017, p1.z)
-					var b0 := Vector3(p0.x, -46.120, p0.z)
-					var b1 := Vector3(p1.x, -46.120, p1.z)
-					var cap_c := (a + b + c) / 3.0
-					var quad := [t0, t1, b1, t0, b1, b0]
-					var quad_uv := [uv0, uv1, uv1, uv0, uv1, uv0]
-					var qn := (t1 - t0).cross(b1 - t0)
-					if qn.dot(cap_c - (t0 + t1) * 0.5) > 0.0:
-						quad = [t0, b1, t1, t0, b0, b1]
-						quad_uv = [uv0, uv1, uv1, uv0, uv0, uv1]
-						qn = -qn
-					qn = qn.normalized()
-					var qn_local: Vector3 = inv.basis * qn
-					for k in range(6):
-						var q: Vector3 = quad[k]
-						nv.append(inv * q)
-						nn.append(qn_local)
-						nt.append_array([qn_local.x, qn_local.y, qn_local.z, 1.0])
-						nu.append(quad_uv[k])
-						ni.append(nv.size() - 1)
+					w[k].y = OTM_CAP_Y
+				var cr: float = (w[1] - w[0]).cross(w[2] - w[0]).y
+				if absf(cr) > 1e-9:
+					if cr > 0.0:
+						var sw: Vector3 = w[1]
+						w[1] = w[2]
+						w[2] = sw
+					var top: Dictionary = _plaza_floor_top_at(floor_tops,
+							(w[0] + w[1] + w[2]) / 3.0)
+					if top.is_empty():
+						uv_fallback += 1
+					for k in range(3):
+						fv.append(inv * w[k])
+						fn.append(up_local)
+						var cuv: Vector2 = _plaza_floor_uv(top, w[k])
+						fu.append(cuv)
+						fi.append(fv.size() - 1)
+						# seam gate: where the rendered floor covers this cap
+						# vertex, the floor triangle there must carry the SAME
+						# mapping (the cobbles continue, no phase jump)
+						var own: Dictionary = _plaza_floor_top_at(floor_tops, w[k])
+						if not top.is_empty() and not own.is_empty() \
+								and _xz_tri_dist(Vector2(w[k].x, w[k].z), own["pa"],
+										own["pb"], own["pc"]) <= 0.0:
+							var dd: Vector2 = (cuv - _plaza_floor_uv(own, w[k])).posmod(256.0)
+							uv_err_max = maxf(uv_err_max, maxf(minf(dd.x, 256.0 - dd.x),
+									minf(dd.y, 256.0 - dd.y)))
+							uv_checked += 1
+					cap_tris += 1
+				# the thin vertical face down to the road, on the road-side
+				# edge only (the raw triangle's two bottom vertices)
+				if has_uv:
+					var fq: Dictionary = _otm_face_quad(a, b, c, uvs[ids[0]],
+							uvs[ids[1]], uvs[ids[2]])
+					if not fq.is_empty():
+						var fpts: PackedVector3Array = fq["pts"]
+						var fuv: PackedVector2Array = fq["uv"]
+						var n_local: Vector3 = (n_inv * (fq["n"] as Vector3)).normalized()
+						var t_local: Vector3 = (n_inv * (fq["t"] as Vector3)).normalized()
+						var b_local: Vector3 = n_inv * (fq["b"] as Vector3)
+						var wsign: float = signf(n_local.cross(t_local).dot(b_local))
+						if wsign == 0.0:
+							wsign = 1.0
+						for k in range(6):
+							nv.append(inv * fpts[k])
+							nn.append(n_local)
+							if has_tangent:
+								nt.append_array([t_local.x, t_local.y, t_local.z, wsign])
+							nu.append(fuv[k])
+							ni.append(nv.size() - 1)
+						face_tris += 2
 				continue
 			for vi in ids:
 				nv.append(verts[vi])
@@ -2353,7 +2894,10 @@ func _replace_otm_curb(inst: MeshInstance3D) -> int:
 	if changed > 0:
 		inst.mesh = out
 		print("O_DE_Btm curb rebuild: ", changed,
-				" cap/riser triangles -> cap Y=-46.017 + face to Y=-46.120")
+				" cap/riser triangles -> cap Y=", OTM_CAP_Y, " + face to Y=",
+				OTM_FACE_BOTTOM_Y, " (cap tris ", cap_tris, ", face tris ", face_tris,
+				", uv fallback ", uv_fallback, "); uv seam check: ", uv_checked,
+				" cap vertices under the floor, max deviation ", snappedf(uv_err_max, 0.01), " texels")
 	return changed
 
 
