@@ -12282,3 +12282,51 @@ hypothesis for the 4 Pir02 towers); the user's observations recorded.
   with this entry (the climb); **no push**. The visual match to the original
   client is the user's call (pending 6).
 
+## DEVLOG-212 — 2026-12-11: level the Polys353 plate again — the floor height step is the defect
+
+- **User report (after DEVLOG-211):** *"ты … просто поменял текстуру на том же
+  бордюре, который не изменил геометрию, ровно как и остался перепад пола по
+  высоте"* + two frames of the plate's south-east edge: a light strip and a
+  dark line across the floor.
+- **What went wrong in DEVLOG-211:** the task was *"правим перепад пола"* — the
+  floor HEIGHT step itself. DEVLOG-211 only fixed the black cap and left the
+  raised slab + curb geometry untouched.
+- **Root cause of the state:** the user's own **DEVLOG-203 decision** (28.11:
+  *"remove the curb and level the floor"*, HUD point `13083,16871` = this
+  curb) was flipped off by DEVLOG-208 (05.12: the authored raised slab +
+  curb became the default again). Every complaint since — *"лишний слой по
+  высоте"*, *"всё равно высокий"*, *"перепад остался"* — is about that step.
+- **Fix (`scripts/world.gd`, `README.md`):**
+  - `_floor_level_rebuild_enabled()` is ON by default: the `Polys353` slab is
+    lowered as a whole (DEVLOG-203 code, unchanged), top = `-46.120`,
+    underside `-46.180`, road UV projection. `L2_NO_FLOOR_LEVEL=1` restores
+    the raised slab for A/B.
+  - In `_replace_otm_curb`: a matched curb triangle on this plate's outline
+    (`OTM_LEVEL_PLATE`, 13 segments, within 0.6 m) is leveled with the floor —
+    a flat `DE_V_floor01` triangle at **`-46.118`** (the DEVLOG-203 patch
+    height, 2 mm above the road), road UV projection, **no face**. The other
+    plates are unchanged (the cap + face fixed in DEVLOG-211).
+  - Boot: `curb rebuild: 84 … (cap tris 53, face tris 16, uv fallback 0,
+    leveled 34)`; collision 701 → 675 triangles;
+    `floor level: Polys353 full top=-46.12 underside=-46.18`.
+- **Verification (headless + one hidden capture):**
+  - Profile through the former curb, `X=13120`, `Z 16700..17060`: road
+    `Polys3993 -46.120` → leveled `O_DE_Btm -46.118` (`Z 16862..16912`) →
+    `Polys353 -46.120`; **height range 2 mm, 0 gaps** (was a 10.3 cm step).
+  - Crossings (`movement_curb.gd`): `edge1_se x131.2` and `edge1_w z185`
+    both directions **4/4 PASS** on one plane (`-46.120 ↔ -46.118`, dy ≤ 0.002);
+    the unchanged plate (`edge2_s x125`) 2/2 (climb via the low-riser probe).
+  - Captures at the user's stand point and at spawn: 0 shader/script errors,
+    0 hot-pink; spawn vs the raised state 6 px >8.
+- **Not done / open:**
+  1. The second plate (`Polys348`, the curb "in front of the building" at
+     `X=12821 Z=16117`) keeps the raised floor + cap/face: the user's last
+     word there (DEVLOG-207) was *"the curb as in the original"* — needs the
+     original frame or a "level it too".
+  2. Objects that stood on the raised slab are not re-seated (lantern bases
+     may float ≤ 10.7 cm) — same as in the approved DEVLOG-203 state.
+  3. The north-edge fall (DEVLOG-211 pending 1) is unchanged.
+- **Shots/logs:** `tmp/trace_211/h_day/`, `h_spawn/`, `fp/level_13120.log`,
+  `movement_curb_level.log`.
+- **Status:** one flat floor on the `Polys353` plate; local commit, **no push**.
+
