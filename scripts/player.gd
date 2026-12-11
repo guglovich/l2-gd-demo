@@ -13,6 +13,16 @@ const ARRIVE_DIST := 0.6
 # decorative supports.
 const STEP_HEIGHT := 0.75
 const STEP_RISE_SPEED := 3.0
+# DEVLOG-211: the primary riser ray runs at a quarter of the capsule (12.5 cm) —
+# above the 10 cm plaza curb, so the capsule met its top edge as a wall and the
+# road->plaza climb was blocked. When that ray finds nothing, one lower ray
+# catches such risers, capped to curb-class steps: a small rise, and only
+# against the listed colliders (with every owner allowed the character also
+# climbed the 8-19 cm rocky lip of the mountain shell at the road's east end,
+# Z=162.25, where it used to stop — road sweep A/B).
+const LOW_RISER_PROBE_Y := 0.05
+const LOW_RISER_MAX_RISE := 0.15
+const LOW_RISER_KEYS := ["Oren_DEV_S:O_DE_Btm"]
 
 var terrain: Node3D
 var yaw := 0.0
@@ -494,10 +504,22 @@ func _probe_step(dir: Vector3) -> Dictionary:
 	var side_q := PhysicsRayQueryParameters3D.create(from, from + fwd * 0.55)
 	side_q.exclude = [get_rid()]
 	var side_hit := space.intersect_ray(side_q)
+	var low_riser := false
+	if side_hit.is_empty():
+		from = global_position + Vector3.UP * LOW_RISER_PROBE_Y
+		side_q = PhysicsRayQueryParameters3D.create(from, from + fwd * 0.55)
+		side_q.exclude = [get_rid()]
+		side_hit = space.intersect_ray(side_q)
+		low_riser = not side_hit.is_empty()
 	if side_hit.is_empty() or side_hit["normal"].y > 0.55:
 		return {}
 	if not _step_allowed(side_hit):
 		return {}
+	if low_riser:
+		var rcol: Variant = side_hit.get("collider")
+		if not (rcol is Node) or not str((rcol as Node).get_meta("mesh_key",
+				(rcol as Node).name)) in LOW_RISER_KEYS:
+			return {}
 	for raw_dist in [0.30, 0.45, 0.60]:
 		var dist: float = raw_dist
 		var column := global_position + fwd * dist
@@ -509,7 +531,8 @@ func _probe_step(dir: Vector3) -> Dictionary:
 		if landing_hit.is_empty() or landing_hit["normal"].y <= 0.55:
 			continue
 		var rise: float = landing_hit["position"].y - global_position.y
-		if rise <= 0.02 or rise > STEP_HEIGHT or not _step_allowed(landing_hit):
+		var max_rise: float = LOW_RISER_MAX_RISE if low_riser else STEP_HEIGHT
+		if rise <= 0.02 or rise > max_rise or not _step_allowed(landing_hit):
 			continue
 		var landing: Vector3 = landing_hit["position"]
 		if not _step_clearance(landing):

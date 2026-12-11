@@ -12096,3 +12096,189 @@ hypothesis for the 4 Pir02 towers); the user's observations recorded.
 - **Status:** the whole curb run now uses the rebuilt cap+face profile. If the
   user's frame is still wrong, its HUD coordinates are needed to locate it.
   No push was performed.
+
+## DEVLOG-211 — 2026-12-11: the curb's black band (winding, normals, material, UVs) + the road→plaza climb
+
+- **User report:** *"2. правим перепад пола в деревне тёмных и бордюр, который
+  вообще левый и далёк от оригинала"* + two night frames (01:01, HUD
+  `X=12983 Y=16818 Z=-4611.9`): pitch-black bands along the plaza edge, red
+  arrows on them (`tmp/trace_211/user/u1.png, u2.png`). Before this: HungerG's
+  DEVLOG-153..210 had landed ("что-то улучшили, что-то сломали").
+- **Sync (item 1):** `6cfdaff..92968ce` (34 commits) pushed on the user's
+  request; the tree was clean when this work started.
+
+- **Diagnosis (numbers, not the picture):**
+  - `L2_TRACE_BOX` at the user's stand point: the black pixels hit
+    `Oren_DEV_S:O_DE_Btm` with an up-facing collision normal — the
+    DEVLOG-209/210 synthetic cap (84 matched triangles → cap + faces). 74 cap
+    samples against 400 floor samples next to them.
+  - Cap RGB BEFORE: night 01:00 with the lantern shadows ON (1.4,1.2,1.5);
+    shadows OFF (1.8,1.6,2.0); day 13:00 (12.5,10.5,8.1); `L2_BRIGHT`
+    (64.1,57.8,47.6) while the floor next to it is ≈(104,102,99). Geometry
+    and a texture are there (`L2_BRIGHT` shows the band textured) — the cap
+    simply receives no sun and no lantern light. Not the shadows, not a
+    missing mesh.
+  - `L2_TRI_DUMP` (new tool): the synthetic cap tops are wound with
+    `cross = +Y`. Every imported top here is front-facing with `cross = −Y`
+    (road slab `O_DE_Btm_Obj01`: gn = −Y, vn = +Y) → the cap was BACK-facing →
+    Godot's two-sided handling flipped its normal DOWN → only the
+    lower-hemisphere ambient. The faces carried the same inverted
+    orientation, plus quads hung under the cap from the single-bottom
+    triangles.
+  - The cap's UVs were texel-space values fed into the statics' 0..1-tile
+    material, and their source was the DEVLOG-210 `ROAD_FLOOR_UV_C` = the ROAD
+    brush (Polys3993) origin — the wrong brush: the plaza floor (Polys348/353)
+    is mapped by `U=(-195.039,44.269)`, `V=(-44.269,-195.039)` (≈200
+    texels/m), exact on all top-face vertices of both brushes.
+  - The authored curb (raw mesh): a flat `wall05` rim (`TTT`, Y=-46.017,
+  ~0.48 m wide) + a vertical `wall05` face (`BBT/BTT`, Y -46.017→-46.117);
+    some edges are `wall01` bevel ribbons (0.14 m wide, 10 cm high). The
+    cap+face profile (HungerG's) keeps the authored heights — only its
+    rendering was wrong.
+
+- **Fix 1 — `scripts/world.gd`, `_replace_otm_curb` rewritten:**
+  - the cap: flattened to Y=-46.017, wound like every imported top
+    (`cross.y < 0`, swapped when positive), vertex normals +Y (through the
+    inverse-transpose), material = the BSP texel-UV `DE_V_floor01` material
+    (`_bsp_material(..., true, true)` — the plaza floor's own);
+  - the cap's UVs continue the authored mapping of the plaza floor triangle
+    the vertex borders (`_plaza_floor_tops()` / `_plaza_floor_top_at()`):
+    206 floor-top triangles from Polys350/353/345/348, `|du|,|dv|`
+    199.01..201.23 texels/m; the DEVLOG-173 unification sidecar is honoured
+    (the replacement vertices are the rendered ones). Build-time seam gate:
+    73 cap vertices under the floor, max deviation **0.01 texels**;
+  - the brush glTF files are read straight from disk
+    (`_read_gltf_surface`): loading the brush scenes through ResourceLoader
+    during `_build_meshes` reordered the engine's resource creation and
+    flipped z-fight/shadow speckles across the baseline cameras (~11k stray
+    pixels per view, isolated with an A/B switch). Reader cross-check against
+    the imported meshes (`L2_OTM_TOPS_DEBUG=1`): **516/516** vertices found;
+  - the face: only on the road-side edge (the two bottom vertices of a raw
+    triangle), a vertical quad −46.017→−46.120, front-facing toward the road
+    (the winding normal inward, vn outward), UVs/tangents extrapolated from
+    the raw triangle's authored mapping — 42 triangles = 21 quads;
+  - unchanged: HungerG's window (X 118..142, Z 140..200) and
+    `_otm_curb_triangle`; the 108 raw triangles west of X=118 are untouched;
+  - boot line: `O_DE_Btm curb rebuild: 84 cap/riser triangles -> cap
+    Y=-46.017 + face to Y=-46.12 (cap tris 53, face tris 42, uv fallback 0);
+    uv seam check: 73 cap vertices under the floor, max deviation 0.01
+    texels`; collision 774 → **701** triangles;
+  - switches (README): `L2_NO_OTM_FLOOR_UV=1` (A/B: the road-brush
+    projection), `L2_OTM_TOPS_DEBUG=1`,
+    `L2_TRI_DUMP="x1,z1,x2,z2,ylo,yhi"`.
+
+- **Fix 2 — the road→plaza climb (`scripts/player.gd`, `_probe_step`):** the
+  step probe's riser ray runs at a quarter of the capsule = 12.5 cm; the curb
+  is 10 cm — the ray passes over it, the capsule meets the top edge as a wall
+  and the blocked-target killer fires 0.22 m short (e.g.
+  `(119.77,-46.113,185.03)`, 30 frames). **Pre-existing in HEAD** (the A/B
+  below is identical), while the original client lets you walk over it. Now:
+  when the primary ray finds nothing, one lower ray (`LOW_RISER_PROBE_Y =
+  0.05`) catches such risers, capped at `LOW_RISER_MAX_RISE = 0.15` and
+  limited to `LOW_RISER_KEYS = ["Oren_DEV_S:O_DE_Btm"]`. The allowlist is
+  measured, not caution: with every owner allowed the character also climbed
+  the 8–19 cm rocky lip of the mountain shell at the road's east end
+  (`Z=162.25`, `O_DE_MT_Btm`) where it used to stop — 3 of 26 road-sweep
+  lanes changed; with the allowlist **0 of 26**.
+
+- **Verification (hidden `gamescope --backend headless`, RX 6400; fresh
+  `rm -rf .godot/imported` + full import before the session; 0 shader/script
+  errors and 0 hot-pink pixels in every capture):**
+  - Cap brightness at the user's stand point (the same 74 trace-box samples),
+    HEAD → fix: night 01:00 shadows ON (1.4,1.2,1.5) → **(31.7,40.4,52.4)**
+    (the floor next to it (31.3,38.2,49.6), ratio 1.05; samples ≤3: 62 → 5 of
+    74 — most likely inside the night shadow polygons, pending 2); shadows
+    OFF (1.8,1.6,2.0) → **(45.9,53.2,61.9)** (≤3: 58 → 0); `L2_BRIGHT`
+    (64.1,57.8,47.6) → **(106.4,108.4,110.4)** (floor 103.9,102.1,98.6, ratio
+    1.07 = the same albedo); day 13:00 (12.5,10.5,8.1) → **(42.2,50.6,63.4)**
+    (floor 43.4,49.3,59.8, ratio 1.03).
+  - Winding: 53 cap triangles all `gn.y = -1.0`, `vn.y = +1.0`; 42 face
+    triangles `vn == outward`.
+  - Pixel gates HEAD → fix (px >8 / >30): spawn 15/1, upper_street 195/51,
+    entrance 304/131, descent 6/1, stairway 5718/2360, spawnplaza 5538/2358,
+    the user's point night 33509/24258, day 35567/26286; the overlay
+    (`diff_overlay_final.png`) = exactly the distant curb line + the player's
+    idle pixels; run-to-run noise after×2 = 0–139 px. Re-captured after the
+    last `world.gd` edit (`g_day`, `g_night`) and at the committed state
+    (spawn, after the last `player.gd` edit — movement-only, no render
+    path): spawn 3/0, the user's point day 35585/26291, night 33482/24248;
+    against the earlier finals 10/24/43 px.
+  - Floor profiles (physics rays, raw units; `tmp/trace_211/fp/`): `Z=16117`
+    floor −46.013 → cap −46.017 (`X 12770..12825`) → road −46.120;
+    `Z=16818` (the user's line) road → cap `X 13315..13365` → floor −46.013;
+    `Z=18500` cap `X 11990..12005`; `Z=19400` cap `X 12195..12210`; no gap on
+    any line. The face outline = 21 segments (`faces.py`): the plate-2 south
+    edge (119.08,163.25)-(139.80,158.56), the plate-1 south-east edge
+    (120.82,170.97)-(141.54,166.28) — the one in the user's frame — plus the
+    west/north/east edges.
+  - Geometry A/B (`movement_curb.gd`, HEAD via `git stash` vs fix): identical
+    to the millimetre on every case — nothing regressed; plaza→road passes,
+    road→plaza is BLOCKED in both (the reason for fix 2).
+  - Crossings perpendicular to the faces, both directions (`edge2_s x125`,
+    `edge1_se x131.2`, `edge1_w z185`): **6/6 PASS** (HEAD: 3/3 road→plaza
+    FAIL, 3/3 plaza→road PASS). `L2_STEP_DEBUG` on the first: one `STEP_AUTO
+    body=(125.1061,-46.11916,162.3638) target_y=-46.0134 owner=BSP:Polys348
+    vy=3.0`, then `(124.87,-46.01,161.33) rv=0.00 tgt=false`.
+  - Regression of the step change (HEAD `player.gd` vs fix, same world):
+    HungerG's `tmp/trace_198/movement_regression_otm.gd` (user_door, shop,
+    h02, road_lip, tunnel, central_grate) — all six final poses identical to
+    the last digit; the DEVLOG-178 road sweep
+    (`tmp/trace_194/road_player_sweep.gd`, 26 lanes) — **26/26 identical**;
+    the DEVLOG-150 stairs check
+    `L2_STEP_TEST="112.79,185.50,-44.5,112.79,187.20"` →
+    `(112.79,-45.87,186.67) rv=0.00 tgt=false`, 0 STEP_AUTO (unchanged);
+    the pylon gate (`pylon_gate.gd`: 8 `O_DE_Pir01/02` colliders, 256
+    ankle-height rays, 74 pylon hits, 36 of them at the low ray's height) →
+    **allowed 0**.
+- **Limitation:** the user's exact camera (pitch/zoom/crop) was not
+  reproduced — a 6-yaw sweep + NCC template match peaked at 0.04; every
+  comparison uses the user's stand point with the default camera.
+
+- **Pending (noticed, NOT touched — outside this task):**
+  1. **A fall through the plaza's north edge** (found by `walkoff_north.gd`;
+     identical in HEAD): from the floor at `(128.0,191.5)` walking north the
+     character leaves the plate at `Z≈193.7`, `X≈128` and falls **28.46 m**
+     to `(127.30,-74.470,190.06)` (`MT_Btm`). Behind that curb there is no
+     road at all (`fp/after_19512.log`: only `MT_Btm` at −64..−67) and no
+     catch plane.
+  2. Night with the lantern shadows ON: large BSP floor/road regions go black
+     next to lit ones (road samples by the cap: (1.9,1.8,2.0) with shadows vs
+     (14.3,17.3,20.3) without; 40 % of the road samples near the player <8
+     with shadows vs 2.5 % without). Hypothesis, unverified: the BSP meshes
+     carry no vertex normals, so the shadow normal bias has nothing to act
+     on. Lighting stage — not opened.
+  3. Pylons: 2/4 stand where they should, 2 are inside the village houses
+     (the user's earlier report); `staticobject-e.dat` is the candidate
+     source of the true positions.
+  4. The curb run west of X=118 stays raw (108 triangles): widening the
+     window touches the golden-baseline viewports — the user's decision.
+  5. The westbound 0.68 m tunnel seam (DEVLOG-202).
+  6. **The cap's texture is HungerG's choice** (the floor's `DE_V_floor01`,
+     now with the floor's own mapping — the cobbles run seamlessly onto the
+     curb). The authored curb top is `DE_V_wall05` (≈22 % darker, same hue;
+     the bevel edges `DE_V_wall01`). `Docs/DE_village.png` shows the main
+     road, not this curb, so the reference cannot decide it: if the user's
+     original frame shows a distinct edging strip along the floor, the cap
+     should keep the authored textures/UVs instead — a small change in
+     `_replace_otm_curb`.
+  7. HungerG's step-gate script (`STEP_GATE path=...`) is not in the tree,
+     only its logs (`tmp/trace_202/step_gate_floor_level.log`); his newest
+     logged road sweep (`road_player_sweep_btm_seam_level.log`) shows other
+     outcomes than HEAD run today, so the baselines above are HEAD run now.
+
+- **Shots/logs (`tmp/trace_211/`, local):** `user/` (the user's frames);
+  before: `r_night_a`, `r_night_noshadow`, `r_nb_cur`, `r_day_cur`, `b_*`
+  (HEAD code); after: `f_*`, `g_day`, `g_night` (after the last `world.gd`
+  edit) and `g_spawn` (the committed state); `closeup_after_vs_before.png`, `diff_overlay_final.png`; tools
+  `cap.sh`, `cap1080.sh`, `bandstat_final.py`, `pixdiff.py`, `pink.py`,
+  `fpsquash.py`, `faces.py`, `movement_curb.gd`, `walkoff_north.gd`,
+  `pylon_gate.gd`; dumps `tri_band_final.log`, `tb_black.log`, `tb_grey.log`,
+  `fp/`, `movement_curb_{head,final}.log`, `regression_otm_{before,final}.log`,
+  `road_player_sweep_{before,final}.log`, `walkoff_north{,_head}.log`.
+
+- **Status:** the band is lit and textured like the floor; the profile is the
+  authored one (flat cap −46.017, face to −46.120); the curb is walkable in
+  both directions. Two local commits: `319ee60` (the curb) + the follow-up
+  with this entry (the climb); **no push**. The visual match to the original
+  client is the user's call (pending 6).
+

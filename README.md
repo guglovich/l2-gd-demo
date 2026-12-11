@@ -41,7 +41,10 @@ m013 set), no server, no mobs. Runs natively on Linux.
 - **Character** uses third-person click-to-move/WASD, physical capsule
   collision and terrain-following. Low obstacles up to `0.75 m` use a smooth
   `3.0 m/s` auto-step through `move_and_slide()`; there is no position
-  teleport, step-down warp or hop fallback. Decorative `O_DE_Pir01/02`
+  teleport, step-down warp or hop fallback. A riser lower than the primary
+  probe ray (12.5 cm — the 10 cm plaza curb) is caught by a second, lower ray,
+  capped at a `0.15 m` rise and limited to the curb mesh `O_DE_Btm`
+  (`LOW_RISER_KEYS`). Decorative `O_DE_Pir01/02`
   pylons are explicitly excluded from auto-step.
 - **Verified**: `python3 -m tools.l2strict verify ...` passes all gates
   (actor counts, terrain counts/hashes, 129 meshes, 211 textures, staged
