@@ -14,11 +14,10 @@ m013 set), no server, no mobs. Runs natively on Linux.
   heightmap, visibility holes, edge-turn diagonals, and all eight terrain
   color layers.
 - **Collision**: static meshes use the client's serialized
-  `CollisionTriangles` set. On the `Polys353` plate the floor follows the
-  user's DEVLOG-203 decision: the slab is leveled to the road (`-46.120`)
-  and its `O_DE_Btm` curb is leveled with it (DEVLOG-212); the authored
-  raised slab is restored for A/B via `L2_NO_FLOOR_LEVEL=1`. The other
-  plates keep the rebuilt cap + thin face.
+  `CollisionTriangles` set. The village floor/curb uses the authentic
+  `O_DE_Btm` curb and the authored raised `Polys353` slab by default
+  (DEVLOG-208); the DEVLOG-203 leveled-floor/curb-patch variant is available
+  for A/B via `L2_FLOOR_LEVEL_REBUILD=1` + `L2_OTM_CURB_PATCH=1`.
   `O_DE_Bridge` uses its
   complete render trimesh because the staged subset omits visible curb/railing
   surfaces. Older staged subsets remain explicitly tracked for re-extraction.
@@ -80,8 +79,8 @@ Debug switches (optional env vars):
   collision without the DEVLOG-204 tunnel-exit catch plane.
 - `L2_MTB_FULL_COLLISION=0` — diagnostic-only restore of the incomplete staged
   `O_DE_MT_Btm` collision subset.
-- `L2_NO_FLOOR_LEVEL=1` — diagnostic-only restore of the authored raised
-  `Polys353` slab with its curb (default: the DEVLOG-203 leveled floor).
+- `L2_FLOOR_LEVEL_REBUILD=1` — diagnostic-only DEVLOG-203 leveled `Polys353`
+  floor (default: the authored raised slab).
 - `L2_NO_OTM_CURB_CLIP=1` — diagnostic-only raw `O_DE_Btm` curb (default:
   the rebuilt cap + thin face; DEVLOG-211 fixed its winding, normals, material
   and UVs — the cap continues the plaza floor's own authored mapping).

@@ -1952,12 +1952,11 @@ func _road_floor_uv(world: Vector3) -> Vector2:
 			ROAD_FLOOR_UV_V.dot(world) + ROAD_FLOOR_UV_C.y)
 
 
-## DEVLOG-211: the user's DEVLOG-203 decision (remove the curb and level the
-## floor) is the DEFAULT on this plate again. The DEVLOG-208 flip back to the
-## raised slab is what left the floor height step the user keeps rejecting.
-## L2_NO_FLOOR_LEVEL=1 restores the authored raised slab for A/B.
+## DEVLOG-208: the original floor/curb relationship is the default again
+## (the user asked for the curb as in the original client). The DEVLOG-203
+## leveled-floor variant stays available for A/B via L2_FLOOR_LEVEL_REBUILD=1.
 func _floor_level_rebuild_enabled() -> bool:
-	return OS.get_environment("L2_NO_FLOOR_LEVEL") == ""
+	return OS.get_environment("L2_FLOOR_LEVEL_REBUILD") != ""
 
 
 func _level_polys353(mesh: Mesh, polys: String, loc: Array) -> Mesh:
@@ -2357,17 +2356,6 @@ const OTM_CAP_Y := -46.017
 const OTM_FACE_BOTTOM_Y := -46.120
 const OTM_RISER_SPLIT_Y := -46.05
 const OTM_PLAZA_FLOOR_Y := -46.0134
-## The leveled plate (Polys353): its outline as the curb faces trace it. On
-## this plate the curb is leveled with the floor — a flat floor01 plane 2 mm
-## above the road (the DEVLOG-203 patch height), no cap, no face.
-const OTM_LEVEL_Y := -46.118
-const OTM_LEVEL_EDGE_DIST := 0.6
-const OTM_LEVEL_PLATE: Array[Vector2] = [
-	Vector2(117.80, 175.78), Vector2(120.82, 170.97), Vector2(141.54, 166.28),
-	Vector2(142.19, 169.14), Vector2(137.95, 170.10), Vector2(139.71, 177.85),
-	Vector2(136.24, 178.64), Vector2(137.03, 182.11), Vector2(131.98, 183.25),
-	Vector2(133.00, 187.77), Vector2(128.92, 188.71), Vector2(129.97, 193.34),
-	Vector2(122.17, 195.11)]
 
 var _otm_cap_mat: Material = null
 
@@ -2634,19 +2622,6 @@ func _otm_tops_debug_check(parsed: Dictionary) -> void:
 			" parsed vertices found; per surface [matched, parsed, imported]: ", per_key)
 
 
-## True when the point lies on the leveled plate's curb run.
-func _otm_on_level_plate(c: Vector3) -> bool:
-	if not _floor_level_rebuild_enabled():
-		return false
-	var p := Vector2(c.x, c.z)
-	var n := OTM_LEVEL_PLATE.size()
-	for i in range(n):
-		if _xz_seg_dist(p, OTM_LEVEL_PLATE[i], OTM_LEVEL_PLATE[(i + 1) % n]) \
-				<= OTM_LEVEL_EDGE_DIST:
-			return true
-	return false
-
-
 func _xz_seg_dist(p: Vector2, a: Vector2, b: Vector2) -> float:
 	var ab := b - a
 	var t := 0.0
@@ -2795,7 +2770,6 @@ func _replace_otm_curb(inst: MeshInstance3D) -> int:
 	var changed := 0
 	var cap_tris := 0
 	var face_tris := 0
-	var level_tris := 0
 	var uv_fallback := 0
 	var uv_checked := 0
 	var uv_err_max := 0.0
@@ -2832,25 +2806,19 @@ func _replace_otm_curb(inst: MeshInstance3D) -> int:
 				# the old +Y winding was BACK-facing and Godot flipped the
 				# normal down — the pitch-black strip (DEVLOG-211). A raw
 				# vertical-face triangle flattens to zero area: no cap.
-				# on the leveled plate the curb is the floor plane itself
-				var level: bool = _otm_on_level_plate((a + b + c) / 3.0)
 				var w: Array[Vector3] = [a, b, c]
 				for k in range(3):
-					w[k].y = OTM_LEVEL_Y if level else OTM_CAP_Y
+					w[k].y = OTM_CAP_Y
 				var cr: float = (w[1] - w[0]).cross(w[2] - w[0]).y
 				if absf(cr) > 1e-9:
 					if cr > 0.0:
 						var sw: Vector3 = w[1]
 						w[1] = w[2]
 						w[2] = sw
-					# the leveled cap takes the road projection (the leveled
-					# Polys353 top's own mapping), like the road beside it
-					var top: Dictionary = {} if level else _plaza_floor_top_at(
-							floor_tops, (w[0] + w[1] + w[2]) / 3.0)
-					if top.is_empty() and not level:
+					var top: Dictionary = _plaza_floor_top_at(floor_tops,
+							(w[0] + w[1] + w[2]) / 3.0)
+					if top.is_empty():
 						uv_fallback += 1
-					if level:
-						level_tris += 1
 					for k in range(3):
 						fv.append(inv * w[k])
 						fn.append(up_local)
@@ -2861,7 +2829,7 @@ func _replace_otm_curb(inst: MeshInstance3D) -> int:
 						# vertex, the floor triangle there must carry the SAME
 						# mapping (the cobbles continue, no phase jump)
 						var own: Dictionary = _plaza_floor_top_at(floor_tops, w[k])
-						if not level and not top.is_empty() and not own.is_empty() \
+						if not top.is_empty() and not own.is_empty() \
 								and _xz_tri_dist(Vector2(w[k].x, w[k].z), own["pa"],
 										own["pb"], own["pc"]) <= 0.0:
 							var dd: Vector2 = (cuv - _plaza_floor_uv(own, w[k])).posmod(256.0)
@@ -2871,7 +2839,7 @@ func _replace_otm_curb(inst: MeshInstance3D) -> int:
 					cap_tris += 1
 				# the thin vertical face down to the road, on the road-side
 				# edge only (the raw triangle's two bottom vertices)
-				if has_uv and not level:
+				if has_uv:
 					var fq: Dictionary = _otm_face_quad(a, b, c, uvs[ids[0]],
 							uvs[ids[1]], uvs[ids[2]])
 					if not fq.is_empty():
@@ -2928,8 +2896,7 @@ func _replace_otm_curb(inst: MeshInstance3D) -> int:
 		print("O_DE_Btm curb rebuild: ", changed,
 				" cap/riser triangles -> cap Y=", OTM_CAP_Y, " + face to Y=",
 				OTM_FACE_BOTTOM_Y, " (cap tris ", cap_tris, ", face tris ", face_tris,
-				", uv fallback ", uv_fallback, ", leveled ", level_tris,
-				"); uv seam check: ", uv_checked,
+				", uv fallback ", uv_fallback, "); uv seam check: ", uv_checked,
 				" cap vertices under the floor, max deviation ", snappedf(uv_err_max, 0.01), " texels")
 	return changed
 
