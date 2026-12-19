@@ -23,6 +23,9 @@ const STEP_RISE_SPEED := 3.0
 const LOW_RISER_PROBE_Y := 0.05
 const LOW_RISER_MAX_RISE := 0.15
 const LOW_RISER_KEYS := ["Oren_DEV_S:O_DE_Btm"]
+# DEVLOG-215: a const, not an array literal — the probe runs every physics
+# frame and must not build an Array per call.
+const STEP_PROBE_DISTS := [0.30, 0.45, 0.60]
 
 var terrain: Node3D
 var yaw := 0.0
@@ -30,6 +33,23 @@ var _last_title_ms := 0
 # DEVLOG-150: the step-probe cadence print (where does the walk time go).
 var _probe_t := 0.0
 var _step_target_y := -INF
+# DEVLOG-215: the landing the last step probe accepted (_probe_step_into()).
+var _step_hit_y := 0.0
+var _step_owner := ""
+# DEVLOG-215: the step assist and the camera collision query every physics
+# frame. They reuse typed query/result objects (Godot 4.8 `*_into` queries,
+# GH-113970) instead of building a Dictionary/Array per call.
+var _q_side := PhysicsRayQueryParameters3D.create(Vector3.ZERO, Vector3.ZERO)
+var _q_land := PhysicsRayQueryParameters3D.create(Vector3.ZERO, Vector3.ZERO)
+var _q_cam := PhysicsRayQueryParameters3D.create(Vector3.ZERO, Vector3.ZERO)
+var _r_side := PhysicsIntersectRayResult3D.new()
+var _r_land := PhysicsIntersectRayResult3D.new()
+var _r_cam := PhysicsIntersectRayResult3D.new()
+var _q_clear := PhysicsShapeQueryParameters3D.new()
+var _r_clear := PhysicsIntersectShapeResult3D.new()
+# world.step_assist_allowed() takes the classic ray Dictionary (the diagnostic
+# harnesses call it that way); this one is reused, never rebuilt.
+var _allowed_hit := {}
 var _coord_label: Label
 var move_target: Vector3
 var has_target := false
@@ -68,6 +88,12 @@ var _diag_cam_pos := Vector3.ZERO
 var _diag_cam_target := Vector3.ZERO
 
 func _ready() -> void:
+	# DEVLOG-215: the reusable queries exclude the player's own body; the
+	# clearance query stops at the first intersection, like the old
+	# intersect_shape(query, 1).
+	for q in [_q_side, _q_land, _q_cam, _q_clear]:
+		q.exclude = [get_rid()]
+	_r_clear.max_intersections = 1
 	cam_pivot = Node3D.new()
 	add_child(cam_pivot)
 	cam = Camera3D.new()
@@ -497,57 +523,67 @@ func _unhandled_input(event: InputEvent) -> void:
 			_scale_hold_ms = Time.get_ticks_msec() + 2500
 			print("CHAR_SCALE %.2f (height ~%.2f m)" % [rig.scale.x, 0.444 * rig.scale.x])
 
-func _probe_step(dir: Vector3) -> Dictionary:
+## DEVLOG-215: the per-frame step probe. Returns true when a riser with a
+## clear landing is found; the landing height and its owner go to _step_hit_y /
+## _step_owner (_step_target_y is left to the caller). Allocates nothing.
+func _probe_step_into(dir: Vector3) -> bool:
 	var fwd := Vector3(dir.x, 0.0, dir.z).normalized()
 	var space := get_world_3d().direct_space_state
 	var from := global_position + Vector3.UP * maxf(0.05, _capsule_height * 0.25)
-	var side_q := PhysicsRayQueryParameters3D.create(from, from + fwd * 0.55)
-	side_q.exclude = [get_rid()]
-	var side_hit := space.intersect_ray(side_q)
+	_q_side.from = from
+	_q_side.to = from + fwd * 0.55
+	var side_hit := space.intersect_ray_into(_q_side, _r_side)
 	var low_riser := false
-	if side_hit.is_empty():
+	if not side_hit:
 		from = global_position + Vector3.UP * LOW_RISER_PROBE_Y
-		side_q = PhysicsRayQueryParameters3D.create(from, from + fwd * 0.55)
-		side_q.exclude = [get_rid()]
-		side_hit = space.intersect_ray(side_q)
-		low_riser = not side_hit.is_empty()
-	if side_hit.is_empty():
-		return {}
+		_q_side.from = from
+		_q_side.to = from + fwd * 0.55
+		side_hit = space.intersect_ray_into(_q_side, _r_side)
+		low_riser = side_hit
+	if not side_hit:
+		return false
 	if low_riser:
-		var rcol: Variant = side_hit.get("collider")
+		var rcol: Variant = _r_side.collider
 		if not (rcol is Node) or not str((rcol as Node).get_meta("mesh_key",
 				(rcol as Node).name)) in LOW_RISER_KEYS:
-			return {}
+			return false
 		# the authentic wall01 bevel is a 33 degree ribbon only 0.15 m wide —
 		# narrower than the capsule, which bridges it and meets its top edge as
 		# a wall. So for the low probe a steep ribbon counts as a riser too;
 		# gentler slopes (normal.y > 0.9) stay smooth walks.
-		if side_hit["normal"].y > 0.9:
-			return {}
-	elif side_hit["normal"].y > 0.55:
-		return {}
-	if not _step_allowed(side_hit):
-		return {}
-	for raw_dist in [0.30, 0.45, 0.60]:
+		if _r_side.normal.y > 0.9:
+			return false
+	elif _r_side.normal.y > 0.55:
+		return false
+	if not _step_allowed(_r_side.collider):
+		return false
+	for raw_dist in STEP_PROBE_DISTS:
 		var dist: float = raw_dist
 		var column := global_position + fwd * dist
-		var down_q := PhysicsRayQueryParameters3D.create(
-				column + Vector3.UP * (STEP_HEIGHT + 0.05),
-				column - Vector3.UP * 0.05)
-		down_q.exclude = [get_rid()]
-		var landing_hit := space.intersect_ray(down_q)
-		if landing_hit.is_empty() or landing_hit["normal"].y <= 0.55:
+		_q_land.from = column + Vector3.UP * (STEP_HEIGHT + 0.05)
+		_q_land.to = column - Vector3.UP * 0.05
+		if not space.intersect_ray_into(_q_land, _r_land) or _r_land.normal.y <= 0.55:
 			continue
-		var rise: float = landing_hit["position"].y - global_position.y
+		var rise: float = _r_land.position.y - global_position.y
 		var max_rise: float = LOW_RISER_MAX_RISE if low_riser else STEP_HEIGHT
-		if rise <= 0.02 or rise > max_rise or not _step_allowed(landing_hit):
+		if rise <= 0.02 or rise > max_rise or not _step_allowed(_r_land.collider):
 			continue
-		var landing: Vector3 = landing_hit["position"]
+		var landing: Vector3 = _r_land.position
 		if not _step_clearance(landing):
 			continue
-		var col: Variant = landing_hit.get("collider")
-		var owner := str(col.get_meta("mesh_key", col.name)) if col is Node else "unknown"
-		return {"target_y": landing.y, "owner": owner}
+		var col: Variant = _r_land.collider
+		_step_hit_y = landing.y
+		_step_owner = str(col.get_meta("mesh_key", col.name)) if col is Node else "unknown"
+		return true
+	return false
+
+
+## The diagnostic form of the step probe: the classic result Dictionary
+## (tmp/trace_192/step_probe_diag.gd and tmp/trace_194/curb_probe_diag.gd
+## print it). Changes nothing in the player state.
+func _probe_step(dir: Vector3) -> Dictionary:
+	if _probe_step_into(dir):
+		return {"target_y": _step_hit_y, "owner": _step_owner}
 	return {}
 
 
@@ -555,19 +591,18 @@ func _step_clearance(landing: Vector3) -> bool:
 	var body := get_node_or_null("CollisionShape3D") as CollisionShape3D
 	if body == null or body.shape == null:
 		return false
-	var query := PhysicsShapeQueryParameters3D.new()
-	query.shape = body.shape
+	_q_clear.shape = body.shape
 	var xform := global_transform * body.transform
 	xform.origin = landing + Vector3.UP * 0.02 + global_transform.basis * body.position
-	query.transform = xform
-	query.exclude = [get_rid()]
-	return get_world_3d().direct_space_state.intersect_shape(query, 1).is_empty()
+	_q_clear.transform = xform
+	return not get_world_3d().direct_space_state.intersect_shape_into(_q_clear, _r_clear)
 
 
-func _step_allowed(hit: Dictionary) -> bool:
+func _step_allowed(collider: Object) -> bool:
 	if terrain == null or not terrain.has_method("step_assist_allowed"):
 		return true
-	return terrain.step_assist_allowed(hit)
+	_allowed_hit["collider"] = collider
+	return terrain.step_assist_allowed(_allowed_hit)
 
 
 func _physics_process(delta: float) -> void:
@@ -580,12 +615,10 @@ func _physics_process(delta: float) -> void:
 		# camera collision (the classic L2 behavior): zooming out must not
 		# push the camera into rocks/walls — pull it to the first hit
 		var desired := cam.global_position
-		var cq := PhysicsRayQueryParameters3D.create(
-				cam_pivot.global_position + Vector3(0, 1.2, 0), desired)
-		cq.exclude = [get_rid()]
-		var chit := get_world_3d().direct_space_state.intersect_ray(cq)
-		if chit:
-			var hp: Vector3 = chit.get("position")
+		_q_cam.from = cam_pivot.global_position + Vector3(0, 1.2, 0)
+		_q_cam.to = desired
+		if get_world_3d().direct_space_state.intersect_ray_into(_q_cam, _r_cam):
+			var hp: Vector3 = _r_cam.position
 			cam.global_position = hp + (cam_pivot.global_position + Vector3(0, 1.2, 0) \
 					- hp).normalized() * 0.25
 	var input := Vector2.ZERO if input_locked \
@@ -636,14 +669,13 @@ func _physics_process(delta: float) -> void:
 	elif moving and is_on_floor() and dir.length_squared() > 0.01:
 		# Probe BEFORE move_and_slide: a real low riser plus a clear landing
 		# starts a short physical upward motion. No position is assigned.
-		var step := _probe_step(dir)
-		if not step.is_empty():
-			_step_target_y = step["target_y"]
+		if _probe_step_into(dir):
+			_step_target_y = _step_hit_y
 			velocity.y = minf(STEP_RISE_SPEED,
 					(_step_target_y - global_position.y) / maxf(delta, 0.0001))
 			if OS.get_environment("L2_STEP_DEBUG") != "":
 				print("STEP_AUTO body=", global_position, " target_y=", _step_target_y,
-						" owner=", step["owner"], " vy=", velocity.y)
+						" owner=", _step_owner, " vy=", velocity.y)
 		else:
 			_step_target_y = -INF
 	if _step_target_y <= global_position.y + 0.001:

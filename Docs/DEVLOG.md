@@ -12393,11 +12393,89 @@ hypothesis for the 4 Pir02 towers); the user's observations recorded.
   30–58); no render gaps. Spot 2 (`12504,15431,-4601.3`): the lowered path is
   `Polys360` (−46.1134). Unresolved here: the collider-less raised border
   block with lamp posts along plate 2's edge; the meaning of "an extra layer".
-- **Pending (outside this task):** `AGENTS.md` says `L2_VIEW_YAW=32768` looks
-  toward "+z" — measured: along (−0.93, −0.37), toward −x.
+- **A fact to keep (no project doc states the yaw convention):**
+  `L2_VIEW_YAW=32768` looks along (−0.93, −0.37), toward −x (measured from
+  the spawn camera).
 - **Artifacts:** `tmp/godot48/` (probe script, import log, 7 captures with
   logs, the fetched 4.8 sources) — regenerable. `Docs/godot-4.8_upd.txt` is
   the user's untracked changelog copy.
 - **Status:** the inspection is complete; D1–D14 wait for the user's order.
   Local commit, **no push**.
+
+## DEVLOG-215 — 2026-12-19: migrated to Godot 4.8, D7 (non-allocating physics queries), and the two-renderer correction
+
+- **User's task:** *"начнём с Физические запросы без аллокаций и переноса на
+  4.8, но поясни что за такой Compatibility режим у нас и почему мы под
+  ограничениями части движка? контактные тени хорошая штука как и новый AO"*.
+- **Correction of DEVLOG-214 and `Docs/godot-4.8.md` (v1): the project is
+  NOT Compatibility-only.** `project.godot` pins no `rendering_method`
+  (installed 4.8 reports the default `forward_plus`), so `godot --path .`
+  runs **Forward+ / Vulkan** — the user's ordinary launch (README "Run",
+  DEVLOG-186). `--rendering-driver opengl3` (Compatibility) is the agents'
+  capture harness (DEVLOG-111), the golden baseline and the `limits/opengl/…`
+  light caps. The 4.8 features DEVLOG-214 called "not available" — texture
+  mip-level streaming, screen-space contact shadows
+  (`rendering/lights_and_shadows/contact_shadow/enabled`), multi-bounce AO
+  (`rendering/lights_and_shadows/multi_bounce_occlusion/enabled`) — exist in
+  the default launch and are only absent on the capture path. Both settings
+  are **off by default and were left untouched** (lighting = the user's
+  stage). Also corrected: DEVLOG-214's "pending" note attributed a
+  `L2_VIEW_YAW` remark to `AGENTS.md` that is not there.
+- **Migration to 4.8 (done):**
+  - `rm -rf .godot/imported && godot --headless --import --path .` in the
+    main tree: 62 s, exit 0, **0 script errors, 0 tracked files changed**,
+    the new stamp keys present; the log shows only the inherited errors
+    (49× zero-count accessors in the legacy `assets/meshes/*.gltf`, 4
+    missing temple textures).
+  - `project.godot`: `config/features` "4.7" → "4.8".
+  - Physics on the unmodified code: `tmp/trace_198/movement_regression_otm.gd`
+    (6 cases) + `tmp/trace_194/road_player_sweep.gd` (26 lanes) — **32/32
+    final poses identical** to the 4.7.2 record of 2026-12-11.
+  - Capture path (Compatibility, hidden gamescope, `L2_TIME=13`), five
+    cameras of `Docs/baseline/MANIFEST.md`, 0 script/shader errors, 0
+    hot-pink. px > 8 vs the fresh 4.8 probe import: upper street 15,
+    entrance 1, descent 7, stairway 4, spawn 33; vs the 4.7.2 captures of
+    the same cameras: 1 / 2 / 5 / 31 / 164.
+  - Default launch on 4.8: `Using Device #0: AMD - AMD Radeon RX 6400 (RADV
+    NAVI24)`, 0 script/shader errors, world built in 15.9 s (DEVLOG-186 on
+    4.7.2: 16.8–17.9 s).
+  - `godot --headless --editor`: loads with 0 script errors, but the
+    `godot_ai` plugin disables itself headless — **its editor part is NOT
+    verified** on 4.8 (needs a windowed editor session).
+- **D7 — non-allocating physics queries (`scripts/player.gd`):**
+  - The step assist (`_probe_step_into()`, new) and the camera collision ray
+    reuse typed objects: `PhysicsRayQueryParameters3D` ×3,
+    `PhysicsIntersectRayResult3D` ×3, `PhysicsShapeQueryParameters3D` +
+    `PhysicsIntersectShapeResult3D` (`max_intersections = 1`), the `exclude`
+    lists set once in `_ready()`; `intersect_ray_into` / `intersect_shape_into`
+    (GH-113970). The probe distances became a const (`STEP_PROBE_DISTS`) —
+    no Array literal per frame.
+  - Contracts kept on purpose: `_probe_step(dir) -> Dictionary` stays as a
+    wrapper (the diagnostic harnesses `tmp/trace_192/step_probe_diag.gd`,
+    `tmp/trace_194/curb_probe_diag.gd` print it); `world.gd` is untouched —
+    `step_assist_allowed(hit: Dictionary)` still receives a Dictionary, now
+    a reused one (`_allowed_hit`), because `tmp/trace_192/step_regression_gate.gd`
+    and `tmp/trace_211/pylon_gate.gd` call it with ray Dictionaries.
+  - The one-shot and diagnostic queries (step-test teleport, exit probe,
+    click-to-move) keep the Dictionary API — they are not per-frame.
+  - **Verification:** both harnesses after the change — **32/32 identical**
+    to the before-run, to the last digit; `--check-only` and both runs 0
+    script errors; eight renders 0 script/shader errors.
+- **Measured, for the renderer decision:** on 4.8, same camera and hour,
+  Forward+ vs Compatibility — spawn view mean luma 111.6 vs 107.8, 25.7 %
+  of the pixels differ by > 30; upper street 14.4 vs 12.1, 0.4 %. The golden
+  baseline certifies the capture path, not the launch the user plays.
+- **Docs:** `Docs/godot-4.8.md` corrected (D1, D12, sections 1, 3, 5, 7, 8);
+  `AGENTS.md` — Godot 4.8 in the header, the two-renderer note, the 4.8
+  requirement + the `*_into` rule, three new quirks; `README.md` — 4.8 and
+  the two launch lines.
+- **Open (the user's decisions):** which renderer is the target (if
+  Forward+: move the capture harness to the default method, re-record the
+  baseline there); opening D12 (contact shadows, multi-bounce AO) and
+  D2–D4 (mipmaps, VRAM compression, versioned import parameters).
+- **Artifacts:** `tmp/trace_215/` (`import_48.log`, `regression_otm_{before,after}.log`,
+  `road_sweep_{before,after}.log`, `before.cases`/`after.cases`, captures
+  `m_*` and `fp_*` with logs, `editor_48.log`, `cap.sh`).
+- **Status:** the project runs on 4.8; D7 is in; nothing pushed. Local
+  commit, **no push**.
 

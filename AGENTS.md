@@ -1,6 +1,6 @@
 # Project: Lineage 2 Godot (`Projects/Lineage 2 Godot/`)
 
-Fork of Lineage 2 (Interlude-era client) on Godot 4.7. One location
+Fork of Lineage 2 (Interlude-era client) on Godot 4.8. One location
 (Dark Elf Village = `MAPS/20_18.unr`), one character (Dark Elf female),
 no server, no mobs. Native Linux target (no Wine), test machine: this Arch box.
 
@@ -188,6 +188,13 @@ plausible but irrelevant terrain hits. `L2_SPAWN` takes the HUD order
   `L2_BRIGHT=1` (diagnostic only, isolated in `_build_environment()`)
   forces flat white ambient so black regions are recognisable as missing
   geometry rather than shadowed dark textures.
+- **Two renderers are in play (DEVLOG-215):** `godot --path .` runs
+  **Forward+ / Vulkan** (the user's ordinary launch — `rendering_method` is
+  unset); `--rendering-driver opengl3` runs **Compatibility** (the agents'
+  capture harness and every recorded baseline). The Forward+-only 4.8
+  features (texture streaming, screen-space contact shadows, multi-bounce
+  AO) do not exist on the capture path — never conclude "the project cannot
+  do X" from an opengl3 capture. Details: `Docs/godot-4.8.md`, section 5.
 - **MCP servers registered (need ZCode restart to appear in tool list):**
   Craft Anything **0.6.0** (`~/.local/bin/craft-anything-cli mcp --project
   analysis/l2-godot.cany --deep`) and **l2-modding**
@@ -270,6 +277,16 @@ Details: `Docs/craft-anything.md`.
 - Read-all `FileAccess` is static: `FileAccess.get_file_as_string(path)` /
   `FileAccess.get_file_as_bytes(path)` (there is no static `get_bytes()`; the
   instance API is `open()` + `get_buffer()`).
+- The project needs **Godot 4.8** (DEVLOG-215): `scripts/player.gd` uses
+  `PhysicsIntersectRayResult3D` / `PhysicsIntersectShapeResult3D`. Queries
+  that run every physics frame reuse typed parameter/result objects through
+  the `*_into` methods (`intersect_ray_into`, `intersect_shape_into`); the
+  Dictionary API stays only for one-shot and diagnostic calls.
+- `OS.get_current_rendering_method()` is not exposed to GDScript (parse
+  error) — a script cannot ask which renderer is running; the configured
+  default is `ProjectSettings.get_setting("rendering/renderer/rendering_method")`.
+- The `--headless` viewport reports 100×100 on 4.8 (64×64 on 4.7.2): build
+  rays from the camera basis, never from the viewport's visible rect.
 
 ## Current strict pipeline (`tools/l2strict`)
 

@@ -1,8 +1,11 @@
 # Godot 4.8 — what it changes for the MMORPG port, and what we adopt
 
-*Analysis, 2026-12-19. Written for the project as it is today: six Dark Elf tiles,
-Compatibility renderer, no server yet. No project code was changed for this
-document — every "adopt" item below is a decision waiting for the user's order.*
+*Analysis, 2026-12-19; corrected the same day after the 4.8 migration and D7
+(section 7). Written for the project as it is today: six Dark Elf tiles,
+**two renderers in use** — the default launch is Forward+ (Vulkan), the
+agents' capture harness is Compatibility (`--rendering-driver opengl3`) — and
+no server yet. The first version of this document called the project
+"Compatibility-only"; that was wrong (section 5).*
 
 Sources: the full changelog (`Docs/godot-4.8_upd.txt`), the official 4.8 release
 notes and "Upgrading from 4.7 to 4.8" guide, the PR descriptions, the
@@ -15,18 +18,18 @@ this project on 4.8 (section 1).
 
 | # | 4.8 feature | Verdict | Reason |
 |---|-------------|---------|--------|
-| D1 | **Texture mip-level streaming** (the new "texture LOD") | **Not available on our renderer.** An argument for the Forward+ evaluation (section 5), not a task now | 4.8 source: `modules/texture_streaming/texture_streaming.cpp:290` — *"Texture streaming is not supported with the Compatibility renderer."* The GLES3 scene shader only carries a compile-time stub for `STREAMING_LOD` |
-| D2 | **Mipmaps** for the world textures + **preserve alpha-test coverage** on foliage | **Adopt — needs the user's approval** (changes distant texels, re-baselines the road) | This is the usable half of "mip levels" on Compatibility. Today no texture in the project has a mip chain |
+| D1 | **Texture mip-level streaming** (the new "texture LOD") | **Available in the default launch (Forward+); not in the opengl3 capture path.** Not a task before D2–D4 | 4.8 source: `modules/texture_streaming/texture_streaming.cpp:290` — *"Texture streaming is not supported with the Compatibility renderer."* The GLES3 scene shader only carries a compile-time stub for `STREAMING_LOD` |
+| D2 | **Mipmaps** for the world textures + **preserve alpha-test coverage** on foliage | **Adopt — needs the user's approval** (changes distant texels, re-baselines the road) | Works on both renderers. Today no texture in the project has a mip chain |
 | D3 | **VRAM texture compression** (BC1/BC3/RGTC, or BC7) | **Adopt after D2 — needs the user's approval** | ≈953 MiB RGBA8 → ≈120–240 MiB for the same textures; 4.8 fixes the compressor. A world-size texture set is impossible without it |
 | D4 | **Versioned import parameters** | **Adopt (pipeline work, prerequisite of D2/D3)** | `*.import` is git-ignored: every machine re-derives stock defaults (lossless, no mipmaps). D2/D3 cannot be kept without this |
 | D5 | **Decals on Compatibility** | **Adopt when gameplay VFX starts** | Ground skill marks etc. without extra geometry; 64 per frame, 8 per surface |
 | D6 | **`Trail3D`** | **Adopt when VFX starts** | A mesh ribbon for weapon trails / skill beams; plain geometry, works on Compatibility |
-| D7 | **Non-allocating physics queries** (`intersect_ray_into` …) | **Adopt** in the step-assist probes, later in agents | No per-frame garbage; a `CharacterBody3D` BVH fix arrives for free |
+| D7 | **Non-allocating physics queries** (`intersect_ray_into` …) | **Done 2026-12-19** — `scripts/player.gd` (DEVLOG-215); the same pattern for every future per-frame query | No per-frame garbage; a `CharacterBody3D` BVH fix arrives for free |
 | D8 | **Networking fixes** (ENet server bandwidth, spawner, WebSocket, TLS) | **Already in the engine** — note for the networking stage | The ENet bug throttled client→server unreliable packets |
 | D9 | **Animation**: node observers, retarget helpers, blend fixes | **Adopt at the animation stage** | Footstep/hit events without polling; the 180° quaternion blend fix |
 | D10 | **GDScript / core speed-ups** | **Free** | Property access 1.6×, faster containers, ~12 MB RAM saved |
 | D11 | Shader `#include`, `no_storage` uniform hints, parser fixes | **Adopt the next time a shader is touched** | Share lighting helpers; stop runtime values leaking into `.tres` |
-| D12 | Directional screen-space contact shadows, multi-bounce AO | **Not available** | Forward+ only; no contact-shadow code in `drivers/gles3` |
+| D12 | Directional screen-space contact shadows, multi-bounce AO | **Available in the default launch (Forward+)** — the user calls both "a good thing"; enabling them is lighting work and waits for the user's order | Off by default: `rendering/lights_and_shadows/contact_shadow/enabled`, `…/multi_bounce_occlusion/enabled`. No effect in the opengl3 capture path |
 | D13 | Editor: Clear Project Cache, runtime collision-shape toggle, project upgrade tool, ObjectDB profiler | **Use now** | Directly targets our stale-cache trap and leak hunts |
 | D14 | Jolt, C#, XR, GDExtension, Android/web, 2D items | **Not applicable** | We use GodotPhysics3D, GDScript only, desktop Linux |
 
@@ -34,15 +37,20 @@ this project on 4.8 (section 1).
 
 ## 1. Where the project stands on 4.8
 
-**Engine.** The system engine is already `4.8.stable` (Arch `godot 4.8-1`,
-build `4.8.stable.arch_linux.6b1d9928d`, released 2026-12-10). Until
-2026-12-19 this session ran on 4.7.2 (`ed1daf0bf`), so the main tree's
-`.godot/` cache and every `*.import` stamp were written by 4.7.2.
-`project.godot` still says `config/features=("4.7")`.
+**Engine.** The system engine is `4.8.stable` (Arch `godot 4.8-1`, build
+`4.8.stable.arch_linux.6b1d9928d`, released 2026-12-10). Until 2026-12-19
+this session ran on 4.7.2 (`ed1daf0bf`). The migration — cache, import
+stamps, `config/features` — was done the same day; the project now requires
+4.8 (section 7).
 
-**Renderer and physics.** Compatibility (`--rendering-driver opengl3`, radeonsi /
-RX 6400, 1600×900, MSAA 2×). Physics is the default GodotPhysics3D (no
-`physics_engine` setting). GDScript only; no GDExtension, no C#.
+**Renderers and physics.** `project.godot` pins no rendering method, so
+`godot --path .` runs **Forward+ on Vulkan** — the user's ordinary launch
+(README "Run"; DEVLOG-186: "the normal launch uses Vulkan/Forward+"). The
+agents' capture harness adds `--rendering-driver opengl3`, i.e.
+**Compatibility** on radeonsi / RX 6400 (1600×900, MSAA 2×); the golden
+baseline and every pixel gate so far were recorded on that path. Physics is
+the default GodotPhysics3D (no `physics_engine` setting). GDScript only; no
+GDExtension, no C#.
 
 **Assets.** 875 glTF files: 794 carry authored NORMAL+TANGENT, 81 have no
 TANGENT (49 BSP, 27 temple, 5 `Oren_DEV_S`). 2019 PNG files ≈ 249.9 Mpx.
@@ -98,8 +106,8 @@ inactivity_decay_rate_ms}`; per-texture `min_lod`/`max_lod` overrides.
 Limits stated by the author: no sparse / partially-resident textures (whole
 textures are swapped through the normal upload path), targeted at 3D.
 
-**Verdict for us: not usable.** The project is on Compatibility and 4.8
-refuses the feature there:
+**Verdict for us: not usable in the opengl3 capture path.** 4.8 refuses the
+feature on Compatibility:
 
 - `modules/texture_streaming/texture_streaming.cpp:290–292` —
   `WARN_PRINT("Texture streaming is not supported with the Compatibility renderer.")`
@@ -109,7 +117,8 @@ refuses the feature there:
   *"Not used, but needed so shaders that write STREAMING_LOD still compile."*
 
 It also needs what we do not have yet: mipmaps (D2) and, sensibly, VRAM
-compression (D3). It stays on the table for the Forward+ evaluation (section 5).
+compression (D3). In the default Forward+ launch the feature exists — it
+becomes a real option once D2–D4 are in place (section 5).
 
 ### 2.2 What is usable today: mipmaps + alpha-test coverage — GH-104289
 
@@ -212,17 +221,19 @@ deleting them.
 
 ---
 
-## 3. Rendering on Compatibility
+## 3. Rendering — Forward+ (default launch) vs Compatibility (opengl3 captures)
 
-| 4.8 item | On Compatibility? | For us |
-|----------|-------------------|--------|
-| Decals (GH-118070) | **Yes** (new) — `rendering/limits/opengl/max_decals=64`, hard limit 8 per surface | D5 |
-| Screen-space contact shadows for directional lights (GH-118045) | **No** — no code in `drivers/gles3` | — |
-| Multi-bounce AO (GH-115426) | Forward+ only (`…/multi_bounce_occlusion/enabled`, on for new projects only) | — |
-| `Trail3D` (GH-117107) | Yes — it is an ordinary ribbon mesh (`LineBase3D` family) | D6 |
+| 4.8 item | Forward+ | Compatibility | For us |
+|----------|----------|---------------|--------|
+| Decals (GH-118070) | yes | **new in 4.8** — `rendering/limits/opengl/max_decals=64`, hard limit 8 per surface | D5 |
+| Screen-space contact shadows for directional lights (GH-118045) | yes — `rendering/lights_and_shadows/contact_shadow/enabled` (off by default), per light `shadow_contact_shadows_allow` / `_opacity` / `_blur` | **no** — official note: "only supported in the Forward+ renderer"; `drivers/gles3` carries an empty stub | D12, on the user's order |
+| Multi-bounce AO (GH-115426) | yes — `rendering/lights_and_shadows/multi_bounce_occlusion/enabled` (off for this project; on for new projects only) | no (SSAO itself is Forward+ only) | D12, on the user's order |
+| Texture mip-level streaming (GH-113429) | yes (needs enabling + the streamed import type) | **no** — refused at runtime | D1 |
+| `Trail3D` (GH-117107) | yes | yes — an ordinary ribbon mesh (`LineBase3D` family) | D6 |
 
-Fixes that are already inside the probe frames (nothing to do, listed so the
-effects are not mistaken for our own regressions later): subtract blend
+Fixes on the Compatibility path that are already inside the probe frames
+(nothing to do, listed so the effects are not mistaken for our own
+regressions later): subtract blend
 (GH-109404), additive alpha (GH-124693), multiply too dark (GH-124838), AO
 light affect (GH-121718), fog / clear-colour background (GH-110956, GH-111045),
 reflection probe blending (GH-122236, GH-123733, GH-112178), sky shader
@@ -262,21 +273,54 @@ None of this is a lighting task. The lighting stage stays closed.
 
 ---
 
-## 5. The Forward+ question (open, the user's decision)
+## 5. The two renderers — why part of the engine looks "missing"
 
-Three 4.8 features we would like are Forward+/Mobile-only: texture streaming
-(D1), directional contact shadows, multi-bounce AO. Moving the project to
-Forward+ (Vulkan) is a strategic decision, not a 4.8 migration step:
+Godot 4 has three rendering methods:
 
-- **For:** RX 6400 handles it; texture streaming + a VRAM budget is the right
-  model for a growing MMO world; better shadows, SDFGI, volumetric fog.
-- **Against:** everything verified so far (the golden road baseline, the light
-  caps in `limits/opengl/…`, every capture pipeline flag) is Compatibility;
-  all baselines become void; the lighting stage is closed by the user's rule.
-- **Recommendation:** stay on Compatibility now; do D2 → D3 first (they cut
-  texture memory 4–8×, which is the actual problem streaming would solve);
-  schedule "Forward+ evaluation" as its own task before the world outgrows the
-  Dark Elf tiles.
+- **Forward+** (Vulkan / Metal / D3D12 through RenderingDevice) — the desktop
+  feature set: clustered lights, SSAO / SSIL / SDFGI / volumetric fog, decals,
+  and in 4.8 texture streaming, screen-space contact shadows, multi-bounce AO.
+- **Mobile** — the same API, a cheaper subset for phones.
+- **Compatibility** (OpenGL 3.3 / GLES 3.0 / WebGL 2) — for old hardware,
+  low-end phones and the web. It draws the same scenes, but every effect that
+  needs compute shaders or flexible render targets is absent, and some things
+  are implemented differently (cube-map shadows instead of dual-paraboloid, a
+  uniform-buffer-limited light path).
+
+This project runs **two** of them:
+
+| Command | Renderer | Who uses it |
+|---|---|---|
+| `godot --path .` | **Forward+ / Vulkan** (`rendering_method` is unset → `forward_plus`, confirmed on the installed 4.8) | the user's ordinary launch (README "Run"; DEVLOG-186) |
+| `godot --path . --rendering-driver opengl3` | **Compatibility / radeonsi** | the agents' capture harness (DEVLOG-111), the golden baseline, the `limits/opengl/…` light caps, every pixel gate so far |
+
+So the "limitations" are a property of the **verification path**, not of the
+game: contact shadows, the new AO and texture streaming exist in the launch
+the user plays. They were invisible in the agents' captures, and the first
+version of this document mistook that for a project-wide limit.
+
+What the split costs today:
+
+- The golden baseline certifies an image the user never plays. Every visual
+  gate so far (road, curb, textures) was recorded on Compatibility; Forward+
+  appears in DEVLOG only as the A/B side of lighting deltas (DEVLOG-186/187).
+- The Compatibility light caps (`limits/opengl/max_renderable_lights`,
+  `max_lights_per_object`) were tuned for the capture path; Forward+ uses the
+  cluster-builder limits instead.
+- Forward+-only features cannot be pixel-verified until the harness runs
+  there.
+
+**Decision for the user — which renderer is the target.** If Forward+ (the
+default launch, and the one with the features the user wants):
+
+1. Move the capture harness to the default method (hidden gamescope, no
+   `--rendering-driver` flag) and confirm it selects RADV on the RX 6400
+   (the first 4.8 result is in section 7).
+2. Re-record the golden baseline there; keep `opengl3` as a fallback
+   diagnostic.
+3. Only then open D12 (`contact_shadow/enabled`,
+   `multi_bounce_occlusion/enabled`) — by the user's rule lighting stays
+   untouched until ordered.
 
 ---
 
@@ -284,7 +328,7 @@ Forward+ (Vulkan) is a strategic decision, not a 4.8 migration step:
 
 **Now (no visual risk)**
 
-- Engine is already 4.8; do one full import in the main tree (section 7).
+- Migration done, D7 done (section 7).
 - GDScript / core speed-ups (GH-122596, GH-123531, GH-123788, GH-123490,
   GH-120942, GH-124672, GH-118813, GH-119080; ~12 MB RAM, GH-122751). The
   world build is Dictionary/property-access heavy, so it gets cheaper for
@@ -348,51 +392,86 @@ Forward+ (Vulkan) is a strategic decision, not a 4.8 migration step:
 
 ---
 
-## 7. Migration checklist 4.7.2 → 4.8 (this repository)
+## 7. Migration 4.7.2 → 4.8 — done 2026-12-19 (DEVLOG-215)
 
-1. **Full import once on 4.8:** `rm -rf .godot/imported && godot --headless
-   --import --path .` (≈60 s). The probe suggests 4.8 then writes its new keys
-   into every stamp — confirm on the first run (the probe only saw a fresh
-   worktree).
-2. **`config/features` "4.7" → "4.8".** The changed defaults of 4.8 apply to
-   new projects only (multi-bounce AO, Balloon focus strategy, ignore joypad
-   on unfocused window); this project keeps its behaviour. The editor offers
-   the project upgrade tool on first open (GH-119466).
-3. **Breaking changes — audited, none hit us:** `GDScriptTextDocument`
-   methods, `Image.compress` / `compress_from_channels` signature,
-   `generate_mipmaps` optional parameters, `AnimationNodeBlendSpace2D.triangles`,
-   `Skeleton3D.reset_bone_pose` parameter, `ScriptEditor` → `EditorDock`: 0
-   references in `scripts/`, `scenes/`, the shaders and `addons/godot_ai`.
-4. **Behaviour changes:** `ClassDB.can_instantiate` no longer resolves global
-   class names (GH-123379) — the only user is `addons/godot_ai` (7 call sites:
-   `utils/class_introspection.gd`, `handlers/resource_handler.gd`,
-   `handlers/visual_shader_handler.gd`; 4 more `Script.can_instantiate()` calls
-   are unaffected); check the addon's class-info tool once in the 4.8 editor.
-   `is_ancestor_of(self)` is
-   now `false` (GH-122997) — the 16 call sites pass distinct nodes. `self.free()`
-   is an error (GH-123316), bare strings as comments are disallowed
-   (GH-121833), a script may not inherit its own inner class (GH-121171),
-   `Node3D._enter_world/_exit_world` are removed: 0 hits.
-5. **Editor addon:** main screens became docks (GH-113051); `godot_ai` is an
-   `EditorPlugin` — open the editor once on 4.8 and confirm it loads.
-6. **Re-shoot the baseline** (the five viewports of `Docs/baseline/MANIFEST.md`)
-   after step 1 and pixel-diff against `Docs/baseline/*.png` (re-captured on
-   the real GPU 2026-11-20, DEVLOG-111): expected unchanged outside the curb
-   area (the probe: ≤162 px on the five non-curb cameras — measured against
-   the 4.7.2 captures of the same cameras in `tmp/`, not against
-   `Docs/baseline`).
-7. **Diagnostics quirk:** the headless (`--headless`) viewport reports
-   100×100 on 4.8 (64×64 on 4.7.2) — `L2_TRACE_*` still needs the hidden
-   gamescope capture; pixel→surface mappers must keep building rays manually.
-8. The stale-cache rule in `AGENTS.md` stays as written (the reimport-reload
-   fix was reverted, 2.5).
+**Done and verified**
+
+1. **Full import on 4.8 in the main tree:** `rm -rf .godot/imported &&
+   godot --headless --import --path .` — 62 s, exit 0, **0 script errors,
+   0 tracked files changed**; 4.8 wrote its new keys into every stamp. The
+   log carries only the pre-existing errors (49× zero-count accessors in the
+   legacy `assets/meshes/*.gltf`, 4 missing temple textures).
+2. **`config/features` "4.7" → "4.8"** in `project.godot`. The changed 4.8
+   defaults apply to new projects only; this project keeps its behaviour.
+3. **Breaking and behaviour changes — audited, none hit the project:**
+   `GDScriptTextDocument`, `Image.compress` / `compress_from_channels`
+   signature, `generate_mipmaps` optional parameters,
+   `AnimationNodeBlendSpace2D.triangles`, `Skeleton3D.reset_bone_pose`
+   parameter, `ScriptEditor` → `EditorDock`, `self.free()`, bare strings as
+   comments, inheriting own inner classes, `Node3D._enter_world/_exit_world`:
+   0 references in `scripts/`, `scenes/`, the shaders and `addons/godot_ai`.
+   One item to watch: `ClassDB.can_instantiate` no longer resolves global
+   class names (GH-123379) — 7 call sites in `addons/godot_ai`
+   (`utils/class_introspection.gd`, `handlers/resource_handler.gd`,
+   `handlers/visual_shader_handler.gd`). `is_ancestor_of(self)` is now
+   `false` (GH-122997) — the 16 call sites pass distinct nodes.
+4. **Physics unchanged by the engine:** the two movement harnesses
+   (`tmp/trace_198/movement_regression_otm.gd`, 6 cases;
+   `tmp/trace_194/road_player_sweep.gd`, 26 lanes) on the unmodified code:
+   **32/32 final poses identical** to the 4.7.2 record of 2026-12-11, to the
+   last digit.
+5. **Picture unchanged on the capture path:** five cameras of
+   `Docs/baseline/MANIFEST.md`, `L2_TIME=13`, hidden gamescope, 0 script /
+   shader errors, 0 hot-pink. Migrated main tree vs the fresh 4.8 import of
+   the probe: 15 / 1 / 7 / 4 / 33 px > 8 (upper street, entrance, descent,
+   stairway, spawn). Migrated main tree vs the 4.7.2 captures of the same
+   cameras: 1 / 2 / 5 / 31 / 164 px > 8.
+6. **D7 done:** `scripts/player.gd` — the step assist and the camera
+   collision reuse typed query/result objects (`intersect_ray_into`,
+   `intersect_shape_into`); 32/32 movement results identical to the
+   Dictionary version, 0 script errors.
+7. **The default launch (Forward+/Vulkan) runs on 4.8:** `Using Device #0:
+   AMD - AMD Radeon RX 6400 (RADV NAVI24)`, 0 script / shader errors, world
+   built in 15.9 s (DEVLOG-186 logged 16.8–17.9 s for this launch on 4.7.2;
+   the capture path builds in 11.5 s).
+
+**Not verified / still open**
+
+- **The `godot_ai` editor plugin on 4.8.** `godot --headless --editor` loads
+  the project with 0 script errors, but the plugin disables itself in
+  headless mode ("MCP | plugin disabled in headless mode") — its
+  `EditorPlugin` code path (main screens became docks, GH-113051;
+  `ClassDB.can_instantiate`) is only exercised by opening the editor window.
+- **The Forward+ picture vs 4.7.2.** No 4.7.2 Forward+ capture of the current
+  source state exists, so the engine's visual delta in the user's launch is
+  not measured. The two renderers do differ on 4.8 at the same camera and
+  hour (`tmp/trace_215/fp_*` vs `m_*`): spawn view mean luma 111.6 vs 107.8
+  and 25.7 % of the pixels differ by > 30; upper street 14.4 vs 12.1 and
+  0.4 %.
+- **`Docs/baseline/*.png` are not a valid pixel target any more.** They were
+  captured 2026-11-20, before the day/night clock (DEVLOG-120..122), and the
+  start hour is random unless `L2_TIME` pins it. The practical gate since
+  then is "the same five cameras, the same `L2_TIME`, against the previous
+  state's captures" — as in items 5–6 above.
+
+**Notes for the next agent**
+
+- Diagnostics quirk: the `--headless` viewport reports 100×100 on 4.8
+  (64×64 on 4.7.2) — `L2_TRACE_*` still needs the hidden gamescope capture;
+  pixel→surface mappers keep building rays from the camera basis.
+- The stale-cache rule in `AGENTS.md` stays as written (the
+  reimport-reload fix was reverted, 2.5).
+- The exit-time "Buffer/Texture with GL ID … leaked" errors in the opengl3
+  logs are inherited: 15,104 lines on 4.8 against 15,106 on 4.7.2 (same
+  camera).
 
 ---
 
 ## 8. Deliberately not adopted
 
-- Texture streaming, contact shadows, multi-bounce AO — not on Compatibility
-  (sections 2.1, 3).
+- Nothing is blocked by the renderer in the default launch. Missing on the
+  opengl3 capture path only: texture streaming, contact shadows, multi-bounce
+  AO (sections 2.1, 3, 5).
 - Jolt physics items (Jolt 5.6.0) — we run GodotPhysics3D.
 - ASTC / compression profiles — desktop BC formats are enough for the target.
 - C#, .NET 10, XR (50 entries), GDExtension tags/shadowing rules, Android /
@@ -411,3 +490,7 @@ Forward+ (Vulkan) is a strategic decision, not a 4.8 migration step:
   `editor/import/resource_importer_texture.cpp`, `doc/classes/{TextureStreaming,StreamedTexture2D,ResourceImporterStreamedTexture,Trail3D,Image}.xml`.
 - Probe artifacts (regenerable): `tmp/godot48/` — `probe.sh`, `import.log`,
   the seven captures with logs, the tree listing and the fetched sources.
+- Migration artifacts (regenerable): `tmp/trace_215/` — the 4.8 import log,
+  the movement harness logs before/after D7, eight captures with logs
+  (five baseline cameras on the capture path, two default-launch Forward+
+  views), the editor headless log.

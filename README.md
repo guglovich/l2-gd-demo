@@ -1,6 +1,6 @@
 # Lineage 2 Godot — Dark Elf Village (`20_18`)
 
-Godot 4.7 fork of Lineage 2 (Interlude-era client data). One location —
+Godot 4.8 fork of Lineage 2 (Interlude-era client data). One location —
 Dark Elf Village, map `MAPS/20_18.unr` — one character (Dark Elf female,
 m013 set), no server, no mobs. Runs natively on Linux.
 
@@ -58,8 +58,14 @@ for comparison/rollback; the current world does not use them.
 ## Run
 
 ```bash
-godot --path .          # or: godot --path . --rendering-driver opengl3
+godot --path .                                  # Forward+ (Vulkan) — the ordinary launch
+godot --path . --rendering-driver opengl3       # Compatibility — the agents' capture path
 ```
+
+The two renderers draw the same scenes but not the same picture: the
+Forward+-only features (4.8 texture streaming, screen-space contact shadows,
+multi-bounce AO) and the baselines recorded on `opengl3` belong to different
+paths — see `Docs/godot-4.8.md`, section 5.
 
 Debug switches (optional env vars):
 - `L2_DEBUG_CAM=1` — top-down camera; `L2_DEBUG_CAM=down` — 6 m straight down.
