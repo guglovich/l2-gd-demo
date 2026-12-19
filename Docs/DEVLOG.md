@@ -12337,3 +12337,67 @@ hypothesis for the 4 Pir02 towers); the user's observations recorded.
   it is walkable. Local commit, **no push**. The match to the original
   client is the user's call.
 
+## DEVLOG-214 — 2026-12-19: Godot 4.8 inspected — what the MMORPG takes from it (`Docs/godot-4.8.md`)
+
+- **User's task:** *"разбираем обновление Godot 4.8, что может пригодится для
+  нашего MMORPG, создаём MD файл в проекте"*, then *"заодно смотрим фиксы,
+  может что-то касается текстур и переноса"*, then *"решить что из новых функций
+  использовать для MMORPG, к примеру появился mip level, что-то вроде LOD. но
+  нас может интересовать и другое"*.
+- **Done:** the full changelog (`Docs/godot-4.8_upd.txt`, the user's file) and
+  the official 4.7→4.8 migration guide read; every item mapped to this
+  project; the renderer-support questions answered from the `4.8-stable`
+  sources; a probe of the project on 4.8; the decisions D1–D14 in
+  `Docs/godot-4.8.md`. **No project code changed.**
+- **Engine state:** the system engine is already 4.8
+  (`4.8.stable.arch_linux.6b1d9928d`); the main tree's `.godot/` cache and
+  `*.import` stamps are from 4.7.2. The probe ran in a detached worktree at
+  `d78161a` (removed after the probe): fresh `--import` 60 s, **0 script
+  errors, 0 tracked files changed**, 0 shader errors on 7 cameras.
+  px > 8 / px > 30 against the 4.7.2 captures of the same cameras:
+  upper street 16/0, entrance 1/0, descent 2/0, stairway 27/4, spawn 162/20,
+  village day 40807/20177, village night 39453/18908 (the curb strips only).
+- **Key findings:**
+  - **Texture mip-level streaming (GH-113429) is NOT on Compatibility.**
+    `modules/texture_streaming/texture_streaming.cpp:290` warns "not supported
+    with the Compatibility renderer"; `scene/resources/streamed_texture.cpp:583`
+    switches it off for `gl_compatibility`; the GLES3 scene shader carries only
+    a compile-time stub for `STREAMING_LOD`. It is an argument for a Forward+
+    evaluation, not a task.
+  - **No texture in the project has a mip chain:** every `*.import` is the
+    stock 2D default (lossless, `mipmaps/generate=false`) and `*.import` is
+    git-ignored. The usable half of "mip levels" for us: mipmaps +
+    `mipmaps/preserve_alpha_test_coverage` (GH-104289, threshold = the foliage
+    scissor 0.35), then VRAM compression (≈953 MiB RGBA8 → ≈120–240 MiB), on
+    versioned import parameters — all visible changes, proposed as decisions
+    D4 → D2 → D3, waiting for the user's order.
+  - Decals are on Compatibility in 4.8 (GH-118070: 64 per frame, 8 per
+    surface); `Trail3D` is a plain ribbon mesh (usable). Directional contact
+    shadows and multi-bounce AO are Forward+-only (no code in `drivers/gles3`).
+  - Tangent generation moved from mikktspace to meshopt (GH-119161): affects
+    only the 81 glTFs without an authored TANGENT, at their next import.
+  - The "uninstanced scenes reload on reimport" fix was REVERTED
+    (GH-125467 → GH-126075): the stale-cache rule stays as written.
+  - The breaking/behaviour changes of 4.8 audited against `scripts/`,
+    `scenes/`, the shaders and `addons/godot_ai`: 0 hits except
+    `ClassDB.can_instantiate` (7 addon call sites — check the addon's
+    class-info tool once in the 4.8 editor).
+  - Diagnostics quirk: the `--headless` viewport reports 100×100 on 4.8
+    (64×64 on 4.7.2).
+- **Curb / floor-level bugs:** the user moved them to another agent (*"бордюр
+  менялся в другом агенте, это не проверяем"*). This agent's diagnosis, kept
+  for whoever continues (nothing was changed in the project): the slits at
+  spot 1 (`13326,16657,-4612.0`) are the authentic 0.15 m `O_DE_Btm` `wall01`
+  bevels flanking the sunken walkway (road −46.120 with capet carpets −46.1087
+  between the plates at −46.0134); they render dark (L≈9–13 against the road's
+  30–58); no render gaps. Spot 2 (`12504,15431,-4601.3`): the lowered path is
+  `Polys360` (−46.1134). Unresolved here: the collider-less raised border
+  block with lamp posts along plate 2's edge; the meaning of "an extra layer".
+- **Pending (outside this task):** `AGENTS.md` says `L2_VIEW_YAW=32768` looks
+  toward "+z" — measured: along (−0.93, −0.37), toward −x.
+- **Artifacts:** `tmp/godot48/` (probe script, import log, 7 captures with
+  logs, the fetched 4.8 sources) — regenerable. `Docs/godot-4.8_upd.txt` is
+  the user's untracked changelog copy.
+- **Status:** the inspection is complete; D1–D14 wait for the user's order.
+  Local commit, **no push**.
+

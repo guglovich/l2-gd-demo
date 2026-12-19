@@ -1,0 +1,413 @@
+# Godot 4.8 — what it changes for the MMORPG port, and what we adopt
+
+*Analysis, 2026-12-19. Written for the project as it is today: six Dark Elf tiles,
+Compatibility renderer, no server yet. No project code was changed for this
+document — every "adopt" item below is a decision waiting for the user's order.*
+
+Sources: the full changelog (`Docs/godot-4.8_upd.txt`), the official 4.8 release
+notes and "Upgrading from 4.7 to 4.8" guide, the PR descriptions, the
+`4.8-stable` engine sources (for the renderer-support facts), and a probe run of
+this project on 4.8 (section 1).
+
+---
+
+## 0. Decisions at a glance
+
+| # | 4.8 feature | Verdict | Reason |
+|---|-------------|---------|--------|
+| D1 | **Texture mip-level streaming** (the new "texture LOD") | **Not available on our renderer.** An argument for the Forward+ evaluation (section 5), not a task now | 4.8 source: `modules/texture_streaming/texture_streaming.cpp:290` — *"Texture streaming is not supported with the Compatibility renderer."* The GLES3 scene shader only carries a compile-time stub for `STREAMING_LOD` |
+| D2 | **Mipmaps** for the world textures + **preserve alpha-test coverage** on foliage | **Adopt — needs the user's approval** (changes distant texels, re-baselines the road) | This is the usable half of "mip levels" on Compatibility. Today no texture in the project has a mip chain |
+| D3 | **VRAM texture compression** (BC1/BC3/RGTC, or BC7) | **Adopt after D2 — needs the user's approval** | ≈953 MiB RGBA8 → ≈120–240 MiB for the same textures; 4.8 fixes the compressor. A world-size texture set is impossible without it |
+| D4 | **Versioned import parameters** | **Adopt (pipeline work, prerequisite of D2/D3)** | `*.import` is git-ignored: every machine re-derives stock defaults (lossless, no mipmaps). D2/D3 cannot be kept without this |
+| D5 | **Decals on Compatibility** | **Adopt when gameplay VFX starts** | Ground skill marks etc. without extra geometry; 64 per frame, 8 per surface |
+| D6 | **`Trail3D`** | **Adopt when VFX starts** | A mesh ribbon for weapon trails / skill beams; plain geometry, works on Compatibility |
+| D7 | **Non-allocating physics queries** (`intersect_ray_into` …) | **Adopt** in the step-assist probes, later in agents | No per-frame garbage; a `CharacterBody3D` BVH fix arrives for free |
+| D8 | **Networking fixes** (ENet server bandwidth, spawner, WebSocket, TLS) | **Already in the engine** — note for the networking stage | The ENet bug throttled client→server unreliable packets |
+| D9 | **Animation**: node observers, retarget helpers, blend fixes | **Adopt at the animation stage** | Footstep/hit events without polling; the 180° quaternion blend fix |
+| D10 | **GDScript / core speed-ups** | **Free** | Property access 1.6×, faster containers, ~12 MB RAM saved |
+| D11 | Shader `#include`, `no_storage` uniform hints, parser fixes | **Adopt the next time a shader is touched** | Share lighting helpers; stop runtime values leaking into `.tres` |
+| D12 | Directional screen-space contact shadows, multi-bounce AO | **Not available** | Forward+ only; no contact-shadow code in `drivers/gles3` |
+| D13 | Editor: Clear Project Cache, runtime collision-shape toggle, project upgrade tool, ObjectDB profiler | **Use now** | Directly targets our stale-cache trap and leak hunts |
+| D14 | Jolt, C#, XR, GDExtension, Android/web, 2D items | **Not applicable** | We use GodotPhysics3D, GDScript only, desktop Linux |
+
+---
+
+## 1. Where the project stands on 4.8
+
+**Engine.** The system engine is already `4.8.stable` (Arch `godot 4.8-1`,
+build `4.8.stable.arch_linux.6b1d9928d`, released 2026-12-10). Until
+2026-12-19 this session ran on 4.7.2 (`ed1daf0bf`), so the main tree's
+`.godot/` cache and every `*.import` stamp were written by 4.7.2.
+`project.godot` still says `config/features=("4.7")`.
+
+**Renderer and physics.** Compatibility (`--rendering-driver opengl3`, radeonsi /
+RX 6400, 1600×900, MSAA 2×). Physics is the default GodotPhysics3D (no
+`physics_engine` setting). GDScript only; no GDExtension, no C#.
+
+**Assets.** 875 glTF files: 794 carry authored NORMAL+TANGENT, 81 have no
+TANGENT (49 BSP, 27 temple, 5 `Oren_DEV_S`). 2019 PNG files ≈ 249.9 Mpx.
+Every texture is imported with the stock 2D defaults — **lossless,
+`mipmaps/generate=false`** — i.e. uncompressed RGBA8 with no mip chain,
+≈953 MiB if all of them were resident at once.
+
+**Probe (2026-12-19).** A detached worktree at HEAD `d78161a` on 4.8: a fresh
+`godot --headless --import` (exit 0, 60 s, **0 script errors, 0 tracked files
+changed**), then the reference cameras through the hidden gamescope capture.
+Pixel diff against the 4.7.2 captures of the same cameras (1600×900 =
+1,440,000 px; "px > 8 / px > 30"):
+
+| Camera | Diff | Script / shader errors |
+|--------|------|------------------------|
+| upper street (`7482,17753`) | 16 / 0 | 0 / 0 |
+| entrance (`7682,17689`) | 1 / 0 | 0 / 0 |
+| descent (`8484,17511`) | 2 / 0 | 0 / 0 |
+| stairway (`10636,17048`) | 27 / 4 | 0 / 0 |
+| spawn (default view) | 162 / 20 | 0 / 0 |
+| village day / night (spawn, yaw 32768) | 40807 / 20177 and 39453 / 18908 | 0 / 0 |
+
+Five of the seven cameras are pixel-identical within noise. The village day
+and night frames differ on the `O_DE_Btm` curb strips only; the curb is being
+reworked in a separate session (the user's note), so that difference is
+**not analysed here**.
+
+The import log on 4.8 contains the same pre-existing errors as on 4.7.2:
+49× `glTF import: Invalid accessor count 0` (the legacy `assets/meshes/*.gltf`,
+see 2.5) and 98× `Condition "err != OK"`.
+
+**New keys 4.8 writes into `*.import`:** textures
+`compress/high_quality_mode`, `mipmaps/preserve_alpha_test_coverage`,
+`mipmaps/alpha_test_threshold`; glTF `mesh_library/create_categories_from_hierarchy`.
+
+---
+
+## 2. Textures and import (the "перенос" angle)
+
+### 2.1 Texture mip-level streaming — GH-113429
+
+What it is: a new import type **"Texture2D Streamed"** (`StreamedTexture2D`)
+plus a `TextureStreaming` singleton. Materials write the mip level they
+actually sample into a GPU feedback buffer; textures that are far away, seen
+at a grazing angle, or off-screen have their top mip levels unloaded, and are
+reloaded when needed. A memory budget lowers resolutions to stay inside a
+given VRAM limit; `flush_texture_streaming()` forces everything to its target
+level instantly (loading screens, teleports). Settings:
+`rendering/textures/streaming/{enabled, memory_budget_enabled,
+memory_budget_mb=512, max_ops_per_second=200, min_lod=0, max_lod=3,
+inactivity_decay_rate_ms}`; per-texture `min_lod`/`max_lod` overrides.
+
+Limits stated by the author: no sparse / partially-resident textures (whole
+textures are swapped through the normal upload path), targeted at 3D.
+
+**Verdict for us: not usable.** The project is on Compatibility and 4.8
+refuses the feature there:
+
+- `modules/texture_streaming/texture_streaming.cpp:290–292` —
+  `WARN_PRINT("Texture streaming is not supported with the Compatibility renderer.")`
+- `scene/resources/streamed_texture.cpp:583–584` —
+  `use_streaming = streaming_enabled && rendering_method != "gl_compatibility"`
+- `drivers/gles3/shaders/scene.glsl:2341–2343` — `STREAMING_LOD` is
+  *"Not used, but needed so shaders that write STREAMING_LOD still compile."*
+
+It also needs what we do not have yet: mipmaps (D2) and, sensibly, VRAM
+compression (D3). It stays on the table for the Forward+ evaluation (section 5).
+
+### 2.2 What is usable today: mipmaps + alpha-test coverage — GH-104289
+
+`mipmaps/preserve_alpha_test_coverage` (import option, `mipmaps/alpha_test_threshold`)
+adjusts the alpha channel of every mip level so an alpha-scissored surface
+keeps the same coverage at distance — "prevents fading or popping artifacts
+across mipmap levels" (official `Image.generate_mipmaps` doc). That is exactly
+our foliage case: if mipmaps are simply switched on, the lower levels average
+the card's alpha with its transparent border, and cards cut at
+`alpha_scissor = 0.35` thin out and vanish at distance. The option prevents
+exactly that.
+
+Proposed parameter set (a proposal — the final set is the user's call after an
+A/B on one tile):
+
+| Texture class | Mipmaps | Alpha coverage | Compression |
+|---------------|---------|----------------|-------------|
+| World albedo / normal maps (opaque) | on | — | BC1 / RGTC (`compress/normal_map=1`) |
+| Foliage cards, moss, banners — real alpha used as scissor (**by content**, `Image.detect_alpha()`) | on | **on, threshold 0.35** (= the material's scissor) | BC3 |
+| Blended transparency (glass, glow) | on | off | BC3 |
+| Data / mask textures, terrain masks, atlases, the sky cloud atlas | **off** | off | **never** |
+
+Consequences to state up front:
+
+- Distant texels change by design (softer, no shimmer). The UE2 original is
+  mipmapped, so this should move us *toward* the client — but it is a visible
+  change on the approved road, so it needs the user's approval, the
+  screenshot comparison against `Docs/DE_village.png`, and a fresh golden
+  baseline (`Docs/baseline`).
+- +33 % memory while textures stay uncompressed (953 → 1271 MiB) — which is
+  why D3 follows immediately.
+- Textures loaded in code (`Image.load()` + `ImageTexture.create_from_image()`:
+  the sky clouds, the moon, generated masks and `pbr_albedo`) bypass the
+  importer; they get mips only via `img.generate_mipmaps()` in the script.
+- The Import dock's **3D preset** now defaults `mipmaps/generate` to on
+  (`resource_importer_texture.cpp:278`).
+
+### 2.3 VRAM compression
+
+Numbers for the current texture set (249.9 Mpx): RGBA8 ≈ 953 MiB; BC1 ≈
+119 MiB; BC7 ≈ 238 MiB; +33 % with mipmaps. 3 textures are NPOT.
+
+Relevant 4.8 work: nearest-neighbour scaling to the next block size before
+compression (GH-113185, the NPOT case), Betsy rounding fix (GH-122492) and
+source-format optimisation (GH-122703), `CompressBc1Dither` replaced by
+`CompressBc1` (GH-123940), "High Quality Mode" (BC7) is shown only for VRAM
+compression (GH-120602), `CompressedTexture2D.has_mipmaps()` /
+`get_mipmap_count()` were reporting wrong and are fixed (GH-123602) — that
+gives a numeric check for D2, in the spirit of the project's verification
+rule. ASTC 6×6 and the compression profiles (GH-115003) are for mobile/web.
+
+Caveat: compression changes texels on every surface (block artefacts on soft
+gradients, normal-map precision). It does not substitute any texture — the
+texture-variety rule is not touched — but it is a visual change, so: the
+user's approval, one tile first, never on data/mask textures.
+
+### 2.4 Import parameters must become durable — D4
+
+`*.import` is in `.gitignore`. Every machine (and every fresh clone) silently
+falls back to the stock defaults, and the "reimport trap" rule tells us to
+delete the stamps after regenerating glTFs. D2/D3 are therefore impossible to
+keep unless the parameters are generated. Recommended: `tools/l2strict` emits
+the `*.import` files for the textures it stages (it already knows each
+texture's role through `asset_map.json` and the material tables), the same way
+`map.json` is a build artifact. Alternative: track `*.import` in git and stop
+deleting them.
+
+### 2.5 glTF importer
+
+- **Tangents.** mikktspace is gone from the import path (GH-119161
+  "Improve tangent space generation", GH-120974; CSG switched too, GH-120829):
+  `meshopt_generateTangents` is 6–7× faster, fixes the UV-mirror seams, but the
+  generated tangents are *not exactly* MikkTSpace, and vertices with divergent
+  tangents are split. Only the 81 glTFs without an authored TANGENT are
+  affected, at their next import; the 794 authored meshes are untouched. The
+  probe says the baseline cameras do not move (≤162 px on the five non-curb
+  cameras). Action: none, unless a seam appears on a BSP/temple normal map —
+  then export authored tangents from `tools/l2strict`.
+- **Parse errors now fail the import** (GH-125275). The 49 legacy
+  `assets/meshes/*.gltf` with zero-count accessors (the known "strip
+  zero-count primitives" trap) already failed on 4.7.2 and keep failing on
+  4.8 — pre-existing, a cleanup candidate, not a regression.
+- Handled image decompression failures (GH-125470), accessor-as-packed-array
+  fix (GH-123240), `CUSTOM3` support (GH-120040), blend-shape weight export fix
+  (GH-120303), named placeholder materials (GH-123475).
+- **"Uninstanced scenes reload on reimport" was reverted** (GH-125467 →
+  GH-126075). The stale-cache trap is still with us: keep `rm -rf
+  .godot/imported` + delete the stamps + full import. In the editor there is
+  now **Project → Tools → Clear Project Cache** (GH-120093).
+
+### 2.6 Runtime texture API
+
+- `Image.generate_mipmaps(renormalize, preserve_alpha_test_coverage,
+  alpha_test_threshold)` — the new optional arguments; GDScript-incompatible
+  signature change of `Image.compress(mode, source, profile)` (we do not call
+  it — audited).
+- New error checks for texture type / storage-format mismatches (GH-119342,
+  GH-120902): the runtime-built `ImageTexture`s must keep a consistent format.
+- `linear_to_srgb` no longer clamps (GH-121054) — only matters for HDR input.
+
+---
+
+## 3. Rendering on Compatibility
+
+| 4.8 item | On Compatibility? | For us |
+|----------|-------------------|--------|
+| Decals (GH-118070) | **Yes** (new) — `rendering/limits/opengl/max_decals=64`, hard limit 8 per surface | D5 |
+| Screen-space contact shadows for directional lights (GH-118045) | **No** — no code in `drivers/gles3` | — |
+| Multi-bounce AO (GH-115426) | Forward+ only (`…/multi_bounce_occlusion/enabled`, on for new projects only) | — |
+| `Trail3D` (GH-117107) | Yes — it is an ordinary ribbon mesh (`LineBase3D` family) | D6 |
+
+Fixes that are already inside the probe frames (nothing to do, listed so the
+effects are not mistaken for our own regressions later): subtract blend
+(GH-109404), additive alpha (GH-124693), multiply too dark (GH-124838), AO
+light affect (GH-121718), fog / clear-colour background (GH-110956, GH-111045),
+reflection probe blending (GH-122236, GH-123733, GH-112178), sky shader
+`SCREEN_UV` (GH-121676), sky brightness colour space (GH-110911), swapped
+binormal/tangent for area and spot lights (GH-125160 — we use neither),
+non-uniform-scale lighting and tangents (GH-119784, GH-121012), MultiMesh
+buffer init and the public buffer API (GH-120230, GH-117078), particle UBO
+(GH-124484), non-float `ARRAY_CUSTOM*` (GH-121530), MSAA FBO with 3D scaling
+(GH-124643), `Label3D` character skipping removed (GH-122441), shadow fixes
+(GH-124348, GH-120711, GH-121775, GH-121852).
+
+Global shader parameters now travel in a texture (GH-124336; binding moved to
+slot 1, GH-124750). We use no `global uniform` and no instance uniforms yet;
+the probe confirms the 17-sampler terrain shader still compiles and renders
+unchanged.
+
+None of this is a lighting task. The lighting stage stays closed.
+
+---
+
+## 4. Shader language
+
+- `#include` for shaders built in code via `Shader.set_include_path`
+  (GH-122936): one lighting helper shared by `l2_surface_pbr` and the terrain
+  shaders instead of copy-pasted blocks.
+- `no_storage` / `no_editor` uniform hints (GH-122931, GH-124168): uniforms
+  written every frame by the day/night cycle and the candles stop leaking
+  runtime values into saved materials.
+- Parser: unary minus in unbracketed expressions (GH-119604), `PI`/`TAU` in
+  `hint_range` (GH-119905), bool conversions are now stricter — `foo(true)`
+  into a float parameter is an error (GH-120715, GH-121512); a struct may not
+  share a name with a function (GH-121661); `_eval_vector_transform` fix
+  (GH-121163); line-continuation fix (GH-112490). Audited: our 7 shaders hit
+  none of these; the probe shows 0 shader errors.
+- The "missing mesh tangents" warning is suppressed when the shader assigns
+  `TANGENT` (GH-119989).
+
+---
+
+## 5. The Forward+ question (open, the user's decision)
+
+Three 4.8 features we would like are Forward+/Mobile-only: texture streaming
+(D1), directional contact shadows, multi-bounce AO. Moving the project to
+Forward+ (Vulkan) is a strategic decision, not a 4.8 migration step:
+
+- **For:** RX 6400 handles it; texture streaming + a VRAM budget is the right
+  model for a growing MMO world; better shadows, SDFGI, volumetric fog.
+- **Against:** everything verified so far (the golden road baseline, the light
+  caps in `limits/opengl/…`, every capture pipeline flag) is Compatibility;
+  all baselines become void; the lighting stage is closed by the user's rule.
+- **Recommendation:** stay on Compatibility now; do D2 → D3 first (they cut
+  texture memory 4–8×, which is the actual problem streaming would solve);
+  schedule "Forward+ evaluation" as its own task before the world outgrows the
+  Dark Elf tiles.
+
+---
+
+## 6. Per-stage adoption list for the MMORPG
+
+**Now (no visual risk)**
+
+- Engine is already 4.8; do one full import in the main tree (section 7).
+- GDScript / core speed-ups (GH-122596, GH-123531, GH-123788, GH-123490,
+  GH-120942, GH-124672, GH-118813, GH-119080; ~12 MB RAM, GH-122751). The
+  world build is Dictionary/property-access heavy, so it gets cheaper for
+  free.
+- `CharacterBody3D` BVH performance fix (GH-124315) — automatic.
+- `intersect_ray_into` and the other `*_into` queries + the
+  `PhysicsIntersectRayResult3D` struct (GH-113970) — the step-assist and
+  clearance probes in `scripts/player.gd` (7 `intersect_ray` + 1
+  `intersect_shape` call sites) allocate a Dictionary per query today.
+- Editor: Clear Project Cache (GH-120093), show/hide collision shapes at
+  runtime (GH-119816), project upgrade tool (GH-119466), ObjectDB profiler
+  snapshot view (GH-123619), symbol renaming (GH-117949).
+- Built-in Alt+Enter fullscreen: on by default (`display/window/size/
+  enable_toggle_fullscreen_shortcut`). No conflict today (no `[input]` section,
+  no Enter bindings in the scripts). Disable the setting if unwanted.
+
+**Stage 1 — textures/maps (needs the user's order): D4 → D2 → D3.**
+
+**Animation stage**
+
+- `AnimationNodeObserverOneShot` / `AnimationNodeObserverTransition`
+  (GH-118789): signals for animation events — footsteps, hit frames — without
+  polling the playback position.
+- `BoneSpaceAdjuster3D` + bone `skin_scale` (GH-120609),
+  `RetargetModifier3D.copy_bone_skin_scale` (GH-122729) for the L2 skeleton
+  family; the 180° quaternion blend fix (GH-123942); makima interpolation
+  (GH-123835).
+
+**Networking stage (MMO core)**
+
+- `ENetMultiplayerPeer.create_server()` used the channel count as the incoming
+  bandwidth — 3 channels meant a 5 bytes/s limit, `in_bandwidth` ignored
+  (GH-124620; only when `max_channels > 0`). Clients throttled their
+  unreliable packets to the server. Fixed at the engine level.
+- MultiplayerSpawner stopped replicating after a spawned node was deleted
+  (GH-109864); `WebSocketPeer` message state on reuse (GH-125237);
+  `EncodedObjectAsID` encoding (GH-124262); mbedTLS 4.1.2; `global_class_list`
+  amended instead of replaced when a `.pck` mounts (GH-125306).
+- No interest management / zoning / high-level MMO services arrived in 4.8 —
+  the server architecture stays ours.
+
+**VFX and gameplay**
+
+- `Trail3D` (GH-117107): colour, gradient, billboard mode, lifetime/length
+  limit — weapon trails, skill beams.
+- Decals (GH-118070): ground skill marks, blood, selection rings.
+- Particles skip shadow rendering when inactive (GH-118449).
+
+**UI / audio**
+
+- Label / RichTextLabel "resize font to fit" (GH-116791) — chat, damage
+  numbers; proportional scroll on resize (GH-121999); **limit the locations
+  BBCode may load resources from** (GH-122822) — a chat-security item; theme
+  sound items (GH-111455); panner click fix (GH-119704); `SpinBox.format`
+  (prefix/suffix deprecated — we have no SpinBox yet).
+
+**Export**
+
+- Debug symbols for Linux/Windows exports (GH-114924); per-instance shader
+  parameters in headless export fixed (GH-120794).
+
+---
+
+## 7. Migration checklist 4.7.2 → 4.8 (this repository)
+
+1. **Full import once on 4.8:** `rm -rf .godot/imported && godot --headless
+   --import --path .` (≈60 s). The probe suggests 4.8 then writes its new keys
+   into every stamp — confirm on the first run (the probe only saw a fresh
+   worktree).
+2. **`config/features` "4.7" → "4.8".** The changed defaults of 4.8 apply to
+   new projects only (multi-bounce AO, Balloon focus strategy, ignore joypad
+   on unfocused window); this project keeps its behaviour. The editor offers
+   the project upgrade tool on first open (GH-119466).
+3. **Breaking changes — audited, none hit us:** `GDScriptTextDocument`
+   methods, `Image.compress` / `compress_from_channels` signature,
+   `generate_mipmaps` optional parameters, `AnimationNodeBlendSpace2D.triangles`,
+   `Skeleton3D.reset_bone_pose` parameter, `ScriptEditor` → `EditorDock`: 0
+   references in `scripts/`, `scenes/`, the shaders and `addons/godot_ai`.
+4. **Behaviour changes:** `ClassDB.can_instantiate` no longer resolves global
+   class names (GH-123379) — the only user is `addons/godot_ai` (7 call sites:
+   `utils/class_introspection.gd`, `handlers/resource_handler.gd`,
+   `handlers/visual_shader_handler.gd`; 4 more `Script.can_instantiate()` calls
+   are unaffected); check the addon's class-info tool once in the 4.8 editor.
+   `is_ancestor_of(self)` is
+   now `false` (GH-122997) — the 16 call sites pass distinct nodes. `self.free()`
+   is an error (GH-123316), bare strings as comments are disallowed
+   (GH-121833), a script may not inherit its own inner class (GH-121171),
+   `Node3D._enter_world/_exit_world` are removed: 0 hits.
+5. **Editor addon:** main screens became docks (GH-113051); `godot_ai` is an
+   `EditorPlugin` — open the editor once on 4.8 and confirm it loads.
+6. **Re-shoot the baseline** (the five viewports of `Docs/baseline/MANIFEST.md`)
+   after step 1 and pixel-diff against `Docs/baseline/*.png` (re-captured on
+   the real GPU 2026-11-20, DEVLOG-111): expected unchanged outside the curb
+   area (the probe: ≤162 px on the five non-curb cameras — measured against
+   the 4.7.2 captures of the same cameras in `tmp/`, not against
+   `Docs/baseline`).
+7. **Diagnostics quirk:** the headless (`--headless`) viewport reports
+   100×100 on 4.8 (64×64 on 4.7.2) — `L2_TRACE_*` still needs the hidden
+   gamescope capture; pixel→surface mappers must keep building rays manually.
+8. The stale-cache rule in `AGENTS.md` stays as written (the reimport-reload
+   fix was reverted, 2.5).
+
+---
+
+## 8. Deliberately not adopted
+
+- Texture streaming, contact shadows, multi-bounce AO — not on Compatibility
+  (sections 2.1, 3).
+- Jolt physics items (Jolt 5.6.0) — we run GodotPhysics3D.
+- ASTC / compression profiles — desktop BC formats are enough for the target.
+- C#, .NET 10, XR (50 entries), GDExtension tags/shadowing rules, Android /
+  iOS / web export items, 2D and TileMap items, GUI focus-strategy default
+  (new projects only), NavigationRegion/Link tick removal (no navigation in
+  use).
+
+## 9. Sources
+
+- `Docs/godot-4.8_upd.txt` — the full curated changelog (33 sections).
+- Godot 4.8 release notes and *Upgrading from Godot 4.7 to 4.8* (docs.godotengine.org).
+- PR descriptions: GH-113429, GH-104289, GH-119161, GH-118070, GH-124620 and
+  the others cited inline.
+- `4.8-stable` sources: `modules/texture_streaming/`, `scene/resources/streamed_texture.cpp`,
+  `drivers/gles3/shaders/scene.glsl`, `drivers/gles3/rasterizer_scene_gles3.cpp`,
+  `editor/import/resource_importer_texture.cpp`, `doc/classes/{TextureStreaming,StreamedTexture2D,ResourceImporterStreamedTexture,Trail3D,Image}.xml`.
+- Probe artifacts (regenerable): `tmp/godot48/` — `probe.sh`, `import.log`,
+  the seven captures with logs, the tree listing and the fetched sources.
