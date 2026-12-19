@@ -50,13 +50,19 @@ no server, no mobs. Native Linux target (no Wine), test machine: this Arch box.
 
 - **The commit: 54dadb9, the git tag: `golden-road-20261115`.** The baseline
   renders: `Docs/baseline/*.png` + `Docs/baseline/MANIFEST.md` (the exact
-  reproduction commands for the five named viewports).
+  reproduction commands for the six named viewports). **Re-recorded
+  2026-12-19 on Forward+ / Vulkan at `L2_TIME=13.00` with contact shadows
+  on (DEVLOG-216)** — the PNGs are local files (`Docs/**/*.png` is
+  git-ignored): a fresh clone has none, re-capture them first. The retired
+  Compatibility renders are in `Docs/baseline/compatibility_20261120/`
+  (history only — never diff against them).
 - **The state:** the road pieces render their AUTHORED textures and UVs
   (no world-uv, no substitutions, no road samplers); Polys3977/3987 hidden
   (hide-redundant); the wheel zoom + the camera collision live; L2_BRIGHT
   works.
 - **ANY change to the road/floor visuals is verified by the pixel-diff
-  against the baseline renders at the SAME camera** (the fresh
+  against the baseline renders at the SAME camera and the SAME game hour**
+  (`tools/capture.sh` pins `L2_TIME=13.00`; the fresh
   `rm -rf .godot/imported` + the full import before every render — the
   renders without it are VOID). A deviation beyond the noise at a baseline
   viewport = the regression, not "verified".
@@ -178,23 +184,31 @@ plausible but irrelevant terrain hits. `L2_SPAWN` takes the HUD order
   `*.gltf.import` and `.godot/imported/` before re-importing.
 - The headless import on this machine: `godot --headless --import --path .`
   (~1–2 min for 190 glTF + 3400 PNG).
-- Screenshots for agent verification: `L2_SCREENSHOT=<abs dir> godot --path .`
-  (saves shot1/shot2.png then quits); render on the REAL display
-  (`godot … --rendering-driver opengl3` with DISPLAY=:0 — radeonsi/RX 6400,
-  a render ~21 s; a game window flashes on the desktop, that is expected).
-  `xvfb-run -a … godot …` = the llvmpipe fallback ONLY (8x slower AND
-  different pixels — never pixel-diff llvmpipe shots against the GPU
-  baselines). `L2_VIEW_YAW` overrides spawn view yaw;
+- Screenshots for agent verification: **`tools/capture.sh <name> [VAR=VALUE …]`**
+  — Forward+/Vulkan under a hidden gamescope (no window on the desktop, no
+  input stolen; a frame ~28 s), the day/night clock frozen at `L2_TIME=13.00 h`
+  unless overridden; the frames in `tmp/captures/<name>/shot1.png`, the engine
+  log next to them; exit status 1 on any script/shader/parse error, 3 when the
+  run was not Forward+. **Pin the hour (`L2_TIME`) for every diff — the start
+  hour is RANDOM otherwise.** Never add `--rendering-driver opengl3` (the
+  retired Compatibility path: a different picture of the same scene). Never
+  `xvfb-run -a … godot …` (the llvmpipe fallback: slower AND different
+  pixels). The diagnostic itself is `L2_SCREENSHOT=<abs dir> godot --path .`
+  (saves shot1/shot2.png then quits; the input is locked).
+  `L2_VIEW_YAW` overrides spawn view yaw;
   `L2_BRIGHT=1` (diagnostic only, isolated in `_build_environment()`)
   forces flat white ambient so black regions are recognisable as missing
   geometry rather than shadowed dark textures.
-- **Two renderers are in play (DEVLOG-215):** `godot --path .` runs
-  **Forward+ / Vulkan** (the user's ordinary launch — `rendering_method` is
-  unset); `--rendering-driver opengl3` runs **Compatibility** (the agents'
-  capture harness and every recorded baseline). The Forward+-only 4.8
-  features (texture streaming, screen-space contact shadows, multi-bounce
-  AO) do not exist on the capture path — never conclude "the project cannot
-  do X" from an opengl3 capture. Details: `Docs/godot-4.8.md`, section 5.
+- **The project is Forward+ (DEVLOG-216, the user's order):** `project.godot`
+  pins `renderer/rendering_method="forward_plus"`; `godot --path .` and every
+  verification frame render the same picture. `--rendering-driver opengl3`
+  (Compatibility) is the RETIRED capture path — its baselines are kept in
+  `Docs/baseline/compatibility_20261120/` for history only, never diff a
+  Forward+ frame against them. Renderer facts: the 4.8 screen-space contact
+  shadows are DIRECTIONAL-light only (the omni lanterns and candles get
+  none), and the village is sun-less by DEVLOG-149 ("the village is a cave")
+  — they show outside the village, in daylight, only. Details:
+  `Docs/godot-4.8.md`, sections 3 and 5.
 - **MCP servers registered (need ZCode restart to appear in tool list):**
   Craft Anything **0.6.0** (`~/.local/bin/craft-anything-cli mcp --project
   analysis/l2-godot.cany --deep`) and **l2-modding**
@@ -283,8 +297,8 @@ Details: `Docs/craft-anything.md`.
   the `*_into` methods (`intersect_ray_into`, `intersect_shape_into`); the
   Dictionary API stays only for one-shot and diagnostic calls.
 - `OS.get_current_rendering_method()` is not exposed to GDScript (parse
-  error) — a script cannot ask which renderer is running; the configured
-  default is `ProjectSettings.get_setting("rendering/renderer/rendering_method")`.
+  error); the script-side query is `RenderingServer.get_current_rendering_method()`
+  (`scripts/world.gd` uses it for the lantern shadow mode).
 - The `--headless` viewport reports 100×100 on 4.8 (64×64 on 4.7.2): build
   rays from the camera basis, never from the viewport's visible rect.
 

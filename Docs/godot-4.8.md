@@ -29,7 +29,7 @@ this project on 4.8 (section 1).
 | D9 | **Animation**: node observers, retarget helpers, blend fixes | **Adopt at the animation stage** | Footstep/hit events without polling; the 180° quaternion blend fix |
 | D10 | **GDScript / core speed-ups** | **Free** | Property access 1.6×, faster containers, ~12 MB RAM saved |
 | D11 | Shader `#include`, `no_storage` uniform hints, parser fixes | **Adopt the next time a shader is touched** | Share lighting helpers; stop runtime values leaking into `.tres` |
-| D12 | Directional screen-space contact shadows, multi-bounce AO | **Available in the default launch (Forward+)** — the user calls both "a good thing"; enabling them is lighting work and waits for the user's order | Off by default: `rendering/lights_and_shadows/contact_shadow/enabled`, `…/multi_bounce_occlusion/enabled`. No effect in the opengl3 capture path |
+| D12 | Directional screen-space contact shadows, multi-bounce AO | **Contact shadows ON (DEVLOG-216, the user's order). Multi-bounce AO deferred by the user** ("после первой сборки и уточнения режимов") | `rendering/lights_and_shadows/contact_shadow/enabled=true` — directional light only (the sun), Forward+ only; the omni lanterns and candles get none |
 | D13 | Editor: Clear Project Cache, runtime collision-shape toggle, project upgrade tool, ObjectDB profiler | **Use now** | Directly targets our stale-cache trap and leak hunts |
 | D14 | Jolt, C#, XR, GDExtension, Android/web, 2D items | **Not applicable** | We use GodotPhysics3D, GDScript only, desktop Linux |
 
@@ -310,17 +310,26 @@ What the split costs today:
 - Forward+-only features cannot be pixel-verified until the harness runs
   there.
 
-**Decision for the user — which renderer is the target.** If Forward+ (the
-default launch, and the one with the features the user wants):
+**Decision taken 2026-12-19 — the user: *"переводим и путь проверки и путь
+запуска на forward+ и потом делаем контактные тени"* (DEVLOG-216):**
 
-1. Move the capture harness to the default method (hidden gamescope, no
-   `--rendering-driver` flag) and confirm it selects RADV on the RX 6400
-   (the first 4.8 result is in section 7).
-2. Re-record the golden baseline there; keep `opengl3` as a fallback
-   diagnostic.
-3. Only then open D12 (`contact_shadow/enabled`,
-   `multi_bounce_occlusion/enabled`) — by the user's rule lighting stays
-   untouched until ordered.
+1. `project.godot` pins `renderer/rendering_method="forward_plus"`.
+2. The verification path is `tools/capture.sh`: Forward+/Vulkan under a
+   hidden gamescope, `L2_TIME` pinned, a non-zero exit on any error or on a
+   non-Forward+ run. `--rendering-driver opengl3` still forces Compatibility
+   (checked: the flagged run equals the morning's opengl3 frame, 11 px) — a
+   fallback, never a baseline.
+3. The golden baseline is re-recorded on Forward+ (`Docs/baseline`, six
+   views, `L2_TIME=13.00`); the retired Compatibility renders are kept in
+   `Docs/baseline/compatibility_20261120/`.
+4. Contact shadows are ON (the user's order); multi-bounce AO waits for the
+   first build and the user's clarification of the modes.
+
+Two facts that decide where contact shadows show: in 4.8 they affect
+**directional lights only** (the sun; the omni lanterns and candles get
+none), and the village is sun-less by the user's own DEVLOG-149 order ("the
+village is a cave") — inside the village they change nothing; they show on
+sunlit ground outside it (the default spawn view is such a place).
 
 ---
 
@@ -434,6 +443,17 @@ default launch, and the one with the features the user wants):
    AMD - AMD Radeon RX 6400 (RADV NAVI24)`, 0 script / shader errors, world
    built in 15.9 s (DEVLOG-186 logged 16.8–17.9 s for this launch on 4.7.2;
    the capture path builds in 11.5 s).
+8. **Forward+ pinned (DEVLOG-216):** `renderer/rendering_method="forward_plus"`,
+   `config/features=("4.8", "Forward Plus")`; pinning changed no pixel (the
+   spawn view: 22 px > 8 against the unpinned default launch).
+9. **Contact shadows ON (DEVLOG-216)** — `tools/capture.sh`, 0 errors and 0
+   hot-pink on every frame. OFF → ON, px > 8 / px > 30: upper street 3/0,
+   entrance road 1/0, descent 0/0, stairway plaza 8/1, spawn plaza 27/6 —
+   inside the village the sun is off (DEVLOG-149), so only the noise floor
+   remains. **The spawn view: 26604 / 14444**, darker pixels only; 13,496 of
+   them in the tree line and its shadows, 312 around the character and its
+   feet (the changed pixels: mean luma 95.7 → 34.8). Two points on the road
+   east of the village (under the mountain shell): 69 and 31 px.
 
 **Not verified / still open**
 
@@ -448,11 +468,13 @@ default launch, and the one with the features the user wants):
   hour (`tmp/trace_215/fp_*` vs `m_*`): spawn view mean luma 111.6 vs 107.8
   and 25.7 % of the pixels differ by > 30; upper street 14.4 vs 12.1 and
   0.4 %.
-- **`Docs/baseline/*.png` are not a valid pixel target any more.** They were
-  captured 2026-11-20, before the day/night clock (DEVLOG-120..122), and the
-  start hour is random unless `L2_TIME` pins it. The practical gate since
-  then is "the same five cameras, the same `L2_TIME`, against the previous
-  state's captures" — as in items 5–6 above.
+- **The Forward+ baseline is a regression gate, not an approval.** The
+  2026-11-20 PNGs predated the day/night clock; `Docs/baseline` now holds
+  the Forward+ frames of six views at `L2_TIME=13.00` with contact shadows
+  on (`Docs/baseline/MANIFEST.md`; the PNGs are local, `Docs/**/*.png` is
+  git-ignored). The user approved the road look on Compatibility; the
+  frame-by-frame approval of the Forward+ pictures — including the darker
+  tree line from the contact shadows — is the user's call.
 
 **Notes for the next agent**
 

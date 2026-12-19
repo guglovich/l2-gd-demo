@@ -12,7 +12,7 @@ config_version=5
 
 config/name="Lineage 2 Godot - Dark Elf Village"
 run/main_scene="res://scenes/main.tscn"
-config/features=PackedStringArray("4.8")
+config/features=PackedStringArray("4.8", "Forward Plus")
 
 [autoload]
 
@@ -33,6 +33,19 @@ godot_ai=true
 
 [rendering]
 
+; DEVLOG-216 (the user's order): the project IS Forward+. This pins the
+; method that `godot --path .` already used by default, and makes every
+; verification frame render the same picture the user plays. Never add
+; --rendering-driver opengl3 to a verification run: that is the retired
+; Compatibility path (Docs/baseline/compatibility_20261120).
+renderer/rendering_method="forward_plus"
+; DEVLOG-216 (the user's order: "делаем контактные тени — глобальное солнце +
+; настоящие источники, без искусственных и запекания"). Godot 4.8 screen-space
+; contact shadows: DirectionalLight3D with shadows only (the sun; the omni
+; lanterns/candles get none), Forward+ only. The village itself is sun-less
+; by DEVLOG-149 ("the village is a cave") — the effect shows outside the
+; village bbox, in daylight. Per-light: Light3D.shadow_contact_shadows_allow.
+lights_and_shadows/contact_shadow/enabled=true
 anti_aliasing/quality/msaa_3d=2
 ; DEVLOG-146/197/198: the all-tiles village camera has 713 visible omni sources
 ; (33 lanterns + 35 candles + nearby client Light actors). Forward+ clustered

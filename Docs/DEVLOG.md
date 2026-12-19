@@ -12479,3 +12479,73 @@ hypothesis for the 4 Pir02 towers); the user's observations recorded.
 - **Status:** the project runs on 4.8; D7 is in; nothing pushed. Local
   commit, **no push**.
 
+## DEVLOG-216 — 2026-12-19: the project is Forward+ — pinned renderer, the verification path moved, baseline re-recorded, contact shadows on
+
+- **User's order:** *"да. переводим и путь проверки и путь запуска на forward+
+  и потом делаем контактные тени, потому что у нас глобальное солнце +
+  настоящие источники. без искуственных и запекания. насчёт AO после первой
+  сборки и уточнения режимов в Godot 4.8"*.
+- **Launch path:** `project.godot` pins
+  `renderer/rendering_method="forward_plus"`;
+  `config/features=("4.8", "Forward Plus")`. It changes no pixel of the
+  default launch (the spawn view: 22 px > 8 against the unpinned run).
+- **Verification path:** `tools/capture.sh <name> [VAR=VALUE …]` — one
+  command for every verification frame: Forward+/Vulkan under a hidden
+  gamescope (no window, no input stolen), 1600×900, `L2_TIME_SCALE=0`,
+  `L2_TIME=13.00` unless overridden, the frames in `tmp/captures/<name>/`,
+  exit 1 on any script/shader/parse error, exit 3 when the run was not
+  Forward+. A frame takes ~28 s. `--rendering-driver opengl3` still forces
+  Compatibility after the pin (the flagged run equals the morning's opengl3
+  frame: 11 px > 8) — a fallback only; never a baseline.
+- **Golden baseline re-recorded on Forward+** (`Docs/baseline/`, six views:
+  the five cameras of the manifest + the default spawn view; `L2_TIME=13.00`;
+  contact shadows ON): `Docs/baseline/MANIFEST.md` rewritten. The retired
+  Compatibility PNGs of 2026-11-20 moved to
+  `Docs/baseline/compatibility_20261120/` (history only). The PNGs are
+  local — `.gitignore` has `Docs/**/*.png`; a fresh clone has none.
+  `Docs/baseline/.gdignore` keeps Godot from importing the renders.
+  Noise floor on Forward+ (every view twice): spawn view 28 px > 8 / 3 > 30,
+  upper street 3 / 0 — one flickering candle; the gate stays ≤ 30 px > 8.
+  **The Forward+ frames are a regression gate; the user's frame-by-frame
+  approval of them is not recorded** (the road look was approved on
+  Compatibility).
+- **Contact shadows ON** (the user's order):
+  `lights_and_shadows/contact_shadow/enabled=true`. Godot 4.8 facts that
+  decide where they show: (1) directional lights only — the sun with
+  shadows; the omni lanterns/candles get none; (2) the moon carries no
+  shadows (DEVLOG-125); (3) the village is sun-less by DEVLOG-149 ("the
+  village is a cave") — inside the village they change nothing. Per-light
+  knobs left at defaults: `Light3D.shadow_contact_shadows_allow`,
+  `shadow_contact_shadows_opacity`, `shadow_contact_shadows_blur`;
+  `contact_shadow/shadow_length=1`, `surface_thickness=0.01`.
+- **Verification (Gate A/B):** 20 frames through `tools/capture.sh`, all
+  `Vulkan 1.4.363 - Forward+`, RADV NAVI24, **0 script/shader/parse errors,
+  0 hot-pink**. OFF → ON, px > 8 / px > 30: upper street 3/0, entrance
+  road 1/0, descent 0/0, stairway plaza 8/1, spawn plaza 27/6 (the noise
+  floor — no sun in the village); **the spawn view (the default PlayerStart
+  at `21109,12815,-3539.9`, open sunlit ground outside the village bbox):
+  26604 / 14444, darker pixels only** — 13,496 of them in the tree line and
+  its shadows, 312 around the character and its feet; the changed pixels go
+  from mean luma 95.7 to 34.8. Two points on the road east of the village
+  (under the mountain shell per the collider cover map): 69 and 31 px.
+  A/B strips: `tmp/trace_215/ab_spawn_view.png`, `ab_road_east{2,3}.png`.
+- **Numeric tools of this entry** (`tmp/trace_215/`): `skyprobe.gd`,
+  `skyprobe2.gd` (an up-cast does NOT see the mountain shell — unusable as a
+  sky test), `covermap.gd` (the topmost collider per point from +150 m:
+  shell/roofs over x≈70–150 / z≈120–200 m, terrain elsewhere — the valid
+  open-sky map), `abdiff.py` (counts + the A|B|change strip).
+- **Docs:** `Docs/baseline/MANIFEST.md` (rewritten), `AGENTS.md` (the
+  baseline section, the capture command, the Forward+ rule, the
+  `RenderingServer.get_current_rendering_method()` quirk — DEVLOG-215's
+  note that a script cannot query the renderer was wrong), `README.md`
+  (Run), `Docs/godot-4.8.md` (D12, section 5 decision, section 7 items 8–9).
+- **Deferred by the user:** multi-bounce AO — "после первой сборки и
+  уточнения режимов" (`rendering/lights_and_shadows/multi_bounce_occlusion/enabled`
+  stays false). Not measured: the frame-time cost of the contact shadows.
+- **Still open from DEVLOG-215:** the `godot_ai` editor plugin on 4.8 needs
+  a windowed editor session; the Forward+ picture vs 4.7.2 is unmeasured.
+- **Status:** launch and verification render the same Forward+ picture;
+  contact shadows are in and verified numerically. The look (the darker tree
+  line in the spawn view) is the user's call against the original client.
+  Local commit, **no push**.
+

@@ -1,65 +1,84 @@
-# GOLDEN BASELINE — the road states the user approved (2026-11-15)
+# GOLDEN BASELINE — Forward+ / Vulkan (2026-12-19, DEVLOG-216)
 
-The commit: **54dadb9** — the git tag: **golden-road-20261115**.
-These renders are the reference. ANY change to the road visuals must
-pixel-diff against them. A deviation beyond the noise = the regression.
+These renders are the reference. ANY change to the road/floor visuals must
+pixel-diff against them at the SAME camera and the SAME game hour. A
+deviation beyond the noise = the regression, not "verified".
 
-**RE-CAPTURED 2026-11-20 on the real GPU** (DEVLOG-111): the five PNGs
-were re-rendered with the same cameras on **radeonsi / Radeon RX 6400**
-(the real X display, `godot --path . --rendering-driver opengl3`, no
-xvfb). Three reasons: (1) the render harness moved from llvmpipe (CPU)
-to the GPU — a render 166 s → 21 s; the GPU-vs-llvmpipe rasterizer
-noise (~1-14k px >8 per view) exceeds the diff gate, so the references
-must be GPU-rendered; (2) the settle now counts PHYSICS TICKS anchored
-AT THE SPAWN (`_spawn_physics_frame`, 720 = 12 s of game time,
-renderer- and machine-independent) — the old 90-awaited-frame settle
-gave a machine-dependent game time; (3) the diagnostic runs IGNORE
-ALL USER INPUT now (input_locked + WINDOW_FLAG_NO_FOCUS): the first
-capture attempt was contaminated — the user's own right-drag rotated
-the camera mid-render (the game runs on the real desktop in parallel
-with the user's work). The descent reference additionally refreshes
-its stale far field (the terrain LOD 5000 m changed the far-south
-pixels since 2026-11-15). Final run-to-run determinism (every view
-rendered twice): **≤30 px >8 per view (worst: upper_street), mean
-delta ~0.001** — the llvmpipe-era gate noise level.
+**The renders are local files**: `.gitignore` has `Docs/**/*.png`, only this
+manifest is tracked. A fresh clone has no PNGs — re-capture with the
+commands below before any visual work. `Docs/baseline/.gdignore` keeps Godot
+from importing them as game textures.
+
+## What the current PNGs are
+
+- **Godot 4.8, Forward+ / Vulkan** — `AMD Radeon RX 6400 (RADV NAVI24)`,
+  the project's pinned `renderer/rendering_method="forward_plus"`, 1600×900,
+  MSAA 2×. The same picture `godot --path .` shows the user.
+- **Hidden capture** — `tools/capture.sh` (gamescope headless: no window on
+  the desktop, no input taken from the user), the 720-tick settle anchored at
+  the spawn.
+- **`L2_TIME=13.00 h`, `L2_TIME_SCALE=0`** — the day/night clock frozen.
+  The start hour is RANDOM without `L2_TIME` (DEVLOG-120..122): a diff of
+  two frames at different hours is meaningless.
+- **Screen-space contact shadows ON** (`lights_and_shadows/contact_shadow/enabled`,
+  the user's order in DEVLOG-216).
+- **Source state:** the commit of DEVLOG-216 — the authentic bevelled curb
+  of DEVLOG-213, the Godot 4.8 migration and D7 of DEVLOG-215.
+
+The user's visual approval is recorded for the ROAD LOOK (2026-11-15, commit
+`54dadb9`, tag `golden-road-20261115`) on the Compatibility renderer. The
+Forward+ frames of the same cameras have not been approved frame by frame:
+this baseline gates **regressions** (same camera, same hour, same renderer);
+it is not a claim that the user has approved every pixel.
 
 ## How to verify (the exact commands)
 
 ```
 rm -rf .godot/imported
-godot --headless --import --path .
-L2_SPAWN=<spawn> L2_VIEW_YAW=<yaw> L2_ZOOM=<zoom> \
-L2_SCREENSHOT=<abs dir> godot --path . --rendering-driver opengl3
+godot --headless --import --path .          # once per capture session
+tools/capture.sh <view> [VAR=VALUE ...]     # ~28 s per frame
 ```
-Run godot on the REAL display (DISPLAY=:0, radeonsi), NOT under
-xvfb-run — xvfb forces llvmpipe (8x slower, different pixels: never
-pixel-diff llvmpipe shots against these GPU baselines). The
-diagnostic runs lock all user input automatically (L2_SCREENSHOT sets
-input_locked + WINDOW_FLAG_NO_FOCUS — the user may keep working; the
-game ignores their mouse/keyboard). One fresh import before a capture
-session; the five views share it when no assets changed between them.
-Then pixel-diff `shot1.png` vs the matching baseline PNG here. The
-baseline noise floor (GPU vs GPU): **≤30 px >8, mean ~0.001**.
 
-## The five baselines
+`tools/capture.sh` prints the error counts and exits non-zero on any
+script/shader/parse error or when the run was not Forward+. Then pixel-diff
+`tmp/captures/<view>/shot1.png` against the matching PNG here (max-channel
+abs delta; the counts "px > 8" and "px > 30").
 
-| view | L2_SPAWN | L2_VIEW_YAW | L2_ZOOM | file |
-|---|---|---|---|---|
-| the upper street at the entrance | 7482,17753,-4402.4 | 49152 | 0.5 | upper_street.png |
-| the entrance road | 7682,17689,-4404.5 | 49152 | 2.4 | entrance_road.png |
-| the descent | 8484,17511,-4600.1 | 32768 | 1.5 | descent.png |
-| the stairway plaza | 10636,17048,-4610.9 | 16384 | 1.2 | stairway_plaza.png |
-| the spawn plaza | 10741,16930,-4628.9 | 16384 | 1.0 | spawn_plaza.png |
+**Never** render a verification frame with `--rendering-driver opengl3`
+(Compatibility): it is a different picture of the same scene (spawn view on
+4.8: mean luma 111.6 vs 107.8, 25.7 % of the pixels differ by > 30). Never
+`xvfb-run` (llvmpipe: slower and different pixels).
 
-## What this state contains (the approved look)
+## Noise floor (Forward+, measured 2026-12-19, every view rendered twice)
+
+| view | run 1 vs run 2 |
+|---|---|
+| spawn view | 28 px > 8, 3 px > 30 |
+| upper street | 3 px > 8, 0 px > 30 |
+
+The noise sits on one flickering candle (x 787–805, y 714–774). The gate
+stays **≤ 30 px > 8 per view**.
+
+## The six views
+
+| view | arguments to `tools/capture.sh` | file |
+|---|---|---|
+| the upper street at the entrance | `L2_SPAWN=7482,17753,-4402.4 L2_VIEW_YAW=49152 L2_ZOOM=0.5` | upper_street.png |
+| the entrance road | `L2_SPAWN=7682,17689,-4404.5 L2_VIEW_YAW=49152 L2_ZOOM=2.4` | entrance_road.png |
+| the descent | `L2_SPAWN=8484,17511,-4600.1 L2_VIEW_YAW=32768 L2_ZOOM=1.5` | descent.png |
+| the stairway plaza | `L2_SPAWN=10636,17048,-4610.9 L2_VIEW_YAW=16384 L2_ZOOM=1.2` | stairway_plaza.png |
+| the spawn plaza | `L2_SPAWN=10741,16930,-4628.9 L2_VIEW_YAW=16384 L2_ZOOM=1.0` | spawn_plaza.png |
+| **the spawn view** (the default PlayerStart and camera — the mandatory frame of every visual change) | *(no arguments)* | spawn_view.png |
+
+## What this state contains (the road look)
 
 - The road pieces render their AUTHORED textures and UVs (DE_V_floor cobble,
   O_dark_01 plates, wall05 plates, capet carpets — as the original meshes
   assign). NO world-uv override, NO texture substitutions, NO road samplers.
 - Polys3977/Polys3987 hidden (hide-redundant: covered by the statics).
+- The authentic bevelled curb (`O_DE_Btm`, DEVLOG-213), walkable.
 - L2_BRIGHT works (the zone ambient no longer overwrites the diagnostic).
-- The wheel zoom (0.35..2.6) + the camera collision live.
-- The spawn-plaza dark01 plates = dark01 (restored; NOT substituted).
+- The wheel zoom + the camera collision live.
 
 ## The forbidden moves (the burned-token lessons, 2026-11-14)
 
@@ -79,3 +98,10 @@ Every verification render runs after a FRESH
 `rm -rf .godot/imported` + the full import. The renders without it are
 VOID (the stale compiled state rendered dark/light incorrectly — the
 2026-11-14 loop).
+
+## The retired Compatibility renders
+
+`compatibility_20261120/` holds the five PNGs re-captured 2026-11-20 on
+**radeonsi / OpenGL (Compatibility)** (DEVLOG-111), under the static
+lighting that preceded the day/night clock. History only — never diff a
+Forward+ frame against them.

@@ -58,14 +58,17 @@ for comparison/rollback; the current world does not use them.
 ## Run
 
 ```bash
-godot --path .                                  # Forward+ (Vulkan) — the ordinary launch
-godot --path . --rendering-driver opengl3       # Compatibility — the agents' capture path
+godot --path .            # Forward+ (Vulkan), pinned in project.godot — the game
+tools/capture.sh <name>   # a hidden verification frame on the same renderer
 ```
 
-The two renderers draw the same scenes but not the same picture: the
-Forward+-only features (4.8 texture streaming, screen-space contact shadows,
-multi-bounce AO) and the baselines recorded on `opengl3` belong to different
-paths — see `Docs/godot-4.8.md`, section 5.
+Both the game and every verification frame render on Forward+ (DEVLOG-216).
+`--rendering-driver opengl3` (Compatibility) is the retired capture path: a
+different picture of the same scene, never used for baselines. Screen-space
+contact shadows are on (`lights_and_shadows/contact_shadow/enabled`); the
+sun has no effect inside the village (DEVLOG-149, "the village is a cave"),
+so they show on the sunlit ground outside it. See `Docs/baseline/MANIFEST.md`
+and `Docs/godot-4.8.md`, section 5.
 
 Debug switches (optional env vars):
 - `L2_DEBUG_CAM=1` — top-down camera; `L2_DEBUG_CAM=down` — 6 m straight down.
