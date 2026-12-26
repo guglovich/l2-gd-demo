@@ -48,24 +48,20 @@ no server, no mobs. Native Linux target (no Wine), test machine: this Arch box.
 
 ## GOLDEN BASELINE (2026-11-15) — the approved road look; do not regress it
 
-- **The commit: 54dadb9, the git tag: `golden-road-20261115`.** The baseline
-  renders: `Docs/baseline/*.png` + `Docs/baseline/MANIFEST.md` (the exact
-  reproduction commands for the six named viewports). **Re-recorded
-  2026-12-19 on Forward+ / Vulkan at `L2_TIME=13.00` with contact shadows
-  on (DEVLOG-216)** — the PNGs are local files (`Docs/**/*.png` is
-  git-ignored): a fresh clone has none, re-capture them first. The retired
-  Compatibility renders are in `Docs/baseline/compatibility_20261120/`
-  (history only — never diff against them).
-- **The 2026-12-19 PNGs carry a bug (DEVLOG-219).** That re-record was made
-  from the DEVLOG-216 state, which already contained DEVLOG-173's
-  inside-out plate faces (`2d9cfdb` is an ancestor of `1b3d00b`): in
-  `stairway_plaza.png` and `spawn_plaza.png` the plaza plates are their
-  UNDERSIDES 6 cm low, with 45 m² of holes and the curb cap standing over
-  them. They are not a reference for the plate/floor look; the approved
-  floor is the tag's own state (the plate tops rendered). Re-record them
-  once the user approves the look after DEVLOG-219 — until then a floor fix
-  is verified by the geometry gates (the facing audit, the hole area, the
-  floor profiles) and the user's captures.
+- **The last user-confirmed state: the commit of DEVLOG-219 (`4fe73b1`), the
+  tag `stable-floor-20261226`** (the user: *«фикс подтверждаю»*, 2026-12-26).
+  The road look itself was approved on 2026-11-15 (commit `54dadb9`, tag
+  `golden-road-20261115`). The baseline renders: `Docs/baseline/*.png` +
+  `Docs/baseline/MANIFEST.md` (the exact reproduction commands for the six
+  named viewports). **Re-recorded 2026-12-26 on Forward+ / Vulkan at
+  `L2_TIME=13.00` with contact shadows on, from the DEVLOG-219 state (the
+  plaza plates render their tops again)** — the PNGs are local files
+  (`Docs/**/*.png` is git-ignored): a fresh clone has none, re-capture them
+  first. History only — **never diff against them**:
+  `Docs/baseline/compatibility_20261120/` (the retired Compatibility
+  renders) and `Docs/baseline/forward_20261219_devlog173_bug/` (the
+  DEVLOG-216 re-record, made from a state that already carried DEVLOG-173's
+  inside-out plate faces — a floor fix "failed" that gate in DEVLOG-219).
 - **The state:** the road pieces render their AUTHORED textures and UVs
   (no world-uv, no substitutions, no road samplers); Polys3977/3987 hidden
   (hide-redundant); the wheel zoom + the camera collision live; L2_BRIGHT
@@ -150,6 +146,69 @@ plausible but irrelevant terrain hits. `L2_SPAWN` takes the HUD order
   records onto native interiors. The corrected generator drops
   `DE_V_floor01`/`Iron_net` entries when the node authority is `DE_V_floor02`,
   after canonical UV selection so surviving road UVs stay unchanged.
+
+## Regression protocol (MANDATORY rule — DEVLOG-220; the floor cost ≈350k tokens)
+
+The village plates rendered inside-out for a month (DEVLOG-173's sidecar,
+2026-11-25). Thirteen DEVLOG entries (199…213, 217, 218) edited the
+NEIGHBOUR of the broken surface or its heights — the curb flattened,
+removed, rebuilt; a synthetic cap; the road pieces raised; the cap clipped —
+before anyone asked WHICH SURFACE renders under the user's point and WHICH
+COMMIT made it so. The answer was about ten read-only steps. The rules, in
+order:
+
+1. **"It worked before" = a REGRESSION until a commit says otherwise.** The
+   first 15 minutes are read-only: the last user-confirmed state
+   (`stable-floor-20261226`; the DEVLOG "approved" entries), then
+   `git log <confirmed>..HEAD -- <the region's assets, scripts, tools>` and
+   `git log -S'<mechanism keyword>'`. A bisect lives in git history, never
+   in the render loop.
+2. **Name the rendered surface before touching anything.** One sentence:
+   "Under the user's point <HUD> the visible surface is <mesh / face /
+   level / facing / texture>; it must be <…>; commit <hash> made it so."
+   No geometry is added, moved, clipped or raised until that sentence is
+   filled — a fix you cannot state this way is the next dead end.
+3. **Measure what the user SEES, not a proxy.** `L2_FLOOR_PROFILE`,
+   `L2_TRACE_RAY`, `L2_TRACE_BOX`, `L2_FLOOR_GRID` are PHYSICS, and
+   collision is winding-agnostic (`backface_collision = true`): they cannot
+   see culling, winding, materials or UVs. DEVLOG-218 compared four git
+   states with a physics probe, got "identical" and nearly closed the task;
+   DEVLOG-214 wrote "no render gaps" over the user's "slits". For a visual
+   fault use `L2_TRI_DUMP` (owner, level, facing `gn`), the package
+   (`bsp2.parse_polys` normals) and the pixel diff.
+4. **Prove the probe can see the defect before believing it** — Gate D for
+   instruments. Run it where the defect is known present and known absent,
+   or toggle the last mechanism able to hide a surface (`L2_BSP_2SIDED=1`,
+   `L2_BRIGHT=1`, the `L2_NO_*` switches — ONE frame each). A probe that
+   cannot change its mind is not evidence.
+5. **Every found defect gets ONE question: authored (in the package) or
+   ours (a commit)?** One package read + one `git log -S` answer it. The
+   defect that is the MECHANISM of the user's symptom IS the task — it
+   never goes to "found, not changed" (DEVLOG-218 filed the back-facing
+   plate tops there, one question from the answer). When a mechanism class
+   is discovered (DEVLOG-211: "a runtime top wound `cross = +Y` is
+   back-facing"), audit EVERY runtime-emitted geometry for it, not the one
+   instance at hand.
+6. **The golden baseline is never waived and never re-recorded from an
+   unapproved state.** DEVLOG-173 waived it ("the golden PNGs already
+   differ by tens of percent, so current-HEAD A/B is the gate") and
+   DEVLOG-216 re-recorded it from the broken floor — the defect became the
+   reference. When a fix's diff against the baseline GROWS, the first
+   question is "does the baseline contain the defect?"
+   (`git merge-base --is-ancestor <bug commit> <baseline commit>`).
+7. **A change in the expected direction is not the mechanism.** Gate B
+   (pixels moved) proves nothing without Gate D (the intended surface or
+   branch did it): DEVLOG-173's 83,426 changed pixels were the plate tops
+   vanishing — the inverse of its intent.
+8. **The user's observation outranks a negative measurement.** Where they
+   disagree, the instrument is wrong; find the one that shows what the user
+   sees. Never argue the observation away.
+9. **Stop rule:** 10 tool calls in a row without a number that would differ
+   if the leading hypothesis were false → stop, write down the facts, pick
+   the cheapest experiment that can falsify the hypothesis, or report.
+   Reuse the probes in `tmp/trace_*/` first; run a new probe script on a
+   point with a known answer before it is believed. Numbers to the user, no
+   pictures (the user's order), no arguments.
 
 ## Runtime geometry face convention (PERMANENT rule — DEVLOG-211)
 

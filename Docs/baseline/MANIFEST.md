@@ -1,4 +1,4 @@
-# GOLDEN BASELINE — Forward+ / Vulkan (2026-12-19, DEVLOG-216)
+# GOLDEN BASELINE — Forward+ / Vulkan (re-recorded 2026-12-26, DEVLOG-220)
 
 These renders are the reference. ANY change to the road/floor visuals must
 pixel-diff against them at the SAME camera and the SAME game hour. A
@@ -22,14 +22,28 @@ from importing them as game textures.
   two frames at different hours is meaningless.
 - **Screen-space contact shadows ON** (`lights_and_shadows/contact_shadow/enabled`,
   the user's order in DEVLOG-216).
-- **Source state:** the commit of DEVLOG-216 — the authentic bevelled curb
-  of DEVLOG-213, the Godot 4.8 migration and D7 of DEVLOG-215.
+- **Source state:** the commit of DEVLOG-219 (`4fe73b1`) — the DEVLOG-173
+  inside-out plate faces fixed (the plaza plates render their tops at
+  −46.0134 again; no holes), the authentic bevelled curb of DEVLOG-213, the
+  Godot 4.8 migration and D7 of DEVLOG-215. The frames are the DEVLOG-219
+  verification frames (`tmp/trace_219/verify_fix.sh`: fresh import, the
+  commands below, 0 script/shader errors), copied unchanged.
 
 The user's visual approval is recorded for the ROAD LOOK (2026-11-15, commit
-`54dadb9`, tag `golden-road-20261115`) on the Compatibility renderer. The
-Forward+ frames of the same cameras have not been approved frame by frame:
-this baseline gates **regressions** (same camera, same hour, same renderer);
-it is not a claim that the user has approved every pixel.
+`54dadb9`, tag `golden-road-20261115`) on the Compatibility renderer. On
+2026-12-26 the user confirmed the plate fix (*«фикс подтверждаю»*) and named
+this version stable (tag `stable-floor-20261226`). This baseline gates
+**regressions** (same camera, same hour, same renderer); it is not a claim
+that the user has approved every pixel.
+
+**History:** the previous PNGs (2026-12-19, DEVLOG-216) were recorded from a
+state that already carried the DEVLOG-173 defect — the plates as their own
+undersides 6 cm low, 45 m² see-through. They sit in
+`Docs/baseline/forward_20261219_devlog173_bug/`: history only, **never diff
+against them** (a floor fix "failed" that gate in DEVLOG-219 for exactly
+this reason). The retired Compatibility renders are in
+`Docs/baseline/compatibility_20261120/`. A baseline is never re-recorded
+from an unapproved state again (AGENTS.md, the regression protocol).
 
 ## How to verify (the exact commands)
 

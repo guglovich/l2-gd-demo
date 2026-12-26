@@ -12709,10 +12709,15 @@ hypothesis for the 4 Pir02 towers); the user's observations recorded.
   absent at x ≤ 128.6 m (surface 2, front-facing). With the front-facing
   raised top of 217 inserted between the two, the strip was absent there.
   Sun shadows off: 20 pixels differ — not a shadow. Authored state vs
-  raised: pixel-identical rows. This strip is the constant behind every
-  report since DEVLOG-194: "floating curb layer", "curb-overlap skin", "an
-  extra layer in height and width", "2 seams", "сплющил бордюр а пол без
-  изменений". HungerG's DEVLOG-209–211 rebuild kept a cap 3.8 mm under the
+  raised: pixel-identical rows. This strip is the constant behind every curb
+  report: DEVLOG-199 "an extra curb / two-level gap" (2026-11-27, the first
+  one), 208 *"это старый бордюр с багом а не оригинал"*, 209 *"у бордюра
+  лишний слой как по высоте так и по ширине"*, 211 *"бордюр … вообще левый и
+  далёк от оригинала"*, 213 *"оба бага на месте"*, and the sessions of
+  2026-12-20…26: "сплющил бордюр а пол без изменений", "2 seams". (The two
+  paraphrases this entry quoted first — "floating curb layer", "curb-overlap
+  skin" — have no DEVLOG anchor; replaced here in DEVLOG-220.) HungerG's
+  DEVLOG-209–211 rebuild kept a cap 3.8 mm under the
   plate — the band survived it ("оба бага на месте").
   **Corrected by DEVLOG-219:** the back-facing plate fragments are NOT
   authored. `bsp_floor_unification.json` (DEVLOG-173, 2026-11-25) emitted
@@ -12815,8 +12820,8 @@ hypothesis for the 4 Pir02 towers); the user's observations recorded.
   outline is smaller than the top). The `O_DE_Btm` cap (−46.0172, a static
   with correct winding) stayed visible ABOVE that sunken surface along every
   plate edge. This is the "crooked floor", the "slits", the "curb layer in
-  height and width", the "2 seams" — every report since DEVLOG-194
-  (2026-11-26) was made against this floor, and so was the judgment of the
+  height and width", the "2 seams" — every curb report since DEVLOG-199
+  (2026-11-27) was made against this floor, and so was the judgment of the
   DEVLOG-217 raise ("a layer on top").
 - **Fix (at the source):** `unify_bsp_floors.py` emits the triangles in
   Godot order (`godot_order`: every (a, b, c) → (a, c, b)); build tag
@@ -12896,3 +12901,157 @@ hypothesis for the 4 Pir02 towers); the user's observations recorded.
   one; the raise (217) and the curb levelling (219) are A/B switches. Local
   commit, **no push**. The look waits for the user's check against the
   client.
+  **→ CONFIRMED by the user, 2026-12-26: *"фикс подтверждаю"* — this version
+  is declared stable (tag `stable-floor-20261226`, pushed to GitHub). The
+  post-mortem with the mandatory rules: DEVLOG-220.**
+
+## DEVLOG-220 — 2026-12-26: POST-MORTEM of the floor fix (MANDATORY): how it was solved, how not to repeat it, how not to dead-end
+
+- **User:** *"фикс подтверждаю. фиксируем в devlog + обязательным помечанием
+  как решили проблему, как не повторять проблему, как не уходить в тупик. у
+  нас ушло 350кк токенов лишь на один такой мелкий фикс, повторять такую
+  ошибку нельзя."* The same rules are in `AGENTS.md` → "Regression protocol".
+- **The cost:** ≈350k tokens (the user's figure) for a one-line defect — a
+  sidecar emitted in the wrong vertex order. 29 days: 2026-11-27
+  (DEVLOG-199, the first curb report) → 2026-12-26 (DEVLOG-219). Thirteen
+  DEVLOG entries (199…213, 217, 218) edited the NEIGHBOUR of the broken
+  surface or its heights; most were undone by later entries (203→208,
+  209/210→213, 212 reverted the same day); several A/B switches remain in
+  `scripts/world.gd` (a cleanup is a separate task).
+
+### HOW IT WAS SOLVED — the path that worked (about ten read-only steps)
+
+1. The user's statement taken as a fact: "there WAS a working floor — use
+   git to find the divergence."
+2. `git log -S'cull_back'` → the one-sided BSP rule came in `e0ad87e`
+   (DEVLOG-153, 2026-11-23): since then the WINDING decides what renders.
+3. The existing triangle dump, faces by orientation: 51 % of the village
+   floor back-facing from above.
+4. One package read (`bsp2.parse_polys` normals): the plate tops are
+   authored UP, like the road pieces' — the inversion is OURS.
+5. The inverted brush set = exactly the brushes rewritten by
+   `bsp_floor_unification.json`; `git log` on it → `2d9cfdb` (DEVLOG-173,
+   2026-11-25).
+6. The generator and its runtime consumer read: the file order goes straight
+   to `add_surface_from_arrays`; the importer's reversal is missing.
+7. The fix at the source, then the proofs: v2 = v1 with swapped vertices
+   (deviation 0); facing audit 8 opposite → 0 of 104; see-through 45.27 m²
+   → 0; movement 32/32; 11 frames, 0 errors.
+
+### HOW IT HAPPENED — three process failures (recognise them)
+
+- **A new geometry path was verified by proxies.** DEVLOG-173 (the sidecar)
+  reported: *"split vs unified changes 83,426 px > 8 … the lower-floor
+  region only"* (pixels moved in the expected direction); *"a 49×49 grid …
+  exactly the same top-surface result before/after"* (PHYSICS — collision
+  is winding-agnostic, it cannot see an inverted face); *"changes are
+  exclusively on BSP:Polys350/353; 1,134 changed samples, 946 on Polys350,
+  186 on Polys353"* (the plates' own tops vanishing — read as "the lower
+  floor removed", the INVERSE of the intent).
+- **The golden baseline was waived.** The same entry: *"The checked-in
+  golden PNGs already differ by tens of percent from current HEAD even with
+  both new branches disabled, so current-HEAD A/B is the valid regression
+  gate for this iteration."* From that day the gate compared each change
+  with the previous day. DEVLOG-216 (2026-12-19) then re-recorded the
+  baseline PNGs from the broken floor — the defect became the reference.
+- **A discovered mechanism class was not audited across its class.**
+  DEVLOG-211 (2026-12-11) found "a runtime top wound with
+  `cross = +Y` is BACK-facing" for the synthetic curb cap and made it a
+  permanent rule (AGENTS.md). Nobody ran the same check over the other
+  runtime-emitted geometry — the sidecar plates. The rule that solved the
+  task sat in AGENTS.md for fifteen days.
+
+### THE DEAD ENDS (so that they are recognisable next time)
+
+| date | entry | what was done | why it could not work |
+|---|---|---|---|
+| 11-27 | 199, 200 | the curb flattened, then restored | the cap standing OVER the sunken plates was read as the curb's fault |
+| 11-28 | 203 | the curb removed, the floor "levelled" | the floor's collision was already level; its RENDER was not |
+| 12-04…05 | 206, 207, 208 | curb segments removed / restored | the neighbour again |
+| 12-05…06 | 209, 210 | the curb rebuilt as a cap, then the whole run | the neighbour again |
+| 12-11 | 211 | the cap's black band (winding!), the climb | the right mechanism — applied to the cap, not to the plates |
+| 12-11 | 212 | Polys353 levelled — reverted | the user: "the curb is crooked, and you change the floor under it" |
+| 12-11 | 213 | the synthetic curb removed | back to the authored state = still the broken plates |
+| 12-19 | 214 | handoff: *"no render gaps … Unresolved: … the meaning of 'an extra layer'"* | a physics probe ("no gaps") overruled the user's "slits" |
+| 12-19 | 216 | baseline re-recorded | from the broken floor |
+| 12-20 | 217 | the two road pieces raised | judged against the broken plates: "a useless layer on top" |
+| 12-26 | 218 | four git states compared with `L2_FLOOR_PROFILE` (physics): "identical" → "no state differs"; cross-version renders started (cancelled by the user); the cap clipped under the plates | the wrong quantity; then a symptom fixed, and the real mechanism ("the plate fragments are back-facing from above") filed under "Found, not changed" — one question from the answer: authored or ours? |
+| 12-26 | 219 (early) | the curb "levelled" on the broken plates (3,783 vertices, partial) — now `L2_CURB_LEVEL=1` | a fix written before the rendered surface was named |
+
+The common pattern: **the surface under the user's point was never identified
+as a RENDERED face (mesh, level, facing toward the camera, texture) and never
+traced to the commit that made it so.** Everything was inferred from
+collision heights, which had been correct all along. This entry's own
+detours, for the record: the levelling above, three index bugs in freshly
+written probe scripts (the existing `tmp/trace_218` probes saw the same
+quantities), a 231k-pixel diff chased (the camera had dropped 5 mm with the
+landing it stood on).
+
+### MANDATORY — HOW NOT TO REPEAT (the rules, in order)
+
+1. **"It worked before" = a REGRESSION until a commit says otherwise.** The
+   first 15 minutes are read-only: the last user-confirmed state
+   (`stable-floor-20261226`), `git log <confirmed>..HEAD -- <the region's
+   assets, scripts, tools>`, `git log -S'<mechanism keyword>'`. A bisect
+   lives in git history, never in the render loop.
+2. **Name the rendered surface before touching anything:** "Under the user's
+   point <HUD> the visible surface is <mesh / face / level / facing /
+   texture>; it must be <…>; commit <hash> made it so." No geometry is
+   added, moved, clipped or raised until that sentence is filled.
+3. **Measure what the user SEES, not a proxy.** `L2_FLOOR_PROFILE`,
+   `L2_TRACE_RAY`, `L2_TRACE_BOX`, `L2_FLOOR_GRID` are physics and blind to
+   culling, winding, materials and UVs. For a visual fault: `L2_TRI_DUMP`
+   (owner, level, facing `gn`), the package normals, the pixel diff.
+4. **Prove the probe can see the defect before believing it** (Gate D for
+   instruments): run it where the defect is known present and absent, or
+   toggle the last mechanism able to hide a surface — `L2_BSP_2SIDED=1`,
+   `L2_BRIGHT=1`, the `L2_NO_*` switches, ONE frame each. By the code
+   (`world.gd` `force2s` → `cull_back=false` → the shader's discard is
+   skipped) one frame with `L2_BSP_2SIDED=1` + `L2_BRIGHT=1` on 2026-11-27
+   would have brought the plate tops back — the culling signature.
+5. **Every found defect gets ONE question — authored or ours?** One package
+   read + one `git log -S`. The defect that is the MECHANISM of the user's
+   symptom IS the task; it never goes to "found, not changed". When a
+   mechanism class is discovered, audit EVERY runtime-emitted geometry for
+   it.
+6. **The golden baseline is never waived and never re-recorded from an
+   unapproved state.** When a fix's diff against the baseline GROWS, the
+   first question is "does the baseline contain the defect?"
+   (`git merge-base --is-ancestor <bug> <baseline>`).
+7. **A change in the expected direction is not the mechanism:** Gate B
+   (pixels moved) without Gate D (the intended surface did it) proves
+   nothing — 83,426 pixels in DEVLOG-173 were the inverse of the intent.
+8. **The user's observation outranks a negative measurement:** where they
+   disagree, the instrument is wrong. Never argue the observation away.
+
+### MANDATORY — HOW NOT TO DEAD-END (the stop rules)
+
+- **Stop rule:** 10 tool calls in a row without a number that would differ
+  if the leading hypothesis were false → stop, write down the facts, pick
+  the cheapest experiment that can falsify the hypothesis, or report.
+- **Cheapest falsification first:** a switch (one frame), `git log -S`, a
+  package read, a dump — in that order. Never a worktree and a render when a
+  grep can decide.
+- **Reuse the probes** in `tmp/trace_*/`; a new probe script runs on a point
+  with a known answer before it is believed.
+- **Reports:** numbers, no pictures (the user's order), no arguments; a
+  negative result is reported with the instrument that produced it.
+- **One mechanism per session:** once the faulty triangle and its commit are
+  named, nothing else in the region is edited in that fix.
+
+### Done with this entry
+
+- **Corrections to the record:** the 218/219 texts cited "DEVLOG-194" as the
+  first report — no such entry exists; the first documented report is
+  DEVLOG-199 (2026-11-27). Two quoted phrases without a DEVLOG anchor
+  ("floating curb layer", "curb-overlap skin") are replaced by the user's
+  recorded words. Fixed in place.
+- **Baseline:** `Docs/baseline/*.png` re-recorded from the confirmed state
+  (the DEVLOG-219 verification frames, byte-identical to them; same cameras,
+  `L2_TIME=13.00`, fresh import, 0 errors); `MANIFEST.md` rewritten. The
+  2026-12-19 PNGs are in `Docs/baseline/forward_20261219_devlog173_bug/`
+  (history only).
+- **Tag `stable-floor-20261226`** = the last user-confirmed state, the bisect
+  anchor for rule 1. **Pushed to GitHub** (`origin/master`, fast-forward,
+  12 commits from `92968ce`).
+- **Status:** the fix is confirmed; the version is stable.
