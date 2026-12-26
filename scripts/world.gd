@@ -2024,6 +2024,468 @@ func _level_polys353(mesh: Mesh, polys: String, loc: Array) -> Mesh:
 	return out
 
 
+## DEVLOG-217 — the user's order: "указанный кусок поднять по высоте остального
+## пола в локации. учти на карте таких 2 места опущенных ниже глобального
+## пола". The two floor pieces below the global floor — the walkway in front
+## of the warehouse (Polys3993, top Z=-4612.0) and the path south of the
+## stair landing (Polys360, top Z=-4611.3447) — rise to the plate level
+## (Polys353/345/348: Z=-4601.3447). The authored data of these spots is
+## unchanged since the golden tag (git: identical brush records, actors,
+## O_DE_Btm and carpets): the authored look there is plate | 0.15 m wall01
+## bevel | road, the bevels rendering dark — the two seams and "the extra
+## curb layer" of the user's reports.
+## The new top is a traced outline (tmp/trace_217/outline.py against an
+## L2_TRI_DUMP of the authored state): along the seams it ends 0.10 m UNDER
+## the plates (under the raised bases at the SE end), 2 mm below their tops —
+## no coplanar overlap, no slit; the bevels and wall05 caps of these two runs
+## end up beneath it. The end edges stay on their original lines: the stair
+## landings keep their place; the landing end carries a 0.30 m apron down to
+## the landing (a 19-degree slope: a smooth walk, no step assist, player.gd
+## untouched). The east end carries a 0.48 m tab: the 15-degree ramp
+## Polys3995 starts at the old road top and reaches the new one 0.39 m on.
+## L2_NO_FLOOR_RAISE=1 restores the authored lowered pieces.
+const GLOBAL_FLOOR_TOP := -4601.344727
+const RAISED_FLOOR_LIP := 0.002
+# polys -> [outline vertices [x, y_horizontal] in raw units, triangle index
+#          triples, apron [end vertex a, end vertex b, run m, bottom Z raw units]]
+const RAISED_FLOOR_TOPS := {
+	"Polys3993": [
+		[[12085.9, 16258.57], [12272.63, 17079.1], [14137.16, 16655.72],
+			[14147.04, 16677.09], [14176.36, 16670.56], [14178.42, 16656.78],
+			[14183.09, 16654.72], [14339.74, 16619.83], [14387.43, 16619.9],
+			[14191.12, 15785.43], [14142.96, 15785.47], [13987.09, 15821.16],
+			[13980.87, 15816.43], [13893.1, 15836.53], [13891.13, 15850.32],
+			[13769.23, 15878.23], [13761.22, 15865.7], [13619.82, 15898.08],
+			[13617.84, 15911.87]],
+		[[18, 17, 16], [18, 16, 15], [0, 18, 15], [14, 13, 12], [14, 12, 11],
+			[14, 11, 10], [14, 10, 9], [15, 14, 9], [0, 15, 9], [0, 9, 8],
+			[0, 8, 7], [0, 7, 6], [0, 6, 5], [5, 4, 3], [5, 3, 2], [0, 5, 2],
+			[2, 1, 0]], [0, 1, 0.30, -4612.0]],
+	"Polys360": [
+		[[10956.72, 16127.03], [11456.11, 16014.11], [11198.78, 14875.87],
+			[10698.42, 14989.36], [10749.23, 15214.08], [10743.53, 15220.53],
+			[10781.79, 15386.42], [10788.76, 15389.95]],
+		[[7, 6, 5], [7, 5, 4], [0, 7, 4], [0, 4, 3], [0, 3, 2], [2, 1, 0]],
+		[0, 1, 0.30, -4612.1]],
+}
+
+
+func _floor_raise_enabled() -> bool:
+	return OS.get_environment("L2_NO_FLOOR_RAISE") == ""
+
+
+## DEVLOG-217: the curb runs edging the two raised pieces lie 1.8 mm under
+## their new tops — too close for the depth buffer at a distance: the caps
+## speckle through as a toothed line (the user's "сплющил бордюр"). Redundant
+## now: every O_DE_Btm triangle lying in the curb height band and inside a
+## raised outline is dropped. Collision follows the render mesh (DEVLOG-213).
+const CURB_BAND_LO := -46.125
+const CURB_BAND_HI := -46.010
+
+
+## A vertex record travels through the clips: [world pos, local pos, normal,
+## tangent (4 floats or null), uv (or null)].
+func _vrec_lerp(a: Array, b: Array, t: float) -> Array:
+	var r: Array = [(a[0] as Vector3).lerp(b[0], t), (a[1] as Vector3).lerp(b[1], t),
+			(a[2] as Vector3).lerp(b[2], t)]
+	if a[3] == null:
+		r.append(null)
+	else:
+		var ta: PackedFloat32Array = []
+		for k in range(4):
+			ta.append(lerpf((a[3] as PackedFloat32Array)[k], (b[3] as PackedFloat32Array)[k], t))
+		r.append(ta)
+	r.append(null if a[4] == null else (a[4] as Vector2).lerp(b[4], t))
+	return r
+
+
+func _outline_area2(poly: Array) -> float:
+	var area := 0.0
+	for i in range(poly.size()):
+		var j: int = (i + 1) % poly.size()
+		area += float(poly[i][0]) * float(poly[j][1]) - float(poly[j][0]) * float(poly[i][1])
+	return area
+
+
+## Sutherland-Hodgman clip of a convex polygon of vertex records by the
+## directed outline edge a -> b (raw game units); keep_inside picks the side.
+func _clip_vrec(piece: Array, a: Array, b: Array, sign: float, keep_inside: bool) -> Array:
+	var res: Array = []
+	var ex: float = (float(b[0]) - float(a[0])) * sign
+	var ey: float = (float(b[1]) - float(a[1])) * sign
+	for i in range(piece.size()):
+		var p: Array = piece[i]
+		var q: Array = piece[(i + 1) % piece.size()]
+		var pw: Vector3 = p[0]
+		var qw: Vector3 = q[0]
+		var dp: float = ex * (pw.z * 100.0 - float(a[1])) - ey * (pw.x * 100.0 - float(a[0]))
+		var dq: float = ex * (qw.z * 100.0 - float(a[1])) - ey * (qw.x * 100.0 - float(a[0]))
+		var pin: bool = dp >= 0.0 if keep_inside else dp <= 0.0
+		var qin: bool = dq >= 0.0 if keep_inside else dq <= 0.0
+		if pin != qin:
+			res.append(_vrec_lerp(p, q, dp / (dp - dq)))
+		if qin:
+			res.append(q)
+	return res
+
+
+## Adds the parts of a convex piece that lie OUTSIDE the outline to out_pieces.
+func _outside_outline(piece: Array, poly: Array, sign: float, out_pieces: Array) -> void:
+	var rest: Array = piece
+	var j: int = poly.size() - 1
+	for i in range(poly.size()):
+		if rest.size() < 3:
+			return
+		var outside: Array = _clip_vrec(rest, poly[j], poly[i], sign, false)
+		if outside.size() >= 3:
+			out_pieces.append(outside)
+		rest = _clip_vrec(rest, poly[j], poly[i], sign, true)
+		j = i
+	# what is left lies inside the outline: dropped
+
+
+func _hide_curb_under_raised(inst: MeshInstance3D) -> void:
+	if not _floor_raise_enabled() or inst.mesh == null:
+		return
+	var xf: Transform3D = inst.global_transform
+	var src: Mesh = inst.mesh
+	var out := ArrayMesh.new()
+	var dropped := 0
+	var cut := 0
+	for si in range(src.get_surface_count()):
+		var sarr: Array = src.surface_get_arrays(si)
+		var verts: PackedVector3Array = sarr[Mesh.ARRAY_VERTEX]
+		var normals: Variant = sarr[Mesh.ARRAY_NORMAL]
+		var tangents: Variant = sarr[Mesh.ARRAY_TANGENT]
+		var uvs: Variant = sarr[Mesh.ARRAY_TEX_UV]
+		var indices: Variant = sarr[Mesh.ARRAY_INDEX]
+		var count: int = int(indices.size() / 3) if indices != null else int(verts.size() / 3)
+		var has_n: bool = normals != null and (normals as PackedVector3Array).size() >= verts.size()
+		var has_t: bool = tangents != null and (tangents as PackedFloat32Array).size() >= verts.size() * 4
+		var has_uv: bool = uvs != null and (uvs as PackedVector2Array).size() >= verts.size()
+		var nv := PackedVector3Array()
+		var nn := PackedVector3Array()
+		var nt := PackedFloat32Array()
+		var nu := PackedVector2Array()
+		var changed := false
+		for ti in range(count):
+			var tri: Array = []
+			var in_band := true
+			for k in range(3):
+				var vi: int = int(indices[ti * 3 + k]) if indices != null else ti * 3 + k
+				var rec: Array = [xf * verts[vi], verts[vi],
+						(normals as PackedVector3Array)[vi] if has_n else Vector3.UP,
+						(tangents as PackedFloat32Array).slice(vi * 4, vi * 4 + 4) if has_t else null,
+						(uvs as PackedVector2Array)[vi] if has_uv else null]
+				if (rec[0] as Vector3).y < CURB_BAND_LO or (rec[0] as Vector3).y > CURB_BAND_HI:
+					in_band = false
+				tri.append(rec)
+			var pieces: Array = [tri]
+			if in_band:
+				for polys in RAISED_FLOOR_TOPS:
+					var poly: Array = RAISED_FLOOR_TOPS[polys][0]
+					var sign := 1.0 if _outline_area2(poly) > 0.0 else -1.0
+					var kept: Array = []
+					for piece in pieces:
+						_outside_outline(piece, poly, sign, kept)
+					pieces = kept
+					if pieces.is_empty():
+						break
+			if pieces.is_empty():
+				dropped += 1
+				changed = true
+				continue
+			if pieces.size() != 1 or (pieces[0] as Array) != tri:
+				cut += 1
+				changed = true
+			for piece in pieces:
+				for i in range(1, (piece as Array).size() - 1):
+					for rec in [piece[0], piece[i], piece[i + 1]]:
+						nv.append(rec[1])
+						nn.append(rec[2] if has_n else Vector3.UP)
+						if has_t:
+							nt.append_array(rec[3])
+						if has_uv:
+							nu.append(rec[4])
+		var arrays := []
+		arrays.resize(Mesh.ARRAY_MAX)
+		if changed:
+			arrays[Mesh.ARRAY_VERTEX] = nv
+			if has_n:
+				arrays[Mesh.ARRAY_NORMAL] = nn
+			if has_t:
+				arrays[Mesh.ARRAY_TANGENT] = nt
+			if has_uv:
+				arrays[Mesh.ARRAY_TEX_UV] = nu
+		else:
+			arrays = sarr
+		out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+		out.surface_set_material(out.get_surface_count() - 1, src.surface_get_material(si))
+	if dropped == 0 and cut == 0:
+		return
+	inst.mesh = out
+	print("floor raise: ", dropped, " curb triangles dropped, ", cut, " cut under the raised tops")
+
+
+## Rebuilds a lowered floor brush at the plate level: the top surface becomes
+## the traced outline (authored texel projection kept, +Y normals, the
+## winding of the authored top), the side faces grow up to the new top. The
+## render mesh and the trimesh collider are built from the same result.
+func _raise_lowered_floor(mesh: Mesh, polys: String, loc: Array) -> Mesh:
+	if not RAISED_FLOOR_TOPS.has(polys) or not _floor_raise_enabled():
+		return mesh
+	var top_y := (GLOBAL_FLOOR_TOP - RAISED_FLOOR_LIP * 100.0 - float(loc[2])) * UNIT_SCALE
+	# the authored top = the one surface lying entirely on the mesh's highest y
+	var max_y := -INF
+	for si in range(mesh.get_surface_count()):
+		var scan: PackedVector3Array = mesh.surface_get_arrays(si)[Mesh.ARRAY_VERTEX]
+		for v in scan:
+			max_y = maxf(max_y, v.y)
+	var top_si := -1
+	for si in range(mesh.get_surface_count()):
+		var probe: PackedVector3Array = mesh.surface_get_arrays(si)[Mesh.ARRAY_VERTEX]
+		var on_top := probe.size() >= 3
+		for v in probe:
+			if absf(v.y - max_y) > 0.0005:
+				on_top = false
+				break
+		if on_top:
+			top_si = si
+			break
+	if top_si < 0:
+		push_warning("floor raise: %s has no flat top surface" % polys)
+		return mesh
+	var src: Array = mesh.surface_get_arrays(top_si)
+	var tv: PackedVector3Array = src[Mesh.ARRAY_VERTEX]
+	var tuv: PackedVector2Array = src[Mesh.ARRAY_TEX_UV]
+	var tnorm: Variant = src[Mesh.ARRAY_NORMAL]
+	var tidx: Variant = src[Mesh.ARRAY_INDEX]
+	var i0: int = int(tidx[0]) if tidx != null else 0
+	var i1: int = int(tidx[1]) if tidx != null else 1
+	var i2: int = int(tidx[2]) if tidx != null else 2
+	# the authored texel projection of the top: u,v linear in the local (x, z)
+	var va: Vector3 = tv[i0]
+	var e1 := Vector2(tv[i1].x - va.x, tv[i1].z - va.z)
+	var e2 := Vector2(tv[i2].x - va.x, tv[i2].z - va.z)
+	var det := e1.x * e2.y - e1.y * e2.x
+	if absf(det) < 1e-9 or tuv.size() <= i2:
+		push_warning("floor raise: %s top has no planar texel projection" % polys)
+		return mesh
+	var du1 := tuv[i1].x - tuv[i0].x
+	var du2 := tuv[i2].x - tuv[i0].x
+	var dv1 := tuv[i1].y - tuv[i0].y
+	var dv2 := tuv[i2].y - tuv[i0].y
+	var ux := (du1 * e2.y - du2 * e1.y) / det
+	var uz := (e1.x * du2 - e2.x * du1) / det
+	var vx := (dv1 * e2.y - dv2 * e1.y) / det
+	var vz := (e1.x * dv2 - e2.x * dv1) / det
+	# winding sign of the authored top (cross(b-a, c-a).y) — the new fan keeps it
+	var s0 := (tv[i1].z - va.z) * (tv[i2].x - va.x) - (tv[i1].x - va.x) * (tv[i2].z - va.z)
+	var up: Vector3 = (tnorm[i0] if tnorm != null and tnorm.size() > i0 else Vector3.UP)
+	up = Vector3(up.x, absf(up.y), up.z).normalized()
+	var spec: Array = RAISED_FLOOR_TOPS[polys]
+	var outline: Array = spec[0]
+	var tris: Array = spec[1]
+	var pts := PackedVector3Array()
+	for p in outline:
+		pts.append(Vector3((float(p[0]) - float(loc[0])) * UNIT_SCALE, top_y,
+				(float(p[1]) - float(loc[1])) * UNIT_SCALE))
+	var new_verts := PackedVector3Array()
+	var new_uvs := PackedVector2Array()
+	var new_normals := PackedVector3Array()
+	for t in tris:
+		var a: int = int(t[0])
+		var b: int = int(t[1])
+		var c: int = int(t[2])
+		var s1 := (pts[b].z - pts[a].z) * (pts[c].x - pts[a].x) \
+				- (pts[b].x - pts[a].x) * (pts[c].z - pts[a].z)
+		if s1 * s0 < 0.0:
+			var swap := b
+			b = c
+			c = swap
+		for vi in [a, b, c]:
+			var v := pts[vi]
+			new_verts.append(v)
+			new_normals.append(up)
+			new_uvs.append(Vector2(tuv[i0].x + ux * (v.x - va.x) + uz * (v.z - va.z),
+					tuv[i0].y + vx * (v.x - va.x) + vz * (v.z - va.z)))
+	# The landing end gets the apron instead of a riser: the step assist is
+	# not built for a 0.10 m riser (a measured rise ends in a 0.13-0.32 m
+	# hop, and zeroing that velocity stalls the authentic tunnel-exit walks).
+	var apron: Array = spec[2]
+	var pa: Vector3 = pts[int(apron[0])]
+	var pb: Vector3 = pts[int(apron[1])]
+	var centre := Vector3.ZERO
+	for p in pts:
+		centre += p
+	centre /= float(pts.size())
+	var out_dir := Vector3((pa.x + pb.x) * 0.5 - centre.x, 0.0,
+			(pa.z + pb.z) * 0.5 - centre.z).normalized()
+	var run: float = float(apron[2])
+	var bottom_y: float = (float(apron[3]) - float(loc[2])) * UNIT_SCALE
+	var qa: Vector3 = pa + out_dir * run
+	var qb: Vector3 = pb + out_dir * run
+	qa.y = bottom_y
+	qb.y = bottom_y
+	var slope: float = (top_y - bottom_y) / run
+	var anorm := Vector3(slope * out_dir.x, 1.0, slope * out_dir.z).normalized()
+	for t in [[pa, pb, qb], [pa, qb, qa]]:
+		var a: Vector3 = t[0]
+		var b: Vector3 = t[1]
+		var c: Vector3 = t[2]
+		var s1 := (b.z - a.z) * (c.x - a.x) - (b.x - a.x) * (c.z - a.z)
+		if s1 * s0 < 0.0:
+			var swap := b
+			b = c
+			c = swap
+		for v in [a, b, c]:
+			new_verts.append(v)
+			new_normals.append(anorm)
+			new_uvs.append(Vector2(tuv[i0].x + ux * (v.x - va.x) + uz * (v.z - va.z),
+					tuv[i0].y + vx * (v.x - va.x) + vz * (v.z - va.z)))
+	var out := ArrayMesh.new()
+	for si in range(mesh.get_surface_count()):
+		var sarr: Array = mesh.surface_get_arrays(si)
+		if si == top_si:
+			sarr.resize(Mesh.ARRAY_MAX)
+			sarr[Mesh.ARRAY_VERTEX] = new_verts
+			sarr[Mesh.ARRAY_NORMAL] = new_normals
+			sarr[Mesh.ARRAY_TANGENT] = null
+			sarr[Mesh.ARRAY_TEX_UV] = new_uvs
+			sarr[Mesh.ARRAY_INDEX] = null
+		else:
+			var verts: PackedVector3Array = sarr[Mesh.ARRAY_VERTEX]
+			for i in range(verts.size()):
+				if absf(verts[i].y - max_y) <= 0.0005:
+					verts[i].y = top_y
+			sarr[Mesh.ARRAY_VERTEX] = verts
+		out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, sarr)
+	print("floor raise: ", polys, " top ", max_y, " -> ", top_y, " (", outline.size(),
+			" outline verts, ", tris.size(), " triangles + apron)")
+	return out
+
+
+## DEVLOG-217: the capet ribbons lying on the two raised pieces follow them.
+## Their ends overhang the stair landings (0.93 m at the warehouse walkway,
+## 0.70 m at the path): there the rise tapers to zero over the overhang, so
+## the ribbon stays on the landing — no open ribbon end, no extra riser. By
+## ACTOR name: the other O_DE_Btm_Obj01/02/03 actors lie on the untouched
+## roads. actor -> [end edge ax, ay, bx, by (raw units; the overhang lies to
+## its LEFT looking a -> b), taper run in raw units, raise in raw units,
+## the capet's authored surface Z in raw units: ribbon triangles off that
+## level are another segment of the same mesh and stay as authored].
+const RAISED_CAPETS := {
+	"StaticMeshActor146": [12091.0, 16281.0, 12267.3, 17055.7, 95.0, 10.455273, -4610.87],
+	"StaticMeshActor138": [10977.2, 16122.4, 11432.7, 16019.4, 72.0, 9.8, -4611.0],
+	"StaticMeshActor597": [10977.2, 16122.4, 11432.7, 16019.4, 72.0, 9.8, -4611.0],
+}
+var _raised_capet_meshes := {}
+var _raised_capet_shapes := {}
+
+
+## Sutherland-Hodgman clip of a capet polygon ([world pos, uv, over] rows) by
+## the signed distance to the piece's end edge: keep_le = keep "over <= bound".
+func _clip_capet(poly: Array, keep_le: bool, bound: float) -> Array:
+	var clipped := []
+	for i in range(poly.size()):
+		var cur: Array = poly[i]
+		var nxt: Array = poly[(i + 1) % poly.size()]
+		var cur_in: bool = (cur[2] <= bound) if keep_le else (cur[2] >= bound)
+		var nxt_in: bool = (nxt[2] <= bound) if keep_le else (nxt[2] >= bound)
+		if cur_in:
+			clipped.append(cur)
+		if cur_in != nxt_in:
+			var t: float = (bound - cur[2]) / (nxt[2] - cur[2])
+			clipped.append([cur[0].lerp(nxt[0], t), cur[1].lerp(nxt[1], t), bound])
+	return clipped
+
+
+## The ribbon's triangles span its whole length, so the rise cannot be blended
+## per vertex (it tilted the ribbon). Every triangle is split along the piece's
+## end edge: the part over the piece rises flat, the overhang tapers to the
+## landing, the rest of the landing drops out. UVs interpolate along the cuts.
+func _raised_capet_mesh(aname: String, mesh: Mesh, xf: Transform3D) -> Mesh:
+	if _raised_capet_meshes.has(aname):
+		return _raised_capet_meshes[aname]
+	var spec: Array = RAISED_CAPETS[aname]
+	var ax: float = float(spec[0]) * UNIT_SCALE
+	var ay: float = float(spec[1]) * UNIT_SCALE
+	var dx: float = (float(spec[2]) - float(spec[0])) * UNIT_SCALE
+	var dy: float = (float(spec[3]) - float(spec[1])) * UNIT_SCALE
+	var edge_len := sqrt(dx * dx + dy * dy)
+	var run: float = float(spec[4]) * UNIT_SCALE
+	var rise: float = float(spec[5]) * UNIT_SCALE
+	var band_y: float = float(spec[6]) * UNIT_SCALE
+	var inv := xf.affine_inverse()
+	var out := ArrayMesh.new()
+	var col_verts := PackedVector3Array()
+	for si in range(mesh.get_surface_count()):
+		var sarr: Array = mesh.surface_get_arrays(si)
+		var verts: PackedVector3Array = sarr[Mesh.ARRAY_VERTEX]
+		var uvs: PackedVector2Array = sarr[Mesh.ARRAY_TEX_UV]
+		var normals: PackedVector3Array = sarr[Mesh.ARRAY_NORMAL]
+		var indices: Variant = sarr[Mesh.ARRAY_INDEX]
+		var tri_count: int = int(indices.size() / 3) if indices != null else int(verts.size() / 3)
+		var new_verts := PackedVector3Array()
+		var new_uvs := PackedVector2Array()
+		var new_normals := PackedVector3Array()
+		for ti in range(tri_count):
+			var tri := []
+			for k in range(3):
+				var vi: int = int(indices[ti * 3 + k]) if indices != null else ti * 3 + k
+				var w: Vector3 = xf * verts[vi]
+				# world (x, z) = the game's (x, horizontal y)
+				var over := (dx * (w.z - ay) - dy * (w.x - ax)) / edge_len
+				tri.append([w, uvs[vi] if vi < uvs.size() else Vector2.ZERO, over])
+			var nrm: Vector3 = normals[int(indices[ti * 3]) if indices != null else ti * 3] \
+					if normals.size() > 0 else Vector3.UP
+			# Another segment of the same ribbon (the walkway capet's ramp up to
+			# the tunnel-exit bridge) stays as authored: no raise, no clip. A
+			# triangle belongs to the piece only if it lies flat on it.
+			var on_piece := true
+			for cp in tri:
+				if absf((cp[0] as Vector3).y - band_y) > 0.04:
+					on_piece = false
+			if not on_piece:
+				for cp in tri:
+					new_verts.append(inv * (cp[0] as Vector3))
+					new_uvs.append(cp[1])
+					new_normals.append(nrm)
+				continue
+			for region in range(2):
+				var piece: Array = _clip_capet(tri, true, 0.0) if region == 0 \
+						else _clip_capet(_clip_capet(tri, false, 0.0), true, run)
+				for i in range(1, piece.size() - 1):
+					for cp in [piece[0], piece[i], piece[i + 1]]:
+						var w: Vector3 = cp[0]
+						var over: float = cp[2]
+						w.y += rise * clampf(1.0 - over / run, 0.0, 1.0)
+						new_verts.append(inv * w)
+						col_verts.append(new_verts[new_verts.size() - 1])
+						new_uvs.append(cp[1])
+						new_normals.append(nrm)
+		var arrays := []
+		arrays.resize(Mesh.ARRAY_MAX)
+		arrays[Mesh.ARRAY_VERTEX] = new_verts
+		arrays[Mesh.ARRAY_NORMAL] = new_normals
+		arrays[Mesh.ARRAY_TEX_UV] = new_uvs
+		out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+		out.surface_set_material(si, mesh.surface_get_material(si))
+	_raised_capet_meshes[aname] = out
+	# the collider of the raised part only: the ribbon's own body keeps the
+	# authentic collision set of the whole mesh
+	var cshape := ConcavePolygonShape3D.new()
+	cshape.set_faces(col_verts)
+	cshape.backface_collision = true
+	_raised_capet_shapes[aname] = cshape
+	print("floor raise: capet ", aname, " follows its piece (taper ", spec[4], " raw units)")
+	return out
+
+
+func _raised_capet_shape(aname: String) -> Shape3D:
+	return _raised_capet_shapes[aname]
+
+
 func _build_bsp_brushes() -> void:
 	var brushes: Array = bsp_data.get("brushes", [])
 	var built := 0
@@ -2074,6 +2536,7 @@ func _build_bsp_brushes() -> void:
 			continue
 		mesh = _apply_bsp_floor_unification(mesh, polys)
 		mesh = _level_polys353(mesh, polys, loc)
+		mesh = _raise_lowered_floor(mesh, polys, loc)
 		var pos := Vector3(float(loc[0]) * UNIT_SCALE, float(loc[2]) * UNIT_SCALE, float(loc[1]) * UNIT_SCALE)
 		# per-face materials: prim index -> texture (null prim = not rendered)
 		var prim_tex := {}
@@ -3027,6 +3490,11 @@ func _build_meshes() -> void:
 			ds *= Vector3(s3[0], s3[2], s3[1])
 		inst.transform.basis = _ue_basis(int(rot[0]), int(rot[1]), int(rot[2])) \
 				* Basis.from_scale(ds)
+		# DEVLOG-217: the capets on the two raised floor pieces follow them
+		# (their overhanging ends taper back onto the stair landings).
+		var capet_actor: String = str(actor.get("name", ""))
+		if RAISED_CAPETS.has(capet_actor) and _floor_raise_enabled():
+			inst.mesh = _raised_capet_mesh(capet_actor, inst.mesh, inst.transform)
 		# DEVLOG-159: register the client-derived candle lights in world
 		# space (the actor's exact R*S transform, same as the mesh).
 		# L2_CANDLES_OFF=1 = the before-state A/B (both pool + emission).
@@ -3070,6 +3538,7 @@ func _build_meshes() -> void:
 			inst.layers = 2
 		world.add_child(inst)
 		if key == "Oren_DEV_S:O_DE_Btm":
+			_hide_curb_under_raised(inst)
 			_replace_otm_curb(inst)
 		var gi2: MeshInstance3D = null
 		var pi2: MeshInstance3D = null
@@ -3166,6 +3635,18 @@ func _build_meshes() -> void:
 			body.position = inst.position
 			body.transform.basis = inst.transform.basis
 			body.set_meta("mesh_key", key)
+			# DEVLOG-217: the raised capet collides as the tapered mesh it shows —
+			# on a body of its own. The ribbon's authentic collision set must stay
+			# untouched: replacing it, or adding a shape to its body, changes the
+			# walk on the ribbon's other segment (the tunnel-exit ramp).
+			if RAISED_CAPETS.has(capet_actor) and _floor_raise_enabled():
+				var raised_body := StaticBody3D.new()
+				var raised_col := CollisionShape3D.new()
+				raised_col.shape = _raised_capet_shape(capet_actor)
+				raised_body.add_child(raised_col)
+				raised_body.transform = body.transform
+				raised_body.set_meta("mesh_key", key)
+				world.add_child(raised_body)
 			if key == "Oren_DEV_S:O_DE_inlet" \
 					and OS.get_environment("L2_INLET_COL_DEBUG") != "" \
 					and col.shape is ConcavePolygonShape3D:

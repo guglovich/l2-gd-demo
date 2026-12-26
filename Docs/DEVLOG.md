@@ -12549,3 +12549,110 @@ hypothesis for the 4 Pir02 towers); the user's observations recorded.
   line in the spawn view) is the user's call against the original client.
   Local commit, **no push**.
 
+
+## DEVLOG-217 — 2026-12-20: the two lowered floor pieces raised flush to the plates (the user's order)
+
+- **User's order:** *"другой ИИ опустил в указанном на скриншоте месте пол
+  вместе с домом, теперь появилось 2 стыка и лишний слой бордюра из-за
+  этого"* (HUD 13401,16661,-4612.0, the warehouse walkway) → *"указанный
+  кусок поднять по высоте остального пола в локации. учти на карте таких 2
+  места опущенных ниже глобального пола"* → *"просто выровнять пол"* (no
+  step analysis, minimal tokens). Later frames at HUD 13059,17021 and
+  12953,16997: *"сплющил бордюр а пол без изменений"*, *"дело не в материале
+  … а в ВЫСОТЕ"*, *"полы на разной высоте а ты не можешь это найти"*.
+- **What git says:** since the tag `golden-road-20261115` (54dadb9) the
+  authored data of the spot is identical (`map.json`, `O_DE_Btm.gltf/.bin`,
+  `O_DE_Btm_Obj01`, `BSP_Polys353.bin`, `BSP_Polys3993.bin`, the brush
+  records in `bsp.json` at 54dadb9 / 1efc64f / 2d9cfdb / 648d50e / HEAD; the
+  tag's `world.gd` had no height offsets). Only `LevelBSP.bin` and
+  `levelbsp.json` changed (DEVLOG-85/173/179). The two-level look is the
+  authored one: `Polys3993` (top Z -4612.0, the warehouse walkway) and
+  `Polys360` (top Z -4611.3447, the path at ~12504,15431) against the plates
+  `Polys353/345/348/350` (top Z -4601.3447). The raise is a deliberate
+  deviation by the user's order. History: DEVLOG-203 "leveled" by LOWERING
+  the plate to the road (rejected, DEVLOG-208), DEVLOG-212 again (reverted,
+  DEVLOG-213: "leveling the floor was not the task").
+- **Implementation (`scripts/world.gd` only; `scripts/player.gd` untouched):**
+  - `_raise_lowered_floor()` in `_build_bsp_brushes()` rebuilds the top of
+    the two brushes as a traced outline (`RAISED_FLOOR_TOPS`; traced by
+    `tmp/trace_217/outline.py` against an `L2_TRI_DUMP` of the authored
+    state) at `GLOBAL_FLOOR_TOP - 2 mm` = -46.0154: along the seams 0.12 m
+    under the plates (0.25 m under raised bases), the end edges on their
+    original lines, the authored texel projection and winding kept, +Y
+    normals; the side faces grow to the new top; the render mesh and the
+    trimesh collider come from the same result.
+  - The stair-landing ends carry a 0.30 m apron (19 degrees) down to the
+    landing (-46.115): a smooth walk, no step assist.
+  - Capets: `O_DE_Btm_Obj01` actor 146 (+10.455 raw) and `O_DE_Btm_Obj03`
+    actors 138/597 (+9.8) follow the piece; the ends overhanging the
+    landings taper to zero over the overhang. Only triangles FLAT on the
+    capet level move (a +/-4 cm band around `RAISED_CAPETS[..][6]`): the
+    walkway capet's mesh is one ribbon with a second segment — the 15-degree
+    ramp up to the tunnel-exit bridge (x 143 -> 149.7, -46.11 -> -43.94) —
+    which stays as authored. The raised capet collides on a body of its own;
+    the ribbon's authentic collision set (DEVLOG-178) is untouched.
+  - `_hide_curb_under_raised()`: the curb runs edging the two pieces lay
+    1.8 mm under the new tops (depth-buffer speckle at a distance — the
+    user's "сплющил бордюр"). Every `O_DE_Btm` triangle in the band
+    -46.125..-46.010 is CLIPPED against the outlines (Sutherland-Hodgman per
+    edge; 165 triangles cut, 0 dropped whole); collision follows the render
+    mesh (DEVLOG-213).
+  - `L2_NO_FLOOR_RAISE=1` restores the authored pieces.
+- **The wrong turns, kept as the record:**
+  1. A measured step-assist rise ended in a 0.13-0.32 m hop on the 0.10 m
+     end risers; zeroing that velocity in `player.gd` removed the hop but
+     stalled five authentic tunnel-exit walks (`road_lip`, `west z=159.5..
+     160.25`: stopped at x=154.45). Reverted; the aprons removed the need.
+  2. The first capet hook replaced the whole ribbon's collider and raised
+     its ramp segment: the same five lanes stopped at x=154.4, then
+     149.6-150.1. Found by the harness + `tmp/trace_217/lane_probe.gd`.
+  3. **A splice put the apron block inside a `new_uvs.append(...)` call:
+     `world.gd` failed to parse and the project did not load for the user.**
+     RULE: `godot --headless --path . --check-only -s res://scripts/world.gd`
+     after EVERY script edit, before anything else runs.
+  4. The vertex-inside test dropped 4 triangles only (the curb ribbons are
+     long, their vertices lie outside the outline) — replaced by clipping.
+  5. Three rounds were spent telling the user the dark band was "texture"
+     while the frames showed a real step (see below). Reproduce the user's
+     camera FIRST (landmarks -> bearing; small `L2_ZOOM` = a NEAR camera).
+- **Verification (numbers):**
+  - `L2_FLOOR_PROFILE 12953,16997 -> 12953,16650` (physics): plate -46.013
+    to game Y 16913, the raised top -46.015 from Y 16908 on (the old top
+    -46.220 below it). Authored: -46.120. The section at X=13059: plate
+    -46.013 / walkway -46.015 / capet -46.004 / plate -46.013.
+  - Seam scans against the dump: exposed curb samples 3141/3216/2505/1483
+    -> 0; see-through 1 -> 0. Height-class map
+    (`tmp/trace_217/hclass.py`): no lowered cell inside either piece.
+  - Tunnel-exit lane probe (`lane_probe.gd`, z=160.0, x 146..158): identical
+    with the raise OFF and ON (25 points).
+  - Seam walks (`tmp/trace_217/raised_floor_walk.gd`, 16 cases): all
+    arrive; `p2_tip_to_path` ends 1.63 m short (target killed) — pending.
+  - Standard harness vs `tmp/trace_215/*_after.log`: 10/32 bit-identical,
+    31/32 the same outcome (end point within 1 cm, frames within 2); the
+    differing lane `west z=162.25` is a stuck-at-start lane in the reference
+    too (frames 36 -> 38, 3 cm). New post-217 reference logs:
+    `tmp/trace_217/reg_otm.log`, `sweep.log`, `walk_after.log`.
+  - Render gate, Forward+, `L2_TIME=13.00`, fresh import, run twice — the
+    second run after the curb clipping under the raised tops (the committed
+    state): the user's first view (before -> after) px>8 576370 / px>30
+    81685; baseline px>8: descent 2, spawn_view 139, upper_street 947,
+    entrance_road 1764 (both sparse dark speckles, ~2 % fill of their
+    boxes, luminance ~45 — the documented creation-order z-fight noise),
+    stairway_plaza 10279, spawn_plaza 12009 (the walkway itself in frame);
+    script/parse/shader errors 0 in all seven frames. Gate #1 (before the
+    clipping): 576380 / 81694; descent 0, spawn_view 130, stairway_plaza
+    10287, spawn_plaza 11990.
+- **FOUND, NOT CHANGED — the user's call:** the band in the user's frames
+  #2/#3 is NOT the walkway. It is the building row's own base slabs:
+  `O_DE_WH` (the warehouse) -45.8740 and `O_DE_H02` -45.8730 against the
+  street plate -46.0134 — **+14 cm**, 4.3 m north / 5 m north-east of HUD
+  12953,16997; the shop floor `Polys124` -45.6936 (+32 cm). The slab is
+  1.2 m wide (`DE_V_floor`), its riser and the slab read as a dark trench in
+  shadow. Authored data, unchanged since the tag. Leveling it means either
+  the street strip up to -45.874 or the buildings down 14 cm — asked, not
+  answered; left as is.
+- **Also left:** the stair landings at the ends of both pieces stay at
+  -46.115 (the top landings of stairs that descend to -46.886); they connect
+  through the aprons.
+- **Status:** both lowered pieces level with the plates, verified by
+  physics profile, dumps, walks and renders. Local commit, **no push**.
