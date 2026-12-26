@@ -2070,8 +2070,14 @@ const RAISED_FLOOR_TOPS := {
 }
 
 
+## DEVLOG-218: the DEVLOG-217 raise is OPT-IN. Raised, the two pieces stand
+## 10 cm over everything that stays at the road level (the stair landings at
+## -46.115, the road slabs at -46.120): from the west landing the walkway is
+## "a useless layer on top" (the user's verdict, HUD 12140,16904,-4611.4).
+## The default is the authored floor again — the same heights as every git
+## state. L2_FLOOR_RAISE=1 restores the raise for A/B; L2_NO_FLOOR_RAISE wins.
 func _floor_raise_enabled() -> bool:
-	return OS.get_environment("L2_NO_FLOOR_RAISE") == ""
+	return OS.get_environment("L2_FLOOR_RAISE") != "" and OS.get_environment("L2_NO_FLOOR_RAISE") == ""
 
 
 ## DEVLOG-217: the curb runs edging the two raised pieces lie 1.8 mm under
@@ -2144,14 +2150,27 @@ func _outside_outline(piece: Array, poly: Array, sign: float, out_pieces: Array)
 	# what is left lies inside the outline: dropped
 
 
+## Clip of the O_DE_Btm curb. Two independent parts:
+##  - DEVLOG-218 (default): the curb parts lying UNDER the plaza plates.
+##  - DEVLOG-217 (L2_FLOOR_RAISE=1 only): the parts under the raised outlines.
 func _hide_curb_under_raised(inst: MeshInstance3D) -> void:
-	if not _floor_raise_enabled() or inst.mesh == null:
+	if inst.mesh == null:
 		return
 	var xf: Transform3D = inst.global_transform
 	var src: Mesh = inst.mesh
 	var out := ArrayMesh.new()
 	var dropped := 0
 	var cut := 0
+	# DEVLOG-218: the curb parts lying UNDER the plaza plates are clipped too.
+	# The curb cap (wall05, -46.0172) runs 0.2 m under every plate edge and
+	# is only 3.8 mm below the plate top (-46.0134): the plates' top fragments
+	# are wound back-facing from above (cross = +Y) and the front-facing cap
+	# renders THROUGH them — the dark band along every curb ("the extra curb
+	# layer", "2 seams"). Hidden by design, visible only as that band. The
+	# sources are the plate-level floor01 tops (the DEVLOG-211 reader).
+	# L2_NO_CURB_UNDER_PLATE_CLIP=1 restores the raw curb for A/B.
+	var plate_tops: Array = [] if OS.get_environment("L2_NO_CURB_UNDER_PLATE_CLIP") != "" \
+			else _plaza_floor_tops()
 	for si in range(src.get_surface_count()):
 		var sarr: Array = src.surface_get_arrays(si)
 		var verts: PackedVector3Array = sarr[Mesh.ARRAY_VERTEX]
@@ -2182,15 +2201,49 @@ func _hide_curb_under_raised(inst: MeshInstance3D) -> void:
 				tri.append(rec)
 			var pieces: Array = [tri]
 			if in_band:
-				for polys in RAISED_FLOOR_TOPS:
+				for polys in (RAISED_FLOOR_TOPS if _floor_raise_enabled() else []):
 					var poly: Array = RAISED_FLOOR_TOPS[polys][0]
 					var sign := 1.0 if _outline_area2(poly) > 0.0 else -1.0
 					var kept: Array = []
 					for piece in pieces:
 						_outside_outline(piece, poly, sign, kept)
-					pieces = kept
+						pieces = kept
 					if pieces.is_empty():
 						break
+				if not plate_tops.is_empty():
+					for td in plate_tops:
+						var pbox: AABB = (td as Dictionary)["box"]
+						var kept2: Array = []
+						for piece in pieces:
+							var lo_x := INF
+							var hi_x := -INF
+							var lo_z := INF
+							var hi_z := -INF
+							var hi_y := -INF
+							for rec in piece:
+								var wp: Vector3 = (rec as Array)[0]
+								lo_x = minf(lo_x, wp.x)
+								hi_x = maxf(hi_x, wp.x)
+								lo_z = minf(lo_z, wp.z)
+								hi_z = maxf(hi_z, wp.z)
+								hi_y = maxf(hi_y, wp.y)
+							if hi_x < pbox.position.x or lo_x > pbox.end.x \
+									or hi_z < pbox.position.z or lo_z > pbox.end.z:
+								kept2.append(piece)
+								continue
+							var d: Dictionary = td
+							# only a top ABOVE the piece hides it
+							if (d["a"] as Vector3).y <= hi_y + 0.001:
+								kept2.append(piece)
+								continue
+							var poly: Array = [[(d["pa"] as Vector2).x * 100.0, (d["pa"] as Vector2).y * 100.0],
+									[(d["pb"] as Vector2).x * 100.0, (d["pb"] as Vector2).y * 100.0],
+									[(d["pc"] as Vector2).x * 100.0, (d["pc"] as Vector2).y * 100.0]]
+							var sign2 := 1.0 if _outline_area2(poly) > 0.0 else -1.0
+							_outside_outline(piece, poly, sign2, kept2)
+						pieces = kept2
+						if pieces.is_empty():
+							break
 			if pieces.is_empty():
 				dropped += 1
 				changed = true
@@ -2224,7 +2277,8 @@ func _hide_curb_under_raised(inst: MeshInstance3D) -> void:
 	if dropped == 0 and cut == 0:
 		return
 	inst.mesh = out
-	print("floor raise: ", dropped, " curb triangles dropped, ", cut, " cut under the raised tops")
+	print("curb clip: ", dropped, " triangles dropped, ", cut,
+			" cut (under the plates", ", under the raised tops" if _floor_raise_enabled() else "", ")")
 
 
 ## Rebuilds a lowered floor brush at the plate level: the top surface becomes

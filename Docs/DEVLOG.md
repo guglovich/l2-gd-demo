@@ -12656,3 +12656,110 @@ hypothesis for the 4 Pir02 towers); the user's observations recorded.
   through the aprons.
 - **Status:** both lowered pieces level with the plates, verified by
   physics profile, dumps, walks and renders. Local commit, **no push**.
+  **Superseded the same day by DEVLOG-218: the raise is opt-in (`L2_FLOOR_RAISE=1`).**
+
+## DEVLOG-218 — 2026-12-26: the git walk, the dark band's real cause, the raise made opt-in
+
+- **User's task:** *"пройдись по локальному гиту и по гитхубу. там был
+  рабочий пол с нормальной высотой и рабочий бордюр"*; then the verdict on
+  the raised walkway — *"ты создал очередной бесполезный слой поверх. и
+  пишешь что проблем высот нету"* (HUD `12140,16904,-4611.4`); then *"пол
+  кривой именно по высоте. там щели в полу именно из-за разной высоты, это же
+  видно и по бордюру. у тебя есть и локальный гит и гитхаб чтобы взять и
+  сравнить разные версии"* (HUD `13200,16723,-4612.0`, the GitHub tags page).
+- **Git walk:**
+  - GitHub `origin/master` = `92968ce` ("DEVLOG-211 sync"), an ancestor of
+    local master (local 8 ahead at the time). Tags on both: 
+    `golden-road-20261115` (92ead99) and `savepoint-before-world-edit`
+    (b143eb1, 2026-11-09). Nothing on GitHub that is not local.
+  - Assets: `BSP_Polys3993.gltf`, `BSP_Polys360.gltf`, `BSP_Polys353.gltf`
+    were last changed by `e0ad87e` (DEVLOG-153), before that `1141251`;
+    the local vertex ranges are identical in all three revisions. `map.json`
+    is unchanged since `99c8813`, `bsp.json` since `042866d`. Since DEVLOG-198
+    (`1543990`) only `scripts/world.gd`, `scripts/player.gd`, `project.godot`
+    and four `pbr_height.png` changed outside Docs/tools.
+  - HungerG's code in the default path: `_level_polys353` (DEVLOG-203) and
+    `_replace_otm_curb` (209–211) are OFF unless their `L2_*` switches are
+    set. What stayed on is the full render trimesh collision of `O_DE_Btm`
+    (DEVLOG-213).
+  - Measured (`tmp/trace_218/git_states.sh`: clean worktrees, fresh import,
+    Godot 4.8 headless, `L2_FLOOR_PROFILE` — physics only), top surface in raw
+    units at the user's points:
+
+    | state | X=12953, Y 16997→16650 | Y=16661, X 13000→13500 | X=13401, Y 16400→16900 |
+    |---|---|---|---|
+    | golden `92ead99` | plate −46.013 (16916..16997) / `O_DE_Btm` −46.084..−46.044 (16904..16910) / `Polys3993` −46.120 (16650..16899) | `Polys3993` −46.120 | capet −46.109 (16400..16510) / `Polys3993` −46.120 (16520..16790) / `O_DE_Btm` −46.106..−46.036 (16800..16810) / plate −46.013 (16820..16900) |
+    | `1543990` | identical | identical | identical |
+    | GitHub `92968ce` | plate / `O_DE_Btm` −46.017 flat (the synthetic cap) / −46.120 | −46.120 | … / `O_DE_Btm` −46.017 / … |
+    | `1b3d00b` (before 217) | identical to golden | identical | identical |
+
+  - **Conclusion:** no committed state has the two pieces at the plate
+    level; the only difference between states at this spot is the GitHub
+    state's flat synthetic cap (−46.017) against the authentic bevel
+    elsewhere. "The working floor" of every state is the authored
+    multi-level floor: plates −46.0134 | curb | road and landings
+    −46.115…−46.120.
+- **The dark band — the real cause** (a 6 m top-down camera at `L2_BRIGHT`):
+  a dark strip 0.22 m wide lies ON the plate, 0.13–0.35 m north of the seam
+  (x=130.3: z 169.10..169.32, L 48–61 against the plate's ~85). The stack
+  under it: plate top −46.0134 / `O_DE_Btm` cap `wall05` −46.0172 (3.8 mm
+  lower) / plate underside. The cap runs ~0.2 m under every plate edge. The
+  strip exists only where the plate fragment above is wound back-facing from
+  above — `Polys353` surfaces 0/4/6 (`cross = +Y`): dark for x ≥ 129.0 m,
+  absent at x ≤ 128.6 m (surface 2, front-facing). With the front-facing
+  raised top of 217 inserted between the two, the strip was absent there.
+  Sun shadows off: 20 pixels differ — not a shadow. Authored state vs
+  raised: pixel-identical rows. This strip is the constant behind every
+  report since DEVLOG-194: "floating curb layer", "curb-overlap skin", "an
+  extra layer in height and width", "2 seams", "сплющил бордюр а пол без
+  изменений". HungerG's DEVLOG-209–211 rebuild kept a cap 3.8 mm under the
+  plate — the band survived it ("оба бага на месте").
+- **Fix (`scripts/world.gd`, `_hide_curb_under_raised`):** the curb triangles
+  in the height band are clipped against the plate-level `DE_V_floor01` tops
+  (`_plaza_floor_tops()`: 206 triangles from Polys350/353/345/348), and only
+  where the top is ABOVE the curb part. Hidden by design, those parts are now
+  gone from the render mesh and (DEVLOG-213) from the collider. Default on;
+  `L2_NO_CURB_UNDER_PLATE_CLIP=1` is the A/B. Boot line: `curb clip: 4
+  triangles dropped, 204 cut (under the plates)`.
+- **The DEVLOG-217 raise is opt-in.** Raised, the two pieces stand 10 cm over
+  everything that stays at the road level; from the west landing (`O_DE_Btm`
+  landing −46.115 for X 12140..12228, the piece starts at X 12231) the
+  walkway with its capet borders is "a useless layer on top".
+  `_floor_raise_enabled()` is now `L2_FLOOR_RAISE=1` only (`L2_NO_FLOOR_RAISE`
+  wins). The default floor is the authored one again.
+- **Verification of the final state (authored floor + the clip):**
+  - Parse gate 0 errors. Triangle dump: 12 ERROR lines, the same set as the
+    217 dump. Profiles p1/p3/p4 = golden (the table above). The user's spot:
+    p5 (Y=16904, X 12140→12640) landing −46.115 → `Polys3993` −46.120 from X
+    12234; p6 (X=12140, Y 16604→17104) capet −46.109 (16604..16804) /
+    `O_DE_Btm` −46.116..−46.045 (16814..17094) / plate −46.013 at 17104.
+  - Movement: `movement_regression_otm` 6/6 and `road_player_sweep` 26/26
+    bit-identical to the pre-217 references (`tmp/trace_215/*_after.log`).
+  - Render gate (fresh import, Forward+, `L2_TIME=13.00`): 10 frames,
+    script/parse/shader errors 0. The clip alone (top-down bright, authored
+    floor in both frames): px>8 38772 / px>30 19849; the band rows after it
+    L=89.5. Baselines vs `Docs/baseline`, px>8/px>30: upper_street 755/137,
+    entrance_road 1054/201, descent 80/0, stairway_plaza 11190/1502,
+    spawn_plaza 9013/1260, spawn_view 142/51 (before this entry: 947, 1764,
+    2, 10279, 12009, 139). The two road views lost part of their speckle
+    noise; the two plaza views carry the removed band. The baseline PNGs are
+    NOT re-recorded — the user approves the curb look first.
+- **Found, not changed:** (1) the plate top winding — `Polys353` surfaces
+  0/4/6 are back-facing from above, and a front-facing surface a few mm
+  under a back-facing fragment renders through it (the mechanism of the
+  band); other back-facing floor fragments may explain part of the
+  documented "creation-order z-fight speckles". (2) The building base slabs
+  +14 cm (DEVLOG-217). (3) The exposed cap strip (`wall05`, 0.23 m,
+  −46.0172) and the bevel (`wall01`, 0.15 m) between the plate and the road
+  stay as imported.
+- **Artifacts:** `tmp/trace_218/` (`git_states.sh`, `runs.py`, `seamscan.py`,
+  `column.py`, `actors_near.py`, `gltf_z.py`, `verify_all.sh`,
+  `versions.sh`, the logs; captures in `tmp/captures/{top_bright,
+  top_authored,top_noshadow,top_plateclip,g_*,f_top_bright}`); worktrees
+  `../.l2_wt/<commit>` (removed after use). All regenerable.
+- **Traps:** the user's own godot may be running — every verification script
+  here waits with `wait_free` (never two instances). `look_at` nearly
+  straight down mirrors X (image right = −X); a 6 m top-down camera is
+  1 cm/px at 1600×900.
+- **Status:** the floor is the authored one; the dark band along the curbs
+  is removed; the raise is A/B only. Local commit, **no push**.
