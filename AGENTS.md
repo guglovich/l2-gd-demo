@@ -56,6 +56,16 @@ no server, no mobs. Native Linux target (no Wine), test machine: this Arch box.
   git-ignored): a fresh clone has none, re-capture them first. The retired
   Compatibility renders are in `Docs/baseline/compatibility_20261120/`
   (history only — never diff against them).
+- **The 2026-12-19 PNGs carry a bug (DEVLOG-219).** That re-record was made
+  from the DEVLOG-216 state, which already contained DEVLOG-173's
+  inside-out plate faces (`2d9cfdb` is an ancestor of `1b3d00b`): in
+  `stairway_plaza.png` and `spawn_plaza.png` the plaza plates are their
+  UNDERSIDES 6 cm low, with 45 m² of holes and the curb cap standing over
+  them. They are not a reference for the plate/floor look; the approved
+  floor is the tag's own state (the plate tops rendered). Re-record them
+  once the user approves the look after DEVLOG-219 — until then a floor fix
+  is verified by the geometry gates (the facing audit, the hole area, the
+  floor profiles) and the user's captures.
 - **The state:** the road pieces render their AUTHORED textures and UVs
   (no world-uv, no substitutions, no road samplers); Polys3977/3987 hidden
   (hide-redundant); the wheel zoom + the camera collision live; L2_BRIGHT
@@ -158,6 +168,19 @@ plausible but irrelevant terrain hits. `L2_SPAWN` takes the HUD order
   z-fight/shadow speckles across the baseline cameras (~11k stray pixels per
   view). Read the glTF/JSON files with `FileAccess` instead.
 - Check winding numerically with `L2_TRI_DUMP` (`gn` vs `vn`), never by eye.
+- **Geometry that bypasses the glTF importer must be emitted in Godot order
+  (PERMANENT rule — DEVLOG-219).** Godot's glTF importer reverses every
+  triangle (glTF counter-clockwise front faces → Godot clockwise). Anything
+  read from a glTF FILE and fed straight to `add_surface_from_arrays`
+  (sidecars such as `bsp_floor_unification.json`) must swap the 2nd and 3rd
+  vertex of each triangle — file order at runtime = inside-out faces. The v1
+  unification sidecar did exactly that: from 2026-11-25 (DEVLOG-173) every
+  plate top of the village was back-facing from above and the one-sided BSP
+  rule (`cull_back`, DEVLOG-153) culled it — the plates rendered as their
+  own undersides 6 cm low with the curb cap standing over them ("щели",
+  "пол кривой по высоте", the curb "layer"). Audit: the package poly normal
+  (`bsp2.parse_polys`) against the dump (`L2_TRI_DUMP`: front-facing from
+  above ⇔ `gn.y < 0`).
 
 ## Tool peculiarities (discovered the hard way)
 

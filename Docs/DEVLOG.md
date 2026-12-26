@@ -12714,6 +12714,11 @@ hypothesis for the 4 Pir02 towers); the user's observations recorded.
   extra layer in height and width", "2 seams", "сплющил бордюр а пол без
   изменений". HungerG's DEVLOG-209–211 rebuild kept a cap 3.8 mm under the
   plate — the band survived it ("оба бага на месте").
+  **Corrected by DEVLOG-219:** the back-facing plate fragments are NOT
+  authored. `bsp_floor_unification.json` (DEVLOG-173, 2026-11-25) emitted
+  every replaced plate face inside-out; ALL plate tops (411 m²) were culled
+  from above, 366 m² of plates drew as their own undersides 6 cm low and
+  45 m² were see-through. Fixed at the source in 219.
 - **Fix (`scripts/world.gd`, `_hide_curb_under_raised`):** the curb triangles
   in the height band are clipped against the plate-level `DE_V_floor01` tops
   (`_plaza_floor_tops()`: 206 triangles from Polys350/353/345/348), and only
@@ -12748,7 +12753,9 @@ hypothesis for the 4 Pir02 towers); the user's observations recorded.
   0/4/6 are back-facing from above, and a front-facing surface a few mm
   under a back-facing fragment renders through it (the mechanism of the
   band); other back-facing floor fragments may explain part of the
-  documented "creation-order z-fight speckles". (2) The building base slabs
+  documented "creation-order z-fight speckles". *(Resolved in DEVLOG-219:
+  our sidecar bug, not authored — every plate face is front-facing on its
+  authored side now.)* (2) The building base slabs
   +14 cm (DEVLOG-217). (3) The exposed cap strip (`wall05`, 0.23 m,
   −46.0172) and the bevel (`wall01`, 0.15 m) between the plate and the road
   stay as imported.
@@ -12762,4 +12769,130 @@ hypothesis for the 4 Pir02 towers); the user's observations recorded.
   straight down mirrors X (image right = −X); a 6 m top-down camera is
   1 cm/px at 1600×900.
 - **Status:** the floor is the authored one; the dark band along the curbs
-  is removed; the raise is A/B only. Local commit, **no push**.
+  is removed; the raise is A/B only. Local commit, **no push**. *The real
+  cause of the band and of the "crooked floor" is DEVLOG-173's inside-out
+  plate faces — see DEVLOG-219.*
+
+## DEVLOG-219 — 2026-12-26: the floor divergence found in git — DEVLOG-173 emitted the plate faces inside-out
+
+- **User's task:** *"пол кривой именно по высоте. там щели в полу именно из-за
+  разной высоты, это же видно и по бордюру. у тебя есть и локальный гит и
+  гитхаб чтобы взять и сравнить разные версии"*; *"мне не нужны картинки. я и
+  так знаю как выглядел пол. тебе дали гит для поиска расхождения пола"*. Method:
+  git + numbers only (package normals, triangle dumps, plan-view areas); renders
+  solely for the gate, none shown to the user.
+- **The trail:**
+  1. `git log -S'cull_back'`: the one-sided BSP rule (the shader discard +
+     `_bsp_material(two_sided)`) came in `e0ad87e` (DEVLOG-153, 2026-11-23),
+     after the golden tag `92ead99` (its shader has no discard). Since then
+     the WINDING of every BSP face decides whether it renders at all.
+  2. The package is consistent. 774 brush faces carry a compiled surf: Newell
+     of the stored vertex order agrees with `FPoly.Normal` on all 774, and
+     with the compiled `FBspSurf.pNormal` on all 539 faces of ADD brushes
+     (`CsgOper=1`; on 2 of 235 SUBTRACT faces — the engine flips those, they
+     are not rendered). The plate tops are authored UP (+Z), exactly like
+     the road pieces' tops.
+  3. The dump of the committed state (`dc29dbc`): 51 % of the village floor's
+     horizontal area back-facing from above (`facing.py`). The facing audit
+     against the package normals (`facing_audit.py`; surfaces matched to
+     brush faces through `bsp.json`): 104 faces, 96 agree, **8 OPPOSITE —
+     542 m²: Polys345/348/350/353 faces 0 and 1 = the tops AND the bottoms of
+     all four plates.** The road pieces Polys360/363/3983/3993 agree.
+  4. Those brushes (+ Polys372) are exactly the set rewritten by
+     `bsp_floor_unification.json` — DEVLOG-173, commit `2d9cfdb`, 2026-11-25.
+  5. The code: `tools/l2strict/unify_bsp_floors.py` reads the triangles from
+     the glTF FILE (`read_accessor`), keeps the file's sign, and
+     `_apply_bsp_floor_unification` feeds them to `add_surface_from_arrays`
+     with no import step. Godot's glTF importer reverses every triangle
+     (glTF counter-clockwise front faces → Godot clockwise). From the files:
+     every glTF top is stored with `cross = +Y`; after the import the road
+     top is `−Y` in the dump (renders), the plates' replaced tops stay `+Y`
+     (culled). 24 replaced surfaces, 505 triangles — all inside-out.
+- **What the village floor was since 2026-11-25** (`holes2.py`, plan view of
+  the four plates): of the plate tops **411 m² were culled from above**;
+  366 m² drew as the plates' own UNDERSIDES 6 cm low (−46.0734, underside
+  UVs); **45 m² were SEE-THROUGH** (Polys345 22.3, Polys350 23.0 — the bottom
+  outline is smaller than the top). The `O_DE_Btm` cap (−46.0172, a static
+  with correct winding) stayed visible ABOVE that sunken surface along every
+  plate edge. This is the "crooked floor", the "slits", the "curb layer in
+  height and width", the "2 seams" — every report since DEVLOG-194
+  (2026-11-26) was made against this floor, and so was the judgment of the
+  DEVLOG-217 raise ("a layer on top").
+- **Fix (at the source):** `unify_bsp_floors.py` emits the triangles in
+  Godot order (`godot_order`: every (a, b, c) → (a, c, b)); build tag
+  `exact-native-floor-subtraction-v2`. `assets/maps/20_18/
+  bsp_floor_unification.json` regenerated by the tool (v1 kept at
+  `tmp/trace_219/bsp_floor_unification_v1.json`). `cmp_sidecar.py`: the same
+  24 surfaces, the same 505 triangles, max |v2 − swap(v1)| = 0 — the
+  identical geometry, only the vertex order changed. `world.gd` needed no
+  change for the fix itself.
+- **The curb is the AUTHORED one by default.** The levelling written earlier
+  in this entry (caps and bevel tops to the plate top, bevel feet to the
+  road) moves authored heights — per the golden-baseline rules that waits for
+  the user's approval of the look. It stays as an A/B: `L2_CURB_LEVEL=1`
+  (3783 vertices moved; it is PARTIAL — bevel triangles with sloped tops are
+  not classified, so at X=13200 the bevel stays ~2 cm low). The authored
+  seams, measured (`curbfeet.py`, 59 foot vertices): the bevel foot −46.1170
+  against Polys3983/3993 at −46.120 (3.0 mm) and against Polys360/363 at
+  −46.1134 (the foot buried 3.6 mm); the cap −46.0172 and the bevel top
+  −46.0261 under the plate top −46.0134.
+- **Verification of the final state (sidecar v2, authored curb):**
+  - Parse gate 0 errors. Dump: 12 ERROR lines (the same set as before).
+    **Plate tops front-facing from above 100 % (0 % before); bottoms facing
+    down 100 %.** Facing audit: 104 of 104 agree, 0 opposite. Culled tops
+    0 m², holes 0 m². `curb clip: 4 triangles dropped, 206 cut (under the
+    plates); levelled with the floors: 0 vertices`.
+  - Profiles (`L2_FLOOR_PROFILE`) = the golden table of DEVLOG-218: p1
+    (X=12953) plate −46.013 / bevel −46.084..−46.044 / road −46.120; p5
+    (Y=16904) landing −46.115 → road −46.120 from X 12234; p6 (X=12140)
+    capet −46.109 / bevel / plate −46.013; p7 (X=13200, the user's camera)
+    road −46.120 / bevel −46.088..−46.053 / plate −46.013.
+  - Movement: `movement_regression_otm` 6/6, `road_player_sweep` 26/26,
+    bit-identical to the pre-217 references.
+  - Render gate (fresh import, Forward+, `L2_TIME=13.00`): 11 frames,
+    script/parse/shader errors 0. The fix alone (the 218 frames → final, the
+    same cameras): west landing `12140,16904` 47 834 px > 8 / 2 469 > 30
+    (bbox y 345..899 — the floor only); seam view 297 046 / 25 171; top-down
+    bright 300 111 / 76 908. The user's camera `13200,16723` → north: 66 157
+    / 2 200 (y 321..782). Levelling A/B on the fixed floor: 3 937 / 690.
+  - **The pixel gate against `Docs/baseline` is NOT green and cannot be for
+    this change** — reported as measured. px > 8 / px > 30, final [the 218
+    state]: upper_street 2781/337 [755/137], entrance_road 4598/396
+    [1054/201], descent 89/0 [80/0], stairway_plaza 46145/1982 [11190/1502],
+    spawn_plaza 31145/1557 [9013/1260], spawn_view 147/61 [142/51]. The
+    growth is entirely in the 8..30 band over the plate area (mean |d|
+    0.72 against 0.19): the plates now show their top-face texel mapping.
+    **Those PNGs were re-recorded on 2026-12-19 from the DEVLOG-216 state,
+    which already contained this bug** (`2d9cfdb` is an ancestor of
+    `1b3d00b`) — the plaza views of the baseline show the broken plates
+    themselves. DEVLOG-216 notes the re-record was never user-approved. The
+    approved floor is the tag `golden-road-20261115` (two-sided BSP, the
+    plate tops rendered). Not re-recorded here — after the user's look.
+- **Earlier in this entry, on the levelling:** with `L2_CURB_LEVEL=1` on the
+  still-broken plates the landing view changed 231 154 px > 8 — the landing
+  under the camera moved −46.115 → −46.120 and the camera with it (5 mm);
+  stairway/spawn plaza 13 649 / 14 355 px (the whole curb run changes).
+  Movement 32/32 then too.
+- **AGENTS.md:** two permanent notes — geometry that bypasses the importer
+  is emitted in Godot order; the 2026-12-19 baseline PNGs carry this bug.
+- **Found, not changed:** (1) 229 faces of 49 SUBTRACT brushes carry surfs
+  whose compiled side is opposite to the stored poly normal (the engine's
+  CSG flip); 26 of the brushes are listed in `bsp.json`, none has a glTF
+  file — nothing renders from them, no action. (2) The building base slabs +14 cm (DEVLOG-217). (3) The capets
+  (`O_DE_Btm_Obj01`, −46.1087) stand 11 mm over the road pieces.
+- **Artifacts:** `tmp/trace_219/` (`normals.py`, `facing_audit.py`,
+  `facing.py`, `holes2.py`, `gltf_winding.py`, `cmp_sidecar.py`,
+  `colstack.py`, `seamtop.py`, `curbfeet.py`, `verify.sh`, `verify_fix.sh`,
+  the logs `tri.log` (levelled), `k_tri.log` (final), the v1 sidecar);
+  captures `tmp/captures/{h_*,k_*}`. All regenerable. The worktrees of
+  DEVLOG-218 are removed.
+- **Traps:** the surface index of a dump is NOT the brush face index where
+  `world.gd` re-indexes surfaces (the grate/grey partitions of Polys377;
+  brushes with unrendered faces like Polys3995) — match through
+  `bsp.json` `prim` AND the texture, or the audit reports false opposites.
+  `python3 -I` drops the user site-packages (shapely lives there).
+- **Status:** the plate faces render on their authored side again (the
+  DEVLOG-173 regression removed at the source); the floor is the authored
+  one; the raise (217) and the curb levelling (219) are A/B switches. Local
+  commit, **no push**. The look waits for the user's check against the
+  client.

@@ -2150,17 +2150,34 @@ func _outside_outline(piece: Array, poly: Array, sign: float, out_pieces: Array)
 	# what is left lies inside the outline: dropped
 
 
-## Clip of the O_DE_Btm curb. Two independent parts:
+## Clip and levelling of the O_DE_Btm curb. Three independent parts:
 ##  - DEVLOG-218 (default): the curb parts lying UNDER the plaza plates.
 ##  - DEVLOG-217 (L2_FLOOR_RAISE=1 only): the parts under the raised outlines.
+##  - DEVLOG-219 (L2_CURB_LEVEL=1 only — the default is the AUTHORED curb;
+##    moving authored heights waits for the user's approval of the look): the
+##    run levelled with its floors — the caps and the bevel tops up to the
+##    plate top (-46.0134), the bevel feet down to the road (-46.120). The
+##    authored curb stands 3.8/12.7 mm under the plate top and 3.0-4.3 mm
+##    over the road: two thin seams along every curb ("2 стыка").
+const CURB_CAP_Y := -46.0172
+const CURB_BEVEL_TOP_Y := -46.0261
+const CURB_FOOT_LO := -46.1185
+const CURB_FOOT_HI := -46.1140
+const CURB_BEVEL_TOP_LO := -46.060
+const CURB_BEVEL_TOP_HI := -46.015
+
+
 func _hide_curb_under_raised(inst: MeshInstance3D) -> void:
 	if inst.mesh == null:
 		return
 	var xf: Transform3D = inst.global_transform
+	var inv_xf: Transform3D = xf.affine_inverse()
 	var src: Mesh = inst.mesh
 	var out := ArrayMesh.new()
 	var dropped := 0
 	var cut := 0
+	var levelled := 0
+	var curb_levelling: bool = OS.get_environment("L2_CURB_LEVEL") != ""
 	# DEVLOG-218: the curb parts lying UNDER the plaza plates are clipped too.
 	# The curb cap (wall05, -46.0172) runs 0.2 m under every plate edge and
 	# is only 3.8 mm below the plate top (-46.0134): the plates' top fragments
@@ -2248,6 +2265,37 @@ func _hide_curb_under_raised(inst: MeshInstance3D) -> void:
 				dropped += 1
 				changed = true
 				continue
+			# DEVLOG-219 (opt-in): level the run with its floors (the clip above
+			# kept the original heights; the tops are classified before any move).
+			if curb_levelling and in_band:
+				var before := levelled
+				for piece in pieces:
+					var n_bot := 0
+					var n_top := 0
+					for rec in piece:
+						var wy: float = ((rec as Array)[0] as Vector3).y
+						if wy > CURB_FOOT_LO and wy < CURB_FOOT_HI:
+							n_bot += 1
+						elif wy > CURB_BEVEL_TOP_LO and wy < CURB_BEVEL_TOP_HI:
+							n_top += 1
+					var is_bevel: bool = n_bot >= 1 and n_bot <= 2 and n_top >= 1 \
+							and n_bot + n_top == (piece as Array).size()
+					for rec in piece:
+						var wp: Vector3 = (rec as Array)[0]
+						var ny := wp.y
+						if wp.y > CURB_FOOT_LO and wp.y < CURB_FOOT_HI:
+							ny = FLOOR_LEVEL_Y
+						elif absf(wp.y - CURB_CAP_Y) < 0.0015 or absf(wp.y - CURB_BEVEL_TOP_Y) < 0.0015:
+							ny = OTM_PLAZA_FLOOR_Y
+						elif is_bevel and wp.y > CURB_BEVEL_TOP_LO and wp.y < CURB_BEVEL_TOP_HI:
+							ny = OTM_PLAZA_FLOOR_Y
+						if absf(ny - wp.y) > 1e-6:
+							wp.y = ny
+							(rec as Array)[0] = wp
+							(rec as Array)[1] = inv_xf * wp
+							levelled += 1
+				if levelled != before:
+					changed = true
 			if pieces.size() != 1 or (pieces[0] as Array) != tri:
 				cut += 1
 				changed = true
@@ -2278,7 +2326,8 @@ func _hide_curb_under_raised(inst: MeshInstance3D) -> void:
 		return
 	inst.mesh = out
 	print("curb clip: ", dropped, " triangles dropped, ", cut,
-			" cut (under the plates", ", under the raised tops" if _floor_raise_enabled() else "", ")")
+			" cut (under the plates", ", under the raised tops" if _floor_raise_enabled() else "", ")",
+			"; levelled with the floors: ", levelled, " vertices")
 
 
 ## Rebuilds a lowered floor brush at the plate level: the top surface becomes

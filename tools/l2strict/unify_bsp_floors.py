@@ -32,6 +32,7 @@ COMMON = "DE_V_floor01"
 NATIVE = "DE_V_floor02"
 EPS_HEIGHT = 0.02
 EPS_AREA = 1e-10
+BUILD = "exact-native-floor-subtraction-v2"
 
 
 def read_accessor(gltf: dict, raw: bytes, index: int) -> np.ndarray:
@@ -100,6 +101,24 @@ def rounded(values: np.ndarray) -> list[float]:
     return [round(float(value), 7) for value in values]
 
 
+def godot_order(points: list, width: int) -> list[float]:
+    """Flat rounded (7 decimals) coordinates of the triangles in Godot order:
+    every (a, b, c) -> (a, c, b).
+
+    The sidecar bypasses Godot's glTF importer, which reverses every
+    triangle (glTF counter-clockwise front faces -> Godot clockwise ones).
+    The runtime feeds these triples straight to add_surface_from_arrays, so
+    they must already carry the imported order. v1 emitted the file order:
+    every replaced plate surface came out inside-out, and the one-sided BSP
+    rule (DEVLOG-153) culled the plate TOPS from above (DEVLOG-219).
+    """
+    out: list[float] = []
+    for i in range(0, len(points), 3):
+        for point in (points[i], points[i + 2], points[i + 1]):
+            out.extend(rounded(np.asarray(point, dtype=np.float64)[:width]))
+    return out
+
+
 def main() -> None:
     if len(sys.argv) != 2:
         raise SystemExit(__doc__)
@@ -112,7 +131,7 @@ def main() -> None:
             native.extend(loaded)
 
     output = {
-        "build": "exact-native-floor-subtraction-v1",
+        "build": BUILD,
         "source": {"common": COMMON, "native": NATIVE},
         "stats": {},
         "brushes": {},
@@ -197,8 +216,8 @@ def main() -> None:
         for surface in sorted(changed_surface_ids):
             buffer = surface_buffers[surface]
             replacements[str(surface)] = {
-                "vertices": [coord for point in buffer["vertices"] for coord in rounded(point)],
-                "texcoords": [coord for point in buffer["texcoords"] for coord in rounded(point)],
+                "vertices": godot_order(buffer["vertices"], 3),
+                "texcoords": godot_order(buffer["texcoords"], 2),
             }
             total_out += len(buffer["vertices"]) // 3
             changed_surfaces += 1
