@@ -1,0 +1,6237 @@
+{
+  "schema": 1,
+  "map": "16_21",
+  "source": {
+    "path": "/home/jinseoyeon/Projects/Lineage 2 Godot/tmp/l2/16_21/decrypted/MAPS/16_21.unr",
+    "sha256": "03bdf81624c0c97af877edf486db0e8d0667e3c0c6a458f830576be47feb3d8d",
+    "size": 3123810
+  },
+  "package": {
+    "version": 123,
+    "licensee": 23,
+    "names": 1082,
+    "imports": 151,
+    "exports": 757
+  },
+  "stats": {
+    "actors": 142,
+    "static_mesh_actors": 141,
+    "player_starts": 1,
+    "terrain_infos": 1,
+    "legacy_terrain_sectors": 256,
+    "unique_meshes": 22,
+    "mesh_packages": 4,
+    "texture_packages": 4,
+    "terrain_layers": 9,
+    "terrain_valid_layers": 6,
+    "deleted_static_mesh_actors": 1,
+    "placeable_static_mesh_actors": 140
+  },
+  "class_counts": {
+    "AmbientSoundObject": 217,
+    "Brush": 8,
+    "Camera": 12,
+    "Level": 1,
+    "LevelInfo": 1,
+    "LevelSummary": 1,
+    "Model": 10,
+    "NMoon": 1,
+    "NMovableSunLight": 1,
+    "NSun": 1,
+    "PhysicsVolume": 1,
+    "PlayerStart": 1,
+    "Polys": 10,
+    "SkyZoneInfo": 1,
+    "StaticMeshActor": 141,
+    "StaticMeshInstance": 91,
+    "TerrainInfo": 1,
+    "TerrainSector": 256,
+    "WaterVolume": 1,
+    "ZoneInfo": 1
+  },
+  "actors": [
+    {
+      "index": 16,
+      "class": "PlayerStart",
+      "name": "PlayerStart0",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -100146.2421875,
+        103402.1953125,
+        -3469.759521484375
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": null
+    },
+    {
+      "index": 486,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor8",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -100001.796875,
+        104403.625,
+        -3502.211669921875
+      ],
+      "rotation": [
+        0,
+        -6768,
+        0
+      ],
+      "draw_scale": 1.100000023841858,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "gludio_tree_S",
+        "object": "Generaltree3",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "General",
+          "gludio_tree_S"
+        ],
+        "raw": -36
+      }
+    },
+    {
+      "index": 488,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor9",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -103518.7734375,
+        105017.078125,
+        -3108.13037109375
+      ],
+      "rotation": [
+        544,
+        -16208,
+        1976
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "field_deco_S",
+        "object": "Gludio_general_stone2_3",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Gludio_Stone",
+          "field_deco_S"
+        ],
+        "raw": -37
+      }
+    },
+    {
+      "index": 489,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1117",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -104150.0859375,
+        104371.75,
+        -3631.107177734375
+      ],
+      "rotation": [
+        0,
+        -27752,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "field_deco_S",
+        "object": "Gludio_general_stone3_1",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Gludio_Stone",
+          "field_deco_S"
+        ],
+        "raw": -40
+      }
+    },
+    {
+      "index": 490,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1118",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -104184.4375,
+        104365.78125,
+        -3691.107177734375
+      ],
+      "rotation": [
+        -11232,
+        -27232,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "field_deco_S",
+        "object": "Gludio_general_stone3_1",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Gludio_Stone",
+          "field_deco_S"
+        ],
+        "raw": -40
+      }
+    },
+    {
+      "index": 491,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1159",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -98815.3984375,
+        117988.9453125,
+        -3494.859130859375
+      ],
+      "rotation": [
+        0,
+        11552,
+        0
+      ],
+      "draw_scale": 0.7799999713897705,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "gludio_tree_S",
+        "object": "Generaltree1",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "General",
+          "gludio_tree_S"
+        ],
+        "raw": -20
+      }
+    },
+    {
+      "index": 492,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1136",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -102434.875,
+        113610.0078125,
+        -3622.6796875
+      ],
+      "rotation": [
+        -168,
+        11072,
+        4584
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "field_deco_S",
+        "object": "Gludio_general_stone2_1",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Gludio_Stone",
+          "field_deco_S"
+        ],
+        "raw": -32
+      }
+    },
+    {
+      "index": 504,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor10",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -100868.0078125,
+        116057.59375,
+        -3575.070068359375
+      ],
+      "rotation": [
+        0,
+        -25096,
+        0
+      ],
+      "draw_scale": 1.2999999523162842,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "gludio_tree_S",
+        "object": "Generaltree1",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "General",
+          "gludio_tree_S"
+        ],
+        "raw": -20
+      }
+    },
+    {
+      "index": 505,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor21",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -104103.734375,
+        104629.9453125,
+        -3445.13037109375
+      ],
+      "rotation": [
+        320,
+        -14496,
+        -3440
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "field_deco_S",
+        "object": "Gludio_general_stone2_3",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Gludio_Stone",
+          "field_deco_S"
+        ],
+        "raw": -37
+      }
+    },
+    {
+      "index": 506,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor15",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -103141.3515625,
+        108835.5390625,
+        -3111.606689453125
+      ],
+      "rotation": [
+        0,
+        8544,
+        0
+      ],
+      "draw_scale": 1.2000000476837158,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "gludio_tree_S",
+        "object": "Generaltree1",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "General",
+          "gludio_tree_S"
+        ],
+        "raw": -20
+      }
+    },
+    {
+      "index": 507,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor66",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -99555.359375,
+        102378.9765625,
+        -3476.825927734375
+      ],
+      "rotation": [
+        0,
+        25576,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Quest_worldcamp_S",
+        "object": "Worldcamp_orc03",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "camp_orc",
+          "Quest_worldcamp_S"
+        ],
+        "raw": -50
+      }
+    },
+    {
+      "index": 508,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor28",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -100754.3125,
+        105898.125,
+        -3491.489501953125
+      ],
+      "rotation": [
+        0,
+        7176,
+        0
+      ],
+      "draw_scale": 1.149999976158142,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "gludio_tree_S",
+        "object": "Generaltree3",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "General",
+          "gludio_tree_S"
+        ],
+        "raw": -36
+      }
+    },
+    {
+      "index": 509,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor35",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -101196.3984375,
+        109702.6640625,
+        -3280.711669921875
+      ],
+      "rotation": [
+        0,
+        10384,
+        0
+      ],
+      "draw_scale": 0.949999988079071,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "gludio_tree_S",
+        "object": "Generaltree2",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "General",
+          "gludio_tree_S"
+        ],
+        "raw": -51
+      }
+    },
+    {
+      "index": 510,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor38",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -98944.8359375,
+        115249.4453125,
+        -3387.185546875
+      ],
+      "rotation": [
+        0,
+        54856,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "gludio_tree_S",
+        "object": "Generaltree1",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "General",
+          "gludio_tree_S"
+        ],
+        "raw": -20
+      }
+    },
+    {
+      "index": 511,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor20",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -103888.171875,
+        104111.7265625,
+        -3620.8115234375
+      ],
+      "rotation": [
+        -6632,
+        -20960,
+        0
+      ],
+      "draw_scale": 3.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "field_deco_S",
+        "object": "Gludio_general_stone2_3",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Gludio_Stone",
+          "field_deco_S"
+        ],
+        "raw": -37
+      }
+    },
+    {
+      "index": 512,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor19",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -99397.3828125,
+        100384.984375,
+        -3389.884521484375
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.100000023841858,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "gludio_tree_S",
+        "object": "GeneralBigtree",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "General",
+          "gludio_tree_S"
+        ],
+        "raw": -56
+      }
+    },
+    {
+      "index": 513,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor30",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -100583.828125,
+        106391.796875,
+        -3493.42138671875
+      ],
+      "rotation": [
+        0,
+        -5568,
+        0
+      ],
+      "draw_scale": 0.8999999761581421,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "gludio_tree_S",
+        "object": "Generaltree3",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "General",
+          "gludio_tree_S"
+        ],
+        "raw": -36
+      }
+    },
+    {
+      "index": 514,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor13",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -102375.3671875,
+        111106.3515625,
+        -2985.550537109375
+      ],
+      "rotation": [
+        0,
+        21056,
+        0
+      ],
+      "draw_scale": 0.949999988079071,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "gludio_tree_S",
+        "object": "Generaltree1",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "General",
+          "gludio_tree_S"
+        ],
+        "raw": -20
+      }
+    },
+    {
+      "index": 515,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor34",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -102991.59375,
+        105986.984375,
+        -3158.4736328125
+      ],
+      "rotation": [
+        0,
+        10368,
+        0
+      ],
+      "draw_scale": 0.800000011920929,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "gludio_tree_S",
+        "object": "Generaltree1",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "General",
+          "gludio_tree_S"
+        ],
+        "raw": -20
+      }
+    },
+    {
+      "index": 516,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1151",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -99229.0546875,
+        111725.265625,
+        -3677.6796875
+      ],
+      "rotation": [
+        24,
+        35816,
+        -288
+      ],
+      "draw_scale": 0.800000011920929,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "field_deco_S",
+        "object": "Gludio_general_stone2_1",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Gludio_Stone",
+          "field_deco_S"
+        ],
+        "raw": -32
+      }
+    },
+    {
+      "index": 517,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1137",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -98736.7890625,
+        114489.3671875,
+        -3592.44189453125
+      ],
+      "rotation": [
+        768,
+        0,
+        -3224
+      ],
+      "draw_scale": 0.6000000238418579,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "field_deco_S",
+        "object": "Gludio_general_stone3_2",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Gludio_Stone",
+          "field_deco_S"
+        ],
+        "raw": -46
+      }
+    },
+    {
+      "index": 518,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -100379.9453125,
+        102898.1484375,
+        -3573.756103515625
+      ],
+      "rotation": [
+        0,
+        -25392,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "gludio_tree_S",
+        "object": "GeneralBigtree",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "General",
+          "gludio_tree_S"
+        ],
+        "raw": -56
+      }
+    },
+    {
+      "index": 519,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1123",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -98671.1015625,
+        109293.1953125,
+        -3622.654052734375
+      ],
+      "rotation": [
+        -472,
+        3080,
+        0
+      ],
+      "draw_scale": 0.5,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "field_deco_S",
+        "object": "Gludio_general_stone1_1",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Gludio_Stone",
+          "field_deco_S"
+        ],
+        "raw": -58
+      }
+    },
+    {
+      "index": 520,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor14",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -102898.546875,
+        109678.5546875,
+        -3015.889404296875
+      ],
+      "rotation": [
+        0,
+        -38696,
+        0
+      ],
+      "draw_scale": 1.2000000476837158,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "gludio_tree_S",
+        "object": "Generaltree1",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "General",
+          "gludio_tree_S"
+        ],
+        "raw": -20
+      }
+    },
+    {
+      "index": 521,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1131",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -101857.40625,
+        113134.6640625,
+        -3292.44189453125
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 0.6000000238418579,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "field_deco_S",
+        "object": "Gludio_general_stone3_2",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Gludio_Stone",
+          "field_deco_S"
+        ],
+        "raw": -46
+      }
+    },
+    {
+      "index": 522,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1129",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -102001.25,
+        112848.3984375,
+        -3301.6796875
+      ],
+      "rotation": [
+        -168,
+        -19312,
+        920
+      ],
+      "draw_scale": 0.800000011920929,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "field_deco_S",
+        "object": "Gludio_general_stone2_1",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Gludio_Stone",
+          "field_deco_S"
+        ],
+        "raw": -32
+      }
+    },
+    {
+      "index": 523,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1120",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -103408.2890625,
+        106971.5078125,
+        -3202.948486328125
+      ],
+      "rotation": [
+        -160,
+        -32648,
+        -6
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "field_deco_S",
+        "object": "Gludio_general_stone3_1",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Gludio_Stone",
+          "field_deco_S"
+        ],
+        "raw": -40
+      }
+    },
+    {
+      "index": 524,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1109",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -102410.1015625,
+        102639.8125,
+        -3305.01123046875
+      ],
+      "rotation": [
+        -352,
+        23040,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "field_deco_S",
+        "object": "Gludio_general_stone2_2",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Gludio_Stone",
+          "field_deco_S"
+        ],
+        "raw": -45
+      }
+    },
+    {
+      "index": 525,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1127",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -102470.09375,
+        113795.9296875,
+        -3620.6796875
+      ],
+      "rotation": [
+        344,
+        16896,
+        15712
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "field_deco_S",
+        "object": "Gludio_general_stone2_1",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Gludio_Stone",
+          "field_deco_S"
+        ],
+        "raw": -32
+      }
+    },
+    {
+      "index": 526,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1154",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -99426.1015625,
+        111904.125,
+        -3627.519287109375
+      ],
+      "rotation": [
+        0,
+        -14096,
+        0
+      ],
+      "draw_scale": 1.0499999523162842,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "gludio_tree_S",
+        "object": "Generaltree1",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "General",
+          "gludio_tree_S"
+        ],
+        "raw": -20
+      }
+    },
+    {
+      "index": 527,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1155",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -99035.5859375,
+        115077.6171875,
+        -3392.189453125
+      ],
+      "rotation": [
+        0,
+        33336,
+        0
+      ],
+      "draw_scale": 0.800000011920929,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "gludio_tree_S",
+        "object": "Generaltree1",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "General",
+          "gludio_tree_S"
+        ],
+        "raw": -20
+      }
+    },
+    {
+      "index": 528,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1138",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -102408.015625,
+        106209.46875,
+        -3454.948486328125
+      ],
+      "rotation": [
+        -160,
+        -2640,
+        0
+      ],
+      "draw_scale": 0.8999999761581421,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "field_deco_S",
+        "object": "Gludio_general_stone3_1",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Gludio_Stone",
+          "field_deco_S"
+        ],
+        "raw": -40
+      }
+    },
+    {
+      "index": 529,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1108",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -102289.375,
+        102189.8828125,
+        -3358.01123046875
+      ],
+      "rotation": [
+        -352,
+        -11328,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "field_deco_S",
+        "object": "Gludio_general_stone2_2",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Gludio_Stone",
+          "field_deco_S"
+        ],
+        "raw": -45
+      }
+    },
+    {
+      "index": 530,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1111",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -103652.515625,
+        103955.046875,
+        -3606.8115234375
+      ],
+      "rotation": [
+        -6080,
+        -24328,
+        1608
+      ],
+      "draw_scale": 3.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "field_deco_S",
+        "object": "Gludio_general_stone2_3",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Gludio_Stone",
+          "field_deco_S"
+        ],
+        "raw": -37
+      }
+    },
+    {
+      "index": 531,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1156",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -99967.3359375,
+        108967.9296875,
+        -3663.654052734375
+      ],
+      "rotation": [
+        -472,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "field_deco_S",
+        "object": "Gludio_general_stone1_1",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Gludio_Stone",
+          "field_deco_S"
+        ],
+        "raw": -58
+      }
+    },
+    {
+      "index": 532,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1125",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -99894.0859375,
+        108885.4140625,
+        -3593.14794921875
+      ],
+      "rotation": [
+        -656,
+        -17936,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "field_deco_S",
+        "object": "Gludio_general_stone1_2",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Gludio_Stone",
+          "field_deco_S"
+        ],
+        "raw": -141
+      }
+    },
+    {
+      "index": 533,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1133",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -102085.9140625,
+        114438.34375,
+        -3589.568115234375
+      ],
+      "rotation": [
+        944,
+        11488,
+        88
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "field_deco_S",
+        "object": "Gludio_general_stone3_3",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Gludio_Stone",
+          "field_deco_S"
+        ],
+        "raw": -47
+      }
+    },
+    {
+      "index": 534,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1128",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -98877.765625,
+        109505.1015625,
+        -3695.6796875
+      ],
+      "rotation": [
+        -208,
+        50264,
+        -288
+      ],
+      "draw_scale": 1.5,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "field_deco_S",
+        "object": "Gludio_general_stone2_1",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Gludio_Stone",
+          "field_deco_S"
+        ],
+        "raw": -32
+      }
+    },
+    {
+      "index": 535,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1148",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -100239.0390625,
+        112603.75,
+        -3347.6796875
+      ],
+      "rotation": [
+        -1480,
+        43472,
+        632
+      ],
+      "draw_scale": 2.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "field_deco_S",
+        "object": "Gludio_general_stone2_1",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Gludio_Stone",
+          "field_deco_S"
+        ],
+        "raw": -32
+      }
+    },
+    {
+      "index": 536,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1145",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -102452.96875,
+        114080.4609375,
+        -3676.6796875
+      ],
+      "rotation": [
+        7024,
+        -1216,
+        920
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "field_deco_S",
+        "object": "Gludio_general_stone2_1",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Gludio_Stone",
+          "field_deco_S"
+        ],
+        "raw": -32
+      }
+    },
+    {
+      "index": 537,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1091",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -102432.359375,
+        101807.65625,
+        -3648.985107421875
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "field_deco_S",
+        "object": "Gludio_general_stone3_2",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Gludio_Stone",
+          "field_deco_S"
+        ],
+        "raw": -46
+      }
+    },
+    {
+      "index": 538,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor84",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -101574.5390625,
+        110860.25,
+        -3209.963623046875
+      ],
+      "rotation": [
+        0,
+        7600,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Quest_worldcamp_S",
+        "object": "Worldcamp_orc04",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "camp_orc",
+          "Quest_worldcamp_S"
+        ],
+        "raw": -52
+      }
+    },
+    {
+      "index": 539,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1141",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -99868.140625,
+        117526.5546875,
+        -3558.11767578125
+      ],
+      "rotation": [
+        0,
+        12680,
+        0
+      ],
+      "draw_scale": 0.7799999713897705,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "gludio_tree_S",
+        "object": "Generaltree1",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "General",
+          "gludio_tree_S"
+        ],
+        "raw": -20
+      }
+    },
+    {
+      "index": 541,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1147",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -98842.0859375,
+        120133.796875,
+        -3596.297607421875
+      ],
+      "rotation": [
+        -992,
+        16536,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "field_deco_S",
+        "object": "Gludio_general_stone2_2",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Gludio_Stone",
+          "field_deco_S"
+        ],
+        "raw": -45
+      }
+    },
+    {
+      "index": 542,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1146",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -99446.375,
+        119317.2578125,
+        -3779.6796875
+      ],
+      "rotation": [
+        9968,
+        -1216,
+        920
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "field_deco_S",
+        "object": "Gludio_general_stone2_1",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Gludio_Stone",
+          "field_deco_S"
+        ],
+        "raw": -32
+      }
+    },
+    {
+      "index": 543,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1089",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -103581.6640625,
+        104114.7109375,
+        -3562.01123046875
+      ],
+      "rotation": [
+        736,
+        18536,
+        2000
+      ],
+      "draw_scale": 2.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "field_deco_S",
+        "object": "Gludio_general_stone2_2",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Gludio_Stone",
+          "field_deco_S"
+        ],
+        "raw": -45
+      }
+    },
+    {
+      "index": 544,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1086",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -99064.3828125,
+        102636.4453125,
+        -3568.862060546875
+      ],
+      "rotation": [
+        -112,
+        -20784,
+        -248
+      ],
+      "draw_scale": 0.800000011920929,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "field_deco_S",
+        "object": "Gludio_general_stone3_1",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Gludio_Stone",
+          "field_deco_S"
+        ],
+        "raw": -40
+      }
+    },
+    {
+      "index": 545,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1087",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -101789.59375,
+        101627.15625,
+        -3229.498779296875
+      ],
+      "rotation": [
+        1712,
+        -20896,
+        -1792
+      ],
+      "draw_scale": 1.5,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "field_deco_S",
+        "object": "Gludio_general_stone2_3",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Gludio_Stone",
+          "field_deco_S"
+        ],
+        "raw": -37
+      }
+    },
+    {
+      "index": 546,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1088",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -102066.5234375,
+        101888.7734375,
+        -3326.01123046875
+      ],
+      "rotation": [
+        -168,
+        -41072,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "field_deco_S",
+        "object": "Gludio_general_stone2_2",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Gludio_Stone",
+          "field_deco_S"
+        ],
+        "raw": -45
+      }
+    },
+    {
+      "index": 547,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1090",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -101797.453125,
+        102140.8828125,
+        -3244.498779296875
+      ],
+      "rotation": [
+        0,
+        14312,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "field_deco_S",
+        "object": "Gludio_general_stone2_3",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Gludio_Stone",
+          "field_deco_S"
+        ],
+        "raw": -37
+      }
+    },
+    {
+      "index": 548,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1139",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -100264.1640625,
+        101687.34375,
+        -3502.76416015625
+      ],
+      "rotation": [
+        0,
+        -25392,
+        0
+      ],
+      "draw_scale": 0.8500000238418579,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "gludio_tree_S",
+        "object": "GeneralBigtree",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "General",
+          "gludio_tree_S"
+        ],
+        "raw": -56
+      }
+    },
+    {
+      "index": 549,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1144",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -99206.7734375,
+        119472.5,
+        -3629.297607421875
+      ],
+      "rotation": [
+        -992,
+        3424,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "field_deco_S",
+        "object": "Gludio_general_stone2_2",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Gludio_Stone",
+          "field_deco_S"
+        ],
+        "raw": -45
+      }
+    },
+    {
+      "index": 550,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1100",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -103073.1953125,
+        103833.3671875,
+        -3360.8115234375
+      ],
+      "rotation": [
+        552,
+        -33960,
+        2968
+      ],
+      "draw_scale": 2.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "field_deco_S",
+        "object": "Gludio_general_stone2_3",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Gludio_Stone",
+          "field_deco_S"
+        ],
+        "raw": -37
+      }
+    },
+    {
+      "index": 551,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1135",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -99414.375,
+        119443.2578125,
+        -3795.6796875
+      ],
+      "rotation": [
+        9968,
+        5792,
+        920
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "field_deco_S",
+        "object": "Gludio_general_stone2_1",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Gludio_Stone",
+          "field_deco_S"
+        ],
+        "raw": -32
+      }
+    },
+    {
+      "index": 552,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1140",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -102909.4375,
+        107734.046875,
+        -3117.637939453125
+      ],
+      "rotation": [
+        0,
+        -3672,
+        0
+      ],
+      "draw_scale": 0.949999988079071,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "gludio_tree_S",
+        "object": "Generaltree1",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "General",
+          "gludio_tree_S"
+        ],
+        "raw": -20
+      }
+    },
+    {
+      "index": 553,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor78",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -102135.4140625,
+        103207.953125,
+        -3311.954833984375
+      ],
+      "rotation": [
+        -696,
+        2984,
+        -2136
+      ],
+      "draw_scale": 2.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "field_deco_S",
+        "object": "Gludio_general_stone3_3",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Gludio_Stone",
+          "field_deco_S"
+        ],
+        "raw": -47
+      }
+    },
+    {
+      "index": 554,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1132",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -102146.0703125,
+        114176.3984375,
+        -3625.144775390625
+      ],
+      "rotation": [
+        688,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "field_deco_S",
+        "object": "Gludio_general_stone3_2",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Gludio_Stone",
+          "field_deco_S"
+        ],
+        "raw": -46
+      }
+    },
+    {
+      "index": 555,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1130",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -100593.203125,
+        111836.703125,
+        -3210.712646484375
+      ],
+      "rotation": [
+        -4096,
+        7704,
+        -3096
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "field_deco_S",
+        "object": "Gludio_general_stone2_2",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Gludio_Stone",
+          "field_deco_S"
+        ],
+        "raw": -45
+      }
+    },
+    {
+      "index": 556,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1085",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -102057.390625,
+        102014.0078125,
+        -3293.9833984375
+      ],
+      "rotation": [
+        0,
+        -2600,
+        0
+      ],
+      "draw_scale": 3.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "field_deco_S",
+        "object": "Gludio_general_stone3_3",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Gludio_Stone",
+          "field_deco_S"
+        ],
+        "raw": -47
+      }
+    },
+    {
+      "index": 557,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1107",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -102496.9453125,
+        103061.9375,
+        -3470.862060546875
+      ],
+      "rotation": [
+        -832,
+        -43144,
+        -2496
+      ],
+      "draw_scale": 1.2999999523162842,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "field_deco_S",
+        "object": "Gludio_general_stone3_1",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Gludio_Stone",
+          "field_deco_S"
+        ],
+        "raw": -40
+      }
+    },
+    {
+      "index": 558,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1106",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -102164.0,
+        101885.9375,
+        -3439.862060546875
+      ],
+      "rotation": [
+        0,
+        -13576,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "field_deco_S",
+        "object": "Gludio_general_stone3_1",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Gludio_Stone",
+          "field_deco_S"
+        ],
+        "raw": -40
+      }
+    },
+    {
+      "index": 559,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1143",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -98816.375,
+        120441.0625,
+        -3653.917724609375
+      ],
+      "rotation": [
+        16,
+        9528,
+        3864
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "field_deco_S",
+        "object": "Gludio_general_stone2_1",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Gludio_Stone",
+          "field_deco_S"
+        ],
+        "raw": -32
+      }
+    },
+    {
+      "index": 560,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor849",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -101176.8359375,
+        115354.9453125,
+        -3567.519287109375
+      ],
+      "rotation": [
+        0,
+        9480,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "gludio_tree_S",
+        "object": "Generaltree1",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "General",
+          "gludio_tree_S"
+        ],
+        "raw": -20
+      }
+    },
+    {
+      "index": 561,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1122",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -100083.1328125,
+        108492.5234375,
+        -3573.0302734375
+      ],
+      "rotation": [
+        -336,
+        21200,
+        0
+      ],
+      "draw_scale": 4.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "field_deco_S",
+        "object": "Gludio_general_stone2_3",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Gludio_Stone",
+          "field_deco_S"
+        ],
+        "raw": -37
+      }
+    },
+    {
+      "index": 562,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1134",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -102353.5,
+        113907.703125,
+        -3602.6796875
+      ],
+      "rotation": [
+        -168,
+        12568,
+        920
+      ],
+      "draw_scale": 1.5,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "field_deco_S",
+        "object": "Gludio_general_stone2_1",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Gludio_Stone",
+          "field_deco_S"
+        ],
+        "raw": -32
+      }
+    },
+    {
+      "index": 563,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1153",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -101236.5078125,
+        109919.6953125,
+        -3257.12646484375
+      ],
+      "rotation": [
+        0,
+        22936,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "gludio_tree_S",
+        "object": "Generaltree2",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "General",
+          "gludio_tree_S"
+        ],
+        "raw": -51
+      }
+    },
+    {
+      "index": 564,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1152",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -99902.0234375,
+        108309.28125,
+        -3685.6796875
+      ],
+      "rotation": [
+        -576,
+        29776,
+        -288
+      ],
+      "draw_scale": 1.5,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "field_deco_S",
+        "object": "Gludio_general_stone2_1",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Gludio_Stone",
+          "field_deco_S"
+        ],
+        "raw": -32
+      }
+    },
+    {
+      "index": 565,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1115",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -104064.7109375,
+        104716.265625,
+        -3468.24267578125
+      ],
+      "rotation": [
+        0,
+        -8176,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "field_deco_S",
+        "object": "Gludio_general_stone3_2",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Gludio_Stone",
+          "field_deco_S"
+        ],
+        "raw": -46
+      }
+    },
+    {
+      "index": 566,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1121",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -104065.671875,
+        104791.7421875,
+        -3417.13037109375
+      ],
+      "rotation": [
+        624,
+        -14496,
+        -1152
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "field_deco_S",
+        "object": "Gludio_general_stone2_3",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Gludio_Stone",
+          "field_deco_S"
+        ],
+        "raw": -37
+      }
+    },
+    {
+      "index": 567,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1142",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -99354.5078125,
+        118871.3203125,
+        -3571.2119140625
+      ],
+      "rotation": [
+        0,
+        -9096,
+        0
+      ],
+      "draw_scale": 0.8999999761581421,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "gludio_tree_S",
+        "object": "Generaltree1",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "General",
+          "gludio_tree_S"
+        ],
+        "raw": -20
+      }
+    },
+    {
+      "index": 568,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1149",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -99558.6484375,
+        114904.09375,
+        -3483.6796875
+      ],
+      "rotation": [
+        -576,
+        -18736,
+        -288
+      ],
+      "draw_scale": 2.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "field_deco_S",
+        "object": "Gludio_general_stone2_1",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Gludio_Stone",
+          "field_deco_S"
+        ],
+        "raw": -32
+      }
+    },
+    {
+      "index": 569,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor7",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -100111.7578125,
+        107613.859375,
+        -3670.660888671875
+      ],
+      "rotation": [
+        0,
+        -10840,
+        0
+      ],
+      "draw_scale": 0.8999999761581421,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "gludio_tree_S",
+        "object": "Generaltree1",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "General",
+          "gludio_tree_S"
+        ],
+        "raw": -20
+      }
+    },
+    {
+      "index": 570,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor85",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -101708.7421875,
+        110577.5703125,
+        -3212.08056640625
+      ],
+      "rotation": [
+        0,
+        18384,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Quest_worldcamp_S",
+        "object": "Worldcamp_orc04",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "camp_orc",
+          "Quest_worldcamp_S"
+        ],
+        "raw": -52
+      }
+    },
+    {
+      "index": 571,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor94",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -101564.8203125,
+        110775.5859375,
+        -3229.582763671875
+      ],
+      "rotation": [
+        0,
+        136,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Quest_worldcamp_S",
+        "object": "Worldcamp_orc02",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "camp_orc",
+          "Quest_worldcamp_S"
+        ],
+        "raw": -53
+      }
+    },
+    {
+      "index": 572,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor93",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -101484.03125,
+        110846.0859375,
+        -3226.861328125
+      ],
+      "rotation": [
+        0,
+        16088,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Quest_worldcamp_S",
+        "object": "Worldcamp_orc02",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "camp_orc",
+          "Quest_worldcamp_S"
+        ],
+        "raw": -53
+      }
+    },
+    {
+      "index": 573,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor92",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -101067.1640625,
+        110506.2578125,
+        -3226.5244140625
+      ],
+      "rotation": [
+        0,
+        4296,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Quest_worldcamp_S",
+        "object": "Worldcamp_orc07",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "camp_orc",
+          "Quest_worldcamp_S"
+        ],
+        "raw": -145
+      }
+    },
+    {
+      "index": 574,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor91",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -101003.3125,
+        110592.2890625,
+        -3229.25244140625
+      ],
+      "rotation": [
+        0,
+        6152,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Quest_worldcamp_S",
+        "object": "Worldcamp_orc06",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "camp_orc",
+          "Quest_worldcamp_S"
+        ],
+        "raw": -96
+      }
+    },
+    {
+      "index": 575,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor90",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -100996.4609375,
+        110602.171875,
+        -3226.96630859375
+      ],
+      "rotation": [
+        0,
+        14160,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Quest_worldcamp_S",
+        "object": "Worldcamp_orc05",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "camp_orc",
+          "Quest_worldcamp_S"
+        ],
+        "raw": -68
+      }
+    },
+    {
+      "index": 576,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor89",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -101490.8671875,
+        110969.765625,
+        -3209.616943359375
+      ],
+      "rotation": [
+        0,
+        5584,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Quest_worldcamp_S",
+        "object": "Worldcamp_orc08",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "camp_orc",
+          "Quest_worldcamp_S"
+        ],
+        "raw": -97
+      }
+    },
+    {
+      "index": 577,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor83",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -99452.2265625,
+        106719.9609375,
+        -3615.33740234375
+      ],
+      "rotation": [
+        592,
+        26432,
+        13592
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Quest_worldcamp_S",
+        "object": "Worldcamp_orc01",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "camp_orc",
+          "Quest_worldcamp_S"
+        ],
+        "raw": -42
+      }
+    },
+    {
+      "index": 578,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor82",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -99412.703125,
+        106640.71875,
+        -3614.679931640625
+      ],
+      "rotation": [
+        -11008,
+        1784,
+        4024
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Quest_worldcamp_S",
+        "object": "Worldcamp_orc05",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "camp_orc",
+          "Quest_worldcamp_S"
+        ],
+        "raw": -68
+      }
+    },
+    {
+      "index": 579,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor81",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -99445.9296875,
+        106619.609375,
+        -3617.5341796875
+      ],
+      "rotation": [
+        0,
+        2984,
+        14648
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Quest_worldcamp_S",
+        "object": "Worldcamp_orc06",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "camp_orc",
+          "Quest_worldcamp_S"
+        ],
+        "raw": -96
+      }
+    },
+    {
+      "index": 580,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor74",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -99853.8125,
+        101864.0234375,
+        -3473.457763671875
+      ],
+      "rotation": [
+        0,
+        -6720,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Quest_worldcamp_S",
+        "object": "Worldcamp_orc01",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "camp_orc",
+          "Quest_worldcamp_S"
+        ],
+        "raw": -42
+      }
+    },
+    {
+      "index": 581,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor80",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -99470.2890625,
+        106467.5390625,
+        -3617.7197265625
+      ],
+      "rotation": [
+        1736,
+        10080,
+        8904
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Quest_worldcamp_S",
+        "object": "Worldcamp_orc03",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "camp_orc",
+          "Quest_worldcamp_S"
+        ],
+        "raw": -50
+      }
+    },
+    {
+      "index": 582,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor79",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -99490.3984375,
+        106456.546875,
+        -3621.303955078125
+      ],
+      "rotation": [
+        -2424,
+        0,
+        5952
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Quest_worldcamp_S",
+        "object": "Worldcamp_orc02",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "camp_orc",
+          "Quest_worldcamp_S"
+        ],
+        "raw": -53
+      }
+    },
+    {
+      "index": 583,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor77",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -102431.1171875,
+        103185.7265625,
+        -3460.862060546875
+      ],
+      "rotation": [
+        -112,
+        -24224,
+        -248
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "field_deco_S",
+        "object": "Gludio_general_stone3_1",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Gludio_Stone",
+          "field_deco_S"
+        ],
+        "raw": -40
+      }
+    },
+    {
+      "index": 584,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor76",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -99681.171875,
+        101812.921875,
+        -3481.145751953125
+      ],
+      "rotation": [
+        -688,
+        80,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Quest_worldcamp_S",
+        "object": "Worldcamp_orc01",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "camp_orc",
+          "Quest_worldcamp_S"
+        ],
+        "raw": -42
+      }
+    },
+    {
+      "index": 585,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor75",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -99935.609375,
+        101891.1484375,
+        -3474.955810546875
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Quest_worldcamp_S",
+        "object": "Worldcamp_orc01",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "camp_orc",
+          "Quest_worldcamp_S"
+        ],
+        "raw": -42
+      }
+    },
+    {
+      "index": 586,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor73",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -99768.765625,
+        101848.65625,
+        -3501.143798828125
+      ],
+      "rotation": [
+        -2432,
+        -2336,
+        12360
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Quest_worldcamp_S",
+        "object": "Worldcamp_orc01",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "camp_orc",
+          "Quest_worldcamp_S"
+        ],
+        "raw": -42
+      }
+    },
+    {
+      "index": 587,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor71",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -99881.0859375,
+        102409.609375,
+        -3490.695556640625
+      ],
+      "rotation": [
+        0,
+        37328,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Quest_worldcamp_S",
+        "object": "Worldcamp_orc01",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "camp_orc",
+          "Quest_worldcamp_S"
+        ],
+        "raw": -42
+      }
+    },
+    {
+      "index": 588,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor70",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -100002.8046875,
+        102284.109375,
+        -3484.695556640625
+      ],
+      "rotation": [
+        0,
+        43872,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Quest_worldcamp_S",
+        "object": "Worldcamp_orc01",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "camp_orc",
+          "Quest_worldcamp_S"
+        ],
+        "raw": -42
+      }
+    },
+    {
+      "index": 589,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor69",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -100032.703125,
+        102201.6640625,
+        -3506.695556640625
+      ],
+      "rotation": [
+        -1720,
+        48112,
+        -10216
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Quest_worldcamp_S",
+        "object": "Worldcamp_orc01",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "camp_orc",
+          "Quest_worldcamp_S"
+        ],
+        "raw": -42
+      }
+    },
+    {
+      "index": 590,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor68",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -99454.515625,
+        102190.40625,
+        -3475.53759765625
+      ],
+      "rotation": [
+        0,
+        17544,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Quest_worldcamp_S",
+        "object": "Worldcamp_orc05",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "camp_orc",
+          "Quest_worldcamp_S"
+        ],
+        "raw": -68
+      }
+    },
+    {
+      "index": 591,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor67",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -99496.9921875,
+        101985.3359375,
+        -3513.323486328125
+      ],
+      "rotation": [
+        -2368,
+        14592,
+        9640
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Quest_worldcamp_S",
+        "object": "Worldcamp_orc09",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "camp_orc",
+          "Quest_worldcamp_S"
+        ],
+        "raw": -84
+      }
+    },
+    {
+      "index": 592,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor36",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -100993.09375,
+        110041.84375,
+        -3265.382568359375
+      ],
+      "rotation": [
+        0,
+        -28016,
+        0
+      ],
+      "draw_scale": 0.8500000238418579,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "gludio_tree_S",
+        "object": "Generaltree2",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "General",
+          "gludio_tree_S"
+        ],
+        "raw": -51
+      }
+    },
+    {
+      "index": 593,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor64",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -99449.0625,
+        102196.4921875,
+        -3506.825927734375
+      ],
+      "rotation": [
+        -8464,
+        21856,
+        3240
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Quest_worldcamp_S",
+        "object": "Worldcamp_orc03",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "camp_orc",
+          "Quest_worldcamp_S"
+        ],
+        "raw": -50
+      }
+    },
+    {
+      "index": 594,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor63",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -99839.6328125,
+        102429.9453125,
+        -3506.60986328125
+      ],
+      "rotation": [
+        -2968,
+        24592,
+        4752
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Quest_worldcamp_S",
+        "object": "Worldcamp_orc02",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "camp_orc",
+          "Quest_worldcamp_S"
+        ],
+        "raw": -53
+      }
+    },
+    {
+      "index": 595,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor55",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -100214.2421875,
+        107393.2734375,
+        -3672.294677734375
+      ],
+      "rotation": [
+        0,
+        11968,
+        0
+      ],
+      "draw_scale": 1.100000023841858,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "gludio_tree_S",
+        "object": "Generaltree1",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "General",
+          "gludio_tree_S"
+        ],
+        "raw": -20
+      }
+    },
+    {
+      "index": 596,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor54",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -103616.1015625,
+        105276.7421875,
+        -3174.948486328125
+      ],
+      "rotation": [
+        -160,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "field_deco_S",
+        "object": "Gludio_general_stone3_1",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Gludio_Stone",
+          "field_deco_S"
+        ],
+        "raw": -40
+      }
+    },
+    {
+      "index": 597,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor49",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -101134.0625,
+        105984.2421875,
+        -3460.437255859375
+      ],
+      "rotation": [
+        0,
+        744,
+        0
+      ],
+      "draw_scale": 0.7799999713897705,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "gludio_tree_S",
+        "object": "Generaltree3",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "General",
+          "gludio_tree_S"
+        ],
+        "raw": -36
+      }
+    },
+    {
+      "index": 598,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor22",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -100551.4140625,
+        112320.046875,
+        -3228.6796875
+      ],
+      "rotation": [
+        1536,
+        17392,
+        -288
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "field_deco_S",
+        "object": "Gludio_general_stone2_1",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Gludio_Stone",
+          "field_deco_S"
+        ],
+        "raw": -32
+      }
+    },
+    {
+      "index": 599,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor43",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -99742.453125,
+        116593.921875,
+        -3499.94775390625
+      ],
+      "rotation": [
+        0,
+        3072,
+        0
+      ],
+      "draw_scale": 0.7799999713897705,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "gludio_tree_S",
+        "object": "Generaltree1",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "General",
+          "gludio_tree_S"
+        ],
+        "raw": -20
+      }
+    },
+    {
+      "index": 600,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor37",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -101489.4296875,
+        115310.6484375,
+        -3571.727783203125
+      ],
+      "rotation": [
+        0,
+        -7768,
+        0
+      ],
+      "draw_scale": 0.8899999856948853,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "gludio_tree_S",
+        "object": "Generaltree1",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "General",
+          "gludio_tree_S"
+        ],
+        "raw": -20
+      }
+    },
+    {
+      "index": 601,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1105",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -98806.921875,
+        102544.515625,
+        -3528.954833984375
+      ],
+      "rotation": [
+        -696,
+        2984,
+        -2136
+      ],
+      "draw_scale": 1.600000023841858,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "field_deco_S",
+        "object": "Gludio_general_stone3_3",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Gludio_Stone",
+          "field_deco_S"
+        ],
+        "raw": -47
+      }
+    },
+    {
+      "index": 602,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1110",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -104265.4765625,
+        104698.2109375,
+        -3674.585205078125
+      ],
+      "rotation": [
+        -8720,
+        -28992,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "field_deco_S",
+        "object": "Gludio_general_stone3_1",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Gludio_Stone",
+          "field_deco_S"
+        ],
+        "raw": -40
+      }
+    },
+    {
+      "index": 603,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1104",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -103048.2734375,
+        103632.375,
+        -3527.8115234375
+      ],
+      "rotation": [
+        -5800,
+        -25024,
+        1056
+      ],
+      "draw_scale": 5.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "field_deco_S",
+        "object": "Gludio_general_stone2_3",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Gludio_Stone",
+          "field_deco_S"
+        ],
+        "raw": -37
+      }
+    },
+    {
+      "index": 604,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1103",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -101937.3515625,
+        101321.1796875,
+        -3264.8115234375
+      ],
+      "rotation": [
+        -1280,
+        20536,
+        2800
+      ],
+      "draw_scale": 3.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "field_deco_S",
+        "object": "Gludio_general_stone2_3",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Gludio_Stone",
+          "field_deco_S"
+        ],
+        "raw": -37
+      }
+    },
+    {
+      "index": 605,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor65",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -99825.3984375,
+        102119.296875,
+        -3464.16650390625
+      ],
+      "rotation": [
+        0,
+        21624,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Quest_worldcamp_S",
+        "object": "Worldcamp_orc04",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "camp_orc",
+          "Quest_worldcamp_S"
+        ],
+        "raw": -52
+      }
+    },
+    {
+      "index": 606,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor52",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -102616.6171875,
+        103415.8046875,
+        -3393.954833984375
+      ],
+      "rotation": [
+        1368,
+        -5376,
+        -2136
+      ],
+      "draw_scale": 2.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "field_deco_S",
+        "object": "Gludio_general_stone3_3",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Gludio_Stone",
+          "field_deco_S"
+        ],
+        "raw": -47
+      }
+    },
+    {
+      "index": 607,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor27",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -102346.875,
+        105778.890625,
+        -3347.065673828125
+      ],
+      "rotation": [
+        0,
+        18272,
+        0
+      ],
+      "draw_scale": 0.800000011920929,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "gludio_tree_S",
+        "object": "Generaltree3",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "General",
+          "gludio_tree_S"
+        ],
+        "raw": -36
+      }
+    },
+    {
+      "index": 608,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor88",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -101423.953125,
+        110998.6015625,
+        -3211.616943359375
+      ],
+      "rotation": [
+        0,
+        2888,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Quest_worldcamp_S",
+        "object": "Worldcamp_orc08",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "camp_orc",
+          "Quest_worldcamp_S"
+        ],
+        "raw": -97
+      }
+    },
+    {
+      "index": 609,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor87",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -101631.3984375,
+        110532.53125,
+        -3227.42431640625
+      ],
+      "rotation": [
+        0,
+        13192,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Quest_worldcamp_S",
+        "object": "Worldcamp_orc03",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "camp_orc",
+          "Quest_worldcamp_S"
+        ],
+        "raw": -50
+      }
+    },
+    {
+      "index": 610,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor62",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -99691.4765625,
+        114326.7421875,
+        -3420.44189453125
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "field_deco_S",
+        "object": "Gludio_general_stone3_2",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Gludio_Stone",
+          "field_deco_S"
+        ],
+        "raw": -46
+      }
+    },
+    {
+      "index": 611,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor95",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -101765.203125,
+        110525.1953125,
+        -3210.88037109375
+      ],
+      "rotation": [
+        0,
+        13768,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Quest_worldcamp_S",
+        "object": "Worldcamp_orc09",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "camp_orc",
+          "Quest_worldcamp_S"
+        ],
+        "raw": -84
+      }
+    },
+    {
+      "index": 612,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor29",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -100285.6171875,
+        105991.859375,
+        -3499.489501953125
+      ],
+      "rotation": [
+        0,
+        -7544,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "gludio_tree_S",
+        "object": "Generaltree3",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "General",
+          "gludio_tree_S"
+        ],
+        "raw": -36
+      }
+    },
+    {
+      "index": 613,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor24",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -101160.515625,
+        105554.4140625,
+        -3427.02197265625
+      ],
+      "rotation": [
+        0,
+        -13424,
+        0
+      ],
+      "draw_scale": 0.7799999713897705,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "gludio_tree_S",
+        "object": "Generaltree3",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "General",
+          "gludio_tree_S"
+        ],
+        "raw": -36
+      }
+    },
+    {
+      "index": 614,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor96",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -99599.453125,
+        106599.296875,
+        -3639.157958984375
+      ],
+      "rotation": [
+        4880,
+        11744,
+        3752
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Quest_worldcamp_S",
+        "object": "Worldcamp_orc04",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "camp_orc",
+          "Quest_worldcamp_S"
+        ],
+        "raw": -52
+      }
+    },
+    {
+      "index": 615,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor17",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -102699.171875,
+        108324.6015625,
+        -3097.8916015625
+      ],
+      "rotation": [
+        0,
+        -17168,
+        0
+      ],
+      "draw_scale": 0.9300000071525574,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "gludio_tree_S",
+        "object": "Generaltree1",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "General",
+          "gludio_tree_S"
+        ],
+        "raw": -20
+      }
+    },
+    {
+      "index": 616,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor23",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -98987.1171875,
+        108878.5234375,
+        -3691.654052734375
+      ],
+      "rotation": [
+        -472,
+        14768,
+        0
+      ],
+      "draw_scale": 0.800000011920929,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "field_deco_S",
+        "object": "Gludio_general_stone1_1",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Gludio_Stone",
+          "field_deco_S"
+        ],
+        "raw": -58
+      }
+    },
+    {
+      "index": 617,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor2",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -100261.5546875,
+        105241.6875,
+        -3490.489501953125
+      ],
+      "rotation": [
+        0,
+        -2408,
+        0
+      ],
+      "draw_scale": 1.100000023841858,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "gludio_tree_S",
+        "object": "Generaltree3",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "General",
+          "gludio_tree_S"
+        ],
+        "raw": -36
+      }
+    },
+    {
+      "index": 618,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor33",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -103042.7109375,
+        108075.609375,
+        -3132.2490234375
+      ],
+      "rotation": [
+        0,
+        13720,
+        0
+      ],
+      "draw_scale": 1.2000000476837158,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "gludio_tree_S",
+        "object": "Generaltree1",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "General",
+          "gludio_tree_S"
+        ],
+        "raw": -20
+      }
+    },
+    {
+      "index": 619,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor32",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -102609.1796875,
+        107971.09375,
+        -3145.419677734375
+      ],
+      "rotation": [
+        0,
+        7696,
+        0
+      ],
+      "draw_scale": 0.9800000190734863,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "gludio_tree_S",
+        "object": "Generaltree1",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "General",
+          "gludio_tree_S"
+        ],
+        "raw": -20
+      }
+    },
+    {
+      "index": 620,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor3",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -100230.8671875,
+        104801.109375,
+        -3494.31201171875
+      ],
+      "rotation": [
+        0,
+        -30160,
+        0
+      ],
+      "draw_scale": 1.100000023841858,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "gludio_tree_S",
+        "object": "Generaltree3",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "General",
+          "gludio_tree_S"
+        ],
+        "raw": -36
+      }
+    },
+    {
+      "index": 621,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor11",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -102815.296875,
+        110153.859375,
+        -2976.713623046875
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.2999999523162842,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "gludio_tree_S",
+        "object": "Generaltree2",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "General",
+          "gludio_tree_S"
+        ],
+        "raw": -51
+      }
+    },
+    {
+      "index": 622,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor18",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -101191.453125,
+        116023.8828125,
+        -3596.488037109375
+      ],
+      "rotation": [
+        0,
+        20064,
+        0
+      ],
+      "draw_scale": 1.0199999809265137,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "gludio_tree_S",
+        "object": "Generaltree1",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "General",
+          "gludio_tree_S"
+        ],
+        "raw": -20
+      }
+    },
+    {
+      "index": 623,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor56",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -101092.078125,
+        106380.109375,
+        -3505.220947265625
+      ],
+      "rotation": [
+        0,
+        11928,
+        0
+      ],
+      "draw_scale": 0.7799999713897705,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "gludio_tree_S",
+        "object": "Generaltree1",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "General",
+          "gludio_tree_S"
+        ],
+        "raw": -20
+      }
+    },
+    {
+      "index": 624,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor53",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -102358.7265625,
+        106052.4296875,
+        -3371.954833984375
+      ],
+      "rotation": [
+        1368,
+        -6392,
+        -2136
+      ],
+      "draw_scale": 2.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "field_deco_S",
+        "object": "Gludio_general_stone3_3",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Gludio_Stone",
+          "field_deco_S"
+        ],
+        "raw": -47
+      }
+    },
+    {
+      "index": 631,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor25",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -100816.8046875,
+        104991.9765625,
+        -3491.489501953125
+      ],
+      "rotation": [
+        0,
+        -9776,
+        0
+      ],
+      "draw_scale": 0.8999999761581421,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "gludio_tree_S",
+        "object": "Generaltree3",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "General",
+          "gludio_tree_S"
+        ],
+        "raw": -36
+      }
+    },
+    {
+      "index": 632,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor61",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -99751.7421875,
+        106694.9375,
+        -3622.875
+      ],
+      "rotation": [
+        0,
+        3184,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Ruins_Renewal_s",
+        "object": "Waste",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Ruins_Renewal_s"
+        ],
+        "raw": -151
+      }
+    },
+    {
+      "index": 656,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor4",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -100353.4375,
+        104277.265625,
+        -3494.101318359375
+      ],
+      "rotation": [
+        0,
+        -18512,
+        0
+      ],
+      "draw_scale": 0.800000011920929,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "gludio_tree_S",
+        "object": "Generaltree3",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "General",
+          "gludio_tree_S"
+        ],
+        "raw": -36
+      }
+    },
+    {
+      "index": 659,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor5",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -100549.65625,
+        104529.9921875,
+        -3502.26416015625
+      ],
+      "rotation": [
+        0,
+        -7360,
+        0
+      ],
+      "draw_scale": 0.7799999713897705,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "gludio_tree_S",
+        "object": "Generaltree3",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "General",
+          "gludio_tree_S"
+        ],
+        "raw": -36
+      }
+    },
+    {
+      "index": 719,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor0",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -99670.53125,
+        101206.78125,
+        -3497.9912109375
+      ],
+      "rotation": [
+        0,
+        -3536,
+        0
+      ],
+      "draw_scale": 1.2000000476837158,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "gludio_tree_S",
+        "object": "GeneralBigtree",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "General",
+          "gludio_tree_S"
+        ],
+        "raw": -56
+      }
+    },
+    {
+      "index": 720,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor12",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -102641.5859375,
+        110635.3828125,
+        -2970.92138671875
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.100000023841858,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "gludio_tree_S",
+        "object": "Generaltree1",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "General",
+          "gludio_tree_S"
+        ],
+        "raw": -20
+      }
+    },
+    {
+      "index": 721,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor86",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -101652.65625,
+        110647.1796875,
+        -3227.42431640625
+      ],
+      "rotation": [
+        0,
+        22288,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Quest_worldcamp_S",
+        "object": "Worldcamp_orc03",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "camp_orc",
+          "Quest_worldcamp_S"
+        ],
+        "raw": -50
+      }
+    },
+    {
+      "index": 722,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor6",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -100923.9375,
+        106495.0859375,
+        -3508.489501953125
+      ],
+      "rotation": [
+        0,
+        32960,
+        0
+      ],
+      "draw_scale": 0.800000011920929,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "gludio_tree_S",
+        "object": "Generaltree1",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "General",
+          "gludio_tree_S"
+        ],
+        "raw": -20
+      }
+    },
+    {
+      "index": 723,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor39",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -100699.6328125,
+        115774.4609375,
+        -3547.13232421875
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 0.8500000238418579,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "gludio_tree_S",
+        "object": "Generaltree1",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "General",
+          "gludio_tree_S"
+        ],
+        "raw": -20
+      }
+    },
+    {
+      "index": 724,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor40",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -100331.34375,
+        116088.671875,
+        -3548.9453125
+      ],
+      "rotation": [
+        0,
+        37160,
+        0
+      ],
+      "draw_scale": 0.949999988079071,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "gludio_tree_S",
+        "object": "Generaltree1",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "General",
+          "gludio_tree_S"
+        ],
+        "raw": -20
+      }
+    },
+    {
+      "index": 725,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor31",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -103079.5390625,
+        108458.5078125,
+        -3119.275390625
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.2999999523162842,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "gludio_tree_S",
+        "object": "Generaltree1",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "General",
+          "gludio_tree_S"
+        ],
+        "raw": -20
+      }
+    },
+    {
+      "index": 726,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor41",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -100433.6640625,
+        116620.609375,
+        -3598.2470703125
+      ],
+      "rotation": [
+        0,
+        -19552,
+        0
+      ],
+      "draw_scale": 1.2000000476837158,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "gludio_tree_S",
+        "object": "Generaltree1",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "General",
+          "gludio_tree_S"
+        ],
+        "raw": -20
+      }
+    },
+    {
+      "index": 727,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor42",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -100074.171875,
+        116656.4921875,
+        -3558.71728515625
+      ],
+      "rotation": [
+        0,
+        -9008,
+        0
+      ],
+      "draw_scale": 1.0499999523162842,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "gludio_tree_S",
+        "object": "Generaltree1",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "General",
+          "gludio_tree_S"
+        ],
+        "raw": -20
+      }
+    },
+    {
+      "index": 728,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor72",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -99950.8203125,
+        102356.9375,
+        -3484.695556640625
+      ],
+      "rotation": [
+        0,
+        41568,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Quest_worldcamp_S",
+        "object": "Worldcamp_orc01",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "camp_orc",
+          "Quest_worldcamp_S"
+        ],
+        "raw": -42
+      }
+    },
+    {
+      "index": 756,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1093",
+      "deleted": true,
+      "hidden": false,
+      "location": [
+        -104991.546875,
+        108613.5703125,
+        -4582.94091796875
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": null
+    }
+  ],
+  "terrain": {
+    "index": 2,
+    "name": "TerrainInfo0",
+    "terrain_map": {
+      "package": "T_16_21",
+      "object": "16_21",
+      "class": "Texture",
+      "kind": "import",
+      "outer_chain": [
+        "Height",
+        "T_16_21"
+      ],
+      "raw": -146
+    },
+    "terrain_scale": [
+      128.0,
+      128.0,
+      76.0
+    ],
+    "location": [
+      -114688.0,
+      114688.0,
+      160.65127563476562
+    ],
+    "draw_scale": 10.0,
+    "map_x": 16,
+    "map_y": 21,
+    "layers": [
+      {
+        "slot": 0,
+        "texture": {
+          "package": "T_texture",
+          "object": "Base",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Texture",
+            "T_texture"
+          ],
+          "raw": -144
+        },
+        "alpha_map": {
+          "package": "T_texture",
+          "object": "layer0",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Texture",
+            "T_texture"
+          ],
+          "raw": -143
+        },
+        "u_scale": 1.0,
+        "v_scale": 1.0,
+        "u_pan": 0.0,
+        "v_pan": 0.0,
+        "texture_map_axis": 0,
+        "texture_rotation": 0.0,
+        "layer_rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          128.0,
+          128.0,
+          76.0
+        ],
+        "terrain_matrix": {
+          "XPlane": {
+            "W": 0.0,
+            "X": 0.0078125,
+            "Y": 0.0,
+            "Z": 0.0
+          },
+          "YPlane": {
+            "W": 0.0,
+            "X": 0.0,
+            "Y": 0.0078125,
+            "Z": 0.0
+          },
+          "ZPlane": {
+            "W": 0.0,
+            "X": 0.0,
+            "Y": 0.0,
+            "Z": 3.3684210777282715
+          },
+          "WPlane": {
+            "W": 1.0,
+            "X": 0.0625,
+            "Y": -0.046875,
+            "Z": 365643.0
+          }
+        },
+        "k_friction": 98304.0,
+        "k_restitution": -9567.0517578125,
+        "layer_weight_map": 0,
+        "use_alpha": false
+      },
+      {
+        "slot": 1,
+        "texture": {
+          "package": "T_Gludio",
+          "object": "GUS103",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "T_Gludio"
+          ],
+          "raw": -142
+        },
+        "alpha_map": {
+          "package": "T_16_21",
+          "object": "16_21_S_C",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Height",
+            "T_16_21"
+          ],
+          "raw": -140
+        },
+        "u_scale": 1.0,
+        "v_scale": 1.0,
+        "u_pan": 0.0,
+        "v_pan": 0.0,
+        "texture_map_axis": 0,
+        "texture_rotation": 0.0,
+        "layer_rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          32.0,
+          32.0,
+          76.0
+        ],
+        "terrain_matrix": {
+          "XPlane": {
+            "W": 0.0,
+            "X": 0.0078125,
+            "Y": 0.0,
+            "Z": 0.0
+          },
+          "YPlane": {
+            "W": 0.0,
+            "X": 0.0,
+            "Y": 0.0078125,
+            "Z": 0.0
+          },
+          "ZPlane": {
+            "W": 0.0,
+            "X": 0.0,
+            "Y": 0.0,
+            "Z": 3.3684210777282715
+          },
+          "WPlane": {
+            "W": 1.0,
+            "X": 0.0625,
+            "Y": -0.046875,
+            "Z": 365643.0
+          }
+        },
+        "k_friction": 131072.0,
+        "k_restitution": -9567.0517578125,
+        "layer_weight_map": 0,
+        "use_alpha": false
+      },
+      {
+        "slot": 2,
+        "texture": {
+          "package": "T_Gludio",
+          "object": "GUS110",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "T_Gludio"
+          ],
+          "raw": -139
+        },
+        "alpha_map": {
+          "package": "T_16_21",
+          "object": "16_21_S1_C",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Height",
+            "T_16_21"
+          ],
+          "raw": -138
+        },
+        "u_scale": 1.0,
+        "v_scale": 1.0,
+        "u_pan": 0.0,
+        "v_pan": 0.0,
+        "texture_map_axis": 0,
+        "texture_rotation": 0.0,
+        "layer_rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          32.0,
+          32.0,
+          76.0
+        ],
+        "terrain_matrix": {
+          "XPlane": {
+            "W": 0.0,
+            "X": 0.0078125,
+            "Y": 0.0,
+            "Z": 0.0
+          },
+          "YPlane": {
+            "W": 0.0,
+            "X": 0.0,
+            "Y": 0.0078125,
+            "Z": 0.0
+          },
+          "ZPlane": {
+            "W": 0.0,
+            "X": 0.0,
+            "Y": 0.0,
+            "Z": 3.3684210777282715
+          },
+          "WPlane": {
+            "W": 1.0,
+            "X": 0.0625,
+            "Y": -0.046875,
+            "Z": 365643.0
+          }
+        },
+        "k_friction": 131072.0,
+        "k_restitution": -9567.0517578125,
+        "layer_weight_map": 0,
+        "use_alpha": false
+      },
+      {
+        "slot": 3,
+        "texture": {
+          "package": "T_Gludio",
+          "object": "GUG02",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "T_Gludio"
+          ],
+          "raw": -137
+        },
+        "alpha_map": {
+          "package": "T_16_21",
+          "object": "16_21_G_C",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Height",
+            "T_16_21"
+          ],
+          "raw": -136
+        },
+        "u_scale": 1.0,
+        "v_scale": 1.0,
+        "u_pan": 0.0,
+        "v_pan": 0.0,
+        "texture_map_axis": 0,
+        "texture_rotation": 0.0,
+        "layer_rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          32.0,
+          32.0,
+          76.0
+        ],
+        "terrain_matrix": {
+          "XPlane": {
+            "W": 0.0,
+            "X": 0.0078125,
+            "Y": 0.0,
+            "Z": 0.0
+          },
+          "YPlane": {
+            "W": 0.0,
+            "X": 0.0,
+            "Y": 0.0078125,
+            "Z": 0.0
+          },
+          "ZPlane": {
+            "W": 0.0,
+            "X": 0.0,
+            "Y": 0.0,
+            "Z": 3.3684210777282715
+          },
+          "WPlane": {
+            "W": 1.0,
+            "X": 0.0625,
+            "Y": -0.046875,
+            "Z": 365643.0
+          }
+        },
+        "k_friction": 131072.0,
+        "k_restitution": -9567.0517578125,
+        "layer_weight_map": 0,
+        "use_alpha": false
+      },
+      {
+        "slot": 4,
+        "texture": {
+          "package": "T_Gludio",
+          "object": "GUG107",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "T_Gludio"
+          ],
+          "raw": -135
+        },
+        "alpha_map": {
+          "package": "T_16_21",
+          "object": "16_21_G1_C",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Height",
+            "T_16_21"
+          ],
+          "raw": -134
+        },
+        "u_scale": 1.0,
+        "v_scale": 1.0,
+        "u_pan": 0.0,
+        "v_pan": 0.0,
+        "texture_map_axis": 0,
+        "texture_rotation": 0.0,
+        "layer_rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          32.0,
+          32.0,
+          76.0
+        ],
+        "terrain_matrix": {
+          "XPlane": {
+            "W": 0.0,
+            "X": 0.0078125,
+            "Y": 0.0,
+            "Z": 0.0
+          },
+          "YPlane": {
+            "W": 0.0,
+            "X": 0.0,
+            "Y": 0.0078125,
+            "Z": 0.0
+          },
+          "ZPlane": {
+            "W": 0.0,
+            "X": 0.0,
+            "Y": 0.0,
+            "Z": 3.3684210777282715
+          },
+          "WPlane": {
+            "W": 1.0,
+            "X": 0.0625,
+            "Y": -0.046875,
+            "Z": 365643.0
+          }
+        },
+        "k_friction": 131072.0,
+        "k_restitution": -9567.0517578125,
+        "layer_weight_map": 0,
+        "use_alpha": false
+      },
+      {
+        "slot": 5,
+        "texture": {
+          "package": "T_sland",
+          "object": "SL_C",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "T_sland"
+          ],
+          "raw": -133
+        },
+        "alpha_map": {
+          "package": "T_16_21",
+          "object": "16_21_ST",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Height",
+            "T_16_21"
+          ],
+          "raw": -132
+        },
+        "u_scale": 1.5,
+        "v_scale": 1.5,
+        "u_pan": 0.0,
+        "v_pan": 0.0,
+        "texture_map_axis": 0,
+        "texture_rotation": 0.0,
+        "layer_rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          64.0,
+          64.0,
+          76.0
+        ],
+        "terrain_matrix": {
+          "XPlane": {
+            "W": 0.0,
+            "X": 0.0052083334885537624,
+            "Y": 0.0,
+            "Z": 0.0
+          },
+          "YPlane": {
+            "W": 0.0,
+            "X": 0.0,
+            "Y": 0.0052083334885537624,
+            "Z": 0.0
+          },
+          "ZPlane": {
+            "W": 0.0,
+            "X": 0.0,
+            "Y": 0.0,
+            "Z": 3.3684210777282715
+          },
+          "WPlane": {
+            "W": 1.0,
+            "X": 0.0416666679084301,
+            "Y": -0.03125,
+            "Z": 365643.0
+          }
+        },
+        "k_friction": 131072.0,
+        "k_restitution": -9567.0517578125,
+        "layer_weight_map": 0,
+        "use_alpha": false
+      },
+      {
+        "slot": 6,
+        "texture": null,
+        "alpha_map": null,
+        "u_scale": 1.0,
+        "v_scale": 1.0,
+        "u_pan": 0.0,
+        "v_pan": 0.0,
+        "texture_map_axis": 0,
+        "texture_rotation": 0.0,
+        "layer_rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          32.0,
+          32.0,
+          76.0
+        ],
+        "terrain_matrix": {
+          "XPlane": {
+            "W": 0.0,
+            "X": 0.0078125,
+            "Y": 0.0,
+            "Z": 0.0
+          },
+          "YPlane": {
+            "W": 0.0,
+            "X": 0.0,
+            "Y": 0.0078125,
+            "Z": 0.0
+          },
+          "ZPlane": {
+            "W": 0.0,
+            "X": 0.0,
+            "Y": 0.0,
+            "Z": 3.3684210777282715
+          },
+          "WPlane": {
+            "W": 1.0,
+            "X": 0.0625,
+            "Y": -0.046875,
+            "Z": 365667.875
+          }
+        },
+        "k_friction": 131072.0,
+        "k_restitution": -9567.0517578125,
+        "layer_weight_map": 0,
+        "use_alpha": false
+      },
+      {
+        "slot": 7,
+        "texture": null,
+        "alpha_map": null,
+        "u_scale": 1.0,
+        "v_scale": 1.0,
+        "u_pan": 0.0,
+        "v_pan": 0.0,
+        "texture_map_axis": 0,
+        "texture_rotation": 0.0,
+        "layer_rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          32.0,
+          32.0,
+          76.0
+        ],
+        "terrain_matrix": {
+          "XPlane": {
+            "W": 0.0,
+            "X": 0.0078125,
+            "Y": 0.0,
+            "Z": 0.0
+          },
+          "YPlane": {
+            "W": 0.0,
+            "X": 0.0,
+            "Y": 0.0078125,
+            "Z": 0.0
+          },
+          "ZPlane": {
+            "W": 0.0,
+            "X": 0.0,
+            "Y": 0.0,
+            "Z": 3.3684210777282715
+          },
+          "WPlane": {
+            "W": 1.0,
+            "X": 0.0625,
+            "Y": -0.046875,
+            "Z": 365643.0
+          }
+        },
+        "k_friction": 131072.0,
+        "k_restitution": -9567.0517578125,
+        "layer_weight_map": 0,
+        "use_alpha": false
+      },
+      {
+        "slot": 8,
+        "texture": null,
+        "alpha_map": null,
+        "u_scale": 1.0,
+        "v_scale": 1.0,
+        "u_pan": 0.0,
+        "v_pan": 0.0,
+        "texture_map_axis": 0,
+        "texture_rotation": 0.0,
+        "layer_rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          32.0,
+          32.0,
+          76.0
+        ],
+        "terrain_matrix": {
+          "XPlane": {
+            "W": 0.0,
+            "X": 0.0078125,
+            "Y": 0.0,
+            "Z": 0.0
+          },
+          "YPlane": {
+            "W": 0.0,
+            "X": 0.0,
+            "Y": 0.0078125,
+            "Z": 0.0
+          },
+          "ZPlane": {
+            "W": 0.0,
+            "X": 0.0,
+            "Y": 0.0,
+            "Z": 3.3684210777282715
+          },
+          "WPlane": {
+            "W": 1.0,
+            "X": 0.0625,
+            "Y": -0.046875,
+            "Z": 365643.0
+          }
+        },
+        "k_friction": 0.0,
+        "k_restitution": 0.0,
+        "layer_weight_map": 0,
+        "use_alpha": false
+      }
+    ],
+    "layer_count": 9,
+    "valid_layer_count": 6,
+    "quad_visibility_bitmap_b64": "//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8=",
+    "edge_turn_bitmap_b64": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+    "trailing_bytes": 262759
+  },
+  "dependencies": {
+    "meshes": {
+      "Quest_worldcamp_S": [
+        "Worldcamp_orc01",
+        "Worldcamp_orc02",
+        "Worldcamp_orc03",
+        "Worldcamp_orc04",
+        "Worldcamp_orc05",
+        "Worldcamp_orc06",
+        "Worldcamp_orc07",
+        "Worldcamp_orc08",
+        "Worldcamp_orc09"
+      ],
+      "Ruins_Renewal_s": [
+        "Waste"
+      ],
+      "field_deco_S": [
+        "Gludio_general_stone1_1",
+        "Gludio_general_stone1_2",
+        "Gludio_general_stone2_1",
+        "Gludio_general_stone2_2",
+        "Gludio_general_stone2_3",
+        "Gludio_general_stone3_1",
+        "Gludio_general_stone3_2",
+        "Gludio_general_stone3_3"
+      ],
+      "gludio_tree_S": [
+        "GeneralBigtree",
+        "Generaltree1",
+        "Generaltree2",
+        "Generaltree3"
+      ]
+    },
+    "textures": {
+      "T_16_21": [
+        "16_21",
+        "16_21_G1_C",
+        "16_21_G_C",
+        "16_21_S1_C",
+        "16_21_ST",
+        "16_21_S_C"
+      ],
+      "T_Gludio": [
+        "GUG02",
+        "GUG107",
+        "GUS103",
+        "GUS110"
+      ],
+      "T_sland": [
+        "SL_C"
+      ],
+      "T_texture": [
+        "Base",
+        "layer0"
+      ]
+    }
+  }
+}

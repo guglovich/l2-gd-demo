@@ -13055,3 +13055,181 @@ landing it stood on).
   anchor for rule 1. **Pushed to GitHub** (`origin/master`, fast-forward,
   12 commits from `92968ce`).
 - **Status:** the fix is confirmed; the version is stable.
+
+## DEVLOG-221 — 2026-12-27: the world expansion — ten more tiles built (17 total); the session CLOSED AT THE TOKEN LIMIT before the verification was finished
+
+**The order:** *"теперь расширяем мир, точные перенесённые карты я не помню,
+поэтому могут быть дубликаты. продолжаем: 18_20, 19_20, 20_19, 20_20, 21_19,
+21_20, 21_18, 17_20, 16_21, 17_21, 18_21, 19_21"* (20_19 and 21_18 were
+already built). The closing order: *"лимиты закончились. коммитим локальный
+гит с комментарием что не успели и обновляем на github"*.
+**The state committed here is NOT an approved state:** the village
+baseline gate does not pass at 17 tiles (item 6). `stable-floor-20261226`
+stays the last user-confirmed state.
+
+### What was done
+
+**1. Ten tiles built** with the strict pipeline, each with ALL eight
+neighbours the client ships (`--neighbor` takes ONE value — repeat the
+flag; comma lists gave rc=2 "unrecognized arguments" on the first run).
+All rc=0, 2–29 s each:
+
+| tile | origin (game x,y) | actors | statics | PlayerStarts | mesh keys | textures |
+|---|---|---|---|---|---|---|
+| 18_20 | -65536, 65536 | 4393 | 2613 | 5 | 184 | 497 |
+| 19_20 | -32768, 65536 | 4232 | 2312 | 3 | 205 | 371 |
+| 20_20 | 0, 65536 | 4524 | 4183 | 3 | 285 | 466 |
+| 21_19 | 32768, 32768 | 1362 | 1333 | 4 | 174 | 234 |
+| 21_20 | 32768, 65536 | 892 | 891 | 1 | 83 | 141 |
+| 17_20 | -98304, 65536 | 1598 | 721 | 68 | 94 | 188 |
+| 16_21 | -131072, 98304 | 142 | 141 | 1 | 22 | 73 |
+| 17_21 | -98304, 98304 | 2952 | 2076 | 67 | 144 | 303 |
+| 18_21 | -65536, 98304 | 2011 | 2010 | 1 | 151 | 193 |
+| 19_21 | -32768, 98304 | 1683 | 1549 | 8 | 283 | 677 |
+
+Total 23 789 actors, 17 829 static actors (17 774 placeable), 1625 unique
+mesh keys; 0 clamps, 0 warnings.
+
+**2. 18_19 and 19_19 rebuilt (terrain only) — a false claim corrected.**
+DEVLOG-113/115 said the `T_18_20`/`T_20_20` heightmaps were "absent" in
+the client: false — both files exist. 18_19's south edge stood **215.53 u**
+off 18_20 (215 of 257 verts), 19_19's SE corner 9.50 u: both tiles had
+been built without those neighbours, so their border samples were clamped.
+A tile built without a neighbour has a REAL seam, whatever an old entry
+says. After the rebuild: `python3 -m tools.l2strict seams` → **23 seams,
+WORST |dZ| = 0.00 game units, clamped border samples = 0**. Only
+`height_world_f32.raw` + `terrain.json` changed in each (478 mesh/texture
+files byte-identical, sha256).
+
+**3. Tools.** New `python3 -m tools.l2strict seams [tile …]` (exit 1 on a
+seam > 0.5 u or any clamp). `verify.py`: gates for all 17 tiles (pinned
+mesh/texture counts; `expected_warnings = {}` — no built tile carries
+terrain warnings). `assets.py`: `*.import` excluded from `terrain_files`
+(a rebuild of an imported tile added `heightmap_preview.png.import` to
+`assets_summary.json`). `verify` = ok for 17/17.
+
+**4. `scripts/world.gd`.** Ten `TILES` entries (`root: false`, `weather:
+"overcast"` — a placeholder key, see "NOT done" 2). Foliage: the tree-key
+class is now case-insensitive (the old `"tree" in vkey` silently skipped
+`PriMT_BossTree01` and `O_E_Tree_Fence`); **trunk BY CONTENT**
+(`_trunk_by_content`) when no texture name carries "bark": the non-scissor
+surfaces ≥ 1 m tall whose lowest 1.5 m band is ≤ 2.4 m wide = the trunk; a
+solid < 1 m tall = flat ground deco (`_foliage_flat` → the solid-deco
+trimesh path, no WARN). Runtime audit
+(`tmp/trace_221/foliage_runtime_audit.gd`): 296 foliage keys, 104 with card
+surfaces, 120 alpha-scissor surfaces = texture content for 296/296 keys
+(0 mismatches); 75 tree keys = 71 with a trunk + 1 flat
+(`Oren_HEV_S:O_E_Tree_Fence` ×10) + 3 without (`Primitive_InDecotree003`
+×223, `Primitive_INtree002` ×13, `PriMT_BossTree01` ×1 — all in 20_17, the
+WARN stays). Content trunks in the new tiles: `Dion_swamp_tree02` r=0.73
+h=6.00, `gludio_tree_S:ruins1` r=0.73 h=6.00.
+**Side effect in 20_17 (needs the user's decision):** `inna_Stree01` ×4
+(r 0.30, h 1.50), `InDecotree001` ×100 (r 0.30, h 6.00), `InDecotree002`
+×197 (r 0.30, h 2.35) gained trunk colliders (pass-through since
+DEVLOG-115); `PriMT_BossTree01` lost its full trimesh (solid canopy cards)
+— pass-through + WARN.
+**Candle shadow gate (needs the user's decision):** the candle omnis are
+still created with shadows; `_process` now keeps the shadow only within
+`LAMP_ACTIVE_DIST` (250 m) of the player (`_candle_shadow_on`). The LIGHT
+stays active everywhere (DEVLOG-197). Reason: item 6.
+
+**5. Import and boot.** Fresh `rm -rf .godot/imported` + import 351 s, 0
+script/parse/shader errors (4 pre-existing ERROR lines: orphan `.import`
+of `oren_sylen_*.pbr_albedo.png` in 20_18). Boot **37.9 s** (15.4 s at 7
+tiles). Accounting statics = foliage + placed for 17/17 tiles (20_20:
+4183 = 1293 + 2890). Lights registered 7691; candles 35 → 41.
+
+**6. The golden baseline — FAILS at 17 tiles** (px > 8 / px > 30, the six
+village cameras, `L2_TIME=13.00`, normal capture):
+
+| view | 17 tiles, before the gate | 17 tiles, with the gate | 7-tile control, same code vs baseline | frozen 17 vs frozen 7 |
+|---|---|---|---|---|
+| spawn_view | — | 155 / 63 | 162 | 117 |
+| upper_street | 10105 | 10102 / 1898 | 49 | 10104 |
+| entrance_road | 12030 | 12029 / 2075 | 1 | 12028 |
+| descent | 929 | 926 / 70 | 4 | 921 |
+| stairway_plaza | 43093 | 20307 / 1256 | 9 | 20261 |
+| spawn_plaza | 47745 | 14955 / 989 | 29 | 14947 |
+
+The gate is ≤ 30 px > 8 per view. The **7-tile control**
+(`L2_TILES=20_18,20_17,21_18,19_18,19_19,18_19,20_19` on the SAME code)
+passes every view → the village assets are intact; the difference appears
+only when the ten tiles are loaded.
+- **Mechanism 1 — found and fixed (the gate).** Six shadowed candle omnis
+  of the new tiles ~1 km away took slots of the shared positional shadow
+  atlas (4096, camera far = 10 km): shadowed visible omnis 68 → 74, the
+  atlas re-subdivided, every village shadow softened. A/B, candle shadows
+  off in both tile sets: stairway_plaza 47738 → 8798 px.
+- **Mechanism 2 — refuted.** The wall-clock candle flicker: the frozen A/B
+  (`L2_CANDLE_FIRE_FRAME=0`) still gave 47738 px.
+- **Mechanism 3 — NOT FOUND.** A deterministic difference remains in
+  upper_street / entrance_road / stairway_plaza / spawn_plaza: localized
+  to the frame centre and upper-middle, both brighter and darker pixels,
+  no 2-D shift (upper_street components: 1348 px @ x829..929 y357..391, 970
+  @ x926..960 y253..326, 781 @ x615..663 y269..384). Working hypothesis,
+  untested: draw-order / z-fight tie-break instability of coplanar surfaces
+  when far instances enter the render list (the DEVLOG-211 class "~11k
+  stray pixels per view").
+- Diagnostics that did NOT finish: the `L2_BRIGHT=1` pair (only the
+  17-tile frame captured), the no-positional-shadow pair (no frame), the
+  `L2_TRACE_RAY` for the two upper_street pixels (4 runs, all rc=124: the
+  200 s timeout is too short for a headless boot at 17 tiles).
+
+**7. Movement regressions.** 17 tiles: `movement_regression_otm` 6/6
+bit-identical to the pre-217 references; `road_player_sweep` 6/26
+bit-identical, 20 differ ≤ 0.3 mm (157.4998 vs 157.4996 …) with identical
+floor/target flags. 7-tile control on the same code: otm 6/6, road sweep
+**26/26** bit-identical → the ≤ 0.3 mm come from physics ordering with more
+bodies.
+
+**8. Terrain/floor probe** (`tmp/trace_221/tile_probe.gd`: one physics ray
+per 16×16 cell from above; "ok" = it lands within 50 u of the heightmap):
+20_18 238/239 (17 hole cells skipped), 20_17 256/256, 21_18 248/256,
+19_18 251/256, 19_19 254/256, 18_19 226/230 (26 holes), 20_19 254/256,
+18_20 249/256, 19_20 252/256, 20_20 254/256, 21_19 255/256, 21_20 253/256,
+17_20 256/256, 16_21 256/256, 17_21 251/256, 18_21 250/256, 19_21 248/251
+(5 holes). Every other cell hits a deco mesh ABOVE the terrain (stones,
+crowns, bridges) — expected. PlayerStart floor rays (54 sampled, ≤ 6 per
+tile): 41 hit a surface, **13 hit nothing** — 17_20 6/6 (68 in the tile,
+authored Z = -5100), 18_20 2/5, 19_20 2/3, 20_20 1/3, 17_21 1/6, 19_18
+1/3 (an old tile). Not investigated; the runtime spawn is hole-aware (the
+stored Z + 0.9 m).
+
+### NOT done — the session stopped here (read this first)
+
+1. **The village look at 17 tiles is NOT proven equal to the approved
+   one:** 4 of 6 baseline views differ by 10–20k px > 8; mechanism 3 is
+   open. The first task of the next session. Cheapest experiments (the
+   scripts are in `tmp/trace_221/`): the 17-vs-7 pair with
+   `L2_NO_LANTERN_SHADOW=1 L2_NO_CANDLE_SHADOW=1 L2_NO_CARRIER_SHADOW=1
+   L2_CANDLE_FIRE_FRAME=0` (positional shadows off — does the difference
+   vanish?), the `L2_BRIGHT=1` pair (lighting or geometry?), then the
+   trace rays with a longer timeout.
+2. The weather of the ten new territories: not ordered, not made. The
+   cloud atlas is NOT re-baked (`tmp/bake_cloud_atlas.py` still lists one
+   tile); `"overcast"` in `TILES` is a placeholder key (the bake source
+   only, no runtime effect).
+3. The baseline re-record — not done; it needs the user's approval of the
+   17-tile state first.
+4. Point 5 of the foliage pattern for the new tree families: no close-up
+   against the client, no canopy trace ray (`Dion_swamp_tree02`,
+   `gludio_tree_S:ruins1`).
+5. The user's decision on the two side effects (the 20_17 trunks, the
+   candle shadow gate).
+6. The 3 no-trunk keys of 20_17; boot 38 s (per-tile streaming); the 13
+   void PlayerStarts; the 4 orphan-`.import` ERROR lines.
+
+### Traps (new)
+
+- `--neighbor` takes ONE value per flag. Build a tile with ALL the
+  neighbours the client ships, then run `python3 -m tools.l2strict seams`.
+- "The neighbour heightmap is absent" in an old entry is a claim, not a
+  fact: `ls` the `T_<x>_<y>.utx` first (the regression protocol, rule 5).
+- Every shadowed omni of the LOADED world takes a slot of the shared
+  positional shadow atlas (far = 10 km). A tile with shadowed lights
+  changes the village picture. The `L2_TILES=<7 tiles>` control on the
+  same code tells "assets changed" from "the world got bigger".
+- A headless `L2_TRACE_RAY` at 17 tiles exceeds a 200 s timeout (rc=124)
+  and prints nothing — never read it as "no hit".
+- A surface's texture in an audit goes through
+  `primitive_material_indices` (`texs[pis[si]]`); a card = alpha min < 255.

@@ -42,7 +42,7 @@
   "surface_present_encoding": "uint8-0-hole-1-surface",
   "edge_turn_encoding": "uint8-0-or-1",
   "border_policy": "sample-neighbours-in-world-coordinates",
-  "clamped_border_samples": 1,
+  "clamped_border_samples": 0,
   "visible_quad_count": 65511,
   "hole_quad_count": 25,
   "edge_turn_quad_count": 11679,
@@ -630,10 +630,7 @@
       }
     }
   ],
-  "warnings": [
-    "1 terrain border sample(s) clamped to available heightmaps",
-    "southeast terrain neighbour unavailable"
-  ],
+  "warnings": [],
   "neighbours": [
     {
       "map": "18_18",
@@ -718,6 +715,20 @@
         0.296875
       ],
       "terrain_info": "TerrainInfo0"
+    },
+    {
+      "map": "20_20",
+      "origin": [
+        0.0,
+        65536.0,
+        -9567.348739624023
+      ],
+      "scale": [
+        128.0,
+        128.0,
+        0.296875
+      ],
+      "terrain_info": "TerrainInfo0"
     }
   ],
   "files": {
@@ -728,7 +739,7 @@
     },
     "height_world_f32": {
       "path": "tmp/l2/19_19/terrain/height_world_f32.raw",
-      "sha256": "4ef8222bcddb79d9a6d06d3c4710b28dc0956e40f89f0f0f9749abb1de99a007",
+      "sha256": "5456678cc564ccb2635daedaed5e8b215023ab0d5eaad2087c10aded9c783694",
       "size": 264196
     },
     "surface_present_u8": {

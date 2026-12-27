@@ -1,0 +1,341 @@
+{
+  "asset": {
+    "generator": "UE Viewer (umodel) build 1573",
+    "version": "2.0"
+  },
+  "scene": 0,
+  "scenes": [
+    {
+      "nodes": [
+        0
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "e_waterfall_01",
+      "mesh": 0
+    }
+  ],
+  "materials": [
+    {
+      "name": "Elf_waterfall01",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.3,
+          0.3,
+          0.3,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    },
+    {
+      "name": "Elf_waterfall02",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.9,
+          0.3,
+          0.3,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    },
+    {
+      "name": "dummy_material_2",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.3,
+          0.9,
+          0.3,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    },
+    {
+      "name": "Elf_waterfall03",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.3,
+          0.3,
+          0.9,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    }
+  ],
+  "meshes": [
+    {
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 1,
+            "NORMAL": 2,
+            "TANGENT": 3,
+            "TEXCOORD_0": 4
+          },
+          "indices": 0,
+          "material": 0
+        },
+        {
+          "attributes": {
+            "POSITION": 6,
+            "NORMAL": 7,
+            "TANGENT": 8,
+            "TEXCOORD_0": 9
+          },
+          "indices": 5,
+          "material": 1
+        },
+        {
+          "attributes": {
+            "POSITION": 11,
+            "NORMAL": 12,
+            "TANGENT": 13,
+            "TEXCOORD_0": 14
+          },
+          "indices": 10,
+          "material": 3
+        }
+      ],
+      "name": "e_waterfall_01"
+    }
+  ],
+  "buffers": [
+    {
+      "uri": "e_waterfall_01.bin",
+      "byteLength": 5372
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 0,
+      "byteOffset": 0,
+      "byteLength": 168
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 168,
+      "byteLength": 324
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 492,
+      "byteLength": 324
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 816,
+      "byteLength": 432
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1248,
+      "byteLength": 216
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1464,
+      "byteLength": 284
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1748,
+      "byteLength": 420
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 2168,
+      "byteLength": 420
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 2588,
+      "byteLength": 560
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 3148,
+      "byteLength": 280
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 3428,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 3428,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 3428,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 3428,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 3428,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 3428,
+      "byteLength": 216
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 3644,
+      "byteLength": 432
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 4076,
+      "byteLength": 432
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 4508,
+      "byteLength": 576
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 5084,
+      "byteLength": 288
+    }
+  ],
+  "accessors": [
+    {
+      "bufferView": 0,
+      "componentType": 5123,
+      "count": 84,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 1,
+      "min": [
+        -4.9602,
+        2.24499,
+        -4.22349
+      ],
+      "max": [
+        4.57611,
+        4.92218,
+        7.46796
+      ],
+      "componentType": 5126,
+      "count": 27,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 2,
+      "componentType": 5126,
+      "count": 27,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 3,
+      "componentType": 5126,
+      "count": 27,
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 4,
+      "componentType": 5126,
+      "count": 27,
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 5,
+      "componentType": 5123,
+      "count": 141,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 6,
+      "min": [
+        -5.01151,
+        0.077765,
+        -5.71495
+      ],
+      "max": [
+        4.88994,
+        4.92218,
+        3.02292
+      ],
+      "componentType": 5126,
+      "count": 35,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 7,
+      "componentType": 5126,
+      "count": 35,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 8,
+      "componentType": 5126,
+      "count": 35,
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 9,
+      "componentType": 5126,
+      "count": 35,
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 15,
+      "componentType": 5123,
+      "count": 108,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 16,
+      "min": [
+        -4.92985,
+        -2.12164,
+        -5.71712
+      ],
+      "max": [
+        4.90374,
+        3.0161,
+        2.59901
+      ],
+      "componentType": 5126,
+      "count": 36,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 17,
+      "componentType": 5126,
+      "count": 36,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 18,
+      "componentType": 5126,
+      "count": 36,
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 19,
+      "componentType": 5126,
+      "count": 36,
+      "type": "VEC2"
+    }
+  ]
+}

@@ -1,0 +1,1572 @@
+{
+  "schema": 1,
+  "meshes": {
+    "Quest_worldcamp_S": {
+      "Worldcamp_orc01": [
+        {
+          "package": "quest_worldcamp_t",
+          "owner": "quest_worldcamp_t",
+          "object": "Quest_camp_orc03a",
+          "class": "Texture",
+          "kind": "export",
+          "outer_chain": [],
+          "raw": 4
+        },
+        {
+          "package": "quest_worldcamp_t",
+          "owner": "Quest_worldcamp_T",
+          "object": "Quest_camp_orc01",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "camp_orc",
+            "Quest_worldcamp_T"
+          ],
+          "raw": -8
+        },
+        {
+          "package": "quest_worldcamp_t",
+          "owner": "Quest_worldcamp_T",
+          "object": "Quest_camp_orc02",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "camp_orc",
+            "Quest_worldcamp_T"
+          ],
+          "raw": -12
+        }
+      ],
+      "Worldcamp_orc02": [
+        {
+          "package": "quest_worldcamp_t",
+          "owner": "Quest_worldcamp_T",
+          "object": "Quest_camp_orc01",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "camp_orc",
+            "Quest_worldcamp_T"
+          ],
+          "raw": -8
+        },
+        {
+          "package": "quest_worldcamp_t",
+          "owner": "quest_worldcamp_t",
+          "object": "Quest_camp_orc03a",
+          "class": "Texture",
+          "kind": "export",
+          "outer_chain": [],
+          "raw": 4
+        },
+        {
+          "package": "quest_worldcamp_t",
+          "owner": "Quest_worldcamp_T",
+          "object": "Quest_camp_orc06",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "camp_orc",
+            "Quest_worldcamp_T"
+          ],
+          "raw": -9
+        }
+      ],
+      "Worldcamp_orc03": [
+        {
+          "package": "quest_worldcamp_t",
+          "owner": "Quest_worldcamp_T",
+          "object": "Quest_camp_orc01",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "camp_orc",
+            "Quest_worldcamp_T"
+          ],
+          "raw": -8
+        },
+        {
+          "package": "quest_worldcamp_t",
+          "owner": "Quest_worldcamp_T",
+          "object": "Quest_camp_orc07",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "camp_orc",
+            "Quest_worldcamp_T"
+          ],
+          "raw": -31
+        },
+        {
+          "package": "quest_worldcamp_t",
+          "owner": "quest_worldcamp_t",
+          "object": "Quest_camp_orccapet01",
+          "class": "Texture",
+          "kind": "export",
+          "outer_chain": [],
+          "raw": 5
+        },
+        {
+          "package": "quest_worldcamp_t",
+          "owner": "quest_worldcamp_t",
+          "object": "Quest_camp_orc08",
+          "class": "Texture",
+          "kind": "export",
+          "outer_chain": [],
+          "raw": 16
+        },
+        {
+          "package": "quest_worldcamp_t",
+          "owner": "Quest_worldcamp_T",
+          "object": "Quest_camp_orc06",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "camp_orc",
+            "Quest_worldcamp_T"
+          ],
+          "raw": -9
+        }
+      ],
+      "Worldcamp_orc04": [
+        {
+          "package": "quest_worldcamp_t",
+          "owner": "quest_worldcamp_t",
+          "object": "Quest_camp_orccapet",
+          "class": "Texture",
+          "kind": "export",
+          "outer_chain": [],
+          "raw": 8
+        },
+        {
+          "package": "quest_worldcamp_t",
+          "owner": "quest_worldcamp_t",
+          "object": "Quest_camp_orc05",
+          "class": "Texture",
+          "kind": "export",
+          "outer_chain": [],
+          "raw": 7
+        },
+        {
+          "package": "quest_worldcamp_t",
+          "owner": "Quest_worldcamp_T",
+          "object": "Quest_camp_orc06",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "camp_orc",
+            "Quest_worldcamp_T"
+          ],
+          "raw": -9
+        },
+        {
+          "package": "quest_worldcamp_t",
+          "owner": "Quest_worldcamp_T",
+          "object": "Quest_camp_orc04",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "camp_orc",
+            "Quest_worldcamp_T"
+          ],
+          "raw": -17
+        },
+        {
+          "package": "quest_worldcamp_t",
+          "owner": "quest_worldcamp_t",
+          "object": "Quest_camp_orc08",
+          "class": "Texture",
+          "kind": "export",
+          "outer_chain": [],
+          "raw": 16
+        },
+        {
+          "package": "quest_worldcamp_t",
+          "owner": "quest_worldcamp_t",
+          "object": "Quest_camp_orc05a",
+          "class": "Texture",
+          "kind": "export",
+          "outer_chain": [],
+          "raw": 6
+        }
+      ],
+      "Worldcamp_orc05": [
+        {
+          "package": "quest_worldcamp_t",
+          "owner": "quest_worldcamp_t",
+          "object": "Quest_camp_orccapet02",
+          "class": "Texture",
+          "kind": "export",
+          "outer_chain": [],
+          "raw": 13
+        },
+        {
+          "package": "quest_worldcamp_t",
+          "owner": "Quest_worldcamp_T",
+          "object": "Quest_camp_orc02",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "camp_orc",
+            "Quest_worldcamp_T"
+          ],
+          "raw": -12
+        },
+        {
+          "package": "quest_worldcamp_t",
+          "owner": "Quest_worldcamp_T",
+          "object": "Quest_camp_orc01",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "camp_orc",
+            "Quest_worldcamp_T"
+          ],
+          "raw": -8
+        },
+        {
+          "package": "quest_worldcamp_t",
+          "owner": "Quest_worldcamp_T",
+          "object": "Quest_camp_orc04",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "camp_orc",
+            "Quest_worldcamp_T"
+          ],
+          "raw": -17
+        },
+        {
+          "package": "quest_worldcamp_t",
+          "owner": "Quest_worldcamp_T",
+          "object": "Quest_camp_orcbone",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "camp_orc",
+            "Quest_worldcamp_T"
+          ],
+          "raw": -27
+        },
+        {
+          "package": "quest_worldcamp_t",
+          "owner": "quest_worldcamp_t",
+          "object": "Quest_camp_orcchain",
+          "class": "Texture",
+          "kind": "export",
+          "outer_chain": [],
+          "raw": 11
+        }
+      ],
+      "Worldcamp_orc06": [
+        {
+          "package": "quest_worldcamp_t",
+          "owner": "Quest_worldcamp_T",
+          "object": "Quest_camp_orc01",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "camp_orc",
+            "Quest_worldcamp_T"
+          ],
+          "raw": -8
+        },
+        {
+          "package": "quest_worldcamp_t",
+          "owner": "Quest_worldcamp_T",
+          "object": "Quest_camp_orc02",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "camp_orc",
+            "Quest_worldcamp_T"
+          ],
+          "raw": -12
+        },
+        {
+          "package": "quest_worldcamp_t",
+          "owner": "Quest_worldcamp_T",
+          "object": "Quest_camp_orc06",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "camp_orc",
+            "Quest_worldcamp_T"
+          ],
+          "raw": -9
+        },
+        {
+          "package": "quest_worldcamp_t",
+          "owner": "Quest_worldcamp_T",
+          "object": "Quest_camp_orc01",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "camp_orc",
+            "Quest_worldcamp_T"
+          ],
+          "raw": -8
+        },
+        {
+          "package": "quest_worldcamp_t",
+          "owner": "Quest_worldcamp_T",
+          "object": "Quest_camp_orc04",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "camp_orc",
+            "Quest_worldcamp_T"
+          ],
+          "raw": -17
+        },
+        {
+          "package": "quest_worldcamp_t",
+          "owner": "Quest_worldcamp_T",
+          "object": "Quest_camp_orcbone",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "camp_orc",
+            "Quest_worldcamp_T"
+          ],
+          "raw": -27
+        },
+        {
+          "package": "quest_worldcamp_t",
+          "owner": "quest_worldcamp_t",
+          "object": "Quest_camp_orc08",
+          "class": "Texture",
+          "kind": "export",
+          "outer_chain": [],
+          "raw": 16
+        },
+        {
+          "package": "quest_worldcamp_t",
+          "owner": "quest_worldcamp_t",
+          "object": "Quest_camp_orcchain",
+          "class": "Texture",
+          "kind": "export",
+          "outer_chain": [],
+          "raw": 11
+        }
+      ],
+      "Worldcamp_orc07": [
+        {
+          "package": "quest_worldcamp_t",
+          "owner": "Quest_worldcamp_T",
+          "object": "Quest_camp_orc01",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "camp_orc",
+            "Quest_worldcamp_T"
+          ],
+          "raw": -8
+        },
+        {
+          "package": "quest_worldcamp_t",
+          "owner": "Quest_worldcamp_T",
+          "object": "Quest_camp_orcbone",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "camp_orc",
+            "Quest_worldcamp_T"
+          ],
+          "raw": -27
+        },
+        {
+          "package": "quest_worldcamp_t",
+          "owner": "Quest_worldcamp_T",
+          "object": "Quest_camp_orc06",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "camp_orc",
+            "Quest_worldcamp_T"
+          ],
+          "raw": -9
+        },
+        {
+          "package": "quest_worldcamp_t",
+          "owner": "Quest_worldcamp_T",
+          "object": "Quest_camp_orc04",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "camp_orc",
+            "Quest_worldcamp_T"
+          ],
+          "raw": -17
+        },
+        {
+          "package": "quest_worldcamp_t",
+          "owner": "Quest_worldcamp_T",
+          "object": "Quest_camp_orc02",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "camp_orc",
+            "Quest_worldcamp_T"
+          ],
+          "raw": -12
+        }
+      ],
+      "Worldcamp_orc08": [
+        {
+          "package": "quest_worldcamp_t",
+          "owner": "Quest_worldcamp_T",
+          "object": "Quest_camp_orcdeco02",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "camp_orc",
+            "Quest_worldcamp_T"
+          ],
+          "raw": -71
+        },
+        {
+          "package": "quest_worldcamp_t",
+          "owner": "Quest_worldcamp_T",
+          "object": "Quest_camp_orc01",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "camp_orc",
+            "Quest_worldcamp_T"
+          ],
+          "raw": -8
+        },
+        {
+          "package": "quest_worldcamp_t",
+          "owner": "Quest_worldcamp_T",
+          "object": "Quest_camp_orc02",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "camp_orc",
+            "Quest_worldcamp_T"
+          ],
+          "raw": -12
+        },
+        {
+          "package": "quest_worldcamp_t",
+          "owner": "quest_worldcamp_t",
+          "object": "Quest_camp_orccapet02",
+          "class": "Texture",
+          "kind": "export",
+          "outer_chain": [],
+          "raw": 13
+        },
+        {
+          "package": "quest_worldcamp_t",
+          "owner": "quest_worldcamp_t",
+          "object": "Quest_camp_orcdeco",
+          "class": "Texture",
+          "kind": "export",
+          "outer_chain": [],
+          "raw": 12
+        },
+        {
+          "package": "quest_worldcamp_t",
+          "owner": "Quest_worldcamp_T",
+          "object": "Quest_camp_orc06",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "camp_orc",
+            "Quest_worldcamp_T"
+          ],
+          "raw": -9
+        },
+        {
+          "package": "quest_worldcamp_t",
+          "owner": "Quest_worldcamp_T",
+          "object": "Quest_camp_orc07",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "camp_orc",
+            "Quest_worldcamp_T"
+          ],
+          "raw": -31
+        },
+        {
+          "package": "quest_worldcamp_t",
+          "owner": "Quest_worldcamp_T",
+          "object": "Quest_camp_orc07a",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "camp_orc",
+            "Quest_worldcamp_T"
+          ],
+          "raw": -42
+        },
+        {
+          "package": "quest_worldcamp_t",
+          "owner": "quest_worldcamp_t",
+          "object": "Quest_camp_orcchain",
+          "class": "Texture",
+          "kind": "export",
+          "outer_chain": [],
+          "raw": 11
+        },
+        {
+          "package": "quest_worldcamp_t",
+          "owner": "Quest_worldcamp_T",
+          "object": "Quest_camp_orcdeco01",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "camp_orc",
+            "Quest_worldcamp_T"
+          ],
+          "raw": -53
+        },
+        {
+          "package": "quest_worldcamp_t",
+          "owner": "Quest_worldcamp_T",
+          "object": "Quest_camp_orcbone02",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "camp_orc",
+            "Quest_worldcamp_T"
+          ],
+          "raw": -34
+        }
+      ],
+      "Worldcamp_orc09": [
+        {
+          "package": "quest_worldcamp_t",
+          "owner": "Quest_worldcamp_T",
+          "object": "Quest_camp_orc01",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "camp_orc",
+            "Quest_worldcamp_T"
+          ],
+          "raw": -8
+        },
+        {
+          "package": "quest_worldcamp_t",
+          "owner": "Quest_worldcamp_T",
+          "object": "Quest_camp_orc02",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "camp_orc",
+            "Quest_worldcamp_T"
+          ],
+          "raw": -12
+        },
+        {
+          "package": "quest_worldcamp_t",
+          "owner": "quest_worldcamp_t",
+          "object": "Quest_camp_orccapet02",
+          "class": "Texture",
+          "kind": "export",
+          "outer_chain": [],
+          "raw": 13
+        },
+        {
+          "package": "quest_worldcamp_t",
+          "owner": "quest_worldcamp_t",
+          "object": "Quest_camp_orcdeco",
+          "class": "Texture",
+          "kind": "export",
+          "outer_chain": [],
+          "raw": 12
+        },
+        {
+          "package": "quest_worldcamp_t",
+          "owner": "Quest_worldcamp_T",
+          "object": "Quest_camp_orc06",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "camp_orc",
+            "Quest_worldcamp_T"
+          ],
+          "raw": -9
+        },
+        {
+          "package": "quest_worldcamp_t",
+          "owner": "Quest_worldcamp_T",
+          "object": "Quest_camp_orc07",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "camp_orc",
+            "Quest_worldcamp_T"
+          ],
+          "raw": -31
+        },
+        {
+          "package": "quest_worldcamp_t",
+          "owner": "Quest_worldcamp_T",
+          "object": "Quest_camp_orc07a",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "camp_orc",
+            "Quest_worldcamp_T"
+          ],
+          "raw": -42
+        },
+        {
+          "package": "quest_worldcamp_t",
+          "owner": "quest_worldcamp_t",
+          "object": "Quest_camp_orcchain",
+          "class": "Texture",
+          "kind": "export",
+          "outer_chain": [],
+          "raw": 11
+        },
+        {
+          "package": "quest_worldcamp_t",
+          "owner": "Quest_worldcamp_T",
+          "object": "Quest_camp_orcbone02",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "camp_orc",
+            "Quest_worldcamp_T"
+          ],
+          "raw": -34
+        },
+        {
+          "package": "quest_worldcamp_t",
+          "owner": "Quest_worldcamp_T",
+          "object": "Quest_camp_orc07b",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "camp_orc",
+            "Quest_worldcamp_T"
+          ],
+          "raw": -56
+        }
+      ]
+    },
+    "Ruins_Renewal_s": {
+      "Waste": [
+        {
+          "package": "g_ruin_t",
+          "owner": "G_Ruin_T",
+          "object": "RU_wall_001",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "G_Ruin_T"
+          ],
+          "raw": -18
+        },
+        {
+          "package": "g_ruin_t",
+          "owner": "G_Ruin_T",
+          "object": "RU_wall_002",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "G_Ruin_T"
+          ],
+          "raw": -19
+        },
+        {
+          "package": "g_ruin_t",
+          "owner": "G_Ruin_T",
+          "object": "RU_wall_003",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "G_Ruin_T"
+          ],
+          "raw": -13
+        },
+        {
+          "package": "g_ruin_t",
+          "owner": "G_Ruin_T",
+          "object": "RU_wall_004",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "G_Ruin_T"
+          ],
+          "raw": -12
+        },
+        {
+          "package": "g_ruin_t",
+          "owner": "G_Ruin_T",
+          "object": "RU_wall_005",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "G_Ruin_T"
+          ],
+          "raw": -8
+        },
+        {
+          "package": "g_ruin_t",
+          "owner": "G_Ruin_T",
+          "object": "RU_wall_006",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "G_Ruin_T"
+          ],
+          "raw": -9
+        },
+        {
+          "package": "g_ruin_t",
+          "owner": "G_Ruin_T",
+          "object": "RU_roof_001",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "G_Ruin_T"
+          ],
+          "raw": -10
+        },
+        {
+          "package": "g_ruin_t",
+          "owner": "G_Ruin_T",
+          "object": "RU_roof_002",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "G_Ruin_T"
+          ],
+          "raw": -11
+        },
+        {
+          "package": "g_ruin_t",
+          "owner": "G_Ruin_T",
+          "object": "RU_wood_001",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "G_Ruin_T"
+          ],
+          "raw": -7
+        },
+        {
+          "package": "g_ruin_t",
+          "owner": "G_Ruin_T",
+          "object": "RU_wall_007",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "G_Ruin_T"
+          ],
+          "raw": -6
+        },
+        {
+          "package": "g_ruin_t",
+          "owner": "G_Ruin_T",
+          "object": "RU_wall_008",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "G_Ruin_T"
+          ],
+          "raw": -14
+        },
+        {
+          "package": "g_ruin_t",
+          "owner": "G_Ruin_T",
+          "object": "RU_roof_003",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "G_Ruin_T"
+          ],
+          "raw": -22
+        },
+        {
+          "package": "g_ruin_t",
+          "owner": "G_Ruin_T",
+          "object": "RU_bottom_001",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "G_Ruin_T"
+          ],
+          "raw": -5
+        },
+        {
+          "package": "g_ruin_t",
+          "owner": "G_Ruin_T",
+          "object": "RU_wall_009",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "G_Ruin_T"
+          ],
+          "raw": -17
+        },
+        {
+          "package": "g_ruin_t",
+          "owner": "g_ruin_t",
+          "object": "RU_wood_002",
+          "class": "Texture",
+          "kind": "export",
+          "outer_chain": [],
+          "raw": 2
+        },
+        {
+          "package": "g_ruin_t",
+          "owner": "G_Ruin_T",
+          "object": "RU_wood_003",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "G_Ruin_T"
+          ],
+          "raw": -4
+        },
+        {
+          "package": "g_ruin_t",
+          "owner": "G_Ruin_T",
+          "object": "RU_metal_001",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "G_Ruin_T"
+          ],
+          "raw": -16
+        },
+        {
+          "package": "g_ruin_t",
+          "owner": "G_Ruin_T",
+          "object": "RU_rope_001",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "G_Ruin_T"
+          ],
+          "raw": -15
+        },
+        {
+          "package": "g_ruin_t",
+          "owner": "G_Ruin_T",
+          "object": "RU_bottom_002",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "G_Ruin_T"
+          ],
+          "raw": -20
+        },
+        {
+          "package": "g_ruin_t",
+          "owner": "G_Ruin_T",
+          "object": "RU_wood2_L",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "G_Ruin_T"
+          ],
+          "raw": -21
+        },
+        {
+          "package": "g_ruin_t",
+          "owner": "G_Ruin_T",
+          "object": "RU_roof05_L",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "G_Ruin_T"
+          ],
+          "raw": -25
+        },
+        {
+          "package": "g_ruin_t",
+          "owner": "G_Ruin_T",
+          "object": "RU_water00_L",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "G_Ruin_T"
+          ],
+          "raw": -26
+        },
+        {
+          "package": "g_ruin_t",
+          "owner": "G_Ruin_T",
+          "object": "RU_wood04_L",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "G_Ruin_T"
+          ],
+          "raw": -29
+        },
+        {
+          "package": "g_ruin_t",
+          "owner": "G_Ruin_T",
+          "object": "RU_wood03_L",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "G_Ruin_T"
+          ],
+          "raw": -28
+        },
+        {
+          "package": "g_ruin_t",
+          "owner": "G_Ruin_T",
+          "object": "RU_Alumb_001",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "G_Ruin_T"
+          ],
+          "raw": -27
+        },
+        {
+          "package": "g_ruin_t",
+          "owner": "G_Ruin_T",
+          "object": "RU_tent_002",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "G_Ruin_T"
+          ],
+          "raw": -30
+        },
+        {
+          "package": "g_ruin_t",
+          "owner": "G_Ruin_T",
+          "object": "RU_wood02_L",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "G_Ruin_T"
+          ],
+          "raw": -32
+        },
+        {
+          "package": "g_ruin_t",
+          "owner": "G_Ruin_T",
+          "object": "RU_wall_010",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "G_Ruin_T"
+          ],
+          "raw": -23
+        },
+        {
+          "package": "g_ruin_t",
+          "owner": "G_Ruin_T",
+          "object": "RU_wood_005",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "G_Ruin_T"
+          ],
+          "raw": -35
+        },
+        {
+          "package": "g_ruin_t",
+          "owner": "G_Ruin_T",
+          "object": "RU_wood_006",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "G_Ruin_T"
+          ],
+          "raw": -36
+        },
+        {
+          "package": "g_ruin_t",
+          "owner": "G_Ruin_T",
+          "object": "RU_wood_007",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "G_Ruin_T"
+          ],
+          "raw": -31
+        }
+      ]
+    },
+    "field_deco_S": {
+      "Gludio_general_stone1_1": [
+        {
+          "package": "field_deco_T",
+          "owner": "field_deco_T",
+          "object": "Gludio_Stone_stone200",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Gludio_Stone",
+            "field_deco_T"
+          ],
+          "raw": -37
+        },
+        {
+          "package": "field_deco_T",
+          "owner": "field_deco_T",
+          "object": "Gludio_Stone_stone201",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Gludio_Stone",
+            "field_deco_T"
+          ],
+          "raw": -35
+        }
+      ],
+      "Gludio_general_stone1_2": [
+        {
+          "package": "field_deco_T",
+          "owner": "field_deco_T",
+          "object": "Gludio_Stone_stone200",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Gludio_Stone",
+            "field_deco_T"
+          ],
+          "raw": -37
+        },
+        {
+          "package": "field_deco_T",
+          "owner": "field_deco_T",
+          "object": "Gludio_Stone_stone201",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Gludio_Stone",
+            "field_deco_T"
+          ],
+          "raw": -35
+        }
+      ],
+      "Gludio_general_stone2_1": [
+        {
+          "package": "field_deco_T",
+          "owner": "field_deco_T",
+          "object": "Gludio_Stone_stone200",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Gludio_Stone",
+            "field_deco_T"
+          ],
+          "raw": -37
+        },
+        {
+          "package": "field_deco_T",
+          "owner": "field_deco_T",
+          "object": "Gludio_Stone_stone201",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Gludio_Stone",
+            "field_deco_T"
+          ],
+          "raw": -35
+        }
+      ],
+      "Gludio_general_stone2_2": [
+        {
+          "package": "field_deco_T",
+          "owner": "field_deco_T",
+          "object": "Gludio_Stone_stone200",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Gludio_Stone",
+            "field_deco_T"
+          ],
+          "raw": -37
+        },
+        {
+          "package": "field_deco_T",
+          "owner": "field_deco_T",
+          "object": "Gludio_Stone_stone201",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Gludio_Stone",
+            "field_deco_T"
+          ],
+          "raw": -35
+        }
+      ],
+      "Gludio_general_stone2_3": [
+        {
+          "package": "field_deco_T",
+          "owner": "field_deco_T",
+          "object": "Gludio_Stone_stone200",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Gludio_Stone",
+            "field_deco_T"
+          ],
+          "raw": -37
+        },
+        {
+          "package": "field_deco_T",
+          "owner": "field_deco_T",
+          "object": "Gludio_Stone_stone201",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Gludio_Stone",
+            "field_deco_T"
+          ],
+          "raw": -35
+        }
+      ],
+      "Gludio_general_stone3_1": [
+        {
+          "package": "field_deco_T",
+          "owner": "field_deco_T",
+          "object": "Gludio_Stone_stone200",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Gludio_Stone",
+            "field_deco_T"
+          ],
+          "raw": -37
+        },
+        {
+          "package": "field_deco_T",
+          "owner": "field_deco_T",
+          "object": "Gludio_Stone_stone201",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Gludio_Stone",
+            "field_deco_T"
+          ],
+          "raw": -35
+        }
+      ],
+      "Gludio_general_stone3_2": [
+        {
+          "package": "field_deco_T",
+          "owner": "field_deco_T",
+          "object": "Gludio_Stone_stone200",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Gludio_Stone",
+            "field_deco_T"
+          ],
+          "raw": -37
+        },
+        {
+          "package": "field_deco_T",
+          "owner": "field_deco_T",
+          "object": "Gludio_Stone_stone201",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Gludio_Stone",
+            "field_deco_T"
+          ],
+          "raw": -35
+        }
+      ],
+      "Gludio_general_stone3_3": [
+        {
+          "package": "field_deco_T",
+          "owner": "field_deco_T",
+          "object": "Gludio_Stone_stone200",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Gludio_Stone",
+            "field_deco_T"
+          ],
+          "raw": -37
+        },
+        {
+          "package": "field_deco_T",
+          "owner": "field_deco_T",
+          "object": "Gludio_Stone_stone201",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Gludio_Stone",
+            "field_deco_T"
+          ],
+          "raw": -35
+        }
+      ]
+    },
+    "gludio_tree_S": {
+      "GeneralBigtree": [
+        {
+          "package": "gludio_tree_t",
+          "owner": "Gludio_Tree_T",
+          "object": "gludio_tree6_bark2",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "General",
+            "Gludio_Tree_T"
+          ],
+          "raw": -9
+        },
+        {
+          "package": "gludio_tree_t",
+          "owner": "Gludio_Tree_T",
+          "object": "gludio_tree6_bark1",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "General",
+            "Gludio_Tree_T"
+          ],
+          "raw": -8
+        },
+        {
+          "package": "gludio_tree_t",
+          "owner": "gludio_tree_t",
+          "object": "Gludio_treeleaf8",
+          "class": "Texture",
+          "kind": "export",
+          "outer_chain": [],
+          "raw": 34
+        }
+      ],
+      "Generaltree1": [
+        {
+          "package": "gludio_tree_t",
+          "owner": "Gludio_Tree_T",
+          "object": "gludio_tree6_bark1",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "General",
+            "Gludio_Tree_T"
+          ],
+          "raw": -8
+        },
+        {
+          "package": "gludio_tree_t",
+          "owner": "Gludio_Tree_T",
+          "object": "gludio_tree6_bark2",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "General",
+            "Gludio_Tree_T"
+          ],
+          "raw": -9
+        },
+        {
+          "package": "gludio_tree_t",
+          "owner": "gludio_tree_t",
+          "object": "gludio_tree6_leaf",
+          "class": "Texture",
+          "kind": "export",
+          "outer_chain": [],
+          "raw": 46
+        }
+      ],
+      "Generaltree2": [
+        {
+          "package": "gludio_tree_t",
+          "owner": "Gludio_Tree_T",
+          "object": "gludio_tree6_bark1",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "General",
+            "Gludio_Tree_T"
+          ],
+          "raw": -8
+        },
+        {
+          "package": "gludio_tree_t",
+          "owner": "Gludio_Tree_T",
+          "object": "gludio_tree6_bark2",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "General",
+            "Gludio_Tree_T"
+          ],
+          "raw": -9
+        },
+        {
+          "package": "gludio_tree_t",
+          "owner": "gludio_tree_t",
+          "object": "gludio_treeleaf9",
+          "class": "Texture",
+          "kind": "export",
+          "outer_chain": [],
+          "raw": 44
+        }
+      ],
+      "Generaltree3": [
+        {
+          "package": "gludio_tree_t",
+          "owner": "Gludio_Tree_T",
+          "object": "gludio_tree3_bark1",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "General",
+            "Gludio_Tree_T"
+          ],
+          "raw": -15
+        },
+        {
+          "package": "gludio_tree_t",
+          "owner": "Gludio_Tree_T",
+          "object": "gludio_tree3_bark2",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "General",
+            "Gludio_Tree_T"
+          ],
+          "raw": -26
+        },
+        {
+          "package": "gludio_tree_t",
+          "owner": "gludio_tree_t",
+          "object": "gludio_treeleaf10",
+          "class": "Texture",
+          "kind": "export",
+          "outer_chain": [],
+          "raw": 40
+        }
+      ]
+    }
+  },
+  "material_packages": {
+    "G_Ruin_T": [
+      "RU_Alumb_001",
+      "RU_bottom_001",
+      "RU_bottom_002",
+      "RU_metal_001",
+      "RU_roof05_L",
+      "RU_roof_001",
+      "RU_roof_002",
+      "RU_roof_003",
+      "RU_rope_001",
+      "RU_tent_002",
+      "RU_wall_001",
+      "RU_wall_002",
+      "RU_wall_003",
+      "RU_wall_004",
+      "RU_wall_005",
+      "RU_wall_006",
+      "RU_wall_007",
+      "RU_wall_008",
+      "RU_wall_009",
+      "RU_wall_010",
+      "RU_water00_L",
+      "RU_wood02_L",
+      "RU_wood03_L",
+      "RU_wood04_L",
+      "RU_wood2_L",
+      "RU_wood_001",
+      "RU_wood_003",
+      "RU_wood_005",
+      "RU_wood_006",
+      "RU_wood_007",
+      "Ru_wood0022"
+    ],
+    "Gludio_Tree_T": [
+      "Gludio_treeleaf8_1",
+      "gludio_tree3_bark1",
+      "gludio_tree3_bark2",
+      "gludio_tree6_bark1",
+      "gludio_tree6_bark2",
+      "gludio_tree6_leaf_1",
+      "gludio_treeleaf10_1",
+      "gludio_treeleaf9_1"
+    ],
+    "Quest_worldcamp_T": [
+      "Quest_camp_orc01",
+      "Quest_camp_orc02",
+      "Quest_camp_orc03a_m",
+      "Quest_camp_orc04",
+      "Quest_camp_orc05_m",
+      "Quest_camp_orc05a_m",
+      "Quest_camp_orc06",
+      "Quest_camp_orc07",
+      "Quest_camp_orc07a",
+      "Quest_camp_orc07b",
+      "Quest_camp_orc08_m",
+      "Quest_camp_orcbone",
+      "Quest_camp_orcbone02",
+      "Quest_camp_orccapet01_m",
+      "Quest_camp_orccapet02_m",
+      "Quest_camp_orccapet_m",
+      "Quest_camp_orcchain_m",
+      "Quest_camp_orcdeco01",
+      "Quest_camp_orcdeco02",
+      "Quest_camp_orcdeco_2s"
+    ],
+    "field_deco_T": [
+      "Gludio_Stone_stone200",
+      "Gludio_Stone_stone201"
+    ],
+    "g_ruin_t": [
+      "RU_Alumb_001",
+      "RU_bottom_001",
+      "RU_bottom_002",
+      "RU_metal_001",
+      "RU_roof05_L",
+      "RU_roof_001",
+      "RU_roof_002",
+      "RU_roof_003",
+      "RU_rope_001",
+      "RU_tent_002",
+      "RU_wall_001",
+      "RU_wall_002",
+      "RU_wall_003",
+      "RU_wall_004",
+      "RU_wall_005",
+      "RU_wall_006",
+      "RU_wall_007",
+      "RU_wall_008",
+      "RU_wall_009",
+      "RU_wall_010",
+      "RU_water00_L",
+      "RU_wood02_L",
+      "RU_wood03_L",
+      "RU_wood04_L",
+      "RU_wood2_L",
+      "RU_wood_001",
+      "RU_wood_002",
+      "RU_wood_003",
+      "RU_wood_005",
+      "RU_wood_006",
+      "RU_wood_007",
+      "Ru_wood0022"
+    ],
+    "gludio_tree_t": [
+      "Gludio_treeleaf8",
+      "Gludio_treeleaf8_1",
+      "gludio_tree3_bark1",
+      "gludio_tree3_bark2",
+      "gludio_tree6_bark1",
+      "gludio_tree6_bark2",
+      "gludio_tree6_leaf",
+      "gludio_tree6_leaf_1",
+      "gludio_treeleaf10",
+      "gludio_treeleaf10_1",
+      "gludio_treeleaf9",
+      "gludio_treeleaf9_1"
+    ],
+    "quest_worldcamp_t": [
+      "Quest_camp_orc01",
+      "Quest_camp_orc02",
+      "Quest_camp_orc03a",
+      "Quest_camp_orc03a_m",
+      "Quest_camp_orc04",
+      "Quest_camp_orc05",
+      "Quest_camp_orc05_m",
+      "Quest_camp_orc05a",
+      "Quest_camp_orc05a_m",
+      "Quest_camp_orc06",
+      "Quest_camp_orc07",
+      "Quest_camp_orc07a",
+      "Quest_camp_orc07b",
+      "Quest_camp_orc08",
+      "Quest_camp_orc08_m",
+      "Quest_camp_orcbone",
+      "Quest_camp_orcbone02",
+      "Quest_camp_orccapet",
+      "Quest_camp_orccapet01",
+      "Quest_camp_orccapet01_m",
+      "Quest_camp_orccapet02",
+      "Quest_camp_orccapet02_m",
+      "Quest_camp_orccapet_m",
+      "Quest_camp_orcchain",
+      "Quest_camp_orcchain_m",
+      "Quest_camp_orcdeco",
+      "Quest_camp_orcdeco01",
+      "Quest_camp_orcdeco02",
+      "Quest_camp_orcdeco_2s"
+    ]
+  },
+  "texture_packages": {
+    "field_deco_T": [
+      "Gludio_Stone_stone200",
+      "Gludio_Stone_stone201"
+    ],
+    "g_ruin_t": [
+      "RU_Alumb_001",
+      "RU_bottom_001",
+      "RU_bottom_002",
+      "RU_metal_001",
+      "RU_roof05_L",
+      "RU_roof_001",
+      "RU_roof_002",
+      "RU_roof_003",
+      "RU_rope_001",
+      "RU_tent_002",
+      "RU_wall_001",
+      "RU_wall_002",
+      "RU_wall_003",
+      "RU_wall_004",
+      "RU_wall_005",
+      "RU_wall_006",
+      "RU_wall_007",
+      "RU_wall_008",
+      "RU_wall_009",
+      "RU_wall_010",
+      "RU_water00_L",
+      "RU_wood02_L",
+      "RU_wood03_L",
+      "RU_wood04_L",
+      "RU_wood2_L",
+      "RU_wood_001",
+      "RU_wood_002",
+      "RU_wood_003",
+      "RU_wood_005",
+      "RU_wood_006",
+      "RU_wood_007"
+    ],
+    "gludio_tree_t": [
+      "Gludio_treeleaf8",
+      "gludio_tree3_bark1",
+      "gludio_tree3_bark2",
+      "gludio_tree6_bark1",
+      "gludio_tree6_bark2",
+      "gludio_tree6_leaf",
+      "gludio_treeleaf10",
+      "gludio_treeleaf9"
+    ],
+    "quest_worldcamp_t": [
+      "Quest_camp_orc01",
+      "Quest_camp_orc02",
+      "Quest_camp_orc03a",
+      "Quest_camp_orc04",
+      "Quest_camp_orc05",
+      "Quest_camp_orc05a",
+      "Quest_camp_orc06",
+      "Quest_camp_orc07",
+      "Quest_camp_orc07a",
+      "Quest_camp_orc07b",
+      "Quest_camp_orc08",
+      "Quest_camp_orcbone",
+      "Quest_camp_orcbone02",
+      "Quest_camp_orccapet",
+      "Quest_camp_orccapet01",
+      "Quest_camp_orccapet02",
+      "Quest_camp_orcchain",
+      "Quest_camp_orcdeco",
+      "Quest_camp_orcdeco01",
+      "Quest_camp_orcdeco02"
+    ]
+  },
+  "unresolved": []
+}

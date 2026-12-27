@@ -1,0 +1,215 @@
+{
+  "asset": {
+    "generator": "UE Viewer (umodel) build 1573",
+    "version": "2.0"
+  },
+  "scene": 0,
+  "scenes": [
+    {
+      "nodes": [
+        0
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "O_E_GD_Water",
+      "mesh": 0
+    }
+  ],
+  "materials": [
+    {
+      "name": "WaterShaderPan01",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.3,
+          0.3,
+          0.3,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    },
+    {
+      "name": "WaterShaderPan01",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.9,
+          0.3,
+          0.3,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    }
+  ],
+  "meshes": [
+    {
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 1,
+            "NORMAL": 2,
+            "TANGENT": 3,
+            "TEXCOORD_0": 4
+          },
+          "indices": 0,
+          "material": 0
+        },
+        {
+          "attributes": {
+            "POSITION": 6,
+            "NORMAL": 7,
+            "TANGENT": 8,
+            "TEXCOORD_0": 9
+          },
+          "indices": 5,
+          "material": 1
+        }
+      ],
+      "name": "O_E_GD_Water"
+    }
+  ],
+  "buffers": [
+    {
+      "uri": "O_E_GD_Water.bin",
+      "byteLength": 2952
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 0,
+      "byteOffset": 0,
+      "byteLength": 96
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 96,
+      "byteLength": 456
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 552,
+      "byteLength": 456
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1008,
+      "byteLength": 608
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1616,
+      "byteLength": 304
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1920,
+      "byteLength": 72
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1992,
+      "byteLength": 240
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 2232,
+      "byteLength": 240
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 2472,
+      "byteLength": 320
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 2792,
+      "byteLength": 160
+    }
+  ],
+  "accessors": [
+    {
+      "bufferView": 0,
+      "componentType": 5123,
+      "count": 48,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 1,
+      "min": [
+        -2.62995,
+        -1.26256,
+        -11.5467
+      ],
+      "max": [
+        2.67933,
+        -0.04828,
+        -6.51136
+      ],
+      "componentType": 5126,
+      "count": 38,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 2,
+      "componentType": 5126,
+      "count": 38,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 3,
+      "componentType": 5126,
+      "count": 38,
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 4,
+      "componentType": 5126,
+      "count": 38,
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 5,
+      "componentType": 5123,
+      "count": 36,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 6,
+      "min": [
+        -2.63006,
+        -0.913433,
+        -11.5011
+      ],
+      "max": [
+        2.67933,
+        0.580584,
+        4.88944
+      ],
+      "componentType": 5126,
+      "count": 20,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 7,
+      "componentType": 5126,
+      "count": 20,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 8,
+      "componentType": 5126,
+      "count": 20,
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 9,
+      "componentType": 5126,
+      "count": 20,
+      "type": "VEC2"
+    }
+  ]
+}

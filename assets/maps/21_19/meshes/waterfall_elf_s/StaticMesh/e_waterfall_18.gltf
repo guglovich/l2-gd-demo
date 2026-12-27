@@ -1,0 +1,215 @@
+{
+  "asset": {
+    "generator": "UE Viewer (umodel) build 1573",
+    "version": "2.0"
+  },
+  "scene": 0,
+  "scenes": [
+    {
+      "nodes": [
+        0
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "e_waterfall_18",
+      "mesh": 0
+    }
+  ],
+  "materials": [
+    {
+      "name": "Elf_waterfall01",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.3,
+          0.3,
+          0.3,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    },
+    {
+      "name": "Elf_waterfall02",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.9,
+          0.3,
+          0.3,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    }
+  ],
+  "meshes": [
+    {
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 1,
+            "NORMAL": 2,
+            "TANGENT": 3,
+            "TEXCOORD_0": 4
+          },
+          "indices": 0,
+          "material": 0
+        },
+        {
+          "attributes": {
+            "POSITION": 6,
+            "NORMAL": 7,
+            "TANGENT": 8,
+            "TEXCOORD_0": 9
+          },
+          "indices": 5,
+          "material": 1
+        }
+      ],
+      "name": "e_waterfall_18"
+    }
+  ],
+  "buffers": [
+    {
+      "uri": "e_waterfall_18.bin",
+      "byteLength": 4244
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 0,
+      "byteOffset": 0,
+      "byteLength": 192
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 192,
+      "byteLength": 324
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 516,
+      "byteLength": 324
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 840,
+      "byteLength": 432
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1272,
+      "byteLength": 216
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1488,
+      "byteLength": 404
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1892,
+      "byteLength": 588
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 2480,
+      "byteLength": 588
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 3068,
+      "byteLength": 784
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 3852,
+      "byteLength": 392
+    }
+  ],
+  "accessors": [
+    {
+      "bufferView": 0,
+      "componentType": 5123,
+      "count": 96,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 1,
+      "min": [
+        -1.69414,
+        0.288096,
+        -0.691155
+      ],
+      "max": [
+        1.73947,
+        0.403361,
+        0.933453
+      ],
+      "componentType": 5126,
+      "count": 27,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 2,
+      "componentType": 5126,
+      "count": 27,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 3,
+      "componentType": 5126,
+      "count": 27,
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 4,
+      "componentType": 5126,
+      "count": 27,
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 5,
+      "componentType": 5123,
+      "count": 201,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 6,
+      "min": [
+        -1.84726,
+        -0.403361,
+        -0.933453
+      ],
+      "max": [
+        1.84726,
+        0.403361,
+        0.930766
+      ],
+      "componentType": 5126,
+      "count": 49,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 7,
+      "componentType": 5126,
+      "count": 49,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 8,
+      "componentType": 5126,
+      "count": 49,
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 9,
+      "componentType": 5126,
+      "count": 49,
+      "type": "VEC2"
+    }
+  ]
+}

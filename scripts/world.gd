@@ -23,6 +23,22 @@ const TILES := [
 	# geographically (the user's DEVLOG-139 order), the sun works with the
 	# clouds, no fog.
 	{"dir": "res://assets/maps/20_19", "root": false, "weather": "default"},
+	# DEVLOG-221: the world expansion — ten more tiles, each built with ALL
+	# eight neighbours (every seam of the 17 tiles measures max |dZ| = 0.00;
+	# 18_19 and 19_19 were rebuilt for it). "overcast" is the DE value the
+	# world cloud atlas already gives these territories; the atlas is NOT
+	# re-baked — a new territory's own weather is the user's per-map order
+	# (the weather scope rule, AGENTS.md).
+	{"dir": "res://assets/maps/18_20", "root": false, "weather": "overcast"},
+	{"dir": "res://assets/maps/19_20", "root": false, "weather": "overcast"},
+	{"dir": "res://assets/maps/20_20", "root": false, "weather": "overcast"},
+	{"dir": "res://assets/maps/21_19", "root": false, "weather": "overcast"},
+	{"dir": "res://assets/maps/21_20", "root": false, "weather": "overcast"},
+	{"dir": "res://assets/maps/17_20", "root": false, "weather": "overcast"},
+	{"dir": "res://assets/maps/16_21", "root": false, "weather": "overcast"},
+	{"dir": "res://assets/maps/17_21", "root": false, "weather": "overcast"},
+	{"dir": "res://assets/maps/18_21", "root": false, "weather": "overcast"},
+	{"dir": "res://assets/maps/19_21", "root": false, "weather": "overcast"},
 ]
 var active_dir := MAP_DIR
 var active_root := true
@@ -143,6 +159,10 @@ var _lantern_omnis: Array[OmniLight3D] = []
 # DEVLOG-196/197: all 35 production candle omnis stay active with real cube
 # shadows and no camera fade. Nearest-N/fade are opt-in diagnostics only.
 var _candle_lights: Array[OmniLight3D] = []
+# DEVLOG-221: the candle omnis are created with shadows (L2_NO_CANDLE_SHADOW
+# opts out); the lamp gate below then keeps the slot of the shared positional
+# shadow atlas only within LAMP_ACTIVE_DIST of the player.
+var _candle_shadow_on := false
 var _candle_t := 0.0
 var _candle_baked_t := 0.0
 var _candle_guard_delay := 5
@@ -186,6 +206,11 @@ var _lamp_f_prev := -1.0
 var _plafond_mats: Array[Material] = []
 var _plafond_t := 0.0
 var _foliage_trunk := {}
+# DEVLOG-221: the "tree"-named keys that are FLAT ground decoration by
+# content (the HEV O_E_Tree_Fence: a 26-cm ring) — not a tree for the
+# flush: the solid-deco trimesh path, no trunk, and NOT a pattern
+# violation (unlike a card-tree without a trunk).
+var _foliage_flat := {}
 
 # Меши, у которых пол имеет нормали, смотрящие вниз (backface culling делает их невидимыми сверху).
 # Предвычислено анализатором геометрии glTF.
@@ -290,6 +315,20 @@ func _process(delta: float) -> void:
 	var d2 := LAMP_ACTIVE_DIST * LAMP_ACTIVE_DIST
 	for lamp in _lamps:
 		lamp.visible = lamp.global_position.distance_squared_to(pp) < d2
+	# DEVLOG-221: a candle omni (range 3 m) keeps its slot of the shared
+	# positional shadow atlas only within LAMP_ACTIVE_DIST of the player. The
+	# atlas is divided among every shadowed light inside the camera frustum
+	# (far = 10 km): six candles of the new tiles ~1 km away re-subdivided it,
+	# the village candles lost shadow resolution and 39k px of the spawn-plaza
+	# frame drifted (+8..17 in the shadowed areas) — the A/B: candle shadows
+	# off in both tile sets, 47738 -> 8798 px. The LIGHT stays active
+	# everywhere (DEVLOG-197); at 250 m a 3-m light's shadow is far below a
+	# pixel, and inside the village (140 m across) nothing is ever released.
+	if _candle_shadow_on:
+		for cl in _candle_lights:
+			var candle_near: bool = cl.global_position.distance_squared_to(pp) < d2
+			if cl.shadow_enabled != candle_near:
+				cl.shadow_enabled = candle_near
 	# DEVLOG-197: every real lantern omni owns its dual-paraboloid shadow
 	# without camera fade. The two-carrier path above is diagnostic-only.
 
@@ -549,6 +588,7 @@ func _ready() -> void:
 			cl.omni_attenuation = 2.0
 			cl.omni_shadow_mode = OmniLight3D.SHADOW_CUBE
 			cl.shadow_enabled = OS.get_environment("L2_NO_CANDLE_SHADOW") == ""
+			_candle_shadow_on = cl.shadow_enabled
 			cl.shadow_opacity = 1.0
 			cl.light_cull_mask = 3
 			cl.shadow_caster_mask = 3
@@ -3805,6 +3845,14 @@ func _build_meshes() -> void:
 		if vmesh == null:
 			continue
 		var vxs: Array = _veg_batch[vkey]
+		# DEVLOG-221: the key class ONCE, case-insensitive like _is_foliage_key
+		# and the trunk lookup in _get_mesh. The old inline "tree" in vkey was
+		# case-sensitive: "PriMT_BossTree01" and "O_E_Tree_Fence" skipped the
+		# tree branch silently (the boss tree fell into the full-trimesh
+		# fallback = solid canopy cards, with no WARN). A FLAT tree-named
+		# decoration (_trunk_by_content) is a solid deco object, not a tree:
+		# the trimesh path below, no WARN.
+		var is_tree_key: bool = "tree" in vkey.to_lower() and not _foliage_flat.has(vkey)
 		var mm := MultiMesh.new()
 		mm.transform_format = MultiMesh.TRANSFORM_3D
 		mm.mesh = vmesh
@@ -3818,16 +3866,16 @@ func _build_meshes() -> void:
 		# stones stay unlimited (rock at distance = landmark)
 		if "grass" in vkey:
 			mmi.visibility_range_end = 70.0
-		elif "tree" in vkey:
+		elif is_tree_key:
 			mmi.visibility_range_end = 260.0
 		world.add_child(mmi)
 		veg_instances += vxs.size()
-		if "tree" in vkey and not _foliage_trunk.has(vkey):
+		if is_tree_key and not _foliage_trunk.has(vkey):
 			# DEVLOG-114: the permanent visibility of the pattern violations —
 			# every tree key MUST have a trunk entry (the DEVLOG-112 rule);
 			# a WARN here means a new tree family slipped through the gate
 			print("WARN: tree key without trunk collider (pass-through): ", vkey)
-		if "tree" in vkey and _foliage_trunk.has(vkey):
+		if is_tree_key and _foliage_trunk.has(vkey):
 			var tb: AABB = _foliage_trunk[vkey]
 			if not veg_trunk_shape.has(vkey):
 				var cs := CylinderShape3D.new()
@@ -3852,7 +3900,7 @@ func _build_meshes() -> void:
 						tb.position.z + tb.size.z * 0.5)
 				body.set_meta("mesh_key", "Veg:" + vkey)
 				world.add_child(body)
-		elif not ("grass" in vkey) and not ("tree" in vkey):
+		elif not ("grass" in vkey) and not is_tree_key:
 			# the field_deco stone boulders / artifact stones are SOLID —
 			# keep the full trimesh per instance (the legacy behavior).
 			# Trees are EXCLUDED: a tree key without its trunk entry must be
@@ -4082,6 +4130,70 @@ func _is_foliage_key(key: String) -> bool:
 	# old per-actor statics with FULL trimesh colliders (solid canopy
 	# cards — the click ray stopped on invisible foliage)
 	return "tree" in pkg or "tree" in obj or pkg.begins_with("field_deco")
+
+
+## DEVLOG-221: the trunk AABB of a "tree" key by CONTENT — for the trees
+## whose trunk textures carry no "bark" in their names. A card surface is a
+## StandardMaterial3D with the alpha scissor (the DEVLOG-114 cutout, decided
+## by the texture's own alpha); every other surface is solid geometry.
+##   solid, >= 1 m tall, ground band <= 2.4 m wide -> "trunk": the solid
+##       vertices of the ground band (the lowest 1.5 m — the branches above
+##       are not the trunk) with the FULL solid height
+##   solid, < 1 m tall                     -> "flat": ground decoration
+##   ground band wider than 2.4 m          -> "wide": roots / canopy at the
+##       ground level, not a trunk
+##   no solid surface at all               -> "cards": a card cluster
+## "flat" = a solid deco object (the flush's trimesh path); "wide" / "cards"
+## = no trunk: the key stays pass-through and the flush WARNs.
+func _trunk_by_content(mesh: Mesh) -> Dictionary:
+	var solid := AABB()
+	var have_solid := false
+	for si in range(mesh.get_surface_count()):
+		var smat: Material = mesh.surface_get_material(si)
+		if smat is BaseMaterial3D \
+				and (smat as BaseMaterial3D).transparency == BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR:
+			continue
+		var sarrs: Array = mesh.surface_get_arrays(si)
+		var svv: PackedVector3Array = sarrs[Mesh.ARRAY_VERTEX]
+		if svv.size() == 0:
+			continue
+		for sv in svv:
+			if have_solid:
+				solid = solid.expand(sv)
+			else:
+				solid = AABB(sv, Vector3.ZERO)
+				have_solid = true
+	if not have_solid:
+		return {"state": "cards", "aabb": AABB()}
+	if solid.size.y < 1.0:
+		return {"state": "flat", "aabb": solid}
+	var band := AABB()
+	var have_band := false
+	var top: float = solid.position.y + 1.5
+	for si in range(mesh.get_surface_count()):
+		var bmat: Material = mesh.surface_get_material(si)
+		if bmat is BaseMaterial3D \
+				and (bmat as BaseMaterial3D).transparency == BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR:
+			continue
+		var barrs: Array = mesh.surface_get_arrays(si)
+		var bvv: PackedVector3Array = barrs[Mesh.ARRAY_VERTEX]
+		for bv in bvv:
+			if bv.y > top:
+				continue
+			if have_band:
+				band = band.expand(bv)
+			else:
+				band = AABB(bv, Vector3.ZERO)
+				have_band = true
+	if not have_band or maxf(band.size.x, band.size.z) > 2.4:
+		return {"state": "wide", "aabb": solid}
+	# the band's footprint at the full solid height: the flush derives the
+	# cylinder radius and axis from size.x/z and the center, the height from
+	# size.y (the same contract as the bark-named trunk AABB)
+	var trunk := AABB(
+			Vector3(band.position.x, solid.position.y, band.position.z),
+			Vector3(band.size.x, solid.size.y, band.size.z))
+	return {"state": "trunk", "aabb": trunk}
 
 
 func _get_mesh(key: String) -> Mesh:
@@ -4338,6 +4450,15 @@ func _get_mesh(key: String) -> Mesh:
 				have_tb = true
 		if have_tb:
 			_foliage_trunk[key] = tb
+		else:
+			# DEVLOG-221: no "bark" in any trunk texture name — the trunk
+			# BY CONTENT (Dion_tree_S:Dion_swamp_tree02 names it
+			# treebody06/09_, gludio_tree_S:ruins1 gludio_tree1_1s..4s).
+			var ct: Dictionary = _trunk_by_content(mesh)
+			if ct["state"] == "trunk":
+				_foliage_trunk[key] = ct["aabb"]
+			elif ct["state"] == "flat":
+				_foliage_flat[key] = true
 	# DEVLOG-90: the baked-mesh variant switches its surfaces to the
 	# Blender-baked maps (UV2). The collision trimesh is unaffected — the
 	# baked variant carries the SAME low-poly geometry as the original.

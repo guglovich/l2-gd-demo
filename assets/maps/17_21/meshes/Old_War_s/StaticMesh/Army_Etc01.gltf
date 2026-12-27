@@ -1,0 +1,341 @@
+{
+  "asset": {
+    "generator": "UE Viewer (umodel) build 1573",
+    "version": "2.0"
+  },
+  "scene": 0,
+  "scenes": [
+    {
+      "nodes": [
+        0
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "Army_Etc01",
+      "mesh": 0
+    }
+  ],
+  "materials": [
+    {
+      "name": "Old_War_woodpan_03",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.3,
+          0.3,
+          0.3,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    },
+    {
+      "name": "Old_War_rope02",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.9,
+          0.3,
+          0.3,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    },
+    {
+      "name": "Old_War_wood06",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.3,
+          0.9,
+          0.3,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    },
+    {
+      "name": "Old_War_woodpan_01",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.3,
+          0.3,
+          0.9,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    }
+  ],
+  "meshes": [
+    {
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 1,
+            "NORMAL": 2,
+            "TANGENT": 3,
+            "TEXCOORD_0": 4
+          },
+          "indices": 0,
+          "material": 1
+        },
+        {
+          "attributes": {
+            "POSITION": 6,
+            "NORMAL": 7,
+            "TANGENT": 8,
+            "TEXCOORD_0": 9
+          },
+          "indices": 5,
+          "material": 2
+        },
+        {
+          "attributes": {
+            "POSITION": 11,
+            "NORMAL": 12,
+            "TANGENT": 13,
+            "TEXCOORD_0": 14
+          },
+          "indices": 10,
+          "material": 3
+        }
+      ],
+      "name": "Army_Etc01"
+    }
+  ],
+  "buffers": [
+    {
+      "uri": "Army_Etc01.bin",
+      "byteLength": 7992
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 0,
+      "byteOffset": 0,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 0,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 0,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 0,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 0,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 0,
+      "byteLength": 60
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 60,
+      "byteLength": 144
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 204,
+      "byteLength": 144
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 348,
+      "byteLength": 192
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 540,
+      "byteLength": 96
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 636,
+      "byteLength": 120
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 756,
+      "byteLength": 360
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1116,
+      "byteLength": 360
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1476,
+      "byteLength": 480
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1956,
+      "byteLength": 240
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 2196,
+      "byteLength": 420
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 2616,
+      "byteLength": 1344
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 3960,
+      "byteLength": 1344
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 5304,
+      "byteLength": 1792
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 7096,
+      "byteLength": 896
+    }
+  ],
+  "accessors": [
+    {
+      "bufferView": 5,
+      "componentType": 5123,
+      "count": 30,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 6,
+      "min": [
+        -0.101094,
+        -0.020009,
+        -0.057534
+      ],
+      "max": [
+        0.16584,
+        0.148629,
+        0.069098
+      ],
+      "componentType": 5126,
+      "count": 12,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 7,
+      "componentType": 5126,
+      "count": 12,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 8,
+      "componentType": 5126,
+      "count": 12,
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 9,
+      "componentType": 5126,
+      "count": 12,
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 10,
+      "componentType": 5123,
+      "count": 60,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 11,
+      "min": [
+        -0.145815,
+        0.010092,
+        -0.025173
+      ],
+      "max": [
+        0.208775,
+        0.118262,
+        0.029098
+      ],
+      "componentType": 5126,
+      "count": 30,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 12,
+      "componentType": 5126,
+      "count": 30,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 13,
+      "componentType": 5126,
+      "count": 30,
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 14,
+      "componentType": 5126,
+      "count": 30,
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 15,
+      "componentType": 5123,
+      "count": 210,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 16,
+      "min": [
+        -0.208775,
+        -0.148629,
+        -0.077489
+      ],
+      "max": [
+        0.207532,
+        0.148629,
+        0.077489
+      ],
+      "componentType": 5126,
+      "count": 112,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 17,
+      "componentType": 5126,
+      "count": 112,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 18,
+      "componentType": 5126,
+      "count": 112,
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 19,
+      "componentType": 5126,
+      "count": 112,
+      "type": "VEC2"
+    }
+  ]
+}

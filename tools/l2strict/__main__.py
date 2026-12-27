@@ -11,6 +11,7 @@ from .errors import L2Error
 from .extract import extract_map
 from .package import Package
 from .pipeline import build_map, build_map_data
+from .seams import main as seams_main
 from .verify import verify_map
 
 
@@ -132,6 +133,10 @@ def _cmd_verify(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_seams(args: argparse.Namespace) -> int:
+    return seams_main(["--assets-dir", args.assets_dir] + list(args.tiles))
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="l2strict")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -189,6 +194,14 @@ def build_parser() -> argparse.ArgumentParser:
     verify.add_argument("--assets-dir", required=True)
     verify.add_argument("--map", required=True)
     verify.set_defaults(func=_cmd_verify)
+
+    seams = sub.add_parser(
+        "seams",
+        help="terrain seams between the built tiles (exit 1 on a non-zero seam or a clamped border)",
+    )
+    seams.add_argument("--assets-dir", default="assets/maps")
+    seams.add_argument("tiles", nargs="*")
+    seams.set_defaults(func=_cmd_seams)
     return parser
 
 

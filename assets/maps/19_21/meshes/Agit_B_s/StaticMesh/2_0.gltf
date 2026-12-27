@@ -1,0 +1,215 @@
+{
+  "asset": {
+    "generator": "UE Viewer (umodel) build 1573",
+    "version": "2.0"
+  },
+  "scene": 0,
+  "scenes": [
+    {
+      "nodes": [
+        0
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "2_0",
+      "mesh": 0
+    }
+  ],
+  "materials": [
+    {
+      "name": "Agit_B_carpet001",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.3,
+          0.3,
+          0.3,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    },
+    {
+      "name": "Agit_B_carpet002",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.9,
+          0.3,
+          0.3,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    }
+  ],
+  "meshes": [
+    {
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 1,
+            "NORMAL": 2,
+            "TANGENT": 3,
+            "TEXCOORD_0": 4
+          },
+          "indices": 0,
+          "material": 0
+        },
+        {
+          "attributes": {
+            "POSITION": 6,
+            "NORMAL": 7,
+            "TANGENT": 8,
+            "TEXCOORD_0": 9
+          },
+          "indices": 5,
+          "material": 1
+        }
+      ],
+      "name": "2_0"
+    }
+  ],
+  "buffers": [
+    {
+      "uri": "2_0.bin",
+      "byteLength": 12324
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 0,
+      "byteOffset": 0,
+      "byteLength": 276
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 276,
+      "byteLength": 948
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1224,
+      "byteLength": 948
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 2172,
+      "byteLength": 1264
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 3436,
+      "byteLength": 632
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 4068,
+      "byteLength": 384
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 4452,
+      "byteLength": 1968
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 6420,
+      "byteLength": 1968
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 8388,
+      "byteLength": 2624
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 11012,
+      "byteLength": 1312
+    }
+  ],
+  "accessors": [
+    {
+      "bufferView": 0,
+      "componentType": 5123,
+      "count": 138,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 1,
+      "min": [
+        -1.0917,
+        -0.074772,
+        -0.298847
+      ],
+      "max": [
+        -0.011776,
+        0.074756,
+        0.298848
+      ],
+      "componentType": 5126,
+      "count": 79,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 2,
+      "componentType": 5126,
+      "count": 79,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 3,
+      "componentType": 5126,
+      "count": 79,
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 4,
+      "componentType": 5126,
+      "count": 79,
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 5,
+      "componentType": 5123,
+      "count": 192,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 6,
+      "min": [
+        -1.11166,
+        -0.074772,
+        -0.318173
+      ],
+      "max": [
+        0,
+        0.074772,
+        0.318174
+      ],
+      "componentType": 5126,
+      "count": 164,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 7,
+      "componentType": 5126,
+      "count": 164,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 8,
+      "componentType": 5126,
+      "count": 164,
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 9,
+      "componentType": 5126,
+      "count": 164,
+      "type": "VEC2"
+    }
+  ]
+}

@@ -350,6 +350,16 @@ Details: `Docs/craft-anything.md`.
   `rendering/limits/opengl/max_renderable_lights`. The seven-tile village camera
   has 713 visible omnis; leaving the global defaults at 512/256 drops real village
   lights even when every node is visible and the per-object cap is already high.
+- **The loaded world changes the village picture (DEVLOG-221):** every
+  shadowed omni of EVERY loaded tile takes a slot of the shared positional
+  shadow atlas (camera far = 10 km). The 17-tile world fails the village
+  baseline gate in 4 of 6 views (10–20k px > 8; the cause is only partly
+  found — DEVLOG-221, "NOT done" 1). For any "did the village change"
+  question run the 7-tile control
+  `L2_TILES=20_18,20_17,21_18,19_18,19_19,18_19,20_19` on the SAME code
+  next to the full world.
+- A headless `L2_TRACE_RAY` on the 17-tile world exceeds a 200 s timeout
+  (rc=124) and prints nothing — never read it as "no hit".
 - `PackedByteArray` (from `Image.get_data()`) has no `get_pixel()`; use
   `Image.get_pixel(x, y)` directly on the `Image`.
 - GDScript has no accessible enum path for material blend modes
@@ -394,6 +404,16 @@ Details: `Docs/craft-anything.md`.
 - Verify one tile:
   `python3 -m tools.l2strict verify --work-dir tmp/l2/<map>
   --assets-dir assets/maps/<map> --map <map>`.
+- **Adding a tile (DEVLOG-221):** `--neighbor <map>` takes ONE value —
+  repeat the flag for every neighbour the client ships (eight around a
+  tile). A tile built without a neighbour clamps its east/south border
+  samples = a real seam (18_19 stood 215 u off 18_20 until both were
+  rebuilt together; "the neighbour heightmap is absent" in an old entry is
+  a claim — `ls` the `T_<x>_<y>.utx` first). After any tile build run
+  `python3 -m tools.l2strict seams` (exit 1 on a seam > 0.5 u or any
+  clamp; the 17 built tiles = 23 seams, all 0.00). Then: the `TILES`
+  entry in `scripts/world.gd`, the gates in `verify.py`, a fresh import,
+  and the boot accounting (statics = foliage + placed).
 - The strict property parser also extracts legacy `18_20` with zero errors;
   it is not specific to `20_18`.
 - `assets/maps/<map>/map.json` is a BUILD ARTIFACT — never hand-edit it
@@ -453,7 +473,13 @@ CHECK them against all five points before the tile is called done:
    meshes exist), rotated by the instance basis. The canopy cards are
    NEVER solid: a tree key without a trunk entry is pass-through, and
    the boot prints `WARN: tree key without trunk collider` — that WARN
-   is a pattern violation, not an acceptable state.
+   is a pattern violation, not an acceptable state. No texture name with
+   "bark" → the trunk BY CONTENT (`_trunk_by_content`, DEVLOG-221): the
+   non-scissor surfaces ≥ 1 m tall whose lowest 1.5 m band is ≤ 2.4 m
+   wide. A solid < 1 m tall is flat ground deco (`_foliage_flat`: the
+   solid-deco trimesh path, no trunk, no WARN). The tree-key test is
+   case-insensitive (`PriMT_BossTree01` was skipped by the old
+   case-sensitive check).
 4. **Visibility ranges** — the trees 260 m, the grass 70 m.
 5. **The per-tile verification** — the boot log must show
    `trunk colliders for N tree meshes` with N = ALL of the tile's tree
@@ -493,7 +519,10 @@ CHECK them against all five points before the tile is called done:
 
 The overcast sky + the day/night cycle (DEVLOG-120..122) apply ONLY to
 the currently built maps (the Dark Elf territories: 20_18, 20_17, 21_18,
-19_18, 19_19, 18_19). The border zones between the DE territory and the
+19_18, 19_19, 18_19, 20_19 — and, since DEVLOG-221, ten more tiles
+registered with the same `"overcast"` key as a PLACEHOLDER: 18_20, 19_20,
+20_20, 21_19, 21_20, 17_20, 16_21, 17_21, 18_21, 19_21; their own weather
+is NOT made and the cloud atlas is NOT re-baked). The border zones between the DE territory and the
 rest of the world will be adjusted MANUALLY per-zone, never as a global
 weather for all maps. Every NEW map (a new territory) gets its OWN
 individual weather. Do not extend the sky/weather system beyond the

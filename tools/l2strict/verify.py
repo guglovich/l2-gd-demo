@@ -169,6 +169,128 @@ def verify_map(
             "deleted_static_mesh_actors": 0,
             "placeable_static_mesh_actors": 1112,
         },
+        # DEVLOG-221: the ten tiles of the world expansion (each built with
+        # ALL its available neighbours)
+        "18_20": {
+            "actors": 4393,
+            "static_mesh_actors": 2613,
+            "player_starts": 5,
+            "unique_meshes": 184,
+            "mesh_packages": 21,
+            "texture_packages": 3,
+            "terrain_layers": 11,
+            "terrain_valid_layers": 10,
+            "deleted_static_mesh_actors": 6,
+            "placeable_static_mesh_actors": 2607,
+        },
+        "19_20": {
+            "actors": 4232,
+            "static_mesh_actors": 2312,
+            "player_starts": 3,
+            "unique_meshes": 205,
+            "mesh_packages": 11,
+            "texture_packages": 3,
+            "terrain_layers": 9,
+            "terrain_valid_layers": 9,
+            "deleted_static_mesh_actors": 35,
+            "placeable_static_mesh_actors": 2277,
+        },
+        "20_20": {
+            "actors": 4524,
+            "static_mesh_actors": 4183,
+            "player_starts": 3,
+            "unique_meshes": 285,
+            "mesh_packages": 21,
+            "texture_packages": 3,
+            "terrain_layers": 11,
+            "terrain_valid_layers": 9,
+            "deleted_static_mesh_actors": 0,
+            "placeable_static_mesh_actors": 4183,
+        },
+        "21_19": {
+            "actors": 1362,
+            "static_mesh_actors": 1333,
+            "player_starts": 4,
+            "unique_meshes": 174,
+            "mesh_packages": 9,
+            "texture_packages": 4,
+            "terrain_layers": 10,
+            "terrain_valid_layers": 9,
+            "deleted_static_mesh_actors": 2,
+            "placeable_static_mesh_actors": 1331,
+        },
+        "21_20": {
+            "actors": 892,
+            "static_mesh_actors": 891,
+            "player_starts": 1,
+            "unique_meshes": 83,
+            "mesh_packages": 4,
+            "texture_packages": 3,
+            "terrain_layers": 10,
+            "terrain_valid_layers": 9,
+            "deleted_static_mesh_actors": 1,
+            "placeable_static_mesh_actors": 890,
+        },
+        "17_20": {
+            "actors": 1598,
+            "static_mesh_actors": 721,
+            "player_starts": 68,
+            "unique_meshes": 94,
+            "mesh_packages": 9,
+            "texture_packages": 3,
+            "terrain_layers": 10,
+            "terrain_valid_layers": 9,
+            "deleted_static_mesh_actors": 4,
+            "placeable_static_mesh_actors": 717,
+        },
+        "16_21": {
+            "actors": 142,
+            "static_mesh_actors": 141,
+            "player_starts": 1,
+            "unique_meshes": 22,
+            "mesh_packages": 4,
+            "texture_packages": 4,
+            "terrain_layers": 9,
+            "terrain_valid_layers": 6,
+            "deleted_static_mesh_actors": 1,
+            "placeable_static_mesh_actors": 140,
+        },
+        "17_21": {
+            "actors": 2952,
+            "static_mesh_actors": 2076,
+            "player_starts": 67,
+            "unique_meshes": 144,
+            "mesh_packages": 12,
+            "texture_packages": 5,
+            "terrain_layers": 10,
+            "terrain_valid_layers": 9,
+            "deleted_static_mesh_actors": 4,
+            "placeable_static_mesh_actors": 2072,
+        },
+        "18_21": {
+            "actors": 2011,
+            "static_mesh_actors": 2010,
+            "player_starts": 1,
+            "unique_meshes": 151,
+            "mesh_packages": 5,
+            "texture_packages": 5,
+            "terrain_layers": 10,
+            "terrain_valid_layers": 10,
+            "deleted_static_mesh_actors": 0,
+            "placeable_static_mesh_actors": 2010,
+        },
+        "19_21": {
+            "actors": 1683,
+            "static_mesh_actors": 1549,
+            "player_starts": 8,
+            "unique_meshes": 283,
+            "mesh_packages": 20,
+            "texture_packages": 5,
+            "terrain_layers": 9,
+            "terrain_valid_layers": 9,
+            "deleted_static_mesh_actors": 2,
+            "placeable_static_mesh_actors": 1547,
+        },
     }.get(map_name)
     if expected_stats is None:
         errors.append(f"no verify gates registered for map {map_name}")
@@ -222,29 +344,25 @@ def verify_map(
             "hole_quad_count": 49,
             "edge_turn_quad_count": 5667,
         },
-        # DEVLOG-113: one border sample is clamped because the client
-        # ships NO corner heightmap for the pure-ocean corner tiles
-        # (t_20_20 / t_18_20 are absent from Textures/) — the SE corner
-        # vertex of 19_19 clamps to the available edge heightmaps. The
-        # east/south EDGES sample from the real t_20_19 / t_19_20.
+        # DEVLOG-221: the DEVLOG-113 claim "t_20_20 / t_18_20 are absent
+        # from Textures/" was false — the packages exist (T_20_20.utx /
+        # T_18_20.utx; the stager matches names case-insensitively). The
+        # clamps it recorded here (1 sample on 19_19, 256 on 18_19) were
+        # real seams: 9.5 and 215.5 units. Both tiles were rebuilt with
+        # the full neighbour lists; every seam of the 17 built tiles
+        # measures max |dZ| = 0.00 (tmp/trace_221/seams.py). The 6496 hole
+        # quads of 18_19 are the tile's own water/cutout mask.
         "19_19": {
             "origin_game_xy": [-32768.0, 32768.0],
             "visible_quad_count": 65511,
             "hole_quad_count": 25,
             "edge_turn_quad_count": 11679,
-            "clamped_border_samples": 1,
         },
-        # DEVLOG-115: the whole SOUTH edge (256 samples) clamps because
-        # the south neighbor 18_20 is a pure-ocean tile with NO terrain
-        # data (t_18_20 absent). The east edge samples from the real
-        # t_19_19 (the seam measured 0.00); the 6496 hole quads are the
-        # tile's own water/cutout mask.
         "18_19": {
             "origin_game_xy": [-65536.0, 32768.0],
             "visible_quad_count": 59040,
             "hole_quad_count": 6496,
             "edge_turn_quad_count": 1932,
-            "clamped_border_samples": 256,
         },
         # DEVLOG-136: the 20_19 control map — all five neighbours staged,
         # zero border clamps
@@ -254,6 +372,68 @@ def verify_map(
             "hole_quad_count": 0,
             "edge_turn_quad_count": 11015,
             "clamped_border_samples": 0,
+        },
+        # DEVLOG-221: the ten tiles of the world expansion — all eight
+        # neighbours staged, zero border clamps
+        "18_20": {
+            "origin_game_xy": [-65536.0, 65536.0],
+            "visible_quad_count": 65500,
+            "hole_quad_count": 36,
+            "edge_turn_quad_count": 5261,
+        },
+        "19_20": {
+            "origin_game_xy": [-32768.0, 65536.0],
+            "visible_quad_count": 65487,
+            "hole_quad_count": 49,
+            "edge_turn_quad_count": 3521,
+        },
+        "20_20": {
+            "origin_game_xy": [0.0, 65536.0],
+            "visible_quad_count": 65508,
+            "hole_quad_count": 28,
+            "edge_turn_quad_count": 14274,
+        },
+        "21_19": {
+            "origin_game_xy": [32768.0, 32768.0],
+            "visible_quad_count": 65536,
+            "hole_quad_count": 0,
+            "edge_turn_quad_count": 2088,
+        },
+        "21_20": {
+            "origin_game_xy": [32768.0, 65536.0],
+            "visible_quad_count": 65536,
+            "hole_quad_count": 0,
+            "edge_turn_quad_count": 7967,
+        },
+        "17_20": {
+            "origin_game_xy": [-98304.0, 65536.0],
+            "visible_quad_count": 65500,
+            "hole_quad_count": 36,
+            "edge_turn_quad_count": 5953,
+        },
+        "16_21": {
+            "origin_game_xy": [-131072.0, 98304.0],
+            "visible_quad_count": 65536,
+            "hole_quad_count": 0,
+            "edge_turn_quad_count": 23,
+        },
+        "17_21": {
+            "origin_game_xy": [-98304.0, 98304.0],
+            "visible_quad_count": 65500,
+            "hole_quad_count": 36,
+            "edge_turn_quad_count": 1777,
+        },
+        "18_21": {
+            "origin_game_xy": [-65536.0, 98304.0],
+            "visible_quad_count": 65536,
+            "hole_quad_count": 0,
+            "edge_turn_quad_count": 2344,
+        },
+        "19_21": {
+            "origin_game_xy": [-32768.0, 98304.0],
+            "visible_quad_count": 64345,
+            "hole_quad_count": 1191,
+            "edge_turn_quad_count": 1878,
         },
     }
     expected_terrain = dict(
@@ -275,18 +455,11 @@ def verify_map(
         )
         if actual == expected:
             checks.append(f"terrain {key}={actual}")
-    # DEVLOG-113: the per-map expected warnings — 19_19 legitimately
-    # carries the ocean-corner clamp warnings (t_20_20 / t_18_20 absent).
-    expected_warnings = {
-        "19_19": [
-            "1 terrain border sample(s) clamped to available heightmaps",
-            "southeast terrain neighbour unavailable",
-        ],
-        "18_19": [
-            "256 terrain border sample(s) clamped to available heightmaps",
-            "south terrain neighbour unavailable",
-        ],
-    }.get(map_name, [])
+    # The per-map expected warnings: NO built tile carries terrain
+    # warnings (DEVLOG-221 removed the two false clamps of DEVLOG-113/115).
+    # A new tile may go with warnings only after the reason is written
+    # here and in the DEVLOG — a clamp is a seam defect until measured.
+    expected_warnings = {}.get(map_name, [])
     _check(
         sorted(terrain.get("warnings", [])) == sorted(expected_warnings),
         f"terrain warnings: {terrain.get('warnings', [])}",
@@ -377,6 +550,17 @@ def verify_map(
         "20_17": 78,
         "21_18": 115,
         "19_18": 90,
+        # DEVLOG-221: the ten expansion tiles
+        "18_20": 184,
+        "19_20": 205,
+        "20_20": 285,
+        "21_19": 174,
+        "21_20": 83,
+        "17_20": 94,
+        "16_21": 22,
+        "17_21": 144,
+        "18_21": 151,
+        "19_21": 283,
     }.get(map_name, mesh_count)
     _check(mesh_count == expected_mesh_count,
            f"asset map mesh count: {mesh_count}", errors)
@@ -414,6 +598,17 @@ def verify_map(
         "20_17": 131,
         "21_18": 118,
         "19_18": 147,
+        # DEVLOG-221: the ten expansion tiles
+        "18_20": 497,
+        "19_20": 371,
+        "20_20": 466,
+        "21_19": 234,
+        "21_20": 141,
+        "17_20": 188,
+        "16_21": 73,
+        "17_21": 303,
+        "18_21": 193,
+        "19_21": 677,
     }.get(map_name, texture_count)
     _check(texture_count == expected_texture_count,
            f"texture reference count: {texture_count}", errors)

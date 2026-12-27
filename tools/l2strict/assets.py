@@ -283,7 +283,14 @@ def export_assets(
         "map": map_data["map"],
         "meshes": len(mesh_outputs),
         "textures": len(texture_outputs),
-        "terrain_files": sorted(os.listdir(terrain_destination)),
+        # the pipeline's own outputs only: Godot's import stamps (*.import,
+        # created next to heightmap_preview.png after the first import) are
+        # not terrain files
+        "terrain_files": sorted(
+            entry
+            for entry in os.listdir(terrain_destination)
+            if not entry.endswith(".import")
+        ),
         "umodel_log": log_path,
     }
     with open(os.path.join(assets_dir, "assets_summary.json"), "w", encoding="utf-8") as fp:
