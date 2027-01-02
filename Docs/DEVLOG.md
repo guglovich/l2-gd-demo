@@ -13546,3 +13546,197 @@ full-world gate stays open.
 - A tile whose level Model has NO renderable face writes an empty
   `LevelBSP.gltf` that Godot cannot import ("Couldn't load binary file");
   the exporter removes it and leaves an empty `levelbsp.json`.
+
+## DEVLOG-223 — 2027-01-02: "<10 fps, no load on the PC" at 38 tiles — VIDEO MEMORY OVERCOMMIT (5.56 GB on a 4 GB card); 2.5 → ≥30 fps at 2.35 GB; the pixel identity of every cut MEASURED — the R8 masks were NOT identical until the soft masks were decoded per texel
+
+The user's report (2027-01-02): *"проект запускается меньше чем с 10fps, при этом
+нагрузки на ПК особо нету, либо эт нагрузка на SSD"*. A regression by
+definition (the 17-tile world ran at the compositor's 30 fps cap). The
+regression protocol: measure first, name the mechanism, then the fix.
+
+### 1. The measurement (one probe, four world sizes — `tmp/trace_222/perf.gd`)
+
+The probe boots the world, waits 40 frames, averages 60 frames of the
+`Performance` monitors at the player's own camera (the default spawn), vsync
+off (the hidden gamescope compositor still caps at 30 fps = "≥ 30" below).
+
+| tiles | fps | TIME_PROCESS | draw calls | objects | primitives | VIDEO_MEM_USED | TEXTURE_MEM_USED | boot |
+|---|---|---|---|---|---|---|---|---|
+| 1 (20_18) | ≥ 30 | 0.033 s | 472 | 982 | 0.70 M | 0.50 GB | 0.40 GB | 3.5 s |
+| 7 | ≥ 30 | 0.034 s | 1036 | 4309 | 1.36 M | 1.51 GB | 1.33 GB | 14.0 s |
+| 17 | ≥ 30 | 0.037 s | 1361 | 4636 | 1.53 M | 3.34 GB | 3.03 GB | 33.4 s |
+| **38** | **2.5** | **0.394 s** | 3699 | 8698 | 2.11 M | **5.56 GB** | **5.00 GB** | 69.1 s |
+
+The geometry is small (3.7k draw calls, 2.1 M primitives — no GPU load; the
+physics is idle: 1 active object), the main thread is BLOCKED (0.394 s per
+frame = waiting on the render thread), and the only quantity that crosses a
+hard limit is video memory: the RX 6400 has **4 GB**, the 38-tile world asked
+for **5.56 GB**, 5.00 GB of it textures. The driver spills the textures into
+system memory and pages them over PCIe every frame — "no load on the PC",
+2.5 fps. Not the SSD, not the CPU, not the draw calls.
+
+Where the memory went: every texture is an UNCOMPRESSED `ImageTexture`
+(RGBA8, made by `Image.load` + `ImageTexture.create_from_image`, bypassing the
+import system) and **nothing was cached** — the same PNG was decoded again for
+every material surface and every tile (`T_texture/Base.png` alone exists in 9
+tile directories). The terrain added 12 masks of up to 1024² RGBA8 (48 MB by
+design) plus a 12-layer POM height array of 512² RGBA8 (12 MB) per tile.
+
+### 2. The fix — three memory cuts (`scripts/world.gd`)
+
+1. **One `ImageTexture` per FILE**: `_image_texture(path)` caches the decoded
+   texture by path (`_tex_cache`); used by the terrain layers, the BSP PNG
+   fallback and the statics/foliage materials. The alpha test of the foliage
+   cutout became `_image_has_alpha(path)` (lazy — the file is decoded again
+   only for the textures a caller asks about).
+2. **Terrain masks as R8** (`_mask_texture`): the shader samples `.r` only;
+   1 byte per texel instead of 4. NOT free of pixels by itself — §4.
+3. **The POM height array as 4×4 flat layers** for a tile without a PBR set
+   (every tile but 20_18 — only 20_18 carries `.pbr_albedo.png`): a flat
+   field marches to the same place at any resolution. New boot line
+   `TERRAIN HEIGHTS [<dir>]: N layers, 4x4` (512x512 for 20_18).
+
+### 3. The numbers after the fix (the same probe)
+
+| tiles | fps | TIME_PROCESS | VIDEO_MEM_USED | TEXTURE_MEM_USED | boot |
+|---|---|---|---|---|---|
+| 38 | **≥ 30** (was 2.5) | **0.038 s** (was 0.394) | **2.35 GB** (was 5.56) | 1.79 GB (was 5.00) | **48.8 s** (was 69.1) |
+| 17 | ≥ 30 | 0.034 s | 1.50 GB (was 3.34) | 1.20 GB (was 3.03) | 26.9 s (was 33.4) |
+
+Draw calls (3699) and objects (8698) are unchanged. The 7-tile control boots
+in 12.25 s (was 14.5 s). **Re-measured on the committed code** (with
+`_srgb_decode_soft`, `tmp/trace_222/perf_final.out`): 38 tiles — 30.0 fps
+(the cap), TIME_PROCESS 0.039 s, draw calls 3699, primitives 2.11 M,
+VRAM 2.35 GB (textures 1.79 GB, buffers 0.54 GB), boot 49.5 s. The table
+above was taken before the LUT decode was added.
+
+### 4. "Without one pixel changed" — measured, and it was FALSE at first
+
+The claim of a memory-only fix is a claim about pixels, so it was measured on
+the 7-tile control (`L2_TILES=20_18,20_17,21_18,19_18,19_19,18_19,20_19`,
+`tools/capture.sh`, `L2_TIME=13.00`), before = HEAD `01009c6`
+(`tmp/captures/v222_ctl7`), after = the three cuts (`v223_ctl7`):
+
+**Before vs after: 4611 px > 8** — not "0". `tmp/trace_222/pxwhere.py` says
+WHERE: only the far band x 1000..1600 / y 60..210 (the distant terrain of
+the neighbour tiles): 4399 of the 4611 pixels in the amplitude band (8, 16],
+165 in (16, 32], 52 px > 30, no dense 16×16 cell, the per-block mean colour
+unchanged ((78,77,54) → (78,76,53)). The sky rows (y 0..65), the village, the
+road, the floor and the NEAR terrain: **0 px**. A pattern shift at low
+amplitude — not a z-fight (that one is dense and high-amplitude).
+
+The POM heights were exonerated by the shader itself: `dist_fade` kills the
+march beyond 70 m and the near rows did not change. Two A/B captures of the
+after-code with ONE cut reverted each (the toggles existed for these two runs
+only and are removed):
+
+| the after-code variant | px > 8 vs before |
+|---|---|
+| as first written (R8 masks, the cache, 4×4 heights) | 4611 |
+| masks back to RGBA8 | **143** = the noise of two boots of identical code |
+| the cache bypassed (R8 masks kept) | 4601 |
+
+So: **the cache and the 4×4 heights are pixel-identical; the R8 masks moved
+the far terrain.** The mask files say why (`numpy` over the PNGs): most
+masks are strictly binary (1024², only the values 0 and 255), but every
+tile has SOFT ones — the 256/512 px masks carry intermediate values
+(`20_18_CA` 19 % of the texels, `21_18_CT` 19 %, `21_18_S3` 28 %,
+`20_17_SS01` 17 %, `19_18_DB` 9 %). The samplers `mask_1..7` are declared
+`source_color`: Godot binds an RGBA8 texture through its **sRGB view**, and
+the hardware decodes every TEXEL BEFORE the linear filter (128 → 0.216);
+an R8 texture gets no sRGB view (128 → 0.502). A binary mask decodes to
+itself — the near terrain, drawn by binary masks, stayed at 0 px; the soft
+masks of the neighbours' distant terrain changed their weights.
+
+**The fix of the fix — `_srgb_decode_soft(img)` in `scripts/world.gd`:** the
+R8 texels carry the sRGB-DECODED weights (a 256-entry LUT, the standard
+piecewise curve, quantised to 8 bits — the linear filter then sees the data
+it used to see, within 0.5/255). A binary mask is detected in C
+(`PackedByteArray.count(0) + count(255) == size`) and left alone; the LUT
+loop touches only the soft masks (tens of milliseconds). The shader is
+untouched.
+
+**Two wrong turns on the way, both caught by numbers:**
+- decoding AFTER the filter in the shader (`srgb1(texture(mask, uv).r)`):
+  the hardware decodes per texel, so the mixed samples along EVERY edge of
+  the binary masks came out wrong — 127 220 px > 8 over the whole near
+  terrain ((121,117,87) → (142,132,101)).
+- the first shader attempt called a `srgb_to_linear()` builtin — **Godot
+  4.8's shading language has none** (`Image` has it): the shader failed to
+  compile (`No matching function found`), the terrain rendered WHITE (1.10 M
+  px changed, `tools/capture.sh` rc=1, `shader_err=2`). Gate A caught it
+  before any number was read.
+
+**The result (the same control, the final code — `v223_ctl7d`):**
+
+| pair | px > 8 | px > 2 | where |
+|---|---|---|---|
+| before vs final | **152** | 248 | 94.7 % isolated single pixels, no dense cell — the cross-boot noise (139–143 for identical code) |
+| baseline vs final | **3228** | 3298 | the 11 dense cells of the DEVLOG-222 deviation (x 1072..1136 / y 96..128), the HEAD value was 3221 |
+
+The far band is back: 41 029 px > 2 with the plain R8 masks, 248 with the
+decoded ones. The 7-tile boot is 12.25 s (the LUT costs nothing measurable).
+
+The 16_21 and Gludio views (the DEVLOG-222 fixes) after the memory cuts
+(`tmp/trace_222/v223`, the masks before the decode): 16_21 PlayerStart
+white **0.0001**, 16_21 centre **0.0000**, Gludio PlayerStart **0.0000** —
+the same as at HEAD.
+
+### 5. What this does NOT solve (pending)
+
+- The world still holds every tile's textures in video memory at once
+  (1.79 GB for 38 tiles, ~47 MB per tile): the next doubling (rows 16/23,
+  x 14/23) would cross 4 GB again. The structural answer is per-tile
+  streaming (load a tile's textures and nodes when the player is within
+  range; free them when leaving) or VRAM-compressed textures through the
+  import system (`CompressedTexture2D`, 4–8× smaller, WITH mipmaps) — the
+  latter changes pixels (lossy) and needs the user's approval of the look.
+- Boot 48.8 s at 38 tiles; the lamp gate walks 10 792 lights twice a second
+  (a hitch, not a frame cost).
+- The 17/38-tile baseline mechanism (DEVLOG-221 "NOT done" 1) is untouched;
+  the 7-tile control's deviation from the baseline is the DEVLOG-222 one
+  (the neighbours' authored BSP).
+- **The capture path's own noise is 139–143 px > 8 between two boots of
+  pixel-identical code** (95–97 % isolated single pixels, max 139) and
+  270–287 px between two consecutive frames of one boot. The "≤ 30 px" gate
+  of the baseline protocol is below that floor; which effect is
+  non-deterministic (temporal accumulation, the character's idle pose) was
+  not investigated — the A/B here compares the 100×100 cell maps outside
+  the noise, not the totals.
+- The mask samplers keep their accidental `source_color` hint (the decode
+  now lives in `_srgb_decode_soft`). Removing the hint from the declarations
+  is a shader edit with a capture — not done under "no lighting work".
+
+### Traps (new)
+
+- **The card's video memory is a hard wall at 4 GB.** A world that fits the
+  geometry budget can still fall to 2 fps with "no load": the symptom is
+  TIME_PROCESS in hundreds of ms with idle physics and modest draw calls.
+  Check `Performance.RENDER_VIDEO_MEM_USED` (`tmp/trace_222/perf.gd`,
+  `run_perf.sh`) BEFORE touching draw calls or shaders.
+- Every `Image.load` + `ImageTexture.create_from_image` pair is a private
+  GPU copy: never write one inline — `_image_texture(path)` /
+  `_mask_texture`.
+- **`source_color` on a sampler is a data transformation, not a comment.**
+  An RGBA8 `ImageTexture` under it is read through the sRGB view — per
+  TEXCEL, before the filter. Changing a runtime texture's FORMAT under a
+  `source_color` declaration changes every value that is not 0 or 255
+  (binary masks hide it; soft ones do not). Keep RGBA8, or store the decoded
+  texels (`_srgb_decode_soft`). NEVER decode the filtered sample in the
+  shader instead: the edges of binary masks are mixed samples and all of
+  them come out wrong.
+- **"The cut changes no pixel" is a measurement, not a design argument.**
+  "The shader reads `.r` only" was true and useless: the VIEW the sampler
+  read through changed. One control capture before/after, then two captures
+  with one cut reverted each, named the cut in three boots.
+- Godot 4.8's shading language has NO `srgb_to_linear` builtin (`Image`
+  has it). A terrain shader that fails to compile renders the tile WHITE —
+  the same picture as the unset-sampler bug; only `shader_err` in the
+  capture header tells them apart.
+- `tmp/trace_222/pxwhere.py <a> <b>`: WHERE two frames differ — the amplitude
+  histogram, the isolated-pixel fraction (speckles), the dense 16×16 cells (a
+  region), the per-cell colours; `pxdiff.py` alone gives one number that
+  cannot tell a weight shift from a z-fight.
+- `Performance.OBJECT_STATIC_MEM_USED` does not exist (the probe's first
+  run failed on it); the memory monitors are `RENDER_VIDEO_MEM_USED`,
+  `RENDER_TEXTURE_MEM_USED`, `RENDER_BUFFER_MEM_USED`.

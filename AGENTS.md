@@ -371,6 +371,43 @@ Details: `Docs/craft-anything.md`.
   the multi-view diagnostic `tmp/trace_222/views.gd` (hidden gamescope run,
   the diagnostic camera per view, the near-white fraction + the bottom-half
   mean colour per view) — numbers, no picture reading.
+- **The card has 4 GB of video memory — a hard wall (DEVLOG-223).** At 38
+  tiles the world asked for 5.56 GB (5.00 GB of it uncompressed textures):
+  the driver paged them over PCIe, the main thread sat at 0.394 s per frame
+  with idle physics and 3.7k draw calls, and the game ran at 2.5 fps with
+  "no load on the PC". Every texture is an UNCOMPRESSED `ImageTexture`
+  (RGBA8 via `Image.load`); always go through `_image_texture(path)` /
+  `_mask_texture(path)` in `scripts/world.gd` (one GPU copy per FILE; masks
+  R8 with the decoded texels — see the `source_color` trap below) —
+  never an inline `Image.load` + `ImageTexture.create_from_image`.
+  After adding tiles run `tmp/trace_222/run_perf.sh <name> [L2_TILES=…]`
+  (`perf.gd`: fps, TIME_PROCESS, draw calls, primitives,
+  `RENDER_VIDEO_MEM_USED`); the 38-tile world now fits in 2.35 GB. The next
+  doubling needs per-tile streaming or VRAM-compressed textures (a look
+  change = the user's approval).
+- **`source_color` on a sampler TRANSFORMS the data (DEVLOG-223).** Godot
+  reads an RGBA8 `ImageTexture` bound to a `source_color` sampler through
+  its sRGB view — per TEXCEL, before the linear filter (128 → 0.216); an
+  R8 texture gets no sRGB view (128 → 0.502). Changing a runtime texture's
+  FORMAT under a `source_color` declaration changes every value that is
+  not 0 or 255: the binary terrain masks hid it, the soft ones (the
+  256/512 px masks) moved 4611 px of the far terrain at the 7-tile
+  control. `scripts/world.gd` `_srgb_decode_soft` stores the DECODED texels
+  in the R8 masks (the binary test runs in C via `PackedByteArray.count`).
+  NEVER decode the filtered sample in the shader instead — the edges of
+  binary masks are mixed samples and all of them come out wrong (127k px);
+  and Godot 4.8's shading language has NO `srgb_to_linear` builtin (a
+  terrain shader that fails to compile renders the tile WHITE — Gate A
+  catches it by `shader_err`). Never add/remove `source_color` on the mask
+  declarations without a capture.
+- **"This cut changes no pixel" is a measurement, not a design argument
+  (DEVLOG-223).** Capture the 7-tile control before and after; if the diff
+  exceeds the noise, attribute it with ONE capture per cut reverted
+  (`tmp/trace_222/pxwhere.py a b` says WHERE: the amplitude histogram, the
+  isolated-pixel fraction, the dense cells, the per-cell colours). The
+  capture path's own noise: 139–143 px > 8 between two boots of identical
+  code (isolated speckles), 270–287 px between consecutive frames — read the
+  100×100 cell map, not the total.
 - `PackedByteArray` (from `Image.get_data()`) has no `get_pixel()`; use
   `Image.get_pixel(x, y)` directly on the `Image`.
 - GDScript has no accessible enum path for material blend modes

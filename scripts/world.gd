@@ -1370,6 +1370,93 @@ func _black_texture() -> ImageTexture:
 	return _black_tex
 
 
+# DEVLOG-223 (the "<10 fps, no load on the PC" report at 38 tiles): the world
+# wanted 5.56 GB of video memory on a 4 GB RX 6400 — 5.00 GB of it
+# UNCOMPRESSED textures, and every PNG was decoded anew for every material
+# and every tile (no cache). The driver spilled the textures into system
+# memory and paged them over PCIe every frame: 2.5 fps at 17-tile-equal draw
+# calls (3.7k) and primitives (2.1 M), the main thread waiting on the render
+# thread (TIME_PROCESS 0.394 s). Three memory cuts:
+#  - one ImageTexture per FILE (`_image_texture`), shared by every material
+#    and every tile — pixel-identical (the A/B of DEVLOG-223: the cache
+#    bypassed moved 139 px = the noise of two boots);
+#  - terrain masks as R8 — the shader reads `.r` only (1 byte, not 4).
+#    TRAP (DEVLOG-223): an RGBA8 texture bound to a `source_color` sampler
+#    (mask_1..7) is read through Godot's sRGB view — the hardware decodes
+#    every TEXSEL before the linear filter; an R8 texture gets no sRGB view.
+#    A binary mask (0/255) decodes to itself, a SOFT one (the 256/512 px
+#    masks with intermediate values) does not: the plain R8 moved 4611 px of
+#    the far terrain. `_srgb_decode_soft` stores the decoded values in the
+#    texels instead; decoding AFTER the filter in the shader was wrong too
+#    (it broke the edges of every binary mask: 127k px).
+#  - the POM height array as 4x4 flat images for a tile without a PBR set
+#    (a flat field marches to the same place at any resolution; the march
+#    is faded beyond 70 m anyway) — pixel-identical by the same A/B.
+var _tex_cache := {}  # absolute res:// path -> {"tex", "alpha", "w", "h"}
+var _mask_lut: PackedByteArray = PackedByteArray()  # sRGB -> linear, 8 bit
+
+
+## The decoded texture of a PNG file, cached by path. Returns the cache
+## entry: {"tex": ImageTexture (null on a load error), "alpha": -1 unknown /
+## 0 no alpha / 1 has alpha, "w", "h"}.
+func _image_texture(path: String) -> Dictionary:
+	if _tex_cache.has(path):
+		return _tex_cache[path]
+	var entry := {"tex": null, "alpha": -1, "w": 0, "h": 0}
+	var img := Image.new()
+	if img.load(path) == OK:
+		entry["tex"] = ImageTexture.create_from_image(img)
+		entry["w"] = img.get_width()
+		entry["h"] = img.get_height()
+	_tex_cache[path] = entry
+	return entry
+
+
+## Does the PNG carry a real alpha channel? (lazy: the file is decoded
+## again only for the textures a caller asks about — the foliage cutout test)
+func _image_has_alpha(path: String) -> bool:
+	var entry := _image_texture(path)
+	if int(entry["alpha"]) < 0:
+		var img := Image.new()
+		entry["alpha"] = 1 if (img.load(path) == OK and img.detect_alpha()) else 0
+	return int(entry["alpha"]) == 1
+
+
+## A terrain mask as an R8 texture (the shader samples `.r`), cached by path.
+## The texels of a soft mask carry the sRGB-DECODED weights (see the header).
+func _mask_texture(path: String) -> Texture2D:
+	if _tex_cache.has(path):
+		return _tex_cache[path]["tex"]
+	var img := Image.new()
+	var tex: Texture2D = null
+	if img.load(path) == OK:
+		img.convert(Image.FORMAT_R8)
+		_srgb_decode_soft(img)
+		tex = ImageTexture.create_from_image(img)
+	_tex_cache[path] = {"tex": tex, "alpha": 0, "w": img.get_width(), "h": img.get_height()}
+	return tex
+
+
+## The values the `source_color` samplers (`mask_1..7`) used to read from an
+## RGBA8 mask: the sRGB decode per TEXEL, stored in the R8 texels (quantised
+## to 8 bits, so the linear filter sees the same data it used to). A binary
+## mask (only 0 and 255 — the 1024 px ones) decodes to itself and is left
+## as is: the test runs in C (`PackedByteArray.count`), the LUT loop only
+## touches the soft masks (256/512 px — tens of milliseconds).
+func _srgb_decode_soft(img: Image) -> void:
+	var data := img.get_data()
+	if data.count(0) + data.count(255) == data.size():
+		return
+	if _mask_lut.is_empty():
+		for v in range(256):
+			var c := float(v) / 255.0
+			var lin := c / 12.92 if c <= 0.04045 else pow((c + 0.055) / 1.055, 2.4)
+			_mask_lut.append(int(round(255.0 * lin)))
+	for i in range(data.size()):
+		data[i] = _mask_lut[data[i]]
+	img.set_data(img.get_width(), img.get_height(), false, Image.FORMAT_R8, data)
+
+
 func _build_terrain() -> void:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -1533,9 +1620,9 @@ func _build_terrain() -> void:
 		var mp := _find_texture_path(mask.get("package", ""), mask.get("object", "")) if has_layer else ""
 		var tex_param: Texture2D = black
 		if tp != "":
-			var img := Image.new()
-			if img.load(tp) == OK:
-				tex_param = ImageTexture.create_from_image(img)
+			var lt: Texture2D = _image_texture(tp)["tex"]
+			if lt != null:
+				tex_param = lt
 			else:
 				print("TERRAIN LAYER %d [%s]: texture failed to load %s" % [li, active_dir, tp])
 		else:
@@ -1548,9 +1635,9 @@ func _build_terrain() -> void:
 		mat.set_shader_parameter("layer_%d_texture" % li, tex_param)
 		var mask_param: Texture2D = black
 		if mp != "":
-			var mimg := Image.new()
-			if mimg.load(mp) == OK:
-				mask_param = ImageTexture.create_from_image(mimg)
+			var mt: Texture2D = _mask_texture(mp)
+			if mt != null:
+				mask_param = mt
 		mat.set_shader_parameter("mask_%d" % li, mask_param)
 		# Layer tiling per L2: uv = quad * 64/Scale — detail layers (small
 		# Scale) tile DENSELY, the base layer (Scale 128) sparsely
@@ -1573,11 +1660,22 @@ func _build_terrain() -> void:
 	# retired — one terrain path everywhere). DEVLOG-222: the array is as
 	# deep as the tile's layer count; the shader only indexes a DOMINANT
 	# layer, and the slots beyond the count can never dominate (black masks).
+	# DEVLOG-223: a tile with no PBR set anywhere (every tile but 20_18) gets
+	# 4x4 flat layers instead of 12 x 1 MB — the march reads the same 0.5
+	# everywhere, so its result is identical.
+	var height_paths: Array = []
+	var hsize := 4
+	for li in range(nlay):
+		var tex: Dictionary = (layers[li] as Dictionary).get("texture", {})
+		var hp := _find_texture_path(tex.get("package", ""), tex.get("object", ""))
+		var ap := hp.get_basename() + ".pbr_albedo.png" if hp != "" else ""
+		height_paths.append(ap if (ap != "" and FileAccess.file_exists(ap)) else "")
+		if ap != "" and FileAccess.file_exists(ap):
+			hsize = 512
 	var himgs: Array = []
 	var ls: PackedVector2Array = PackedVector2Array()
 	for li in range(TERRAIN_MAX_LAYERS):
 		var l: Dictionary = layers[li] if li < nlay else {}
-		var tex: Dictionary = l.get("texture", {})
 		var uscale: Vector2 = Vector2(1.0, 1.0)
 		if li < nlay:
 			var sc: Array = l.get("scale", [128.0, 128.0, 76.0])
@@ -1585,19 +1683,18 @@ func _build_terrain() -> void:
 		ls.append(uscale)
 		if li >= nlay:
 			continue
-		var img := Image.create(512, 512, false, Image.FORMAT_RGBA8)
+		var img := Image.create(hsize, hsize, false, Image.FORMAT_RGBA8)
 		img.fill(Color(0.5, 0.5, 0.5, 0.5))
-		var hp := _find_texture_path(tex.get("package", ""), tex.get("object", ""))
-		if hp != "":
-			var ap := hp.get_basename() + ".pbr_albedo.png"
+		if height_paths[li] != "":
 			var himg := Image.new()
-			if FileAccess.file_exists(ap) and himg.load(ap) == OK:
+			if himg.load(height_paths[li]) == OK:
 				img = himg
-		if img.get_width() != 512 or img.get_height() != 512:
-			img.resize(512, 512, Image.INTERPOLATE_BILINEAR)
+		if img.get_width() != hsize or img.get_height() != hsize:
+			img.resize(hsize, hsize, Image.INTERPOLATE_BILINEAR)
 		if img.get_format() != Image.FORMAT_RGBA8:
 			img.convert(Image.FORMAT_RGBA8)
 		himgs.append(img)
+	print("TERRAIN HEIGHTS [%s]: %d layers, %dx%d" % [active_dir, himgs.size(), hsize, hsize])
 	var harr := Texture2DArray.new()
 	harr.create_from_images(himgs)
 	mat.set_shader_parameter("layer_heights", harr)
@@ -1803,12 +1900,12 @@ func _bsp_material(tex: Array, cache: Dictionary, texel_uvs: bool = true,
 	var m := StandardMaterial3D.new()
 	var tp := _find_texture_path(tex[0], tex[1])
 	if tp != "":
-		var img := Image.new()
-		if img.load(tp) == OK:
-			m.albedo_texture = ImageTexture.create_from_image(img)
+		var bt: Dictionary = _image_texture(tp)
+		if bt["tex"] != null:
+			m.albedo_texture = bt["tex"]
 			if texel_uvs:
 				# Texel UVs (1 texel per world unit): scale by 1/texture size.
-				m.uv1_scale = Vector3(1.0 / img.get_width(), 1.0 / img.get_height(), 1.0)
+				m.uv1_scale = Vector3(1.0 / float(bt["w"]), 1.0 / float(bt["h"]), 1.0)
 			# else: the UVs are already the client's final tile coordinates —
 			# pass through unchanged.
 		else:
@@ -4415,14 +4512,11 @@ func _get_mesh(key: String) -> Mesh:
 			continue
 		if true:
 			var m := StandardMaterial3D.new()
-			var tex := ImageTexture.new()
-			var img := Image.new()
-			var err := img.load(tp)
-			if err != OK:
-				print("DIAG mesh %s surf %d: image load failed for %s err=%d" % [key, si, tp, err])
+			var st_tex: Texture2D = _image_texture(tp)["tex"]
+			if st_tex == null:
+				print("DIAG mesh %s surf %d: image load failed for %s" % [key, si, tp])
 			else:
-				tex = ImageTexture.create_from_image(img)
-				m.albedo_texture = tex
+				m.albedo_texture = st_tex
 				m.roughness = 0.95
 				# L2 statics render TWO-SIDED: the bridge side walls are
 				# single-plane strips whose normals point away from the road;
@@ -4461,7 +4555,7 @@ func _get_mesh(key: String) -> Mesh:
 						or "grass" in tobj.to_lower() \
 						or "leaf" in tobj.to_lower()
 				var skey := "%s:%s" % [tpkg.to_lower(), tobj]
-				if is_foliage_tex and img.detect_alpha():
+				if is_foliage_tex and _image_has_alpha(tp):
 					m.transparency = StandardMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
 					m.alpha_scissor_threshold = 0.35
 					m.cull_mode = StandardMaterial3D.CULL_DISABLED
@@ -4469,7 +4563,7 @@ func _get_mesh(key: String) -> Mesh:
 						"sylen_temple_t:silen_statue_chain",
 						"sylen_temple_t:silen_statue_3",
 						"sylen_temple_t:silen_statue_4"] \
-						and img.detect_alpha():
+						and _image_has_alpha(tp):
 					# The TRUE transparency-mask non-foliage atlases (the
 					# user's 2026-11-21 report — the dark "hat" over the
 					# Shillien statue's head): statue_1 carries the
