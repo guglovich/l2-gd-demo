@@ -1,0 +1,253 @@
+{
+  "schema": "l2-terrain-export-v1",
+  "map": "17_19",
+  "terrain_info": "TerrainInfo0",
+  "source_height_size": [
+    256,
+    256
+  ],
+  "height_world_size": [
+    257,
+    257
+  ],
+  "cell_size_game_xy": [
+    128.0,
+    128.0
+  ],
+  "origin_game_xy": [
+    -98304.0,
+    32768.0
+  ],
+  "origin_game_z": -9568.0,
+  "extent_game_xy": [
+    32768.0,
+    32768.0
+  ],
+  "terrain_scale": [
+    128.0,
+    128.0,
+    76.0
+  ],
+  "location": [
+    -81920.0,
+    49152.0,
+    160.0
+  ],
+  "map_x": 17,
+  "map_y": 19,
+  "height_encoding": "float32-le",
+  "height_semantics": "absolute-game-z",
+  "row_order": "increasing-game-y",
+  "column_order": "increasing-game-x",
+  "surface_present_encoding": "uint8-0-hole-1-surface",
+  "edge_turn_encoding": "uint8-0-or-1",
+  "border_policy": "sample-neighbours-in-world-coordinates",
+  "clamped_border_samples": 0,
+  "visible_quad_count": 65536,
+  "hole_quad_count": 0,
+  "edge_turn_quad_count": 1892,
+  "height_min": -4752.0361328125,
+  "height_max": -4684.3486328125,
+  "layers": [
+    {
+      "slot": 0,
+      "texture": {
+        "package": "t_oren",
+        "owner": "T_oren",
+        "object": "Obase_1",
+        "class": "Texture",
+        "kind": "import",
+        "outer_chain": [
+          "T_oren"
+        ]
+      },
+      "mask": {
+        "package": "T_texture",
+        "owner": "T_texture",
+        "object": "layer0",
+        "class": "Texture",
+        "kind": "import",
+        "outer_chain": [
+          "Texture",
+          "T_texture"
+        ]
+      },
+      "u_scale": 1.0,
+      "v_scale": 1.0,
+      "u_pan": 0.0,
+      "v_pan": 0.0,
+      "texture_map_axis": 0,
+      "texture_rotation": 0.0,
+      "layer_rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        128.0,
+        128.0,
+        76.0
+      ],
+      "use_alpha": false,
+      "mapping": {
+        "verified": true,
+        "uv_scale": [
+          0.015625,
+          0.015625
+        ],
+        "uv_offset": [
+          1536.0,
+          -512.0
+        ],
+        "mask_uv": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  ],
+  "warnings": [],
+  "neighbours": [
+    {
+      "map": "16_18",
+      "origin": [
+        -131072.0,
+        0.0,
+        -9568.0
+      ],
+      "scale": [
+        128.0,
+        128.0,
+        0.296875
+      ],
+      "terrain_info": "TerrainInfo0"
+    },
+    {
+      "map": "16_19",
+      "origin": [
+        -131072.0,
+        32768.0,
+        -9888.651290893555
+      ],
+      "scale": [
+        128.0,
+        128.0,
+        0.296875
+      ],
+      "terrain_info": "TerrainInfo0"
+    },
+    {
+      "map": "16_20",
+      "origin": [
+        -131072.0,
+        65536.0,
+        -9888.651275634766
+      ],
+      "scale": [
+        128.0,
+        128.0,
+        0.296875
+      ],
+      "terrain_info": "TerrainInfo0"
+    },
+    {
+      "map": "17_18",
+      "origin": [
+        -98304.0,
+        0.0,
+        -9888.651275634766
+      ],
+      "scale": [
+        128.0,
+        128.0,
+        0.296875
+      ],
+      "terrain_info": "TerrainInfo0"
+    },
+    {
+      "map": "17_20",
+      "origin": [
+        -98304.0,
+        65536.0,
+        -9567.348724365234
+      ],
+      "scale": [
+        128.0,
+        128.0,
+        0.296875
+      ],
+      "terrain_info": "TerrainInfo0"
+    },
+    {
+      "map": "18_18",
+      "origin": [
+        -65536.0,
+        0.0,
+        -9568.0
+      ],
+      "scale": [
+        128.0,
+        128.0,
+        0.296875
+      ],
+      "terrain_info": "TerrainInfo0"
+    },
+    {
+      "map": "18_19",
+      "origin": [
+        -65536.0,
+        32768.0,
+        -9567.348724365234
+      ],
+      "scale": [
+        128.0,
+        128.0,
+        0.296875
+      ],
+      "terrain_info": "TerrainInfo0"
+    },
+    {
+      "map": "18_20",
+      "origin": [
+        -65536.0,
+        65536.0,
+        -9567.3486328125
+      ],
+      "scale": [
+        128.0,
+        128.0,
+        0.296875
+      ],
+      "terrain_info": "TerrainInfo0"
+    }
+  ],
+  "files": {
+    "height_source_g16": {
+      "path": "tmp/l2/17_19/terrain/height_source_g16.raw",
+      "sha256": "8df2b5f8c010e9eb846f083437b0ecc933e3ec20abc070623645eb416a9bf023",
+      "size": 131072
+    },
+    "height_world_f32": {
+      "path": "tmp/l2/17_19/terrain/height_world_f32.raw",
+      "sha256": "a00c7c83d0f628ac8a6b4ec2c55790215745f5bf626143921bb9cecd95edf39b",
+      "size": 264196
+    },
+    "surface_present_u8": {
+      "path": "tmp/l2/17_19/terrain/surface_present_u8.raw",
+      "sha256": "916b144867c340614f515c7b0e5415c74832d899c05264ded2a277a6e81d81ff",
+      "size": 65536
+    },
+    "edge_turn_u8": {
+      "path": "tmp/l2/17_19/terrain/edge_turn_u8.raw",
+      "sha256": "1105162cc4ef15a4210cbe4729be4d644c7407909f2cfb14548ba0779584e2d6",
+      "size": 65536
+    },
+    "heightmap_preview_png": {
+      "path": "tmp/l2/17_19/terrain/heightmap_preview.png",
+      "sha256": "39962cd5bc9f4f0446341d3e6e0c6c37336ddeb2e026a17a3d06bb6cb3266daf",
+      "size": 141
+    }
+  }
+}

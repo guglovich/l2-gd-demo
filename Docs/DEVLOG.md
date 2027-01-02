@@ -13233,3 +13233,316 @@ stored Z + 0.9 m).
   and prints nothing — never read it as "no hit".
 - A surface's texture in an audit goes through
   `primitive_material_indices` (`texs[pis[si]]`); a card = alpha min < 255.
+
+
+## DEVLOG-222 — 2027-01-02: the world expansion II — the level BSP of every tile (the missing ground of Gludio), the white square of 16_21, 12 terrain layers, 21 more tiles (38 total); QUANTITY FIRST
+
+The user's order (2027-01-02): *"продолжаем перенос карт и текстур. но пропуская
+тяжёлые долгие баги, полировка позже. также не настраиваем искуственный свет, ты
+много токенов тратил на свечки которые нам сейчас не нужны, при этом у нас в Gludio
+даже нету земли, а на одном из квадратов белая поверхность.как заглушка. сейчас мы
+за количество, а не качество"*.
+
+Standing rules of this stage: skip the heavy long bugs (DEVLOG-221 "NOT done" 1 —
+the 17-tile village baseline difference — is NOT touched), no artificial light
+work, quantity over quality. Two facts the user reported were measured first,
+with numbers only.
+
+### 1. The diagnosis (two hidden multi-view runs, `tmp/trace_222/views.gd`)
+
+**"There is no ground in Gludio"** — 15 of the 17 tiles carried NO level BSP.
+The boot log of DEVLOG-221 has `levelbsp: missing, falling back to brushes`
+15 times: only 20_18 had `levelbsp.json` + `bsp.json` + `meshes_bsp/`
+(levelbsp.py / bsp2.py had been run by hand for it) and 18_19 had a LevelBSP
+from 2026-11-21. The towns are BUILT from brush geometry: 19_21 (Gludio) has
+1087 level surfs, 1025 renderable (Gl_CV_T, Castle_Kent_t, interior_B_t,
+Agit_B_t, GL_Brdg_T, SI_V_T + 31 ColorModifier + 2 water shaders); 17_20 and
+17_21 have 1601/1602 renderable surfs each; 20_20 2281. None of it was in the
+world. The terrain under the Gludio town is cut (1191 hole quads, like the DE
+village) — the hole showed the sky.
+
+**"One square is a white surface as a placeholder"** — the square is 16_21.
+Per-tile survey (one view per tile: the near-white fraction of the bottom
+half / the bottom-half mean colour): 16_21 = **0.986 / (0.993, 0.993, 0.992)**
+from the tile centre, **0.869** from its PlayerStart; every other tile
+0.000–0.009. The mechanism, proven in the same boot by swapping the material's
+parameters between views: the terrain shader has 8 fixed mask/layer slots and
+16_21 has only **6** layers; `mask_6`/`mask_7`/`layer_6_texture`/`layer_7_texture`
+were never bound, and **Godot's default for an UNSET sampler is WHITE** →
+`mw = 1.0` → `mix(color, white, 1.0)`. Experiment B (solid black bound into the
+unset slots): white 0.000 / 0.000, mean (0.588, 0.555, 0.329) — the terrain.
+Experiment A (then layer_0 painted red): the same pixels turn (0.985, 0.016,
+0.012) — the base layer is what shows there.
+
+A second defect found by the same numbers: 13 of the 17 tiles carry **9–12**
+terrain layers and the shader drew only the first 8 — the dropped share of the
+tile area (the argmax of the masks): 20_17 16.1% (PR_BS01 alone 14.7%), 21_19
+6.7%, 19_18 4.8%, 21_18 2.9%, 19_19 2.6%, 18_21 2.3%, 20_20 2.1%, 18_20 1.6%.
+
+### 2. The fixes
+
+**`scripts/terrain.gdshader`** — 12 layer slots: `layer_8..11_texture`,
+`mask_8..11`, `layer_8..11_uv_scale`, `lscales[12]`; the mask weights
+`mw7..mw10` take part in the dominant-layer choice and in the colour mix. For a
+tile with ≤ 8 layers every extra weight is 0.0 and `mix(color, x, 0.0)` is
+exactly `color` — the 8-layer tiles are mathematically unchanged.
+
+**`scripts/world.gd`** — `_build_terrain()` binds ALL 12 slots
+(`TERRAIN_MAX_LAYERS`): the tile's layers where they exist, otherwise the shared
+solid black `_black_texture()`. A declared layer whose texture file is missing
+gets a black MASK too (the layer contributes nothing instead of painting
+black). The POM height array is as deep as the tile's layer count (the shader
+only indexes a dominant layer; the black masks can never dominate). New boot
+line per tile: `TERRAIN LAYERS [<dir>]: N in terrain.json, M bound (max 12)`.
+
+**The level BSP for every tile — `python3 -m tools.l2strict bsp`**
+(`tools/l2strict/bsp_export.py`, registered in `__main__.py`):
+1. walks the level Model's surfs (levelbsp.py's reader) and resolves every
+   material with the strict resolver — `Shader`, `ColorModifier`, …, and
+   since this session `TexCoordSource` (the Rune chain Shader → Combiner →
+   TexCoordSource → Texture of 21_17) — to its diffuse texture;
+2. stages the packages on demand and exports every texture the faces use
+   (UModel, the same `_umodel` the statics use; the PNGs the statics already
+   staged are reused);
+3. writes `shader_diffuse.json` (the material → `"<tex package>::<tex object>"`
+   map) and runs the two legacy exporters `levelbsp.py` + `bsp2.py`
+   (patched: every material class resolves, a `pkg::obj` value names the
+   texture's package explicitly, and an `@pkg::<alias>` entry maps an import
+   GROUP name such as `Height`/`Texture` to the real staged package —
+   `Height.19_21_S1_C` lives in T_19_21.utx, `Texture.g_01` in T_texture.utx);
+4. rewrites the `tex` package of any face whose PNG sits under another
+   staged package dir (world.gd resolves `textures/<pkg>/Texture/<obj>.png`);
+5. writes `bsp_summary.json`: renderable surfs, LevelBSP surfaces, textured
+   brush faces, `bound_tex_refs` / `unbound_tex_refs`, the unresolved
+   materials, `bsp_tools.log` in the work dir.
+
+Both legacy `resolve_tex` functions used to accept `cls == "Shader"` only —
+Gludio's faces are ColorModifiers, 16_21's are all ColorModifiers; they were
+dropped as "no material" before.
+
+### 3. The numbers
+
+**The first 17 tiles** (`renderable/total surfs | LevelBSP surfaces | textured
+brush faces | bound / unbound tex refs | textures exported/reused`):
+
+| tile | surfs | LevelBSP | brush faces | bound / unbound | textures |
+|---|---|---|---|---|---|
+| 20_17 | 33/54 | 1 | 0 | 1 / 0 | 2/0 |
+| 21_18 | 121/129 | 3 | 91 | 91 / 3 | 3/1 |
+| 19_18 | 1005/1025 | 8 | 89 | 97 / 0 | 5/6 |
+| 19_19 | 42/47 | 3 | 0 | 3 / 0 | 3/1 |
+| 18_19 | 1482/1487 | 11 | 188 | 199 / 0 | 4/9 |
+| 20_19 | 55/63 | 2 | 24 | 26 / 0 | 1/2 |
+| 18_20 | 987/1056 | 15 | 83 | 98 / 0 | 6/12 |
+| 19_20 | 1082/1106 | 14 | 84 | 98 / 0 | 7/9 |
+| 20_20 | 2281/2334 | 26 | 140 | 166 / 0 | 5/25 |
+| 21_19 | 918/953 | 21 | 173 | 193 / 1 | 2/21 |
+| 21_20 | 56/68 | 2 | 24 | 26 / 0 | 0/3 |
+| 17_20 | 1601/1610 | 18 | 1360 | 1258 / 120 | 6/14 |
+| 16_21 | 33/39 | 1 | 0 | 1 / 0 | 2/0 |
+| 17_21 | 1602/1610 | 18 | 1360 | 1258 / 120 | 6/14 |
+| 18_21 | 34/61 | 1 | 0 | 1 / 0 | 2/0 |
+| 19_21 | 1025/1087 | 28 | 472 | 500 / 0 | 0/40 |
+
+Unbound: `eva_effect:eva_effect_map37` (120 faces of 17_20/17_21 — the
+instanced dungeon the two tiles share, 68 PlayerStarts at Z −4815),
+`engine:DefaultTexture` (21_19), `t_oren:OG_70` (21_18, 3 refs) — they render
+with the grey BSP placeholder. The three "unresolved materials" on every tile
+are the client's sky (`L2_Skies::Cloud_Final/SkybackgroundColor/HazeRing_Final`)
+— we have our own sky.
+
+**The ring — 21 more tiles** (the Gludio surroundings, Dion 20_22, Gludin
+17_22, the DE north/east edges and the sea tiles closing the block
+15..22 × 17..22). Origin = terrain.json `origin_game_xy`.
+
+| tile | origin | actors | statics | PlayerStarts | mesh keys | layers | LevelBSP | brush faces | unbound | skipped actors |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 20_21 | (0, 98304) | 3802 | 3205 | 4 | 196 | 9/9 | 17 | 543 | 0 | 0 |
+| 21_21 | (32768, 98304) | 5891 | 4164 | 3 | 167 | 9/9 | 12 | 16 | 0 | 25 |
+| 22_21 | (65536, 98304) | 1218 | 1217 | 1 | 59 | 11/11 | 1 | 0 | 0 | 0 |
+| 17_22 | (−98304, 131072) | 2005 | 1929 | 12 | 306 | 9/9 | 40 | 386 | 0 | 0 |
+| 18_22 | (−65536, 131072) | 972 | 932 | 4 | 161 | 9/9 | 3 | 0 | 0 | 0 |
+| 19_22 | (−32768, 131072) | 2421 | 2420 | 1 | 110 | 9/9 | 0 | 0 | 0 | 0 |
+| 20_22 | (0, 131072) | 2175 | 1994 | 7 | 312 | 10/11 | 33 | 119 | 0 | 0 |
+| 21_22 | (32768, 131072) | 2115 | 1978 | 5 | 170 | 9/9 | 14 | 10 | 0 | 0 |
+| 22_20 | (65536, 65536) | 3253 | 3133 | 5 | 185 | 9/9 | 12 | 26 | 0 | 0 |
+| 22_19 | (65536, 32768) | 2889 | 2809 | 7 | 242 | 8/9 | 43 | 210 | 0 | 29 |
+| 22_18 | (65536, 0) | 2710 | 2512 | 9 | 198 | 8/9 | 10 | 150 | 0 | 0 |
+| 19_17 | (−32768, −32768) | 88 | 87 | 1 | 12 | 8/8 | 1 | 0 | 0 | 0 |
+| 21_17 | (32768, −32768) | 113 | 94 | 4 | 40 | 5/8 | 9 | 66 | 0 | 0 |
+| 17_18 | (−98304, 0) | 1 | 0 | 1 | 0 | 1/8 | — | — | — | 0 |
+| 18_18 | (−65536, 0) | 1 | 0 | 1 | 0 | 1/8 | — | — | — | 0 |
+| 17_19 | (−98304, 32768) | 1 | 0 | 1 | 0 | 1/8 | — | — | — | 0 |
+| 16_19 | (−131072, 32768) | 1 | 0 | 1 | 0 | 1/8 | 1 | 0 | 0 | 0 |
+| 16_20 | (−131072, 65536) | 1 | 0 | 1 | 0 | 1/8 | 1 | 0 | 0 | 0 |
+| 15_20 | (−163840, 65536) | 1 | 0 | 1 | 0 | 1/8 | 1 | 0 | 0 | 0 |
+| 15_21 | (−163840, 98304) | 1 | 0 | 1 | 0 | 1/8 | 1 | 0 | 0 | 0 |
+| 16_22 | (−131072, 131072) | 1 | 0 | 1 | 0 | 1/10 | 1 | 0 | 0 | 0 |
+
+Totals of the ring: 29 660 actors, 26 474 statics, 71 PlayerStarts, 2158 mesh
+keys, 54 skipped actors; the whole world 66 035 actors / 54 792 statics; 915
+`meshes_bsp/*.gltf` files; `verify` ok 38/38;
+`seams` 61 seams, worst |dZ| = 0.00, 0 clamps where a built neighbour exists
+(512 at the edge of the block: 15_20/15_21 — the client ships no 15_19).
+
+**Four builds failed first and what was done** (the "skip heavy bugs" order —
+each got the smallest honest fix, none a parser rewrite):
+- 21_21 (25 StaticMeshActors) and 22_19 (29 Lights): `Region<PointRegion>:
+  property list ended at limit 0x34 without None` — the strict parser cannot
+  close the struct. New opt-in `--skip-bad-actors`: the actors are recorded
+  under `skipped_actors` in map.json (and `skipped_actors` in the stats, gated
+  by verify) instead of failing the tile. The parser fix is pending.
+- 21_17: `unresolved mesh materials: Rune_Tree_T_1:RUNE_FIELDSTONE_Shader` —
+  the chain Shader → Combiner → **TexCoordSource** → Texture stopped at the
+  coord source. `TexCoordSource` joined `MATERIAL_CLASSES` (materials.py and
+  both legacy tools).
+- 21_17 again: the neighbour `21_16.unr` does not open ("name 7006 length
+  19009791 is implausible") — the pipeline now skips such a neighbour,
+  records it under `neighbors_skipped`, and removes the file from the work
+  dir (PackageSet loads every staged MAPS/ file). 21_16 is north of 21_17,
+  no east/south clamp results (0 clamped samples).
+- 16_22: `15_21:TerrainInfo: heightmap package is not staged: T_15_20` — a
+  neighbour's TerrainMap lives in a package named after another tile;
+  `terrain.STAGE_HOOK` (installed by the pipeline) stages it on a miss.
+- The three empty sea tiles 17_18/18_18/17_19: `parse_level_model` fails
+  ("bad NumZones 976173313") — `bsp` records `level_model_error` and writes
+  nothing (they have no brush geometry to lose).
+
+`seams` now fails only on a clamp of a tile that has BOTH an east and a south
+built neighbour; the block-edge clamps are printed separately. `verify` got
+the 21 gates (generated from map.json stats) and the expected warnings of
+15_20/15_21 ("south terrain neighbour unavailable").
+
+### 4. Verification (numbers)
+
+**check-only** — `godot --headless --path . --check-only -s
+scripts/world.gd` rc=0 after each of the three script edits (the terrain
+shader + world.gd, the TILES list).
+
+**Import** — a fresh `rm -rf .godot/imported` + `godot --headless --import`:
+15 min 56 s, rc=0, 29 549 files in `.godot/imported`. ERROR lines 9 on the
+first run: the 4 known orphan-`.import` lines of 20_18 and 5 for an EMPTY
+`19_22/meshes_bsp/LevelBSP.gltf` (no renderable face; "Couldn't load binary
+file"). The exporter now removes such a file and leaves an empty
+`levelbsp.json`. The import was repeated after the fix: **14 min 56 s,
+rc=0, ERROR lines 4 = the four known orphan-`.import` lines of 20_18**
+(DEVLOG-221). The baseline frames below were rendered on this second import.
+
+**Boot at 38 tiles** (`views.gd`, hidden gamescope run): script_err 0,
+parse_err 0, shader_err 0; **world built in 73.8 s** (38 s at 17 tiles).
+Boot accounting per tile: 35/38 tiles `levelbsp: surfaces N, textured N`
+(the sea tiles 17_18/18_18/17_19 print `levelbsp: missing` — no readable
+level Model; 19_22 has an empty LevelBSP), `bsp brushes built` 878 meshes in
+total, `TERRAIN LAYERS [..]: N in terrain.json, N bound` for every tile
+(16_21 6/6, 20_17 12/12, 22_21 11/11), 0 "texture not found"; 23 730 placed
+statics, 30 931 foliage instances in 1476 MultiMeshes, `trunk colliders for`
+323 tree meshes, 10 792 map lights placed, 57 candle omnis (untouched).
+
+**The per-tile survey** (42 views: the 38 tile centres + the PlayerStarts of
+19_21/16_21/20_22/17_22; the near-white fraction of the bottom half, the
+same camera as the diagnosis):
+- **16_21: 0.0000** (was 0.9861); its PlayerStart view **0.0001** (was
+  0.8694), mean (0.572, 0.518, 0.392).
+- 21_18: 0.2669 — the authored WHITE SAND of the giant-roots valley (its new
+  layer `t_oren:OS_09`, rgb 180,172,158, was one of the two the old 8-slot
+  cap never drew); 22_21: 0.0395; every other tile ≤ 0.0084.
+- 19_17's bottom-half mean (0.351, 0.768, 0.557) is the authored
+  `T_themepark:17_16BG` (rgb 35,133,98 — the theme-park lawn), not a
+  placeholder.
+- The Gludio PlayerStart view: white 0.0000, mean (0.579, 0.548, 0.324) —
+  the town's ground is there.
+
+**The golden baseline** — the six views on the 38-tile world after the second fresh import
+(`tools/capture.sh`, `L2_TIME=13.00`, Forward+/Vulkan, script/parse/shader
+errors 0 in every capture), px > 8, the gate ≤ 30:
+
+| view | 38 tiles (this session) | 17 tiles (DEVLOG-221) | 7-tile control | 7-tile control WITHOUT the neighbours' new BSP |
+|---|---|---|---|---|
+| spawn_view | 9569 | — | 3221 | **154** |
+| upper_street | 10103 | 10102 | — | — |
+| entrance_road | 12030 | 12029 | — | — |
+| descent | 929 | 926 | — | — |
+| stairway_plaza | 20331 | 20307 | — | — |
+| spawn_plaza | 14935 | 14955 | — | — |
+
+Reading: **the gate FAILS on the full world exactly as it did at 17 tiles** —
+every number moved by ≤ 26 px while the world doubled, so the third
+mechanism of DEVLOG-221 is untouched (the user's order) and the 21 new tiles
+add nothing to it. **The control's jump 162 → 3221 is attributed**: with the
+six neighbours' new BSP hidden (`L2_NO_LEVELBSP=1` + `L2_SKIP_BRUSH=` all 508
+brush names of the six tiles; the boot log confirms `bsp brushes built 0` ×6)
+the control returns to **154 px > 8 (px > 30: 61)** = the DEVLOG-221 control
+level (162). So the terrain-shader change leaves the village picture at its
+control noise, and the +3 067 px of the control are the AUTHORED brush
+geometry of the neighbouring tiles, now visible from the spawn view — new
+content, not a village regression. The baseline was NOT re-recorded; the
+full-world gate stays open.
+
+### 5. NOT done — the pending list (the "quantity first" order; nothing here is claimed)
+
+1. **The village baseline at 38 tiles** — see the verification numbers above;
+   DEVLOG-221 "NOT done" 1 (the third mechanism of the 17-tile difference)
+   was NOT touched by the user's order. The baseline was NOT re-recorded.
+2. **The strict parser and `Region<PointRegion>`** — 54 actors of 21_21/22_19
+   are skipped (`skipped_actors`); the fix is a parser task.
+3. **Water.** The sea floor renders as the `T_texture:Base` texture (the
+   empty tiles 15_20…18_18 have ONE valid layer); the `WaterVolume` actors and
+   the `WaterSurfaceShaderSet` faces (now bound to the `ocean011` texture as
+   a flat surface) are not a water surface. The client's sea level is near
+   −4700.
+4. **The foliage pattern, points 3–5, on the new tree families**: the boot
+   prints `WARN: tree key without trunk collider` for
+   `Dion_tree_S:DionRsmtree1` (20_22), `Rune_Tree_S_1:curse_basictree`,
+   `Rune_bf_tree01`, `Rune_bf_tree02` (21_17) — four real pass-through trees
+   plus the three of 20_17. (`Rune_Tree_S_1:Rune_Fieldstone*` are STONES in a
+   package whose name carries "Tree" — a false positive of the key test, not
+   a tree.) No close-up and no canopy ray was made for any new family.
+5. **The weather of the 31 new territories** — `"overcast"` is a placeholder
+   key; the cloud atlas is NOT re-baked, so outside the DE tiles the sun runs
+   at the clear-sky energy (the survey means are brighter there: 0.66–0.72
+   against 0.40–0.44 inside the DE territory). Per-map weather = the user's
+   order.
+6. **Unbound BSP textures** (grey placeholder): `eva_effect:eva_effect_map37`
+   (120 faces of 17_20/17_21), `engine:DefaultTexture` (21_19), `t_oren:OG_70`
+   (21_18); the client sky ColorModifiers of L2_Skies are deliberately
+   unresolved.
+7. **Boot cost of the world**: 73.8 s at 38 tiles (38 s at 17); 23 730 placed
+   statics, 30 931 foliage instances in 1476 MultiMeshes, 10 792 map lights,
+   878 brush meshes, 35 LevelBSP meshes. Per-tile streaming / lazy loading is
+   the pending item (DEVLOG-221).
+8. The 13 void PlayerStarts of DEVLOG-221 (17_20 6/6, …) — not re-probed at 38
+   tiles; the new tiles' 71 PlayerStarts were not probed at all.
+9. `21_16.unr` does not open in the strict reader ("name 7006 length
+   19009791 is implausible") — the tile is not buildable until the reader
+   handles it; the level Models of 17_18/18_18/17_19 do not open in the
+   legacy reader ("bad NumZones").
+10. `Condition "det == 0"` × 8 at boot (`_build_meshes`: a zero-scaled actor
+    transform inverted) — present since before this session (6 at 17 tiles),
+    harmless, unfixed.
+11. 18_19's LevelBSP was regenerated by the current tool: 11 surfaces (was 10
+    on 2026-11-21) — the extra surface is a material class the old run dropped.
+
+### Traps (new)
+
+- **An unset sampler is WHITE.** Bind every optional slot. When a tile looks
+  like a flat placeholder, audit the shader parameters per material BEFORE
+  touching the textures (`views.gd`'s TERRAIN AUDIT prints which slots are
+  set and the runtime mean colour of layer 0).
+- **A tile is not built without its level BSP.** `levelbsp: missing, falling
+  back to brushes` in a boot log means the tile has no floors/walls; the
+  terrain is cut under every town and shows the sky.
+- `tools/capture.sh` renders one frame per boot; `tmp/trace_222/views.gd`
+  renders N views in one boot (the diagnostic camera) and prints the
+  near-white fraction and the bottom-half mean — the per-tile survey of a
+  38-tile world costs one 75 s boot.
+- The import of the 38-tile world takes **16 minutes** (29.5k files in
+  `.godot/imported`); plan the fresh import ONCE per asset change set.
+- The L2 import table names a GROUP where the file package is meant
+  (`Height.19_21_S1_C` → T_19_21.utx, `Texture.g_01` → T_texture.utx): a
+  texture is "not staged" although its PNG exists — resolve by object name
+  and rewrite the package (the `bsp` fix-up pass).
+- `verify` prints a JSON document; its LAST line is `}` — test the exit code,
+  never `tail -1`.
+- A tile whose level Model has NO renderable face writes an empty
+  `LevelBSP.gltf` that Godot cannot import ("Couldn't load binary file");
+  the exporter removes it and leaves an empty `levelbsp.json`.

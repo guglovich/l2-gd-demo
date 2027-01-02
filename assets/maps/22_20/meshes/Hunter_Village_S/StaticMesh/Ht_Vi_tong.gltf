@@ -1,0 +1,215 @@
+{
+  "asset": {
+    "generator": "UE Viewer (umodel) build 1573",
+    "version": "2.0"
+  },
+  "scene": 0,
+  "scenes": [
+    {
+      "nodes": [
+        0
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "Ht_Vi_tong",
+      "mesh": 0
+    }
+  ],
+  "materials": [
+    {
+      "name": "Ht_Vi_tong",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.3,
+          0.3,
+          0.3,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    },
+    {
+      "name": "Ht_Vi_tongtop",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.9,
+          0.3,
+          0.3,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    }
+  ],
+  "meshes": [
+    {
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 1,
+            "NORMAL": 2,
+            "TANGENT": 3,
+            "TEXCOORD_0": 4
+          },
+          "indices": 0,
+          "material": 0
+        },
+        {
+          "attributes": {
+            "POSITION": 6,
+            "NORMAL": 7,
+            "TANGENT": 8,
+            "TEXCOORD_0": 9
+          },
+          "indices": 5,
+          "material": 1
+        }
+      ],
+      "name": "Ht_Vi_tong"
+    }
+  ],
+  "buffers": [
+    {
+      "uri": "Ht_Vi_tong.bin",
+      "byteLength": 2724
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 0,
+      "byteOffset": 0,
+      "byteLength": 384
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 384,
+      "byteLength": 480
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 864,
+      "byteLength": 480
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1344,
+      "byteLength": 640
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1984,
+      "byteLength": 320
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 2304,
+      "byteLength": 36
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 2340,
+      "byteLength": 96
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 2436,
+      "byteLength": 96
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 2532,
+      "byteLength": 128
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 2660,
+      "byteLength": 64
+    }
+  ],
+  "accessors": [
+    {
+      "bufferView": 0,
+      "componentType": 5123,
+      "count": 192,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 1,
+      "min": [
+        -0.086689,
+        -0.081592,
+        -0.086722
+      ],
+      "max": [
+        0.086755,
+        0.146261,
+        0.087096
+      ],
+      "componentType": 5126,
+      "count": 40,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 2,
+      "componentType": 5126,
+      "count": 40,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 3,
+      "componentType": 5126,
+      "count": 40,
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 4,
+      "componentType": 5126,
+      "count": 40,
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 5,
+      "componentType": 5123,
+      "count": 18,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 6,
+      "min": [
+        -0.058239,
+        0.146261,
+        -0.058272
+      ],
+      "max": [
+        0.058305,
+        0.146261,
+        0.058459
+      ],
+      "componentType": 5126,
+      "count": 8,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 7,
+      "componentType": 5126,
+      "count": 8,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 8,
+      "componentType": 5126,
+      "count": 8,
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 9,
+      "componentType": 5126,
+      "count": 8,
+      "type": "VEC2"
+    }
+  ]
+}

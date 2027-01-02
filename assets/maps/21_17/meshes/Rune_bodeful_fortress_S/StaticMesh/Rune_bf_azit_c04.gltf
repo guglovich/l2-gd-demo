@@ -1,0 +1,215 @@
+{
+  "asset": {
+    "generator": "UE Viewer (umodel) build 1573",
+    "version": "2.0"
+  },
+  "scene": 0,
+  "scenes": [
+    {
+      "nodes": [
+        0
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "Rune_bf_azit_c04",
+      "mesh": 0
+    }
+  ],
+  "materials": [
+    {
+      "name": "rune_bwall",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.3,
+          0.3,
+          0.3,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    },
+    {
+      "name": "rune_bazit_broken",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.9,
+          0.3,
+          0.3,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    }
+  ],
+  "meshes": [
+    {
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 1,
+            "NORMAL": 2,
+            "TANGENT": 3,
+            "TEXCOORD_0": 4
+          },
+          "indices": 0,
+          "material": 0
+        },
+        {
+          "attributes": {
+            "POSITION": 6,
+            "NORMAL": 7,
+            "TANGENT": 8,
+            "TEXCOORD_0": 9
+          },
+          "indices": 5,
+          "material": 1
+        }
+      ],
+      "name": "Rune_bf_azit_c04"
+    }
+  ],
+  "buffers": [
+    {
+      "uri": "Rune_bf_azit_c04.bin",
+      "byteLength": 2472
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 0,
+      "byteOffset": 0,
+      "byteLength": 72
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 72,
+      "byteLength": 192
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 264,
+      "byteLength": 192
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 456,
+      "byteLength": 256
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 712,
+      "byteLength": 128
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 840,
+      "byteLength": 96
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 936,
+      "byteLength": 384
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1320,
+      "byteLength": 384
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1704,
+      "byteLength": 512
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 2216,
+      "byteLength": 256
+    }
+  ],
+  "accessors": [
+    {
+      "bufferView": 0,
+      "componentType": 5123,
+      "count": 36,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 1,
+      "min": [
+        -2.80586,
+        0,
+        -1.47253
+      ],
+      "max": [
+        2.7619,
+        0.195,
+        1.16484
+      ],
+      "componentType": 5126,
+      "count": 16,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 2,
+      "componentType": 5126,
+      "count": 16,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 3,
+      "componentType": 5126,
+      "count": 16,
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 4,
+      "componentType": 5126,
+      "count": 16,
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 5,
+      "componentType": 5123,
+      "count": 48,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 6,
+      "min": [
+        -2.80586,
+        0,
+        -1.47253
+      ],
+      "max": [
+        2.7619,
+        0.195,
+        1.16484
+      ],
+      "componentType": 5126,
+      "count": 32,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 7,
+      "componentType": 5126,
+      "count": 32,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 8,
+      "componentType": 5126,
+      "count": 32,
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 9,
+      "componentType": 5126,
+      "count": 32,
+      "type": "VEC2"
+    }
+  ]
+}

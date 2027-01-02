@@ -1,0 +1,4919 @@
+{
+  "schema": 1,
+  "map": "21_17",
+  "source": {
+    "path": "/home/jinseoyeon/Projects/Lineage 2 Godot/tmp/l2/21_17/decrypted/MAPS/21_17.unr",
+    "sha256": "69d98dc2a2beb45a3f5e9374e841ba17f1d26d54a2c324a8232b3ec47315dcd2",
+    "size": 3472630
+  },
+  "package": {
+    "version": 123,
+    "licensee": 28,
+    "names": 1369,
+    "imports": 198,
+    "exports": 936
+  },
+  "stats": {
+    "actors": 113,
+    "static_mesh_actors": 94,
+    "player_starts": 4,
+    "terrain_infos": 1,
+    "legacy_terrain_sectors": 256,
+    "unique_meshes": 40,
+    "mesh_packages": 3,
+    "texture_packages": 4,
+    "terrain_layers": 8,
+    "terrain_valid_layers": 5,
+    "deleted_static_mesh_actors": 0,
+    "placeable_static_mesh_actors": 94,
+    "skipped_actors": 0
+  },
+  "class_counts": {
+    "AmbientSoundObject": 322,
+    "Brush": 41,
+    "Camera": 15,
+    "L2FogInfo": 1,
+    "Level": 1,
+    "LevelInfo": 1,
+    "LevelSummary": 1,
+    "Light": 15,
+    "Model": 44,
+    "MovableStaticMeshActor": 3,
+    "Mover": 6,
+    "MusicVolume": 1,
+    "NMoon": 1,
+    "NMovableSunLight": 1,
+    "NSun": 1,
+    "PhysicsVolume": 1,
+    "PlayerStart": 4,
+    "Polys": 44,
+    "SkyZoneInfo": 1,
+    "StaticMeshActor": 94,
+    "StaticMeshInstance": 75,
+    "TerrainInfo": 1,
+    "TerrainSector": 256,
+    "WaterVolume": 1,
+    "ZoneInfo": 5
+  },
+  "actors": [
+    {
+      "index": 3,
+      "class": "Light",
+      "name": "Light1",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        57960.2890625,
+        -26601.0859375,
+        710.0
+      ],
+      "rotation": [
+        0,
+        -16384,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": null,
+      "light_brightness": 100.0,
+      "light_radius": 128.0,
+      "light_saturation": 226.0,
+      "light_type": 1
+    },
+    {
+      "index": 5,
+      "class": "Light",
+      "name": "Light9",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        57972.2890625,
+        -26822.0859375,
+        679.0
+      ],
+      "rotation": [
+        0,
+        -16384,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": null,
+      "light_brightness": 50.0,
+      "light_radius": 30.0,
+      "light_saturation": 226.0,
+      "light_type": 1
+    },
+    {
+      "index": 7,
+      "class": "Light",
+      "name": "Light0",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        57190.703125,
+        -27262.677734375,
+        683.0
+      ],
+      "rotation": [
+        0,
+        -16384,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": null,
+      "light_brightness": 128.0,
+      "light_radius": 128.0,
+      "light_saturation": 0.0,
+      "light_type": 1
+    },
+    {
+      "index": 8,
+      "class": "Light",
+      "name": "Light5",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        57194.171875,
+        -27602.390625,
+        683.0
+      ],
+      "rotation": [
+        0,
+        -16384,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": null,
+      "light_brightness": 128.0,
+      "light_radius": 128.0,
+      "light_saturation": 0.0,
+      "light_type": 1
+    },
+    {
+      "index": 9,
+      "class": "Light",
+      "name": "Light11",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        57914.51171875,
+        -26121.72265625,
+        754.0
+      ],
+      "rotation": [
+        0,
+        -16384,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": null,
+      "light_brightness": 60.0,
+      "light_radius": 128.0,
+      "light_saturation": 230.0,
+      "light_type": 1
+    },
+    {
+      "index": 10,
+      "class": "Light",
+      "name": "Light14",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        58334.51171875,
+        -25767.72265625,
+        869.0
+      ],
+      "rotation": [
+        0,
+        -16384,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": null,
+      "light_brightness": 50.0,
+      "light_radius": 128.0,
+      "light_saturation": 246.0,
+      "light_type": 1
+    },
+    {
+      "index": 11,
+      "class": "Light",
+      "name": "Light10",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        58634.3046875,
+        -27514.419921875,
+        596.0
+      ],
+      "rotation": [
+        0,
+        -16384,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": null,
+      "light_brightness": 20.0,
+      "light_radius": 128.0,
+      "light_saturation": 96.0,
+      "light_type": 1
+    },
+    {
+      "index": 12,
+      "class": "Light",
+      "name": "light2",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        58297.3046875,
+        -27522.419921875,
+        770.0
+      ],
+      "rotation": [
+        0,
+        -16384,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": null,
+      "light_brightness": 60.0,
+      "light_radius": 128.0,
+      "light_saturation": 200.0,
+      "light_type": 1
+    },
+    {
+      "index": 13,
+      "class": "Light",
+      "name": "Light7",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        58069.3046875,
+        -27196.419921875,
+        655.0
+      ],
+      "rotation": [
+        0,
+        -16384,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": null,
+      "light_brightness": 30.0,
+      "light_radius": 128.0,
+      "light_saturation": 200.0,
+      "light_type": 1
+    },
+    {
+      "index": 14,
+      "class": "Light",
+      "name": "Light6",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        57989.3046875,
+        -27426.419921875,
+        783.0
+      ],
+      "rotation": [
+        0,
+        -16384,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": null,
+      "light_brightness": 60.0,
+      "light_radius": 128.0,
+      "light_saturation": 200.0,
+      "light_type": 1
+    },
+    {
+      "index": 15,
+      "class": "Light",
+      "name": "light4",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        58531.3046875,
+        -27770.419921875,
+        673.0
+      ],
+      "rotation": [
+        0,
+        -16384,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": null,
+      "light_brightness": 50.0,
+      "light_radius": 128.0,
+      "light_saturation": 200.0,
+      "light_type": 1
+    },
+    {
+      "index": 16,
+      "class": "Light",
+      "name": "Light15",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        57614.51171875,
+        -26233.72265625,
+        827.0
+      ],
+      "rotation": [
+        0,
+        -16384,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": null,
+      "light_brightness": 50.0,
+      "light_radius": 128.0,
+      "light_saturation": 246.0,
+      "light_type": 1
+    },
+    {
+      "index": 17,
+      "class": "Light",
+      "name": "Light8",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        57945.97265625,
+        -25787.7578125,
+        624.0
+      ],
+      "rotation": [
+        0,
+        -16384,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": null,
+      "light_brightness": 20.0,
+      "light_radius": 128.0,
+      "light_saturation": 96.0,
+      "light_type": 1
+    },
+    {
+      "index": 18,
+      "class": "Light",
+      "name": "Light3",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        58303.734375,
+        -26220.505859375,
+        840.0
+      ],
+      "rotation": [
+        0,
+        -16384,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": null,
+      "light_brightness": 50.0,
+      "light_radius": 128.0,
+      "light_saturation": 246.0,
+      "light_type": 1
+    },
+    {
+      "index": 57,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor86",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        58115.0,
+        -31863.0,
+        408.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "FX_E_S",
+        "object": "owl_body",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "animal",
+          "FX_E_S"
+        ],
+        "raw": -133
+      }
+    },
+    {
+      "index": 65,
+      "class": "PlayerStart",
+      "name": "PlayerStart2",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        59767.0,
+        -26738.0,
+        426.994873046875
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": null
+    },
+    {
+      "index": 66,
+      "class": "PlayerStart",
+      "name": "PlayerStart4",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        58118.0078125,
+        -32448.107421875,
+        323.5914306640625
+      ],
+      "rotation": [
+        0,
+        19288,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": null
+    },
+    {
+      "index": 69,
+      "class": "PlayerStart",
+      "name": "PlayerStart3",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        57525.0,
+        -30771.0,
+        439.2641296386719
+      ],
+      "rotation": [
+        0,
+        16712,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": null
+    },
+    {
+      "index": 71,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor39",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        58129.0,
+        -31869.0,
+        419.0
+      ],
+      "rotation": [
+        0,
+        -3072,
+        0
+      ],
+      "draw_scale": 1.5,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "FX_E_S",
+        "object": "owl_body",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "animal",
+          "FX_E_S"
+        ],
+        "raw": -133
+      }
+    },
+    {
+      "index": 73,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor10",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        58132.24609375,
+        -31867.333984375,
+        527.0
+      ],
+      "rotation": [
+        0,
+        -3072,
+        0
+      ],
+      "draw_scale": 1.5,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "FX_E_S",
+        "object": "owl_body",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "animal",
+          "FX_E_S"
+        ],
+        "raw": -133
+      }
+    },
+    {
+      "index": 74,
+      "class": "PlayerStart",
+      "name": "PlayerStart0",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        58621.0,
+        -29787.0,
+        630.2359619140625
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": null
+    },
+    {
+      "index": 90,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor53",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        58746.0,
+        -28248.0,
+        544.0
+      ],
+      "rotation": [
+        0,
+        -30720,
+        0
+      ],
+      "draw_scale": 0.5,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_bodeful_fortress_s",
+        "object": "Rune_bf_azit_c05",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Rune_bodeful_fortress_s"
+        ],
+        "raw": -88
+      }
+    },
+    {
+      "index": 98,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor78",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        60336.0,
+        -25840.0,
+        592.0
+      ],
+      "rotation": [
+        0,
+        13312,
+        0
+      ],
+      "draw_scale": 0.800000011920929,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_Tree_S_1",
+        "object": "curse_basictree",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "tree",
+          "Rune_Tree_S_1"
+        ],
+        "raw": -55
+      }
+    },
+    {
+      "index": 99,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor389",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        57324.0,
+        -32521.0,
+        -12.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_Tree_S_1",
+        "object": "Rune_Fieldstone1",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Fieldstone",
+          "Rune_Tree_S_1"
+        ],
+        "raw": -169
+      }
+    },
+    {
+      "index": 100,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor11",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        57962.2265625,
+        -26619.724609375,
+        743.802978515625
+      ],
+      "rotation": [
+        0,
+        -16384,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_bodeful_fortress_s",
+        "object": "Rune_bf_azit_aisle",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Rune_bodeful_fortress_s"
+        ],
+        "raw": -168
+      }
+    },
+    {
+      "index": 101,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor62",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        59021.16015625,
+        -30093.482421875,
+        327.8046569824219
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 0.8500000238418579,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_Tree_S_1",
+        "object": "Rune_bf_tree02",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "tree",
+          "Rune_Tree_S_1"
+        ],
+        "raw": -49
+      }
+    },
+    {
+      "index": 102,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor64",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        58784.0,
+        -31600.0,
+        0.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_Tree_S_1",
+        "object": "Rune_Fieldstone4",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Fieldstone",
+          "Rune_Tree_S_1"
+        ],
+        "raw": -118
+      }
+    },
+    {
+      "index": 103,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor58",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        58426.9765625,
+        -31667.0234375,
+        276.3714294433594
+      ],
+      "rotation": [
+        0,
+        -1168,
+        0
+      ],
+      "draw_scale": 0.699999988079071,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_Tree_S_1",
+        "object": "Rune_bf_tree02",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "tree",
+          "Rune_Tree_S_1"
+        ],
+        "raw": -49
+      }
+    },
+    {
+      "index": 104,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor80",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        60416.0,
+        -25392.0,
+        576.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.2000000476837158,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_Tree_S_1",
+        "object": "curse_basictree",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "tree",
+          "Rune_Tree_S_1"
+        ],
+        "raw": -55
+      }
+    },
+    {
+      "index": 105,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor95",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        60287.29296875,
+        -31179.822265625,
+        -65.62908935546875
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 0.699999988079071,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_Tree_S_1",
+        "object": "Rune_bf_tree02",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "tree",
+          "Rune_Tree_S_1"
+        ],
+        "raw": -49
+      }
+    },
+    {
+      "index": 106,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor94",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        59913.421875,
+        -31470.259765625,
+        -170.18052673339844
+      ],
+      "rotation": [
+        0,
+        25576,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_Tree_S_1",
+        "object": "Rune_bf_tree02",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "tree",
+          "Rune_Tree_S_1"
+        ],
+        "raw": -49
+      }
+    },
+    {
+      "index": 107,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor90",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        59776.0,
+        -30160.0,
+        480.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_Tree_S_1",
+        "object": "Rune_Fieldstone7",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Fieldstone",
+          "Rune_Tree_S_1"
+        ],
+        "raw": -117
+      }
+    },
+    {
+      "index": 108,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor3",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        59055.39453125,
+        -26632.0625,
+        885.0
+      ],
+      "rotation": [
+        0,
+        -16384,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_bodeful_fortress_s",
+        "object": "Rune_bf_azit_fence02",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Rune_bodeful_fortress_s"
+        ],
+        "raw": -167
+      }
+    },
+    {
+      "index": 109,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor13",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        57968.0,
+        -31824.0,
+        272.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_Tree_S_1",
+        "object": "Rune_bf_tree01",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "tree",
+          "Rune_Tree_S_1"
+        ],
+        "raw": -166
+      }
+    },
+    {
+      "index": 110,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor85",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        55040.0,
+        -27328.0,
+        720.0
+      ],
+      "rotation": [
+        0,
+        16384,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_Tree_S_1",
+        "object": "curse_basictree",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "tree",
+          "Rune_Tree_S_1"
+        ],
+        "raw": -55
+      }
+    },
+    {
+      "index": 111,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor16",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        60704.0,
+        -31088.0,
+        256.0
+      ],
+      "rotation": [
+        0,
+        -7168,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_Tree_S_1",
+        "object": "Rune_Fieldstone4",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Fieldstone",
+          "Rune_Tree_S_1"
+        ],
+        "raw": -118
+      }
+    },
+    {
+      "index": 112,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor2",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        57957.0078125,
+        -29963.00390625,
+        728.0
+      ],
+      "rotation": [
+        0,
+        -16384,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_bodeful_fortress_s",
+        "object": "Rune_bf_azit_gate",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Rune_bodeful_fortress_s"
+        ],
+        "raw": -165
+      }
+    },
+    {
+      "index": 113,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor12",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        56857.0078125,
+        -30496.0,
+        370.0
+      ],
+      "rotation": [
+        22528,
+        23552,
+        66560
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_bodeful_fortress_s",
+        "object": "Rune_bf_azit_c01",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Rune_bodeful_fortress_s"
+        ],
+        "raw": -114
+      }
+    },
+    {
+      "index": 114,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor93",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        57328.0,
+        -31440.0,
+        334.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_Tree_S_1",
+        "object": "Rune_Fieldstone9",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Fieldstone",
+          "Rune_Tree_S_1"
+        ],
+        "raw": -143
+      }
+    },
+    {
+      "index": 115,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor17",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        61760.0,
+        -29216.0,
+        608.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_Tree_S_1",
+        "object": "Rune_Fieldstone13",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Fieldstone",
+          "Rune_Tree_S_1"
+        ],
+        "raw": -163
+      }
+    },
+    {
+      "index": 116,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor79",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        60016.0,
+        -25376.0,
+        480.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_Tree_S_1",
+        "object": "curse_basictree",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "tree",
+          "Rune_Tree_S_1"
+        ],
+        "raw": -55
+      }
+    },
+    {
+      "index": 117,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor27",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        58939.9921875,
+        -26049.9921875,
+        706.0
+      ],
+      "rotation": [
+        19456,
+        -31744,
+        2048
+      ],
+      "draw_scale": 0.699999988079071,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_bodeful_fortress_s",
+        "object": "Rune_bf_azit_c06",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Rune_bodeful_fortress_s"
+        ],
+        "raw": -145
+      }
+    },
+    {
+      "index": 118,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor19",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        59014.796875,
+        -25966.81640625,
+        677.8670654296875
+      ],
+      "rotation": [
+        0,
+        -16384,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_bodeful_fortress_s",
+        "object": "Rune_bf_azit_arch_side",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Rune_bodeful_fortress_s"
+        ],
+        "raw": -161
+      }
+    },
+    {
+      "index": 119,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor32",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        56886.79296875,
+        -25966.810546875,
+        677.8326416015625
+      ],
+      "rotation": [
+        0,
+        -16384,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_bodeful_fortress_s",
+        "object": "Rune_bf_azit_arch_side02",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Rune_bodeful_fortress_s"
+        ],
+        "raw": -160
+      }
+    },
+    {
+      "index": 120,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor28",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        57929.0,
+        -27515.001953125,
+        907.0
+      ],
+      "rotation": [
+        0,
+        -16384,
+        0
+      ],
+      "draw_scale": 0.699999988079071,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_bodeful_fortress_s",
+        "object": "Rune_bf_azit_light",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Rune_bodeful_fortress_s"
+        ],
+        "raw": -110
+      }
+    },
+    {
+      "index": 122,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor40",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        56589.1640625,
+        -26456.7265625,
+        532.0
+      ],
+      "rotation": [
+        0,
+        -49152,
+        0
+      ],
+      "draw_scale": 1.5,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_bodeful_fortress_s",
+        "object": "Rune_bf_azit_c07",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Rune_bodeful_fortress_s"
+        ],
+        "raw": -106
+      }
+    },
+    {
+      "index": 124,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor20",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        57392.0,
+        -27692.00390625,
+        622.0
+      ],
+      "rotation": [
+        0,
+        -16384,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_bodeful_fortress_s",
+        "object": "Rune_bf_azit_room_gate",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Rune_bodeful_fortress_s"
+        ],
+        "raw": -111
+      }
+    },
+    {
+      "index": 125,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor18",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        61840.0,
+        -29280.0,
+        368.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_Tree_S_1",
+        "object": "Rune_Fieldstone14",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Fieldstone",
+          "Rune_Tree_S_1"
+        ],
+        "raw": -179
+      }
+    },
+    {
+      "index": 126,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor56",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        58231.3984375,
+        -31908.35546875,
+        269.0
+      ],
+      "rotation": [
+        0,
+        -30016,
+        0
+      ],
+      "draw_scale": 0.5,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_Tree_S_1",
+        "object": "Rune_bf_tree02",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "tree",
+          "Rune_Tree_S_1"
+        ],
+        "raw": -49
+      }
+    },
+    {
+      "index": 127,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor14",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        56977.99609375,
+        -27253.998046875,
+        652.0
+      ],
+      "rotation": [
+        0,
+        16384,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_bodeful_fortress_s",
+        "object": "Rune_bf_azit_mansion_door",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Rune_bodeful_fortress_s"
+        ],
+        "raw": -158
+      }
+    },
+    {
+      "index": 128,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor82",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        56192.0,
+        -25072.0,
+        448.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.2000000476837158,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_Tree_S_1",
+        "object": "curse_basictree",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "tree",
+          "Rune_Tree_S_1"
+        ],
+        "raw": -55
+      }
+    },
+    {
+      "index": 129,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor77",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        61904.0,
+        -28432.0,
+        1024.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_Tree_S_1",
+        "object": "curse_basictree",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "tree",
+          "Rune_Tree_S_1"
+        ],
+        "raw": -55
+      }
+    },
+    {
+      "index": 130,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor76",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        61824.0,
+        -28048.0,
+        1088.0
+      ],
+      "rotation": [
+        0,
+        12288,
+        0
+      ],
+      "draw_scale": 0.800000011920929,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_Tree_S_1",
+        "object": "curse_basictree",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "tree",
+          "Rune_Tree_S_1"
+        ],
+        "raw": -55
+      }
+    },
+    {
+      "index": 131,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor84",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        58912.0,
+        -24848.0,
+        464.0
+      ],
+      "rotation": [
+        0,
+        23552,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_Tree_S_1",
+        "object": "curse_basictree",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "tree",
+          "Rune_Tree_S_1"
+        ],
+        "raw": -55
+      }
+    },
+    {
+      "index": 132,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor81",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        55664.0,
+        -25392.0,
+        464.0
+      ],
+      "rotation": [
+        0,
+        -19456,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_Tree_S_1",
+        "object": "curse_basictree",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "tree",
+          "Rune_Tree_S_1"
+        ],
+        "raw": -55
+      }
+    },
+    {
+      "index": 133,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor24",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        59736.0078125,
+        -28519.994140625,
+        386.0
+      ],
+      "rotation": [
+        0,
+        -12288,
+        -8192
+      ],
+      "draw_scale": 0.800000011920929,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_bodeful_fortress_s",
+        "object": "Rune_bf_azit_c03",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Rune_bodeful_fortress_s"
+        ],
+        "raw": -157
+      }
+    },
+    {
+      "index": 134,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor59",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        57469.19140625,
+        -31705.203125,
+        309.9748229980469
+      ],
+      "rotation": [
+        0,
+        36448,
+        0
+      ],
+      "draw_scale": 0.699999988079071,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_Tree_S_1",
+        "object": "Rune_bf_tree02",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "tree",
+          "Rune_Tree_S_1"
+        ],
+        "raw": -49
+      }
+    },
+    {
+      "index": 135,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor26",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        59328.0,
+        -27671.994140625,
+        932.0
+      ],
+      "rotation": [
+        0,
+        -22528,
+        18432
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_bodeful_fortress_s",
+        "object": "Rune_bf_azit_c05",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Rune_bodeful_fortress_s"
+        ],
+        "raw": -88
+      }
+    },
+    {
+      "index": 136,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor45",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        56946.0,
+        -28109.9921875,
+        540.0
+      ],
+      "rotation": [
+        0,
+        -37888,
+        0
+      ],
+      "draw_scale": 1.5,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_bodeful_fortress_s",
+        "object": "Rune_bf_azit_c07",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Rune_bodeful_fortress_s"
+        ],
+        "raw": -106
+      }
+    },
+    {
+      "index": 137,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor44",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        56646.00390625,
+        -28816.009765625,
+        598.0
+      ],
+      "rotation": [
+        1024,
+        6144,
+        56320
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_bodeful_fortress_s",
+        "object": "Rune_bf_azit_c01",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Rune_bodeful_fortress_s"
+        ],
+        "raw": -114
+      }
+    },
+    {
+      "index": 138,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor63",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        59120.0,
+        -31200.0,
+        80.0
+      ],
+      "rotation": [
+        4096,
+        -10240,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_Tree_S_1",
+        "object": "Rune_Fieldstone10",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Fieldstone",
+          "Rune_Tree_S_1"
+        ],
+        "raw": -151
+      }
+    },
+    {
+      "index": 139,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor55",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        56208.0,
+        -26912.0,
+        352.0
+      ],
+      "rotation": [
+        0,
+        -14336,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_Tree_S_1",
+        "object": "Rune_bf_tree02",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "tree",
+          "Rune_Tree_S_1"
+        ],
+        "raw": -49
+      }
+    },
+    {
+      "index": 140,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor92",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        58320.0,
+        -32240.0,
+        223.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_Tree_S_1",
+        "object": "Rune_Fieldstone8",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Fieldstone",
+          "Rune_Tree_S_1"
+        ],
+        "raw": -159
+      }
+    },
+    {
+      "index": 141,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor66",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        59040.0,
+        -32416.0,
+        -400.0
+      ],
+      "rotation": [
+        1024,
+        11264,
+        2048
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_Tree_S_1",
+        "object": "Rune_Fieldstone3",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Fieldstone",
+          "Rune_Tree_S_1"
+        ],
+        "raw": -146
+      }
+    },
+    {
+      "index": 142,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor47",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        56143.12109375,
+        -27432.267578125,
+        374.0
+      ],
+      "rotation": [
+        0,
+        -45056,
+        0
+      ],
+      "draw_scale": 1.600000023841858,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_bodeful_fortress_s",
+        "object": "Rune_bf_azit_c05",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Rune_bodeful_fortress_s"
+        ],
+        "raw": -88
+      }
+    },
+    {
+      "index": 143,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor15",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        57954.6796875,
+        -26052.46484375,
+        759.26953125
+      ],
+      "rotation": [
+        0,
+        -16384,
+        0
+      ],
+      "draw_scale": 0.9300000071525574,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_bodeful_fortress_s",
+        "object": "Rune_bf_azit_room",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Rune_bodeful_fortress_s"
+        ],
+        "raw": -162
+      }
+    },
+    {
+      "index": 144,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor25",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        59152.0,
+        -29851.994140625,
+        496.0
+      ],
+      "rotation": [
+        57344,
+        -11264,
+        -12288
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_bodeful_fortress_s",
+        "object": "Rune_bf_azit_c04",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Rune_bodeful_fortress_s"
+        ],
+        "raw": -144
+      }
+    },
+    {
+      "index": 145,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor29",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        56223.0546875,
+        -27213.1953125,
+        370.0
+      ],
+      "rotation": [
+        0,
+        -38912,
+        0
+      ],
+      "draw_scale": 1.600000023841858,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_bodeful_fortress_s",
+        "object": "Rune_bf_azit_c07",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Rune_bodeful_fortress_s"
+        ],
+        "raw": -106
+      }
+    },
+    {
+      "index": 146,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor35",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        59258.00390625,
+        -27681.998046875,
+        944.0
+      ],
+      "rotation": [
+        -2048,
+        -35840,
+        3072
+      ],
+      "draw_scale": 0.5,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_bodeful_fortress_s",
+        "object": "Rune_bf_azit_c04",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Rune_bodeful_fortress_s"
+        ],
+        "raw": -144
+      }
+    },
+    {
+      "index": 147,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor21",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        57071.99609375,
+        -27253.99609375,
+        627.0
+      ],
+      "rotation": [
+        0,
+        -16384,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_bodeful_fortress_s",
+        "object": "Rune_bf_azit_room_gate",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Rune_bodeful_fortress_s"
+        ],
+        "raw": -111
+      }
+    },
+    {
+      "index": 148,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor37",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        56798.984375,
+        -29873.033203125,
+        480.50726318359375
+      ],
+      "rotation": [
+        25600,
+        -36864,
+        -10240
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_bodeful_fortress_s",
+        "object": "Rune_bf_azit_c06",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Rune_bodeful_fortress_s"
+        ],
+        "raw": -145
+      }
+    },
+    {
+      "index": 149,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor0",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        57952.0,
+        -26016.005859375,
+        644.0
+      ],
+      "rotation": [
+        0,
+        -16384,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_bodeful_fortress_s",
+        "object": "Rune_bf_azit_cap",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Rune_bodeful_fortress_s"
+        ],
+        "raw": -164
+      }
+    },
+    {
+      "index": 150,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor34",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        58330.0,
+        -27509.001953125,
+        907.0
+      ],
+      "rotation": [
+        0,
+        -16384,
+        0
+      ],
+      "draw_scale": 0.699999988079071,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_bodeful_fortress_s",
+        "object": "Rune_bf_azit_light",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Rune_bodeful_fortress_s"
+        ],
+        "raw": -110
+      }
+    },
+    {
+      "index": 151,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor33",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        57251.99609375,
+        -26058.0,
+        848.0
+      ],
+      "rotation": [
+        14336,
+        -13312,
+        31744
+      ],
+      "draw_scale": 0.699999988079071,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_bodeful_fortress_s",
+        "object": "Rune_bf_azit_c01",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Rune_bodeful_fortress_s"
+        ],
+        "raw": -114
+      }
+    },
+    {
+      "index": 152,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        57958.48828125,
+        -29064.390625,
+        896.0
+      ],
+      "rotation": [
+        0,
+        -16384,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_bodeful_fortress_s",
+        "object": "Rune_bf_azit_fence01",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Rune_bodeful_fortress_s"
+        ],
+        "raw": -171
+      }
+    },
+    {
+      "index": 153,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor42",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        56211.48046875,
+        -28083.388671875,
+        372.0
+      ],
+      "rotation": [
+        0,
+        -45056,
+        0
+      ],
+      "draw_scale": 1.600000023841858,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_bodeful_fortress_s",
+        "object": "Rune_bf_azit_c05",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Rune_bodeful_fortress_s"
+        ],
+        "raw": -88
+      }
+    },
+    {
+      "index": 154,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor41",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        59204.0078125,
+        -28932.00390625,
+        502.0
+      ],
+      "rotation": [
+        1024,
+        -12288,
+        -1024
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_bodeful_fortress_s",
+        "object": "Rune_bf_azit_c08",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Rune_bodeful_fortress_s"
+        ],
+        "raw": -96
+      }
+    },
+    {
+      "index": 155,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor31",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        57193.99609375,
+        -27466.998046875,
+        702.0
+      ],
+      "rotation": [
+        0,
+        -16384,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_bodeful_fortress_s",
+        "object": "Rune_bf_azit_room03",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Rune_bodeful_fortress_s"
+        ],
+        "raw": -172
+      }
+    },
+    {
+      "index": 156,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor46",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        56574.0,
+        -28555.9921875,
+        512.0
+      ],
+      "rotation": [
+        1024,
+        -7168,
+        -1024
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_bodeful_fortress_s",
+        "object": "Rune_bf_azit_c08",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Rune_bodeful_fortress_s"
+        ],
+        "raw": -96
+      }
+    },
+    {
+      "index": 157,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor83",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        55888.0,
+        -25568.0,
+        400.0
+      ],
+      "rotation": [
+        0,
+        9216,
+        0
+      ],
+      "draw_scale": 0.8999999761581421,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_Tree_S_1",
+        "object": "curse_basictree",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "tree",
+          "Rune_Tree_S_1"
+        ],
+        "raw": -55
+      }
+    },
+    {
+      "index": 158,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor89",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        60176.0,
+        -25744.0,
+        320.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_Tree_S_1",
+        "object": "Rune_Fieldstone5",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Fieldstone",
+          "Rune_Tree_S_1"
+        ],
+        "raw": -140
+      }
+    },
+    {
+      "index": 159,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor67",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        59168.0,
+        -32528.0,
+        -344.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_Tree_S_1",
+        "object": "Rune_Fieldstone9",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Fieldstone",
+          "Rune_Tree_S_1"
+        ],
+        "raw": -143
+      }
+    },
+    {
+      "index": 160,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor38",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        56335.8515625,
+        -28032.19140625,
+        414.0
+      ],
+      "rotation": [
+        0,
+        -38912,
+        0
+      ],
+      "draw_scale": 1.600000023841858,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_bodeful_fortress_s",
+        "object": "Rune_bf_azit_c02",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Rune_bodeful_fortress_s"
+        ],
+        "raw": -125
+      }
+    },
+    {
+      "index": 161,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor30",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        59621.3046875,
+        -31737.736328125,
+        -125.968017578125
+      ],
+      "rotation": [
+        -1024,
+        2048,
+        -3072
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_Tree_S_1",
+        "object": "Rune_Fieldstone10",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Fieldstone",
+          "Rune_Tree_S_1"
+        ],
+        "raw": -151
+      }
+    },
+    {
+      "index": 162,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor61",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        57374.29296875,
+        -30385.701171875,
+        355.85540771484375
+      ],
+      "rotation": [
+        0,
+        -1800,
+        0
+      ],
+      "draw_scale": 0.699999988079071,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_Tree_S_1",
+        "object": "Rune_bf_tree02",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "tree",
+          "Rune_Tree_S_1"
+        ],
+        "raw": -49
+      }
+    },
+    {
+      "index": 163,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor22",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        57317.0,
+        -27691.99609375,
+        622.0
+      ],
+      "rotation": [
+        0,
+        -16384,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_bodeful_fortress_s",
+        "object": "Rune_bf_azit_room_gate",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Rune_bodeful_fortress_s"
+        ],
+        "raw": -111
+      }
+    },
+    {
+      "index": 164,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor48",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        61056.0,
+        -28272.0,
+        544.0
+      ],
+      "rotation": [
+        0,
+        18432,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_Tree_S_1",
+        "object": "curse_basictree",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "tree",
+          "Rune_Tree_S_1"
+        ],
+        "raw": -55
+      }
+    },
+    {
+      "index": 165,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor74",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        59669.94140625,
+        -27912.98046875,
+        336.7623596191406
+      ],
+      "rotation": [
+        0,
+        3808,
+        0
+      ],
+      "draw_scale": 0.800000011920929,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_Tree_S_1",
+        "object": "Rune_bf_tree02",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "tree",
+          "Rune_Tree_S_1"
+        ],
+        "raw": -49
+      }
+    },
+    {
+      "index": 166,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor49",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        59409.00390625,
+        -28225.001953125,
+        561.0
+      ],
+      "rotation": [
+        -9216,
+        0,
+        0
+      ],
+      "draw_scale": 0.4000000059604645,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_bodeful_fortress_s",
+        "object": "Rune_bf_azit_c02",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Rune_bodeful_fortress_s"
+        ],
+        "raw": -125
+      }
+    },
+    {
+      "index": 167,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor87",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        60480.0,
+        -27824.0,
+        448.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_Tree_S_1",
+        "object": "Rune_Fieldstone4",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Fieldstone",
+          "Rune_Tree_S_1"
+        ],
+        "raw": -118
+      }
+    },
+    {
+      "index": 168,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor96",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        57710.25,
+        -32543.091796875,
+        290.62884521484375
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_Tree_S_1",
+        "object": "Rune_Fieldstone7",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Fieldstone",
+          "Rune_Tree_S_1"
+        ],
+        "raw": -117
+      }
+    },
+    {
+      "index": 170,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor23",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        59275.99609375,
+        -26036.005859375,
+        868.0
+      ],
+      "rotation": [
+        -4096,
+        -16384,
+        4096
+      ],
+      "draw_scale": 0.699999988079071,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_bodeful_fortress_s",
+        "object": "Rune_bf_azit_c02",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Rune_bodeful_fortress_s"
+        ],
+        "raw": -125
+      }
+    },
+    {
+      "index": 171,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor68",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        57325.0,
+        -32257.0,
+        41.0
+      ],
+      "rotation": [
+        -1024,
+        21504,
+        -2048
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_Tree_S_1",
+        "object": "Rune_Fieldstone2",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Fieldstone",
+          "Rune_Tree_S_1"
+        ],
+        "raw": -139
+      }
+    },
+    {
+      "index": 221,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor70",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        59729.0,
+        -32096.0,
+        -296.0
+      ],
+      "rotation": [
+        -1024,
+        16384,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_Tree_S_1",
+        "object": "Rune_Fieldstone11",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Fieldstone",
+          "Rune_Tree_S_1"
+        ],
+        "raw": -150
+      }
+    },
+    {
+      "index": 222,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor75",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        56814.09765625,
+        -30991.603515625,
+        325.8792724609375
+      ],
+      "rotation": [
+        0,
+        -35200,
+        0
+      ],
+      "draw_scale": 0.699999988079071,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_Tree_S_1",
+        "object": "Rune_bf_tree02",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "tree",
+          "Rune_Tree_S_1"
+        ],
+        "raw": -49
+      }
+    },
+    {
+      "index": 223,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor73",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        57746.0,
+        -32295.0,
+        -50.0
+      ],
+      "rotation": [
+        -3072,
+        0,
+        0
+      ],
+      "draw_scale": 1.5,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_Tree_S_1",
+        "object": "Rune_Fieldstone5",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Fieldstone",
+          "Rune_Tree_S_1"
+        ],
+        "raw": -140
+      }
+    },
+    {
+      "index": 224,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor54",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        55632.0,
+        -28384.0,
+        368.0
+      ],
+      "rotation": [
+        0,
+        2048,
+        0
+      ],
+      "draw_scale": 0.699999988079071,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_Tree_S_1",
+        "object": "Rune_bf_tree02",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "tree",
+          "Rune_Tree_S_1"
+        ],
+        "raw": -49
+      }
+    },
+    {
+      "index": 225,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor72",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        58961.0,
+        -31622.0,
+        -217.0
+      ],
+      "rotation": [
+        -1024,
+        -89088,
+        -4096
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_Tree_S_1",
+        "object": "Rune_Fieldstone2",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Fieldstone",
+          "Rune_Tree_S_1"
+        ],
+        "raw": -139
+      }
+    },
+    {
+      "index": 388,
+      "class": "Light",
+      "name": "Light13",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        57753.51171875,
+        -25937.72265625,
+        951.0
+      ],
+      "rotation": [
+        0,
+        -16384,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": null,
+      "light_brightness": 80.0,
+      "light_radius": 128.0,
+      "light_saturation": 246.0,
+      "light_type": 1
+    },
+    {
+      "index": 390,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor9",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        58213.80859375,
+        -27529.4453125,
+        762.3641357421875
+      ],
+      "rotation": [
+        0,
+        -16384,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_bodeful_fortress_s",
+        "object": "Rune_bf_azit_room02",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Rune_bodeful_fortress_s"
+        ],
+        "raw": -156
+      }
+    },
+    {
+      "index": 391,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor8",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        60816.0,
+        -31184.0,
+        240.0
+      ],
+      "rotation": [
+        0,
+        -10240,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_Tree_S_1",
+        "object": "Rune_Fieldstone3",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Fieldstone",
+          "Rune_Tree_S_1"
+        ],
+        "raw": -146
+      }
+    },
+    {
+      "index": 392,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor7",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        57948.0,
+        -26026.001953125,
+        867.0
+      ],
+      "rotation": [
+        0,
+        -16384,
+        0
+      ],
+      "draw_scale": 0.6000000238418579,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_bodeful_fortress_s",
+        "object": "Rune_bf_azit_light",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Rune_bodeful_fortress_s"
+        ],
+        "raw": -110
+      }
+    },
+    {
+      "index": 412,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor57",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        57679.02734375,
+        -31968.0,
+        265.5308532714844
+      ],
+      "rotation": [
+        0,
+        4816,
+        0
+      ],
+      "draw_scale": 0.6000000238418579,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_Tree_S_1",
+        "object": "Rune_bf_tree02",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "tree",
+          "Rune_Tree_S_1"
+        ],
+        "raw": -49
+      }
+    },
+    {
+      "index": 422,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor6",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        57951.13671875,
+        -27504.513671875,
+        925.0
+      ],
+      "rotation": [
+        0,
+        -16384,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_bodeful_fortress_s",
+        "object": "Rune_bf_azit_mansion",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Rune_bodeful_fortress_s"
+        ],
+        "raw": -153
+      }
+    },
+    {
+      "index": 424,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor5",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        57963.79296875,
+        -28703.17578125,
+        552.18017578125
+      ],
+      "rotation": [
+        0,
+        -16384,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_bodeful_fortress_s",
+        "object": "Rune_bf_azit_way",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Rune_bodeful_fortress_s"
+        ],
+        "raw": -154
+      }
+    },
+    {
+      "index": 425,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor4",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        56856.84765625,
+        -26632.6640625,
+        852.0
+      ],
+      "rotation": [
+        0,
+        -16384,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_bodeful_fortress_s",
+        "object": "Rune_bf_azit_fence03",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Rune_bodeful_fortress_s"
+        ],
+        "raw": -155
+      }
+    },
+    {
+      "index": 426,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor52",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        58304.35546875,
+        -28328.9609375,
+        513.742431640625
+      ],
+      "rotation": [
+        2048,
+        8192,
+        -1024
+      ],
+      "draw_scale": 0.699999988079071,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_bodeful_fortress_s",
+        "object": "Rune_bf_azit_c08",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Rune_bodeful_fortress_s"
+        ],
+        "raw": -96
+      }
+    },
+    {
+      "index": 427,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor71",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        59014.0,
+        -32282.0,
+        -340.0
+      ],
+      "rotation": [
+        0,
+        -11264,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_Tree_S_1",
+        "object": "Rune_Fieldstone11",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Fieldstone",
+          "Rune_Tree_S_1"
+        ],
+        "raw": -150
+      }
+    },
+    {
+      "index": 468,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor50",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        59397.99609375,
+        -28308.001953125,
+        542.0
+      ],
+      "rotation": [
+        0,
+        -30720,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_bodeful_fortress_s",
+        "object": "Rune_bf_azit_c05",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Rune_bodeful_fortress_s"
+        ],
+        "raw": -88
+      }
+    },
+    {
+      "index": 915,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor65",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        59472.0,
+        -32224.0,
+        -336.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_Tree_S_1",
+        "object": "Rune_Fieldstone7",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Fieldstone",
+          "Rune_Tree_S_1"
+        ],
+        "raw": -117
+      }
+    },
+    {
+      "index": 916,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor43",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        56618.48828125,
+        -26988.87890625,
+        502.0
+      ],
+      "rotation": [
+        1024,
+        18432,
+        -1024
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_bodeful_fortress_s",
+        "object": "Rune_bf_azit_c08",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Rune_bodeful_fortress_s"
+        ],
+        "raw": -96
+      }
+    },
+    {
+      "index": 917,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor60",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        58787.0078125,
+        -30365.37890625,
+        326.7620544433594
+      ],
+      "rotation": [
+        0,
+        -28296,
+        0
+      ],
+      "draw_scale": 0.6000000238418579,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_Tree_S_1",
+        "object": "Rune_bf_tree02",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "tree",
+          "Rune_Tree_S_1"
+        ],
+        "raw": -49
+      }
+    },
+    {
+      "index": 921,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor51",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        58546.7421875,
+        -28126.85546875,
+        540.0
+      ],
+      "rotation": [
+        0,
+        -24576,
+        0
+      ],
+      "draw_scale": 1.5,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Rune_bodeful_fortress_s",
+        "object": "Rune_bf_azit_c07",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Rune_bodeful_fortress_s"
+        ],
+        "raw": -106
+      }
+    }
+  ],
+  "skipped_actors": [],
+  "terrain": {
+    "index": 2,
+    "name": "TerrainInfo0",
+    "terrain_map": {
+      "package": "T_21_17",
+      "object": "21_17",
+      "class": "Texture",
+      "kind": "import",
+      "outer_chain": [
+        "Height",
+        "T_21_17"
+      ],
+      "raw": -193
+    },
+    "terrain_scale": [
+      128.0,
+      128.0,
+      76.0
+    ],
+    "location": [
+      49152.0,
+      -16384.0,
+      160.65127563476562
+    ],
+    "draw_scale": 10.0,
+    "map_x": 21,
+    "map_y": 17,
+    "layers": [
+      {
+        "slot": 0,
+        "texture": {
+          "package": "T_Rion",
+          "object": "ORC_S2",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "orc",
+            "T_Rion"
+          ],
+          "raw": -191
+        },
+        "alpha_map": {
+          "package": "T_texture",
+          "object": "layer0",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Texture",
+            "T_texture"
+          ],
+          "raw": -190
+        },
+        "u_scale": 1.0,
+        "v_scale": 1.0,
+        "u_pan": 0.0,
+        "v_pan": 0.0,
+        "texture_map_axis": 0,
+        "texture_rotation": 0.0,
+        "layer_rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          128.0,
+          128.0,
+          76.0
+        ],
+        "terrain_matrix": {
+          "XPlane": {
+            "W": 0.0,
+            "X": 0.0078125,
+            "Y": 0.0,
+            "Z": 0.0
+          },
+          "YPlane": {
+            "W": 0.0,
+            "X": 0.0,
+            "Y": 0.0078125,
+            "Z": 0.0
+          },
+          "ZPlane": {
+            "W": 0.0,
+            "X": 0.0,
+            "Y": 0.0,
+            "Z": 3.3684210777282715
+          },
+          "WPlane": {
+            "W": 1.0,
+            "X": -0.015625,
+            "Y": 0.015625,
+            "Z": 365643.0
+          }
+        },
+        "k_friction": 32768.0,
+        "k_restitution": -9567.0517578125,
+        "layer_weight_map": 0,
+        "use_alpha": false
+      },
+      {
+        "slot": 1,
+        "texture": {
+          "package": "T_Rune",
+          "object": "RUG_1",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "T_Rune"
+          ],
+          "raw": -189
+        },
+        "alpha_map": {
+          "package": "T_21_17",
+          "object": "21_17_g",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Height",
+            "T_21_17"
+          ],
+          "raw": -188
+        },
+        "u_scale": 1.0,
+        "v_scale": 1.0,
+        "u_pan": 0.0,
+        "v_pan": 0.0,
+        "texture_map_axis": 0,
+        "texture_rotation": 0.0,
+        "layer_rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          32.0,
+          32.0,
+          76.0
+        ],
+        "terrain_matrix": {
+          "XPlane": {
+            "W": 0.0,
+            "X": 0.0078125,
+            "Y": 0.0,
+            "Z": 0.0
+          },
+          "YPlane": {
+            "W": 0.0,
+            "X": 0.0,
+            "Y": 0.0078125,
+            "Z": 0.0
+          },
+          "ZPlane": {
+            "W": 0.0,
+            "X": 0.0,
+            "Y": 0.0,
+            "Z": 3.3684210777282715
+          },
+          "WPlane": {
+            "W": 1.0,
+            "X": -0.015625,
+            "Y": 0.015625,
+            "Z": 365643.0
+          }
+        },
+        "k_friction": 32768.0,
+        "k_restitution": -9567.0517578125,
+        "layer_weight_map": 0,
+        "use_alpha": false
+      },
+      {
+        "slot": 2,
+        "texture": {
+          "package": "T_Rune",
+          "object": "RUS_5",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "T_Rune"
+          ],
+          "raw": -187
+        },
+        "alpha_map": {
+          "package": "T_21_17",
+          "object": "21_17_G1",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Height",
+            "T_21_17"
+          ],
+          "raw": -186
+        },
+        "u_scale": 1.0,
+        "v_scale": 1.0,
+        "u_pan": 0.0,
+        "v_pan": 0.0,
+        "texture_map_axis": 0,
+        "texture_rotation": 0.0,
+        "layer_rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          32.0,
+          32.0,
+          76.0
+        ],
+        "terrain_matrix": {
+          "XPlane": {
+            "W": 0.0,
+            "X": 0.0078125,
+            "Y": 0.0,
+            "Z": 0.0
+          },
+          "YPlane": {
+            "W": 0.0,
+            "X": 0.0,
+            "Y": 0.0078125,
+            "Z": 0.0
+          },
+          "ZPlane": {
+            "W": 0.0,
+            "X": 0.0,
+            "Y": 0.0,
+            "Z": 3.3684210777282715
+          },
+          "WPlane": {
+            "W": 1.0,
+            "X": -0.015625,
+            "Y": 0.015625,
+            "Z": 365643.0
+          }
+        },
+        "k_friction": 32768.0,
+        "k_restitution": -9567.0517578125,
+        "layer_weight_map": 0,
+        "use_alpha": false
+      },
+      {
+        "slot": 3,
+        "texture": {
+          "package": "T_Rune",
+          "object": "RUC_1",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "T_Rune"
+          ],
+          "raw": -185
+        },
+        "alpha_map": {
+          "package": "T_21_17",
+          "object": "21_17_c",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Height",
+            "T_21_17"
+          ],
+          "raw": -184
+        },
+        "u_scale": 2.0,
+        "v_scale": 2.0,
+        "u_pan": 0.0,
+        "v_pan": 0.0,
+        "texture_map_axis": 0,
+        "texture_rotation": 0.0,
+        "layer_rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          32.0,
+          32.0,
+          76.0
+        ],
+        "terrain_matrix": {
+          "XPlane": {
+            "W": 0.0,
+            "X": 0.00390625,
+            "Y": 0.0,
+            "Z": 0.0
+          },
+          "YPlane": {
+            "W": 0.0,
+            "X": 0.0,
+            "Y": 0.00390625,
+            "Z": 0.0
+          },
+          "ZPlane": {
+            "W": 0.0,
+            "X": 0.0,
+            "Y": 0.0,
+            "Z": 3.3684210777282715
+          },
+          "WPlane": {
+            "W": 1.0,
+            "X": -0.0078125,
+            "Y": 0.0078125,
+            "Z": 365643.0
+          }
+        },
+        "k_friction": 32768.0,
+        "k_restitution": -9567.0517578125,
+        "layer_weight_map": 0,
+        "use_alpha": false
+      },
+      {
+        "slot": 4,
+        "texture": {
+          "package": "T_Rune",
+          "object": "RUS_R1",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "T_Rune"
+          ],
+          "raw": -182
+        },
+        "alpha_map": {
+          "package": "T_21_17",
+          "object": "21_17_R1",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Height",
+            "T_21_17"
+          ],
+          "raw": -181
+        },
+        "u_scale": 1.0,
+        "v_scale": 1.0,
+        "u_pan": 0.0,
+        "v_pan": 0.0,
+        "texture_map_axis": 0,
+        "texture_rotation": 0.0,
+        "layer_rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          32.0,
+          32.0,
+          76.0
+        ],
+        "terrain_matrix": {
+          "XPlane": {
+            "W": 0.0,
+            "X": 0.0078125,
+            "Y": 0.0,
+            "Z": 0.0
+          },
+          "YPlane": {
+            "W": 0.0,
+            "X": 0.0,
+            "Y": 0.0078125,
+            "Z": 0.0
+          },
+          "ZPlane": {
+            "W": 0.0,
+            "X": 0.0,
+            "Y": 0.0,
+            "Z": 3.3684210777282715
+          },
+          "WPlane": {
+            "W": 1.0,
+            "X": -0.015625,
+            "Y": 0.015625,
+            "Z": 365643.0
+          }
+        },
+        "k_friction": 32768.0,
+        "k_restitution": -9567.0517578125,
+        "layer_weight_map": 0,
+        "use_alpha": false
+      },
+      {
+        "slot": 5,
+        "texture": null,
+        "alpha_map": null,
+        "u_scale": 0.0,
+        "v_scale": 0.0,
+        "u_pan": 0.0,
+        "v_pan": 0.0,
+        "texture_map_axis": 0,
+        "texture_rotation": 0.0,
+        "layer_rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          32.0,
+          32.0,
+          76.0
+        ],
+        "terrain_matrix": {
+          "XPlane": {
+            "W": 0.0,
+            "X": 0.0052083334885537624,
+            "Y": 0.0,
+            "Z": 0.0
+          },
+          "YPlane": {
+            "W": 0.0,
+            "X": 0.0,
+            "Y": 0.0052083334885537624,
+            "Z": 0.0
+          },
+          "ZPlane": {
+            "W": 0.0,
+            "X": 0.0,
+            "Y": 0.0,
+            "Z": 3.3684210777282715
+          },
+          "WPlane": {
+            "W": 1.0,
+            "X": 0.0416666679084301,
+            "Y": -0.0416666679084301,
+            "Z": 365667.875
+          }
+        },
+        "k_friction": 32768.0,
+        "k_restitution": -9567.0517578125,
+        "layer_weight_map": 0,
+        "use_alpha": false
+      },
+      {
+        "slot": 6,
+        "texture": null,
+        "alpha_map": null,
+        "u_scale": 0.0,
+        "v_scale": 0.0,
+        "u_pan": 0.0,
+        "v_pan": 0.0,
+        "texture_map_axis": 0,
+        "texture_rotation": 0.0,
+        "layer_rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          32.0,
+          32.0,
+          76.0
+        ],
+        "terrain_matrix": {
+          "XPlane": {
+            "W": 0.0,
+            "X": 0.0078125,
+            "Y": 0.0,
+            "Z": 0.0
+          },
+          "YPlane": {
+            "W": 0.0,
+            "X": 0.0,
+            "Y": 0.0078125,
+            "Z": 0.0
+          },
+          "ZPlane": {
+            "W": 0.0,
+            "X": 0.0,
+            "Y": 0.0,
+            "Z": 3.3684210777282715
+          },
+          "WPlane": {
+            "W": 1.0,
+            "X": 0.0625,
+            "Y": -0.0625,
+            "Z": 365667.875
+          }
+        },
+        "k_friction": 32768.0,
+        "k_restitution": -9567.0517578125,
+        "layer_weight_map": 0,
+        "use_alpha": false
+      },
+      {
+        "slot": 7,
+        "texture": null,
+        "alpha_map": null,
+        "u_scale": 0.0,
+        "v_scale": 0.0,
+        "u_pan": 0.0,
+        "v_pan": 0.0,
+        "texture_map_axis": 0,
+        "texture_rotation": 0.0,
+        "layer_rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          128.0,
+          128.0,
+          76.0
+        ],
+        "terrain_matrix": {
+          "XPlane": {
+            "W": 0.0,
+            "X": 0.0078125,
+            "Y": 0.0,
+            "Z": 0.0
+          },
+          "YPlane": {
+            "W": 0.0,
+            "X": 0.0,
+            "Y": 0.0078125,
+            "Z": 0.0
+          },
+          "ZPlane": {
+            "W": 0.0,
+            "X": 0.0,
+            "Y": 0.0,
+            "Z": 3.3684210777282715
+          },
+          "WPlane": {
+            "W": 1.0,
+            "X": 0.0625,
+            "Y": -0.0625,
+            "Z": 365667.875
+          }
+        },
+        "k_friction": 32768.0,
+        "k_restitution": -9567.0517578125,
+        "layer_weight_map": 0,
+        "use_alpha": false
+      }
+    ],
+    "layer_count": 8,
+    "valid_layer_count": 5,
+    "quad_visibility_bitmap_b64": "//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8=",
+    "edge_turn_bitmap_b64": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4AEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADwAQAAAAAAABgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPAEAAAAPAAADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+AwAAPAPAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD8FgPAfwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP4bAPwFAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/geAfwAAAAA4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/R4ABAAAAAHwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgP/vYQAAAAAAOAAAAAAAAAAAAAAAAAAAAAAAAAAAAACA//8BAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMD//wcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwP9HAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADA/wEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOD/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4H8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4HwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPwHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/gMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOAAAAAAAID/AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4AAAAAAAwP8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADwAAAAAADgfwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPAAAAAAAPg/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/B8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/DwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgH8GAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADQHwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPgPAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAA/AMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/AQAAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAAAAwP8AAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAID7fwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA9P8fAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD+/w8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP//AwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACA/3sAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAID3AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAfAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAcAAAB+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADwMwAAAD8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgAAACAHwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAeAABAIAPAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8QAAAgAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADIAAADAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHgAAAIABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAASAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABkAAABwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGAAAGDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAZAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAANAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACgAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHwDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/AIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD8AwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPwDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+AEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgP8BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACA/wEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAID/AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwP8DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACA/wMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAID/AwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgP8DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACA/wcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAID/BwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgP8HAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADA/wcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAID/DwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgP8PAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACA/w8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMD/HwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4P8fAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADg/w8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOD/DwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8P8PAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADw/wcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOD/AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4P8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgfwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAfwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwB8AAAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAADgBwAAAAAAAAAAAAAAAAAAAAAA+AAAAAAAAAAAAAAAAOAHAAAAAAAAAAAAAAAAAAAAAAD4AQAAAAAAAAAAAAAA4AMAAAAAAAAAAAAAAAAAAAAAAPwBAAAAAAAAAAAAAADAAQAAAAAAAAAAAAAAAAAAAAAA/gMAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAD+BwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP8BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAfgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+A8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4BwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPwHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+gMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAID/AwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgP8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAPwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIgfAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAvg8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD+AwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP8BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIB/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwD8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAHwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPAPAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8AcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4BwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPgBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/AMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/gEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPwBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8AEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPgDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADwAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAfAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+    "trailing_bytes": 262773
+  },
+  "dependencies": {
+    "meshes": {
+      "FX_E_S": [
+        "owl_body"
+      ],
+      "Rune_Tree_S_1": [
+        "Rune_Fieldstone1",
+        "Rune_Fieldstone10",
+        "Rune_Fieldstone11",
+        "Rune_Fieldstone13",
+        "Rune_Fieldstone14",
+        "Rune_Fieldstone2",
+        "Rune_Fieldstone3",
+        "Rune_Fieldstone4",
+        "Rune_Fieldstone5",
+        "Rune_Fieldstone7",
+        "Rune_Fieldstone8",
+        "Rune_Fieldstone9",
+        "Rune_bf_tree01",
+        "Rune_bf_tree02",
+        "curse_basictree"
+      ],
+      "Rune_bodeful_fortress_s": [
+        "Rune_bf_azit_aisle",
+        "Rune_bf_azit_arch_side",
+        "Rune_bf_azit_arch_side02",
+        "Rune_bf_azit_c01",
+        "Rune_bf_azit_c02",
+        "Rune_bf_azit_c03",
+        "Rune_bf_azit_c04",
+        "Rune_bf_azit_c05",
+        "Rune_bf_azit_c06",
+        "Rune_bf_azit_c07",
+        "Rune_bf_azit_c08",
+        "Rune_bf_azit_cap",
+        "Rune_bf_azit_fence01",
+        "Rune_bf_azit_fence02",
+        "Rune_bf_azit_fence03",
+        "Rune_bf_azit_gate",
+        "Rune_bf_azit_light",
+        "Rune_bf_azit_mansion",
+        "Rune_bf_azit_mansion_door",
+        "Rune_bf_azit_room",
+        "Rune_bf_azit_room02",
+        "Rune_bf_azit_room03",
+        "Rune_bf_azit_room_gate",
+        "Rune_bf_azit_way"
+      ]
+    },
+    "textures": {
+      "T_21_17": [
+        "21_17",
+        "21_17_G1",
+        "21_17_R1",
+        "21_17_c",
+        "21_17_g"
+      ],
+      "T_Rion": [
+        "ORC_S2"
+      ],
+      "T_Rune": [
+        "RUC_1",
+        "RUG_1",
+        "RUS_5",
+        "RUS_R1"
+      ],
+      "T_texture": [
+        "layer0"
+      ]
+    }
+  },
+  "neighbors_ok": [
+    "20_16",
+    "20_17",
+    "20_18",
+    "21_18",
+    "22_16",
+    "22_17",
+    "22_18"
+  ],
+  "neighbors_skipped": [
+    {
+      "neighbor": "21_16",
+      "error": "/home/jinseoyeon/Projects/Lineage 2 Godot/tmp/l2/21_17/decrypted/MAPS/21_16.unr: name 7006 length 19009791 is implausible"
+    }
+  ]
+}

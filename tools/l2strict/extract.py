@@ -262,11 +262,21 @@ def extract_map(
     path: str,
     *,
     expected_counts: dict[str, int] | None = None,
+    skip_bad_actors: bool = False,
 ) -> dict:
+    """Extract the actors and the TerrainInfo of a map package.
+
+    ``skip_bad_actors`` (DEVLOG-222, the "quantity first" order): an ACTOR
+    whose property list the strict parser rejects is recorded under
+    ``skipped_actors`` instead of failing the whole tile (21_21: 25
+    StaticMeshActors and 22_19: 29 Lights carry a Region<PointRegion> the
+    parser cannot close). TerrainInfo errors always fail the build.
+    """
     package = Package.from_file(path)
     class_counts: Counter[str] = Counter()
     actors: list[dict] = []
     terrains: list[dict] = []
+    skipped: list[dict] = []
     errors: list[str] = []
 
     for index in range(package.export_count):
@@ -313,6 +323,10 @@ def extract_map(
                     )
                 )
         except Exception as exc:
+            if skip_bad_actors and class_name in ACTOR_CLASSES:
+                skipped.append({"name": object_name, "class": class_name,
+                                "error": f"{type(exc).__name__}: {exc}"})
+                continue
             errors.append(f"{context}: {type(exc).__name__}: {exc}")
 
     if errors:
@@ -387,9 +401,11 @@ def extract_map(
                 for a in actors
                 if a["class"] == "StaticMeshActor" and not a["deleted"] and a["mesh"] is not None
             ),
+            "skipped_actors": len(skipped),
         },
         "class_counts": dict(sorted(class_counts.items())),
         "actors": actors,
+        "skipped_actors": skipped,
         "terrain": terrain,
         "dependencies": {
             "meshes": {name: sorted(objects) for name, objects in sorted(mesh_deps.items())},

@@ -1,0 +1,215 @@
+{
+  "asset": {
+    "generator": "UE Viewer (umodel) build 1573",
+    "version": "2.0"
+  },
+  "scene": 0,
+  "scenes": [
+    {
+      "nodes": [
+        0
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "KnightStatue_S01",
+      "mesh": 0
+    }
+  ],
+  "materials": [
+    {
+      "name": "KnightStatue_T01_u",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.3,
+          0.3,
+          0.3,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    },
+    {
+      "name": "KnightStatue_T01_d",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.9,
+          0.3,
+          0.3,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    }
+  ],
+  "meshes": [
+    {
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 1,
+            "NORMAL": 2,
+            "TANGENT": 3,
+            "TEXCOORD_0": 4
+          },
+          "indices": 0,
+          "material": 0
+        },
+        {
+          "attributes": {
+            "POSITION": 6,
+            "NORMAL": 7,
+            "TANGENT": 8,
+            "TEXCOORD_0": 9
+          },
+          "indices": 5,
+          "material": 1
+        }
+      ],
+      "name": "KnightStatue_S01"
+    }
+  ],
+  "buffers": [
+    {
+      "uri": "KnightStatue_S01.bin",
+      "byteLength": 85068
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 0,
+      "byteOffset": 0,
+      "byteLength": 4896
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 4896,
+      "byteLength": 7920
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 12816,
+      "byteLength": 7920
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 20736,
+      "byteLength": 10560
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 31296,
+      "byteLength": 5280
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 36576,
+      "byteLength": 7116
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 43692,
+      "byteLength": 10344
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 54036,
+      "byteLength": 10344
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 64380,
+      "byteLength": 13792
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 78172,
+      "byteLength": 6896
+    }
+  ],
+  "accessors": [
+    {
+      "bufferView": 0,
+      "componentType": 5123,
+      "count": 2448,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 1,
+      "min": [
+        -0.21039,
+        -0.475501,
+        -0.185546
+      ],
+      "max": [
+        0.21039,
+        0.301999,
+        0.208302
+      ],
+      "componentType": 5126,
+      "count": 660,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 2,
+      "componentType": 5126,
+      "count": 660,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 3,
+      "componentType": 5126,
+      "count": 660,
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 4,
+      "componentType": 5126,
+      "count": 660,
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 5,
+      "componentType": 5123,
+      "count": 3558,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 6,
+      "min": [
+        -0.231586,
+        0.114927,
+        -0.202328
+      ],
+      "max": [
+        0.231586,
+        0.475501,
+        0.071777
+      ],
+      "componentType": 5126,
+      "count": 862,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 7,
+      "componentType": 5126,
+      "count": 862,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 8,
+      "componentType": 5126,
+      "count": 862,
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 9,
+      "componentType": 5126,
+      "count": 862,
+      "type": "VEC2"
+    }
+  ]
+}

@@ -1,0 +1,215 @@
+{
+  "asset": {
+    "generator": "UE Viewer (umodel) build 1573",
+    "version": "2.0"
+  },
+  "scene": 0,
+  "scenes": [
+    {
+      "nodes": [
+        0
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "Gludio_general_hoonstone2",
+      "mesh": 0
+    }
+  ],
+  "materials": [
+    {
+      "name": "Gludio_hoonstone1_1",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.3,
+          0.3,
+          0.3,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    },
+    {
+      "name": "Gludio_hoonstone1_2",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.9,
+          0.3,
+          0.3,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    }
+  ],
+  "meshes": [
+    {
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 1,
+            "NORMAL": 2,
+            "TANGENT": 3,
+            "TEXCOORD_0": 4
+          },
+          "indices": 0,
+          "material": 0
+        },
+        {
+          "attributes": {
+            "POSITION": 6,
+            "NORMAL": 7,
+            "TANGENT": 8,
+            "TEXCOORD_0": 9
+          },
+          "indices": 5,
+          "material": 1
+        }
+      ],
+      "name": "Gludio_general_hoonstone2"
+    }
+  ],
+  "buffers": [
+    {
+      "uri": "Gludio_general_hoonstone2.bin",
+      "byteLength": 4004
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 0,
+      "byteOffset": 0,
+      "byteLength": 324
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 324,
+      "byteLength": 480
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 804,
+      "byteLength": 480
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1284,
+      "byteLength": 640
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1924,
+      "byteLength": 320
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 2244,
+      "byteLength": 176
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 2420,
+      "byteLength": 396
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 2816,
+      "byteLength": 396
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 3212,
+      "byteLength": 528
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 3740,
+      "byteLength": 264
+    }
+  ],
+  "accessors": [
+    {
+      "bufferView": 0,
+      "componentType": 5123,
+      "count": 162,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 1,
+      "min": [
+        -0.9938,
+        -0.128903,
+        -0.473448
+      ],
+      "max": [
+        0.879512,
+        1.04371,
+        1.29398
+      ],
+      "componentType": 5126,
+      "count": 40,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 2,
+      "componentType": 5126,
+      "count": 40,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 3,
+      "componentType": 5126,
+      "count": 40,
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 4,
+      "componentType": 5126,
+      "count": 40,
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 5,
+      "componentType": 5123,
+      "count": 87,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 6,
+      "min": [
+        -0.863369,
+        0.779034,
+        -0.126717
+      ],
+      "max": [
+        0.435675,
+        1.91121,
+        1.11229
+      ],
+      "componentType": 5126,
+      "count": 33,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 7,
+      "componentType": 5126,
+      "count": 33,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 8,
+      "componentType": 5126,
+      "count": 33,
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 9,
+      "componentType": 5126,
+      "count": 33,
+      "type": "VEC2"
+    }
+  ]
+}

@@ -1,0 +1,215 @@
+{
+  "asset": {
+    "generator": "UE Viewer (umodel) build 1573",
+    "version": "2.0"
+  },
+  "scene": 0,
+  "scenes": [
+    {
+      "nodes": [
+        0
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "Aden_OmanStone003",
+      "mesh": 0
+    }
+  ],
+  "materials": [
+    {
+      "name": "aden_Omanstone001",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.3,
+          0.3,
+          0.3,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    },
+    {
+      "name": "aden_Omanstone002",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.9,
+          0.3,
+          0.3,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    }
+  ],
+  "meshes": [
+    {
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 1,
+            "NORMAL": 2,
+            "TANGENT": 3,
+            "TEXCOORD_0": 4
+          },
+          "indices": 0,
+          "material": 0
+        },
+        {
+          "attributes": {
+            "POSITION": 6,
+            "NORMAL": 7,
+            "TANGENT": 8,
+            "TEXCOORD_0": 9
+          },
+          "indices": 5,
+          "material": 1
+        }
+      ],
+      "name": "Aden_OmanStone003"
+    }
+  ],
+  "buffers": [
+    {
+      "uri": "Aden_OmanStone003.bin",
+      "byteLength": 7472
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 0,
+      "byteOffset": 0,
+      "byteLength": 312
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 312,
+      "byteLength": 660
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 972,
+      "byteLength": 660
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1632,
+      "byteLength": 880
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 2512,
+      "byteLength": 440
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 2952,
+      "byteLength": 296
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 3248,
+      "byteLength": 1056
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 4304,
+      "byteLength": 1056
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 5360,
+      "byteLength": 1408
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 6768,
+      "byteLength": 704
+    }
+  ],
+  "accessors": [
+    {
+      "bufferView": 0,
+      "componentType": 5123,
+      "count": 156,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 1,
+      "min": [
+        -2.25658,
+        0.278415,
+        -1.00944
+      ],
+      "max": [
+        1.79306,
+        2.21072,
+        1.34453
+      ],
+      "componentType": 5126,
+      "count": 55,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 2,
+      "componentType": 5126,
+      "count": 55,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 3,
+      "componentType": 5126,
+      "count": 55,
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 4,
+      "componentType": 5126,
+      "count": 55,
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 5,
+      "componentType": 5123,
+      "count": 147,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 6,
+      "min": [
+        -2.67161,
+        -0.334738,
+        -1.79836
+      ],
+      "max": [
+        1.98536,
+        1.46375,
+        1.63895
+      ],
+      "componentType": 5126,
+      "count": 88,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 7,
+      "componentType": 5126,
+      "count": 88,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 8,
+      "componentType": 5126,
+      "count": 88,
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 9,
+      "componentType": 5126,
+      "count": 88,
+      "type": "VEC2"
+    }
+  ]
+}

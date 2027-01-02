@@ -1,0 +1,215 @@
+{
+  "asset": {
+    "generator": "UE Viewer (umodel) build 1573",
+    "version": "2.0"
+  },
+  "scene": 0,
+  "scenes": [
+    {
+      "nodes": [
+        0
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "Dion_deadtree06",
+      "mesh": 0
+    }
+  ],
+  "materials": [
+    {
+      "name": "dragon_treeD_3",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.3,
+          0.3,
+          0.3,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    },
+    {
+      "name": "dragon_treeD_4",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.9,
+          0.3,
+          0.3,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    }
+  ],
+  "meshes": [
+    {
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 1,
+            "NORMAL": 2,
+            "TANGENT": 3,
+            "TEXCOORD_0": 4
+          },
+          "indices": 0,
+          "material": 0
+        },
+        {
+          "attributes": {
+            "POSITION": 6,
+            "NORMAL": 7,
+            "TANGENT": 8,
+            "TEXCOORD_0": 9
+          },
+          "indices": 5,
+          "material": 1
+        }
+      ],
+      "name": "Dion_deadtree06"
+    }
+  ],
+  "buffers": [
+    {
+      "uri": "Dion_deadtree06.bin",
+      "byteLength": 7884
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 0,
+      "byteOffset": 0,
+      "byteLength": 576
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 576,
+      "byteLength": 912
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1488,
+      "byteLength": 912
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 2400,
+      "byteLength": 1216
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 3616,
+      "byteLength": 608
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 4224,
+      "byteLength": 492
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 4716,
+      "byteLength": 792
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 5508,
+      "byteLength": 792
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 6300,
+      "byteLength": 1056
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 7356,
+      "byteLength": 528
+    }
+  ],
+  "accessors": [
+    {
+      "bufferView": 0,
+      "componentType": 5123,
+      "count": 288,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 1,
+      "min": [
+        -0.746457,
+        -0.027318,
+        -0.206704
+      ],
+      "max": [
+        0.888637,
+        0.300567,
+        0.235542
+      ],
+      "componentType": 5126,
+      "count": 76,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 2,
+      "componentType": 5126,
+      "count": 76,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 3,
+      "componentType": 5126,
+      "count": 76,
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 4,
+      "componentType": 5126,
+      "count": 76,
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 5,
+      "componentType": 5123,
+      "count": 246,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 6,
+      "min": [
+        -0.746457,
+        -0.027318,
+        -0.197078
+      ],
+      "max": [
+        0.888637,
+        0.300567,
+        0.235542
+      ],
+      "componentType": 5126,
+      "count": 66,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 7,
+      "componentType": 5126,
+      "count": 66,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 8,
+      "componentType": 5126,
+      "count": 66,
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 9,
+      "componentType": 5126,
+      "count": 66,
+      "type": "VEC2"
+    }
+  ]
+}

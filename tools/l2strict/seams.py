@@ -69,9 +69,24 @@ def main(argv: list[str] | None = None) -> int:
             worst = max(worst, float(d.max()))
             print(f"{kind} {name}|{other}: max|dZ|={d.max():.2f} verts>0.5u={int((d > TOLERANCE).sum())}/{d.size} "
                   f"clampedA={ca} clampedB={cb}")
-    clamped = sum(t[3] for t in tiles.values())
-    print(f"{seams} seams, WORST |dZ| = {worst:.2f} game units, clamped border samples = {clamped}")
-    return 1 if worst > TOLERANCE or clamped else 0
+    # DEVLOG-222: a clamp is a DEFECT only where a built neighbour exists on
+    # that side; the edge of the built block clamps against the unbuilt
+    # world (15_20/15_21: the client ships no 15_19 terrain). A tile with
+    # both an east and a south neighbour built may carry no clamp at all.
+    edge_clamped = 0
+    inner_clamped = 0
+    for name, (ox, oy, _, ca) in tiles.items():
+        has_east = any(abs(x - (ox + EXTENT)) < 0.01 and abs(y - oy) < 0.01
+                       for x, y, _, _ in tiles.values())
+        has_south = any(abs(y - (oy + EXTENT)) < 0.01 and abs(x - ox) < 0.01
+                        for x, y, _, _ in tiles.values())
+        if has_east and has_south:
+            inner_clamped += ca
+        else:
+            edge_clamped += ca
+    print(f"{seams} seams, WORST |dZ| = {worst:.2f} game units, "
+          f"clamped border samples = {inner_clamped} inner, {edge_clamped} at the edge of the built block")
+    return 1 if worst > TOLERANCE or inner_clamped else 0
 
 
 if __name__ == "__main__":

@@ -1,0 +1,127 @@
+{
+  "asset": {
+    "generator": "UE Viewer (umodel) build 1573",
+    "version": "2.0"
+  },
+  "scene": 0,
+  "scenes": [
+    {
+      "nodes": [
+        0
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "Rune_bf_azit_c07",
+      "mesh": 0
+    }
+  ],
+  "materials": [
+    {
+      "name": "rune_bazit_broken",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.3,
+          0.3,
+          0.3,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    }
+  ],
+  "meshes": [
+    {
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 1,
+            "NORMAL": 2,
+            "TANGENT": 3,
+            "TEXCOORD_0": 4
+          },
+          "indices": 0,
+          "material": 0
+        }
+      ],
+      "name": "Rune_bf_azit_c07"
+    }
+  ],
+  "buffers": [
+    {
+      "uri": "Rune_bf_azit_c07.bin",
+      "byteLength": 3092
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 0,
+      "byteOffset": 0,
+      "byteLength": 260
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 260,
+      "byteLength": 708
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 968,
+      "byteLength": 708
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1676,
+      "byteLength": 944
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 2620,
+      "byteLength": 472
+    }
+  ],
+  "accessors": [
+    {
+      "bufferView": 0,
+      "componentType": 5123,
+      "count": 129,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 1,
+      "min": [
+        -1.21918,
+        -0.041487,
+        -0.847592
+      ],
+      "max": [
+        1.06884,
+        0.357903,
+        0.907343
+      ],
+      "componentType": 5126,
+      "count": 59,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 2,
+      "componentType": 5126,
+      "count": 59,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 3,
+      "componentType": 5126,
+      "count": 59,
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 4,
+      "componentType": 5126,
+      "count": 59,
+      "type": "VEC2"
+    }
+  ]
+}

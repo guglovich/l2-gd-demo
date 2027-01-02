@@ -1,0 +1,253 @@
+{
+  "asset": {
+    "generator": "UE Viewer (umodel) build 1573",
+    "version": "2.0"
+  },
+  "scene": 0,
+  "scenes": [
+    {
+      "nodes": [
+        0
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "Dion_NV_Elevation",
+      "mesh": 0
+    }
+  ],
+  "materials": [
+    {
+      "name": "di_wall11",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.3,
+          0.3,
+          0.3,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    },
+    {
+      "name": "di_wall11c",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.9,
+          0.3,
+          0.3,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    },
+    {
+      "name": "di_wood02",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.3,
+          0.9,
+          0.3,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    }
+  ],
+  "meshes": [
+    {
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 1,
+            "NORMAL": 2,
+            "TANGENT": 3,
+            "TEXCOORD_0": 4
+          },
+          "indices": 0,
+          "material": 0
+        },
+        {
+          "attributes": {
+            "POSITION": 6,
+            "NORMAL": 7,
+            "TANGENT": 8,
+            "TEXCOORD_0": 9
+          },
+          "indices": 5,
+          "material": 1
+        }
+      ],
+      "name": "Dion_NV_Elevation"
+    }
+  ],
+  "buffers": [
+    {
+      "uri": "Dion_NV_Elevation.bin",
+      "byteLength": 7628
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 0,
+      "byteOffset": 0,
+      "byteLength": 444
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 444,
+      "byteLength": 852
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1296,
+      "byteLength": 852
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 2148,
+      "byteLength": 1136
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 3284,
+      "byteLength": 568
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 3852,
+      "byteLength": 464
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 4316,
+      "byteLength": 828
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 5144,
+      "byteLength": 828
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 5972,
+      "byteLength": 1104
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 7076,
+      "byteLength": 552
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 7628,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 7628,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 7628,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 7628,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 7628,
+      "byteLength": 0
+    }
+  ],
+  "accessors": [
+    {
+      "bufferView": 0,
+      "componentType": 5123,
+      "count": 222,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 1,
+      "min": [
+        -14.6516,
+        -2.21115,
+        -5.07381
+      ],
+      "max": [
+        16.7013,
+        1.13475,
+        6.97744
+      ],
+      "componentType": 5126,
+      "count": 71,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 2,
+      "componentType": 5126,
+      "count": 71,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 3,
+      "componentType": 5126,
+      "count": 71,
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 4,
+      "componentType": 5126,
+      "count": 71,
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 5,
+      "componentType": 5123,
+      "count": 231,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 6,
+      "min": [
+        -14.6175,
+        -0.759083,
+        -4.90863
+      ],
+      "max": [
+        16.5741,
+        1.19095,
+        6.6829
+      ],
+      "componentType": 5126,
+      "count": 69,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 7,
+      "componentType": 5126,
+      "count": 69,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 8,
+      "componentType": 5126,
+      "count": 69,
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 9,
+      "componentType": 5126,
+      "count": 69,
+      "type": "VEC2"
+    }
+  ]
+}

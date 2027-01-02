@@ -8,6 +8,7 @@ import sys
 from collections import Counter
 
 from .errors import L2Error
+from .bsp_export import export_bsp
 from .extract import extract_map
 from .package import Package
 from .pipeline import build_map, build_map_data
@@ -94,6 +95,7 @@ def _cmd_build(args: argparse.Namespace) -> int:
         neighbors=tuple(args.neighbor or ()),
         expected_counts=expected or None,
         assets_dir=args.assets_dir,
+        skip_bad_actors=bool(getattr(args, "skip_bad_actors", False)),
     )
     print(
         f"map: {result['map']['source']['path']}\n"
@@ -120,6 +122,17 @@ def _cmd_build(args: argparse.Namespace) -> int:
     )
     if "assets" in result:
         print("assets:", json.dumps(result["assets"]["summary"], indent=2))
+    return 0
+
+
+def _cmd_bsp(args: argparse.Namespace) -> int:
+    summary = export_bsp(
+        source_root=args.source_root,
+        work_dir=args.work_dir,
+        map_name=args.map,
+        assets_dir=args.assets_dir,
+    )
+    print(json.dumps(summary, indent=2))
     return 0
 
 
@@ -181,6 +194,9 @@ def build_parser() -> argparse.ArgumentParser:
     build.add_argument("--map", required=True)
     build.add_argument("--neighbor", action="append", default=[])
     build.add_argument("--assets-dir")
+    # DEVLOG-222: record the actors the strict parser rejects instead of
+    # failing the tile (the user's "quantity first, polish later" order)
+    build.add_argument("--skip-bad-actors", action="store_true")
     build.add_argument(
         "--expect",
         action="append",
@@ -188,6 +204,16 @@ def build_parser() -> argparse.ArgumentParser:
         help="fail unless the map contains exactly COUNT CLASS exports",
     )
     build.set_defaults(func=_cmd_build)
+
+    bsp = sub.add_parser(
+        "bsp",
+        help="export the level BSP (brush geometry) of a built tile",
+    )
+    bsp.add_argument("--source-root", required=True)
+    bsp.add_argument("--work-dir", required=True)
+    bsp.add_argument("--map", required=True)
+    bsp.add_argument("--assets-dir", required=True)
+    bsp.set_defaults(func=_cmd_bsp)
 
     verify = sub.add_parser("verify", help="verify exported map data and assets")
     verify.add_argument("--work-dir", required=True)

@@ -19,6 +19,8 @@ MATERIAL_CLASSES = {
     "TexRotator",
     "FadeColor",
     "Modifier",
+    # DEVLOG-222 (21_17): Rune's Shader -> Combiner -> TexCoordSource chain
+    "TexCoordSource",
 }
 
 # Ordered property names used to find the visible diffuse input of a material.

@@ -1,0 +1,341 @@
+{
+  "asset": {
+    "generator": "UE Viewer (umodel) build 1573",
+    "version": "2.0"
+  },
+  "scene": 0,
+  "scenes": [
+    {
+      "nodes": [
+        0
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "Peace_Fence01",
+      "mesh": 0
+    }
+  ],
+  "materials": [
+    {
+      "name": "PvP_Fence_top",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.3,
+          0.3,
+          0.3,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    },
+    {
+      "name": "PvP_Fence02",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.9,
+          0.3,
+          0.3,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    },
+    {
+      "name": "PvP_Fence01",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.3,
+          0.9,
+          0.3,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    },
+    {
+      "name": "PvP_Fence03",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.3,
+          0.3,
+          0.9,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    }
+  ],
+  "meshes": [
+    {
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 1,
+            "NORMAL": 2,
+            "TANGENT": 3,
+            "TEXCOORD_0": 4
+          },
+          "indices": 0,
+          "material": 0
+        },
+        {
+          "attributes": {
+            "POSITION": 6,
+            "NORMAL": 7,
+            "TANGENT": 8,
+            "TEXCOORD_0": 9
+          },
+          "indices": 5,
+          "material": 1
+        },
+        {
+          "attributes": {
+            "POSITION": 11,
+            "NORMAL": 12,
+            "TANGENT": 13,
+            "TEXCOORD_0": 14
+          },
+          "indices": 10,
+          "material": 3
+        }
+      ],
+      "name": "Peace_Fence01"
+    }
+  ],
+  "buffers": [
+    {
+      "uri": "Peace_Fence01.bin",
+      "byteLength": 42840
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 0,
+      "byteOffset": 0,
+      "byteLength": 288
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 288,
+      "byteLength": 1152
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1440,
+      "byteLength": 1152
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 2592,
+      "byteLength": 1536
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 4128,
+      "byteLength": 768
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 4896,
+      "byteLength": 1440
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 6336,
+      "byteLength": 5760
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 12096,
+      "byteLength": 5760
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 17856,
+      "byteLength": 7680
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 25536,
+      "byteLength": 3840
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 29376,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 29376,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 29376,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 29376,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 29376,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 29376,
+      "byteLength": 792
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 30168,
+      "byteLength": 3168
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 33336,
+      "byteLength": 3168
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 36504,
+      "byteLength": 4224
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 40728,
+      "byteLength": 2112
+    }
+  ],
+  "accessors": [
+    {
+      "bufferView": 0,
+      "componentType": 5123,
+      "count": 144,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 1,
+      "min": [
+        -7.55446,
+        0.509633,
+        -7.5552
+      ],
+      "max": [
+        7.55803,
+        0.509633,
+        7.5538
+      ],
+      "componentType": 5126,
+      "count": 96,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 2,
+      "componentType": 5126,
+      "count": 96,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 3,
+      "componentType": 5126,
+      "count": 96,
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 4,
+      "componentType": 5126,
+      "count": 96,
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 5,
+      "componentType": 5123,
+      "count": 720,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 6,
+      "min": [
+        -7.55446,
+        0,
+        -7.5552
+      ],
+      "max": [
+        7.55803,
+        0.509633,
+        7.5538
+      ],
+      "componentType": 5126,
+      "count": 480,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 7,
+      "componentType": 5126,
+      "count": 480,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 8,
+      "componentType": 5126,
+      "count": 480,
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 9,
+      "componentType": 5126,
+      "count": 480,
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 15,
+      "componentType": 5123,
+      "count": 396,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 16,
+      "min": [
+        -7.52837,
+        0,
+        -7.52911
+      ],
+      "max": [
+        7.53194,
+        0.40195,
+        7.52771
+      ],
+      "componentType": 5126,
+      "count": 264,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 17,
+      "componentType": 5126,
+      "count": 264,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 18,
+      "componentType": 5126,
+      "count": 264,
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 19,
+      "componentType": 5126,
+      "count": 264,
+      "type": "VEC2"
+    }
+  ]
+}

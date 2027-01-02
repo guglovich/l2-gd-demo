@@ -1,0 +1,633 @@
+{
+  "asset": {
+    "generator": "UE Viewer (umodel) build 1573",
+    "version": "2.0"
+  },
+  "scene": 0,
+  "scenes": [
+    {
+      "nodes": [
+        0
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "FDeco_tombstone_11",
+      "mesh": 0
+    }
+  ],
+  "materials": [
+    {
+      "name": "Fdeco_tomb_bottom_001",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.3,
+          0.3,
+          0.3,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    },
+    {
+      "name": "Fdeco_tomb_long1",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.9,
+          0.3,
+          0.3,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    },
+    {
+      "name": "Fdeco_tomb_base",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.3,
+          0.9,
+          0.3,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    },
+    {
+      "name": "Fdeco_tomb_long1",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.3,
+          0.3,
+          0.9,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    },
+    {
+      "name": "Fdeco_tomb_long1",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.9,
+          0.9,
+          0.9,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    },
+    {
+      "name": "Fdeco_tomb_long1",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.9,
+          0.9,
+          0.3,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    },
+    {
+      "name": "Fdeco_tomb_round1",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.9,
+          0.3,
+          0.9,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    },
+    {
+      "name": "Fdeco_tomb_teduri1",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.3,
+          0.9,
+          0.9,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    },
+    {
+      "name": "Fdeco_tomb_rdown",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          1,
+          0.3,
+          0.3,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    },
+    {
+      "name": "Fdeco_tomb_bottom",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.6,
+          0.3,
+          0.3,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    },
+    {
+      "name": "Fdeco_tomb_wbottom",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          1,
+          0.9,
+          0.3,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    },
+    {
+      "name": "Fdeco_tomb_side",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          1,
+          0.3,
+          0.9,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    },
+    {
+      "name": "Fdeco_tomb_base",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.6,
+          0.9,
+          0.9,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    }
+  ],
+  "meshes": [
+    {
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 1,
+            "NORMAL": 2,
+            "TANGENT": 3,
+            "TEXCOORD_0": 4
+          },
+          "indices": 0,
+          "material": 0
+        },
+        {
+          "attributes": {
+            "POSITION": 6,
+            "NORMAL": 7,
+            "TANGENT": 8,
+            "TEXCOORD_0": 9
+          },
+          "indices": 5,
+          "material": 2
+        }
+      ],
+      "name": "FDeco_tombstone_11"
+    }
+  ],
+  "buffers": [
+    {
+      "uri": "FDeco_tombstone_11.bin",
+      "byteLength": 1416
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 0,
+      "byteOffset": 0,
+      "byteLength": 60
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 60,
+      "byteLength": 156
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 216,
+      "byteLength": 156
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 372,
+      "byteLength": 208
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 580,
+      "byteLength": 104
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 684,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 684,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 684,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 684,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 684,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 684,
+      "byteLength": 60
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 744,
+      "byteLength": 168
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 912,
+      "byteLength": 168
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1080,
+      "byteLength": 224
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1304,
+      "byteLength": 112
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1416,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1416,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1416,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1416,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1416,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1416,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1416,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1416,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1416,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1416,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1416,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1416,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1416,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1416,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1416,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1416,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1416,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1416,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1416,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1416,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1416,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1416,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1416,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1416,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1416,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1416,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1416,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1416,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1416,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1416,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1416,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1416,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1416,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1416,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1416,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1416,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1416,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1416,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1416,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1416,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1416,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1416,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1416,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1416,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1416,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1416,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1416,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1416,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1416,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1416,
+      "byteLength": 0
+    }
+  ],
+  "accessors": [
+    {
+      "bufferView": 0,
+      "componentType": 5123,
+      "count": 30,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 1,
+      "min": [
+        -0.089982,
+        -0.038195,
+        -0.11988
+      ],
+      "max": [
+        0.089982,
+        0.038195,
+        0.11988
+      ],
+      "componentType": 5126,
+      "count": 13,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 2,
+      "componentType": 5126,
+      "count": 13,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 3,
+      "componentType": 5126,
+      "count": 13,
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 4,
+      "componentType": 5126,
+      "count": 13,
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 10,
+      "componentType": 5123,
+      "count": 30,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 11,
+      "min": [
+        -0.089982,
+        -0.038195,
+        -0.11988
+      ],
+      "max": [
+        0.089982,
+        0.038195,
+        0.11988
+      ],
+      "componentType": 5126,
+      "count": 14,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 12,
+      "componentType": 5126,
+      "count": 14,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 13,
+      "componentType": 5126,
+      "count": 14,
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 14,
+      "componentType": 5126,
+      "count": 14,
+      "type": "VEC2"
+    }
+  ]
+}

@@ -1,0 +1,4121 @@
+{
+  "schema": 1,
+  "map": "19_17",
+  "source": {
+    "path": "/home/jinseoyeon/Projects/Lineage 2 Godot/tmp/l2/19_17/decrypted/MAPS/19_17.unr",
+    "sha256": "6b14ae01a82a238594c5906c99bbeb50ee72a360b402c57d61351b202819e46e",
+    "size": 3092074
+  },
+  "package": {
+    "version": 123,
+    "licensee": 28,
+    "names": 674,
+    "imports": 85,
+    "exports": 438
+  },
+  "stats": {
+    "actors": 88,
+    "static_mesh_actors": 87,
+    "player_starts": 1,
+    "terrain_infos": 1,
+    "legacy_terrain_sectors": 256,
+    "unique_meshes": 12,
+    "mesh_packages": 4,
+    "texture_packages": 4,
+    "terrain_layers": 8,
+    "terrain_valid_layers": 8,
+    "deleted_static_mesh_actors": 0,
+    "placeable_static_mesh_actors": 87
+  },
+  "class_counts": {
+    "Brush": 7,
+    "Camera": 15,
+    "Level": 1,
+    "LevelInfo": 1,
+    "LevelSummary": 1,
+    "Model": 19,
+    "MusicVolume": 1,
+    "NMoon": 1,
+    "NMovableSunLight": 1,
+    "NSun": 1,
+    "PhysicsVolume": 1,
+    "PlayerStart": 1,
+    "Polys": 19,
+    "SkyZoneInfo": 1,
+    "StaticMeshActor": 87,
+    "StaticMeshInstance": 13,
+    "TerrainInfo": 1,
+    "TerrainSector": 256,
+    "WaterVolume": 10,
+    "ZoneInfo": 1
+  },
+  "actors": [
+    {
+      "index": 15,
+      "class": "PlayerStart",
+      "name": "PlayerStart6",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -20811.0,
+        -21060.0,
+        -2971.119873046875
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": null
+    },
+    {
+      "index": 206,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor8",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -20829.0,
+        -21003.0,
+        -3051.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Aden_Colosseum",
+        "object": "track",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Aden_Colosseum"
+        ],
+        "raw": -69
+      }
+    },
+    {
+      "index": 264,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1035",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -16456.0,
+        -20883.0,
+        -3264.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Aden_tree_S",
+        "object": "aden_Ctree003",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "aden_castletree",
+          "Aden_tree_S"
+        ],
+        "raw": -13
+      }
+    },
+    {
+      "index": 265,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1091",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -21820.9921875,
+        -24731.48046875,
+        -2931.55419921875
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Aden_tree_S",
+        "object": "aden_sapling01",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "aden_castletree",
+          "Aden_tree_S"
+        ],
+        "raw": -23
+      }
+    },
+    {
+      "index": 266,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1053",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -20679.185546875,
+        -15388.068359375,
+        -3126.49365234375
+      ],
+      "rotation": [
+        0,
+        -7168,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Aden_tree_S",
+        "object": "aden_Ctree002",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "aden_castletree",
+          "Aden_tree_S"
+        ],
+        "raw": -16
+      }
+    },
+    {
+      "index": 267,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1045",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -17993.63671875,
+        -21823.357421875,
+        -3038.46923828125
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Aden_tree_S",
+        "object": "aden_Ctree002",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "aden_castletree",
+          "Aden_tree_S"
+        ],
+        "raw": -16
+      }
+    },
+    {
+      "index": 268,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1049",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -16912.0,
+        -21536.0,
+        -3120.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Aden_tree_S",
+        "object": "aden_sapling000",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "aden_castletree",
+          "Aden_tree_S"
+        ],
+        "raw": -26
+      }
+    },
+    {
+      "index": 269,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1046",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -17136.0,
+        -21728.0,
+        -3040.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Aden_tree_S",
+        "object": "aden_Ctree001",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "aden_castletree",
+          "Aden_tree_S"
+        ],
+        "raw": -19
+      }
+    },
+    {
+      "index": 270,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1054",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -20476.48046875,
+        -15189.89453125,
+        -3200.562744140625
+      ],
+      "rotation": [
+        0,
+        -6144,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Aden_tree_S",
+        "object": "aden_Ctree003",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "aden_castletree",
+          "Aden_tree_S"
+        ],
+        "raw": -13
+      }
+    },
+    {
+      "index": 271,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1060",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -24115.06640625,
+        -18677.72265625,
+        -3023.559326171875
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Aden_tree_S",
+        "object": "aden_Ctree002",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "aden_castletree",
+          "Aden_tree_S"
+        ],
+        "raw": -16
+      }
+    },
+    {
+      "index": 272,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1059",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -24099.06640625,
+        -18833.72265625,
+        -3043.559326171875
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 0.800000011920929,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Aden_tree_S",
+        "object": "aden_Ctree002",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "aden_castletree",
+          "Aden_tree_S"
+        ],
+        "raw": -16
+      }
+    },
+    {
+      "index": 273,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1056",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -19240.224609375,
+        -17896.9609375,
+        -3151.708984375
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Aden_tree_S",
+        "object": "aden_sapling000",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "aden_castletree",
+          "Aden_tree_S"
+        ],
+        "raw": -26
+      }
+    },
+    {
+      "index": 274,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1044",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -17828.08984375,
+        -21815.927734375,
+        -3035.201416015625
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Aden_tree_S",
+        "object": "aden_Ctree003",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "aden_castletree",
+          "Aden_tree_S"
+        ],
+        "raw": -13
+      }
+    },
+    {
+      "index": 275,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1043",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -21456.375,
+        -15702.599609375,
+        -3008.0
+      ],
+      "rotation": [
+        0,
+        -12288,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Aden_tree_S",
+        "object": "aden_Ctree003",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "aden_castletree",
+          "Aden_tree_S"
+        ],
+        "raw": -13
+      }
+    },
+    {
+      "index": 276,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1058",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -19205.423828125,
+        -18237.025390625,
+        -3095.428466796875
+      ],
+      "rotation": [
+        0,
+        -5120,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Aden_tree_S",
+        "object": "aden_Ctree001",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "aden_castletree",
+          "Aden_tree_S"
+        ],
+        "raw": -19
+      }
+    },
+    {
+      "index": 277,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1057",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -19419.806640625,
+        -17962.681640625,
+        -3139.51708984375
+      ],
+      "rotation": [
+        0,
+        -5120,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Aden_tree_S",
+        "object": "aden_Ctree002",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "aden_castletree",
+          "Aden_tree_S"
+        ],
+        "raw": -16
+      }
+    },
+    {
+      "index": 278,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1055",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -19535.177734375,
+        -17765.375,
+        -3160.126708984375
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Aden_tree_S",
+        "object": "aden_sapling01",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "aden_castletree",
+          "Aden_tree_S"
+        ],
+        "raw": -23
+      }
+    },
+    {
+      "index": 279,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1052",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -21371.5390625,
+        -16044.447265625,
+        -2821.090087890625
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Aden_tree_S",
+        "object": "aden_sapling01",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "aden_castletree",
+          "Aden_tree_S"
+        ],
+        "raw": -23
+      }
+    },
+    {
+      "index": 280,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1051",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -20924.099609375,
+        -16300.5380859375,
+        -2774.525634765625
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Aden_tree_S",
+        "object": "aden_Ctree001",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "aden_castletree",
+          "Aden_tree_S"
+        ],
+        "raw": -19
+      }
+    },
+    {
+      "index": 281,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor69",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -20848.0,
+        -21072.0,
+        -3040.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Broken_coloseum_S",
+        "object": "ruin_coloseum",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Broken_coloseum_S"
+        ],
+        "raw": -79
+      }
+    },
+    {
+      "index": 282,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1120",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -23271.5390625,
+        -23994.51953125,
+        -3022.1552734375
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "field_deco_S",
+        "object": "Aden_OmanStone005",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Aden_Stone",
+          "field_deco_S"
+        ],
+        "raw": -33
+      }
+    },
+    {
+      "index": 283,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1112",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -18591.86328125,
+        -22569.673828125,
+        -3050.168212890625
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Aden_tree_S",
+        "object": "aden_sapling01",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "aden_castletree",
+          "Aden_tree_S"
+        ],
+        "raw": -23
+      }
+    },
+    {
+      "index": 284,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1115",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -18616.17578125,
+        -22619.96484375,
+        -3049.48095703125
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Aden_tree_S",
+        "object": "aden_Ctree002",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "aden_castletree",
+          "Aden_tree_S"
+        ],
+        "raw": -16
+      }
+    },
+    {
+      "index": 285,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1110",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -21708.72265625,
+        -16696.08984375,
+        -2884.077880859375
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "field_deco_S",
+        "object": "aden_Omanstone001",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Aden_Stone",
+          "field_deco_S"
+        ],
+        "raw": -50
+      }
+    },
+    {
+      "index": 286,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1132",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -20603.49609375,
+        -23768.74609375,
+        -3050.30615234375
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Aden_tree_S",
+        "object": "aden_Ctree002",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "aden_castletree",
+          "Aden_tree_S"
+        ],
+        "raw": -16
+      }
+    },
+    {
+      "index": 287,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1134",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -20288.0859375,
+        -24008.921875,
+        -3054.298095703125
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Aden_tree_S",
+        "object": "aden_Ctree003",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "aden_castletree",
+          "Aden_tree_S"
+        ],
+        "raw": -13
+      }
+    },
+    {
+      "index": 288,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1113",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -18743.615234375,
+        -22719.341796875,
+        -3050.32763671875
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Aden_tree_S",
+        "object": "aden_Ctree003",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "aden_castletree",
+          "Aden_tree_S"
+        ],
+        "raw": -13
+      }
+    },
+    {
+      "index": 289,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1121",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -22945.388671875,
+        -24047.466796875,
+        -2965.72607421875
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Aden_tree_S",
+        "object": "aden_sapling01",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "aden_castletree",
+          "Aden_tree_S"
+        ],
+        "raw": -23
+      }
+    },
+    {
+      "index": 290,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1129",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -16289.806640625,
+        -21586.337890625,
+        -3313.717529296875
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.2000000476837158,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "field_deco_S",
+        "object": "Aden_OmanStone005",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Aden_Stone",
+          "field_deco_S"
+        ],
+        "raw": -33
+      }
+    },
+    {
+      "index": 291,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1038",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -21026.640625,
+        -16013.189453125,
+        -3120.0
+      ],
+      "rotation": [
+        0,
+        -12288,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Aden_tree_S",
+        "object": "aden_sapling000",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "aden_castletree",
+          "Aden_tree_S"
+        ],
+        "raw": -26
+      }
+    },
+    {
+      "index": 292,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1063",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -23887.138671875,
+        -18729.640625,
+        -3045.107421875
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Aden_tree_S",
+        "object": "aden_sapling01",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "aden_castletree",
+          "Aden_tree_S"
+        ],
+        "raw": -23
+      }
+    },
+    {
+      "index": 293,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1062",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -24204.501953125,
+        -19006.576171875,
+        -3049.455078125
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Aden_tree_S",
+        "object": "aden_sapling000",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "aden_castletree",
+          "Aden_tree_S"
+        ],
+        "raw": -26
+      }
+    },
+    {
+      "index": 294,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1061",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -23816.306640625,
+        -19004.36328125,
+        -3050.113525390625
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Aden_tree_S",
+        "object": "aden_Ctree001",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "aden_castletree",
+          "Aden_tree_S"
+        ],
+        "raw": -19
+      }
+    },
+    {
+      "index": 295,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1040",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -17030.0,
+        -20314.0,
+        -2950.0
+      ],
+      "rotation": [
+        0,
+        -12288,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Aden_tree_S",
+        "object": "aden_Ctree001",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "aden_castletree",
+          "Aden_tree_S"
+        ],
+        "raw": -19
+      }
+    },
+    {
+      "index": 296,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1041",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -21221.74609375,
+        -16102.716796875,
+        -3040.0
+      ],
+      "rotation": [
+        0,
+        -12288,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Aden_tree_S",
+        "object": "aden_Ctree001",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "aden_castletree",
+          "Aden_tree_S"
+        ],
+        "raw": -19
+      }
+    },
+    {
+      "index": 297,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1042",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -21090.408203125,
+        -15991.0556640625,
+        -3152.0
+      ],
+      "rotation": [
+        0,
+        -12288,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Aden_tree_S",
+        "object": "aden_Ctree002",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "aden_castletree",
+          "Aden_tree_S"
+        ],
+        "raw": -16
+      }
+    },
+    {
+      "index": 298,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1111",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -21571.818359375,
+        -16593.142578125,
+        -2863.528564453125
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "field_deco_S",
+        "object": "Aden_OmanStone003",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Aden_Stone",
+          "field_deco_S"
+        ],
+        "raw": -83
+      }
+    },
+    {
+      "index": 299,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1114",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -18550.560546875,
+        -22781.66796875,
+        -3050.281982421875
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Aden_tree_S",
+        "object": "aden_sapling000",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "aden_castletree",
+          "Aden_tree_S"
+        ],
+        "raw": -26
+      }
+    },
+    {
+      "index": 300,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1116",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -17637.033203125,
+        -20966.90234375,
+        -3070.33056640625
+      ],
+      "rotation": [
+        0,
+        -2048,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Aden_tree_S",
+        "object": "aden_Ctree003",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "aden_castletree",
+          "Aden_tree_S"
+        ],
+        "raw": -13
+      }
+    },
+    {
+      "index": 301,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1135",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -20353.57421875,
+        -23920.125,
+        -3050.269287109375
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Aden_tree_S",
+        "object": "aden_sapling000",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "aden_castletree",
+          "Aden_tree_S"
+        ],
+        "raw": -26
+      }
+    },
+    {
+      "index": 302,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1117",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -17776.9609375,
+        -20848.443359375,
+        -3046.525634765625
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Aden_tree_S",
+        "object": "aden_Ctree002",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "aden_castletree",
+          "Aden_tree_S"
+        ],
+        "raw": -16
+      }
+    },
+    {
+      "index": 303,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1118",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -23142.099609375,
+        -24002.03125,
+        -2926.56982421875
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "field_deco_S",
+        "object": "aden_Omanstone002",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Aden_Stone",
+          "field_deco_S"
+        ],
+        "raw": -43
+      }
+    },
+    {
+      "index": 304,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1119",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -23105.904296875,
+        -24096.453125,
+        -3023.984130859375
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "field_deco_S",
+        "object": "aden_Omanstone001",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Aden_Stone",
+          "field_deco_S"
+        ],
+        "raw": -50
+      }
+    },
+    {
+      "index": 305,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1122",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -24525.490234375,
+        -18760.576171875,
+        -3056.742431640625
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "field_deco_S",
+        "object": "Aden_OmanStone005",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Aden_Stone",
+          "field_deco_S"
+        ],
+        "raw": -33
+      }
+    },
+    {
+      "index": 306,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1123",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -24511.5234375,
+        -18601.833984375,
+        -3053.672119140625
+      ],
+      "rotation": [
+        0,
+        -20480,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "field_deco_S",
+        "object": "aden_Omanstone002",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Aden_Stone",
+          "field_deco_S"
+        ],
+        "raw": -43
+      }
+    },
+    {
+      "index": 307,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1064",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -22133.7265625,
+        -17570.19921875,
+        -3034.958740234375
+      ],
+      "rotation": [
+        0,
+        -5120,
+        0
+      ],
+      "draw_scale": 0.800000011920929,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Aden_tree_S",
+        "object": "aden_Ctree003",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "aden_castletree",
+          "Aden_tree_S"
+        ],
+        "raw": -13
+      }
+    },
+    {
+      "index": 308,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1107",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -21737.142578125,
+        -17088.029296875,
+        -2907.479248046875
+      ],
+      "rotation": [
+        0,
+        -11264,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Aden_tree_S",
+        "object": "aden_Ctree001",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "aden_castletree",
+          "Aden_tree_S"
+        ],
+        "raw": -19
+      }
+    },
+    {
+      "index": 309,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1090",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -21729.017578125,
+        -24653.4140625,
+        -2908.408203125
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Aden_tree_S",
+        "object": "aden_Ctree001",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "aden_castletree",
+          "Aden_tree_S"
+        ],
+        "raw": -19
+      }
+    },
+    {
+      "index": 310,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1088",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -22998.78125,
+        -23204.908203125,
+        -3050.316162109375
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Aden_tree_S",
+        "object": "aden_Ctree003",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "aden_castletree",
+          "Aden_tree_S"
+        ],
+        "raw": -13
+      }
+    },
+    {
+      "index": 311,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1087",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -22825.93359375,
+        -23139.89453125,
+        -3050.396484375
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Aden_tree_S",
+        "object": "aden_sapling01",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "aden_castletree",
+          "Aden_tree_S"
+        ],
+        "raw": -23
+      }
+    },
+    {
+      "index": 312,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1086",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -23110.470703125,
+        -23260.40625,
+        -3050.3916015625
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Aden_tree_S",
+        "object": "aden_sapling000",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "aden_castletree",
+          "Aden_tree_S"
+        ],
+        "raw": -26
+      }
+    },
+    {
+      "index": 313,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1083",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -23729.490234375,
+        -23583.310546875,
+        -2930.26318359375
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Aden_tree_S",
+        "object": "aden_Ctree002",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "aden_castletree",
+          "Aden_tree_S"
+        ],
+        "raw": -16
+      }
+    },
+    {
+      "index": 314,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1084",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -24569.65625,
+        -21786.09765625,
+        -2956.6494140625
+      ],
+      "rotation": [
+        0,
+        -7168,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Aden_tree_S",
+        "object": "aden_Ctree002",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "aden_castletree",
+          "Aden_tree_S"
+        ],
+        "raw": -16
+      }
+    },
+    {
+      "index": 315,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1082",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -23664.697265625,
+        -23443.837890625,
+        -2947.649658203125
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Aden_tree_S",
+        "object": "aden_Ctree001",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "aden_castletree",
+          "Aden_tree_S"
+        ],
+        "raw": -19
+      }
+    },
+    {
+      "index": 316,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1047",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -17040.0,
+        -21552.0,
+        -3152.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Aden_tree_S",
+        "object": "aden_Ctree002",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "aden_castletree",
+          "Aden_tree_S"
+        ],
+        "raw": -16
+      }
+    },
+    {
+      "index": 317,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1065",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -22212.625,
+        -17730.0703125,
+        -3057.386474609375
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Aden_tree_S",
+        "object": "aden_Ctree003",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "aden_castletree",
+          "Aden_tree_S"
+        ],
+        "raw": -13
+      }
+    },
+    {
+      "index": 318,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1073",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -24389.271484375,
+        -19887.12109375,
+        -3005.9462890625
+      ],
+      "rotation": [
+        0,
+        -5120,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Aden_tree_S",
+        "object": "aden_Ctree001",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "aden_castletree",
+          "Aden_tree_S"
+        ],
+        "raw": -19
+      }
+    },
+    {
+      "index": 319,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1076",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -25208.740234375,
+        -21362.474609375,
+        -3050.051025390625
+      ],
+      "rotation": [
+        0,
+        -6144,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Aden_tree_S",
+        "object": "aden_sapling000",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "aden_castletree",
+          "Aden_tree_S"
+        ],
+        "raw": -26
+      }
+    },
+    {
+      "index": 320,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1075",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -25504.576171875,
+        -21441.650390625,
+        -3061.24755859375
+      ],
+      "rotation": [
+        0,
+        -4096,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Aden_tree_S",
+        "object": "aden_sapling01",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "aden_castletree",
+          "Aden_tree_S"
+        ],
+        "raw": -23
+      }
+    },
+    {
+      "index": 321,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1066",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -22030.0859375,
+        -17451.953125,
+        -3011.942138671875
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Aden_tree_S",
+        "object": "aden_Ctree002",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "aden_castletree",
+          "Aden_tree_S"
+        ],
+        "raw": -16
+      }
+    },
+    {
+      "index": 322,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1067",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -24602.123046875,
+        -19716.134765625,
+        -2920.223876953125
+      ],
+      "rotation": [
+        0,
+        -4096,
+        0
+      ],
+      "draw_scale": 0.800000011920929,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Aden_tree_S",
+        "object": "aden_Ctree001",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "aden_castletree",
+          "Aden_tree_S"
+        ],
+        "raw": -19
+      }
+    },
+    {
+      "index": 323,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1068",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -24754.392578125,
+        -19717.013671875,
+        -2912.37158203125
+      ],
+      "rotation": [
+        0,
+        -4096,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Aden_tree_S",
+        "object": "aden_Ctree001",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "aden_castletree",
+          "Aden_tree_S"
+        ],
+        "raw": -19
+      }
+    },
+    {
+      "index": 324,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1069",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -24913.767578125,
+        -19840.611328125,
+        -2951.141357421875
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Aden_tree_S",
+        "object": "aden_Ctree003",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "aden_castletree",
+          "Aden_tree_S"
+        ],
+        "raw": -13
+      }
+    },
+    {
+      "index": 325,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1070",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -23774.947265625,
+        -19782.7578125,
+        -3050.37841796875
+      ],
+      "rotation": [
+        0,
+        -1024,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Aden_tree_S",
+        "object": "aden_Ctree003",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "aden_castletree",
+          "Aden_tree_S"
+        ],
+        "raw": -13
+      }
+    },
+    {
+      "index": 326,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1071",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -25341.77734375,
+        -19310.744140625,
+        -3200.0869140625
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Aden_tree_S",
+        "object": "aden_sapling000",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "aden_castletree",
+          "Aden_tree_S"
+        ],
+        "raw": -26
+      }
+    },
+    {
+      "index": 327,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1074",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -24955.783203125,
+        -20675.75390625,
+        -3050.18701171875
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Aden_tree_S",
+        "object": "aden_Ctree002",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "aden_castletree",
+          "Aden_tree_S"
+        ],
+        "raw": -16
+      }
+    },
+    {
+      "index": 328,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1092",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -18807.201171875,
+        -23574.580078125,
+        -3006.975830078125
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Aden_tree_S",
+        "object": "aden_Ctree002",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "aden_castletree",
+          "Aden_tree_S"
+        ],
+        "raw": -16
+      }
+    },
+    {
+      "index": 329,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1048",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -16992.0,
+        -21968.0,
+        -3008.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Aden_tree_S",
+        "object": "aden_Ctree003",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "aden_castletree",
+          "Aden_tree_S"
+        ],
+        "raw": -13
+      }
+    },
+    {
+      "index": 330,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1039",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -16663.0,
+        -20519.0,
+        -2971.0
+      ],
+      "rotation": [
+        0,
+        -6144,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Aden_tree_S",
+        "object": "aden_Ctree003",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "aden_castletree",
+          "Aden_tree_S"
+        ],
+        "raw": -13
+      }
+    },
+    {
+      "index": 331,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1085",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -24440.37109375,
+        -21696.265625,
+        -3037.496826171875
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Aden_tree_S",
+        "object": "aden_Ctree003",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "aden_castletree",
+          "Aden_tree_S"
+        ],
+        "raw": -13
+      }
+    },
+    {
+      "index": 332,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1106",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -20710.609375,
+        -16004.466796875,
+        -2777.8642578125
+      ],
+      "rotation": [
+        0,
+        38912,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "field_deco_S",
+        "object": "Aden_OmanStone005",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Aden_Stone",
+          "field_deco_S"
+        ],
+        "raw": -33
+      }
+    },
+    {
+      "index": 333,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1077",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -25252.357421875,
+        -21566.814453125,
+        -3053.55029296875
+      ],
+      "rotation": [
+        0,
+        -1024,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Aden_tree_S",
+        "object": "aden_Ctree002",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "aden_castletree",
+          "Aden_tree_S"
+        ],
+        "raw": -16
+      }
+    },
+    {
+      "index": 334,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1072",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -25458.025390625,
+        -19364.083984375,
+        -3236.24365234375
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Aden_tree_S",
+        "object": "aden_Ctree003",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "aden_castletree",
+          "Aden_tree_S"
+        ],
+        "raw": -13
+      }
+    },
+    {
+      "index": 335,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1108",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -21633.265625,
+        -16882.3125,
+        -2853.218017578125
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Aden_tree_S",
+        "object": "aden_Ctree003",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "aden_castletree",
+          "Aden_tree_S"
+        ],
+        "raw": -13
+      }
+    },
+    {
+      "index": 336,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1094",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -19796.44140625,
+        -24829.3828125,
+        -3011.871826171875
+      ],
+      "rotation": [
+        0,
+        -8192,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Aden_tree_S",
+        "object": "aden_Ctree001",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "aden_castletree",
+          "Aden_tree_S"
+        ],
+        "raw": -19
+      }
+    },
+    {
+      "index": 337,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1095",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -20082.05078125,
+        -24747.904296875,
+        -3055.582275390625
+      ],
+      "rotation": [
+        0,
+        -3072,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Aden_tree_S",
+        "object": "aden_Ctree002",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "aden_castletree",
+          "Aden_tree_S"
+        ],
+        "raw": -16
+      }
+    },
+    {
+      "index": 338,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1105",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -20592.923828125,
+        -15883.234375,
+        -2791.250244140625
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "field_deco_S",
+        "object": "Aden_OmanStone004",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Aden_Stone",
+          "field_deco_S"
+        ],
+        "raw": -85
+      }
+    },
+    {
+      "index": 339,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1098",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -20022.6328125,
+        -25184.91015625,
+        -3054.01806640625
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Aden_tree_S",
+        "object": "aden_sapling01",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "aden_castletree",
+          "Aden_tree_S"
+        ],
+        "raw": -23
+      }
+    },
+    {
+      "index": 340,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1096",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -19658.95703125,
+        -25165.31640625,
+        -3035.531982421875
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Aden_tree_S",
+        "object": "aden_Ctree003",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "aden_castletree",
+          "Aden_tree_S"
+        ],
+        "raw": -13
+      }
+    },
+    {
+      "index": 341,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1109",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -21894.599609375,
+        -17325.126953125,
+        -2961.37548828125
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Aden_tree_S",
+        "object": "aden_sapling01",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "aden_castletree",
+          "Aden_tree_S"
+        ],
+        "raw": -23
+      }
+    },
+    {
+      "index": 342,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1093",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -19332.0,
+        -23603.068359375,
+        -3019.016845703125
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Aden_tree_S",
+        "object": "aden_Ctree003",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "aden_castletree",
+          "Aden_tree_S"
+        ],
+        "raw": -13
+      }
+    },
+    {
+      "index": 343,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1127",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -16215.7822265625,
+        -21490.88671875,
+        -3283.677490234375
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "field_deco_S",
+        "object": "aden_Omanstone002",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "Aden_Stone",
+          "field_deco_S"
+        ],
+        "raw": -43
+      }
+    },
+    {
+      "index": 344,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1089",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -22937.1328125,
+        -24177.228515625,
+        -2943.88916015625
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 0.800000011920929,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Aden_tree_S",
+        "object": "aden_Ctree003",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "aden_castletree",
+          "Aden_tree_S"
+        ],
+        "raw": -13
+      }
+    },
+    {
+      "index": 345,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1079",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -25337.212890625,
+        -21306.10546875,
+        -3051.219482421875
+      ],
+      "rotation": [
+        0,
+        -4096,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Aden_tree_S",
+        "object": "aden_Ctree001",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "aden_castletree",
+          "Aden_tree_S"
+        ],
+        "raw": -19
+      }
+    },
+    {
+      "index": 346,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1099",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -19544.44140625,
+        -24845.3828125,
+        -3011.871826171875
+      ],
+      "rotation": [
+        0,
+        -6144,
+        0
+      ],
+      "draw_scale": 0.8999999761581421,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Aden_tree_S",
+        "object": "aden_Ctree001",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "aden_castletree",
+          "Aden_tree_S"
+        ],
+        "raw": -19
+      }
+    },
+    {
+      "index": 347,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1097",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -19880.48828125,
+        -25019.87109375,
+        -3039.14599609375
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Aden_tree_S",
+        "object": "aden_sapling000",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "aden_castletree",
+          "Aden_tree_S"
+        ],
+        "raw": -26
+      }
+    },
+    {
+      "index": 348,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1034",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -16632.0,
+        -20318.0,
+        -2896.0
+      ],
+      "rotation": [
+        0,
+        -13312,
+        0
+      ],
+      "draw_scale": 0.800000011920929,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Aden_tree_S",
+        "object": "aden_Ctree002",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "aden_castletree",
+          "Aden_tree_S"
+        ],
+        "raw": -16
+      }
+    },
+    {
+      "index": 349,
+      "class": "StaticMeshActor",
+      "name": "StaticMeshActor1037",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -16368.0,
+        -20768.0,
+        -3264.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": {
+        "package": "Aden_tree_S",
+        "object": "aden_sapling01",
+        "class": "StaticMesh",
+        "kind": "import",
+        "outer_chain": [
+          "aden_castletree",
+          "Aden_tree_S"
+        ],
+        "raw": -23
+      }
+    }
+  ],
+  "terrain": {
+    "index": 0,
+    "name": "TerrainInfo0",
+    "terrain_map": {
+      "package": "T_19_17",
+      "object": "19_17",
+      "class": "Texture",
+      "kind": "import",
+      "outer_chain": [
+        "Height",
+        "T_19_17"
+      ],
+      "raw": -75
+    },
+    "terrain_scale": [
+      128.0,
+      128.0,
+      76.0
+    ],
+    "location": [
+      -16384.0,
+      -16384.0,
+      -160.65127563476562
+    ],
+    "draw_scale": 10.0,
+    "map_x": 19,
+    "map_y": 17,
+    "layers": [
+      {
+        "slot": 0,
+        "texture": {
+          "package": "T_ADEN",
+          "object": "AS_N_02",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "T_ADEN"
+          ],
+          "raw": -74
+        },
+        "alpha_map": {
+          "package": "T_texture",
+          "object": "layer0",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Texture",
+            "T_texture"
+          ],
+          "raw": -73
+        },
+        "u_scale": 1.0,
+        "v_scale": 1.0,
+        "u_pan": 0.0,
+        "v_pan": 0.0,
+        "texture_map_axis": 0,
+        "texture_rotation": 0.0,
+        "layer_rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          128.0,
+          128.0,
+          76.0
+        ],
+        "terrain_matrix": {
+          "XPlane": {
+            "W": 0.0,
+            "X": 0.0078125,
+            "Y": 0.0,
+            "Z": 0.0
+          },
+          "YPlane": {
+            "W": 0.0,
+            "X": 0.0,
+            "Y": 0.0078125,
+            "Z": 0.0
+          },
+          "ZPlane": {
+            "W": 0.0,
+            "X": 0.0,
+            "Y": 0.0,
+            "Z": 3.3684210777282715
+          },
+          "WPlane": {
+            "W": 1.0,
+            "X": 0.015625,
+            "Y": 0.015625,
+            "Z": 377922.84375
+          }
+        },
+        "k_friction": 32768.0,
+        "k_restitution": -9567.0517578125,
+        "layer_weight_map": 0,
+        "use_alpha": false
+      },
+      {
+        "slot": 1,
+        "texture": {
+          "package": "T_themepark",
+          "object": "17_16BG",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "T_themepark"
+          ],
+          "raw": -65
+        },
+        "alpha_map": {
+          "package": "T_19_17",
+          "object": "19_17_See",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Height",
+            "T_19_17"
+          ],
+          "raw": -60
+        },
+        "u_scale": 2.0,
+        "v_scale": 2.0,
+        "u_pan": 0.0,
+        "v_pan": 0.0,
+        "texture_map_axis": 0,
+        "texture_rotation": 0.0,
+        "layer_rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          32.0,
+          32.0,
+          76.0
+        ],
+        "terrain_matrix": {
+          "XPlane": {
+            "W": 0.0,
+            "X": 0.00390625,
+            "Y": 0.0,
+            "Z": 0.0
+          },
+          "YPlane": {
+            "W": 0.0,
+            "X": 0.0,
+            "Y": 0.00390625,
+            "Z": 0.0
+          },
+          "ZPlane": {
+            "W": 0.0,
+            "X": 0.0,
+            "Y": 0.0,
+            "Z": 3.3684210777282715
+          },
+          "WPlane": {
+            "W": 1.0,
+            "X": 0.0078125,
+            "Y": 0.0078125,
+            "Z": 377922.84375
+          }
+        },
+        "k_friction": 32768.0,
+        "k_restitution": -9567.0517578125,
+        "layer_weight_map": 0,
+        "use_alpha": false
+      },
+      {
+        "slot": 2,
+        "texture": {
+          "package": "T_ADEN",
+          "object": "AS_N_01",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "T_ADEN"
+          ],
+          "raw": -59
+        },
+        "alpha_map": {
+          "package": "T_19_17",
+          "object": "19_17_S",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Height",
+            "T_19_17"
+          ],
+          "raw": -58
+        },
+        "u_scale": 1.0,
+        "v_scale": 1.0,
+        "u_pan": 0.0,
+        "v_pan": 0.0,
+        "texture_map_axis": 0,
+        "texture_rotation": 0.0,
+        "layer_rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          32.0,
+          32.0,
+          76.0
+        ],
+        "terrain_matrix": {
+          "XPlane": {
+            "W": 0.0,
+            "X": 0.0078125,
+            "Y": 0.0,
+            "Z": 0.0
+          },
+          "YPlane": {
+            "W": 0.0,
+            "X": 0.0,
+            "Y": 0.0078125,
+            "Z": 0.0
+          },
+          "ZPlane": {
+            "W": 0.0,
+            "X": 0.0,
+            "Y": 0.0,
+            "Z": 3.3684210777282715
+          },
+          "WPlane": {
+            "W": 1.0,
+            "X": 0.015625,
+            "Y": 0.015625,
+            "Z": 377922.84375
+          }
+        },
+        "k_friction": 32768.0,
+        "k_restitution": -9567.0517578125,
+        "layer_weight_map": 0,
+        "use_alpha": false
+      },
+      {
+        "slot": 3,
+        "texture": {
+          "package": "T_ADEN",
+          "object": "AG_N_02",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "T_ADEN"
+          ],
+          "raw": -84
+        },
+        "alpha_map": {
+          "package": "T_19_17",
+          "object": "19_17_G2",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Height",
+            "T_19_17"
+          ],
+          "raw": -64
+        },
+        "u_scale": 1.0,
+        "v_scale": 1.0,
+        "u_pan": 0.0,
+        "v_pan": 0.0,
+        "texture_map_axis": 0,
+        "texture_rotation": 0.0,
+        "layer_rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          32.0,
+          32.0,
+          76.0
+        ],
+        "terrain_matrix": {
+          "XPlane": {
+            "W": 0.0,
+            "X": 0.0078125,
+            "Y": 0.0,
+            "Z": 0.0
+          },
+          "YPlane": {
+            "W": 0.0,
+            "X": 0.0,
+            "Y": 0.0078125,
+            "Z": 0.0
+          },
+          "ZPlane": {
+            "W": 0.0,
+            "X": 0.0,
+            "Y": 0.0,
+            "Z": 3.3684210777282715
+          },
+          "WPlane": {
+            "W": 1.0,
+            "X": 0.015625,
+            "Y": 0.015625,
+            "Z": 377922.84375
+          }
+        },
+        "k_friction": 32768.0,
+        "k_restitution": -9567.0517578125,
+        "layer_weight_map": 0,
+        "use_alpha": false
+      },
+      {
+        "slot": 4,
+        "texture": {
+          "package": "T_ADEN",
+          "object": "AG_001",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "T_ADEN"
+          ],
+          "raw": -56
+        },
+        "alpha_map": {
+          "package": "T_19_17",
+          "object": "19_17_G3",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Height",
+            "T_19_17"
+          ],
+          "raw": -55
+        },
+        "u_scale": 1.0,
+        "v_scale": 1.0,
+        "u_pan": 0.0,
+        "v_pan": 0.0,
+        "texture_map_axis": 0,
+        "texture_rotation": 0.0,
+        "layer_rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          32.0,
+          32.0,
+          76.0
+        ],
+        "terrain_matrix": {
+          "XPlane": {
+            "W": 0.0,
+            "X": 0.0078125,
+            "Y": 0.0,
+            "Z": 0.0
+          },
+          "YPlane": {
+            "W": 0.0,
+            "X": 0.0,
+            "Y": 0.0078125,
+            "Z": 0.0
+          },
+          "ZPlane": {
+            "W": 0.0,
+            "X": 0.0,
+            "Y": 0.0,
+            "Z": 3.3684210777282715
+          },
+          "WPlane": {
+            "W": 1.0,
+            "X": 0.015625,
+            "Y": 0.015625,
+            "Z": 377922.84375
+          }
+        },
+        "k_friction": 32768.0,
+        "k_restitution": -9567.0517578125,
+        "layer_weight_map": 0,
+        "use_alpha": false
+      },
+      {
+        "slot": 5,
+        "texture": {
+          "package": "T_texture",
+          "object": "g_01",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Texture",
+            "T_texture"
+          ],
+          "raw": -20
+        },
+        "alpha_map": {
+          "package": "T_19_17",
+          "object": "19_17_G1",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Height",
+            "T_19_17"
+          ],
+          "raw": -54
+        },
+        "u_scale": 1.0,
+        "v_scale": 1.0,
+        "u_pan": 0.0,
+        "v_pan": 0.0,
+        "texture_map_axis": 0,
+        "texture_rotation": 0.0,
+        "layer_rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          32.0,
+          32.0,
+          76.0
+        ],
+        "terrain_matrix": {
+          "XPlane": {
+            "W": 0.0,
+            "X": 0.0078125,
+            "Y": 0.0,
+            "Z": 0.0
+          },
+          "YPlane": {
+            "W": 0.0,
+            "X": 0.0,
+            "Y": 0.0078125,
+            "Z": 0.0
+          },
+          "ZPlane": {
+            "W": 0.0,
+            "X": 0.0,
+            "Y": 0.0,
+            "Z": 3.3684210777282715
+          },
+          "WPlane": {
+            "W": 1.0,
+            "X": 0.015625,
+            "Y": 0.015625,
+            "Z": 377922.84375
+          }
+        },
+        "k_friction": 32768.0,
+        "k_restitution": -9567.0517578125,
+        "layer_weight_map": 0,
+        "use_alpha": false
+      },
+      {
+        "slot": 6,
+        "texture": {
+          "package": "T_ADEN",
+          "object": "AS_N_03",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "T_ADEN"
+          ],
+          "raw": -53
+        },
+        "alpha_map": {
+          "package": "T_19_17",
+          "object": "19_17_S1",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Height",
+            "T_19_17"
+          ],
+          "raw": -82
+        },
+        "u_scale": 1.0,
+        "v_scale": 1.0,
+        "u_pan": 0.0,
+        "v_pan": 0.0,
+        "texture_map_axis": 0,
+        "texture_rotation": 0.0,
+        "layer_rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          32.0,
+          32.0,
+          76.0
+        ],
+        "terrain_matrix": {
+          "XPlane": {
+            "W": 0.0,
+            "X": 0.0078125,
+            "Y": 0.0,
+            "Z": 0.0
+          },
+          "YPlane": {
+            "W": 0.0,
+            "X": 0.0,
+            "Y": 0.0078125,
+            "Z": 0.0
+          },
+          "ZPlane": {
+            "W": 0.0,
+            "X": 0.0,
+            "Y": 0.0,
+            "Z": 3.3684210777282715
+          },
+          "WPlane": {
+            "W": 1.0,
+            "X": 0.015625,
+            "Y": 0.015625,
+            "Z": 377922.84375
+          }
+        },
+        "k_friction": 32768.0,
+        "k_restitution": -9567.0517578125,
+        "layer_weight_map": 0,
+        "use_alpha": false
+      },
+      {
+        "slot": 7,
+        "texture": {
+          "package": "T_ADEN",
+          "object": "AC04",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "T_ADEN"
+          ],
+          "raw": -57
+        },
+        "alpha_map": {
+          "package": "T_19_17",
+          "object": "19_17_ST",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Height",
+            "T_19_17"
+          ],
+          "raw": -52
+        },
+        "u_scale": 2.0,
+        "v_scale": 2.0,
+        "u_pan": 0.0,
+        "v_pan": 0.0,
+        "texture_map_axis": 0,
+        "texture_rotation": 0.0,
+        "layer_rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          32.0,
+          32.0,
+          76.0
+        ],
+        "terrain_matrix": {
+          "XPlane": {
+            "W": 0.0,
+            "X": 0.00390625,
+            "Y": 0.0,
+            "Z": 0.0
+          },
+          "YPlane": {
+            "W": 0.0,
+            "X": 0.0,
+            "Y": 0.00390625,
+            "Z": 0.0
+          },
+          "ZPlane": {
+            "W": 0.0,
+            "X": 0.0,
+            "Y": 0.0,
+            "Z": 3.3684210777282715
+          },
+          "WPlane": {
+            "W": 1.0,
+            "X": 0.0078125,
+            "Y": 0.0078125,
+            "Z": 377922.84375
+          }
+        },
+        "k_friction": 32768.0,
+        "k_restitution": -9567.0517578125,
+        "layer_weight_map": 0,
+        "use_alpha": false
+      }
+    ],
+    "layer_count": 8,
+    "valid_layer_count": 8,
+    "quad_visibility_bitmap_b64": "//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8=",
+    "edge_turn_bitmap_b64": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAPAAADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPAPAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAPAfwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYAPwFAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAeAfwAAAAA4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAR4IBAAAAAHwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMDvfwAAAAAAOAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8P8PAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4/wcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP5HAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/wEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMD/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4H8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4HwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPwHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/gMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOAAAAAAAID/AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4AAAAAAAwP8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADwAAAAAADgfwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPAAAAAAAPg/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/B8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/DwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgH8GAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADQHwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPgPAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAA/AMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/AQAAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAAAAwP8AAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAID7fwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA9P8fAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD+/w8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP//AwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACA/3sAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAID3AQAAAAAAAAAAAAAAAAAAAAAAAAAAAIABAAAAAAAAgAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAMAAAAAAADAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAADwBwAAAAAAAMABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP4DAAAAAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAACA/wEAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOD/AAAAAAAAAHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8D8AAAAAAAAAfAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4DwAAwAcAAAB+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAPwBAADwMwAAAD8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAfgB4ADAAAACAHwAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8AP4BYAABAIAPAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgA/wEAQAAAgAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAID/AwIAAADAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4P8DHgAAAIABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4/wMSAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP7/ARkAAABwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//8BGAAAGDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAID//wAZAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgP9/ABgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADA/z8AGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOD/DwAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8P8DAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4/wAACgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP5/AAANAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/j8AgAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD+HwCgAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP4PAKABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/wcAwAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAID/AwDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4P8AAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADwDwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPgfAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/B8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD+HwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP8PAAAAAMABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACA/w8AAAAAwAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMD/BwAAAADgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8P8DAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4/wEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPz/AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/H8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD+fwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP4/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/g8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD8BwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPwDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAfAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAgx8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAODPDwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+O8HAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD+/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP8fAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAALc/x8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/z/DwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH5v8/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf2/z8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABvr/fwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAG+v9/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcAb8/z8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4Avz/PwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHwD/P8fAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/AL8/w8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD8A/j3BwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPwD+PMDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+AHgwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADwAWAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOAA+n0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8ID/fQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB44P//AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADz4//8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHv7/fwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP//9/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgIf//z8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAx///HwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAODx//8fAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8Pj//wcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB4/P8DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHz+/wEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHv7/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAO/z8AAAAAAAAAGAAAAAAAAAAAAAAAAAAAAAAAAAAAAA7/PwAAAAAAAAD/AAAAAAAAAAAAAAAAAAAAAAAAAAAAD/8fAAAAAAAAgP8BAAAAAAAAAAAAAAAAAAAAAAAAAACG/x8AAAAAAACA/wEAAAAAAAAAAAAAAAAAAAAAAAAAAIL/HwAAAAAAAID/AQAAAAAAAAAAAAAAAAAAAAAAAACAw/8PAAAAAAAAwP8DAAAAAAAAAAAAAAAAAAAAAAAAAADx/x8AAAAAAACA/wMAAAAAAAAAAAAAAAAAAAAAAAAAAP3/DwAAAAAAAID/AwAAAAAAAAAAAAAAAAAAAAAAAAAA/P8PAAAAAAAAgP8DAAAAAAAAAAAAAAAAAAAAAAAAAID+/wcAAAAAAACA/wcAAAAAAAAAAAAAAAAAAAAAAAAAAPz/BwAAAAAAAID/BwAAAAAAAAAAAAAAAAAAAAAAAAAA/P8DAAAAAAAAgP8HAAAAAAAAAAAAAAAAAAAAAAAAAACQ/wMAAAAAAADA/wcAAAAAAAAAAAAAAAAAAAAAAAAAAMD/AQAAAAAAAID/DwAAAAAAAAAAAAAAAAAAAAAAAAAAwP8AAAAAAAAAgP8PAAAAAAAAAAAAAAAAAAAAAAAAAACAPwAAAAAAAACA/w8AAAAAAAAAAAAAAAAAAAAAAAAAAIAPAAAAAAAAAMD/HwAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAA4P8fAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADg/w8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOD/DwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8P8PAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAADw/wcAAAAAAAAAAAAAAAAAAAAAAAAAHwAAAAAAAAAAAOD/AQAAAAAAAAAAAAAAAAAAAAAAAAD/AQAAAAAAAAAA4P8AAAAAAAAAAAAAAAAAAAAAAAAAgP8BAAAAAAAAAADgfwAAAAAAAAAAAAAAAAAAAAAAAACAfwAAAAAAAAAAAMA/AAAAAAAAAAAAAAAAAAAAAAAAAMD/AAAADAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAAAAAAwP8AAAAGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgfwAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMA/AACAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8B8AAMABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADwHwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPg/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+A8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD+HwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP4PAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/w8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAID/BwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgP8DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADA/wMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAID/AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAoP8BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPg/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/D8YAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4HwwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPgHBwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA9IcDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/4wEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/zAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACA/zkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/HgAAAAAAAAAAAAAsAAAAAAAAAAAAAAAAAAAAAAAAwP8HAAAAAAAAAAAAAH4AAAAAAAAAAAAAAAAAAAAAAADA/wAAAAAAAAAAAAAA/wAAAAAAAAAAAAAAAAAAAAAAAOD/AAAAAAAAAAAAAAD/AAAAAAAAAAAAAAAAAAAAAAAA7H8AAAAAAAAAAAAAAP8AAAAAAAAAAAAAAAAAAAAAAAD/fwAAAAAAAAAAAACAfwAAAAAAAAAAAAAAAAAAAAAAgP8fAAAAAAAAAAAAAMA/AAAAAAAAAAAAAAAAAAAAAACA/wYAAAAAAAAAAAAAwB8AAAAAAAAAAAAAAAAAAAAAAOD/AwAAAAAAAAAAAADgBwAAAAAAAAAAAAAAAAAAAAAA+P8DAAAAAAAAAAAAAOAHAAAAAAAAAAAAAAAAAAAAAAD47wAAAAAAAAAAAAAA4AMAAAAAAAAAAAAAAAAAAAAAAPw/AAAAAAAAAAAAAADAAQAAAAAAAAAAAAAAAAAAAAAA/gcAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAD+BwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP8BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAfgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+A8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4BwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPwHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+gMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAID/AwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgP8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAPwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIgfAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAvg8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD+AwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP8BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIB/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwD8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAHwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPAPAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8AcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4BwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPgBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/AMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/gEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPwBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8AEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPgDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADwAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAfAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+    "trailing_bytes": 262749
+  },
+  "dependencies": {
+    "meshes": {
+      "Aden_Colosseum": [
+        "track"
+      ],
+      "Aden_tree_S": [
+        "aden_Ctree001",
+        "aden_Ctree002",
+        "aden_Ctree003",
+        "aden_sapling000",
+        "aden_sapling01"
+      ],
+      "Broken_coloseum_S": [
+        "ruin_coloseum"
+      ],
+      "field_deco_S": [
+        "Aden_OmanStone003",
+        "Aden_OmanStone004",
+        "Aden_OmanStone005",
+        "aden_Omanstone001",
+        "aden_Omanstone002"
+      ]
+    },
+    "textures": {
+      "T_19_17": [
+        "19_17",
+        "19_17_G1",
+        "19_17_G2",
+        "19_17_G3",
+        "19_17_S",
+        "19_17_S1",
+        "19_17_ST",
+        "19_17_See"
+      ],
+      "T_ADEN": [
+        "AC04",
+        "AG_001",
+        "AG_N_02",
+        "AS_N_01",
+        "AS_N_02",
+        "AS_N_03"
+      ],
+      "T_texture": [
+        "g_01",
+        "layer0"
+      ],
+      "T_themepark": [
+        "17_16BG"
+      ]
+    }
+  }
+}

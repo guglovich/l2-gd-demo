@@ -1,0 +1,341 @@
+{
+  "asset": {
+    "generator": "UE Viewer (umodel) build 1573",
+    "version": "2.0"
+  },
+  "scene": 0,
+  "scenes": [
+    {
+      "nodes": [
+        0
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "Castle_Kent_in02",
+      "mesh": 0
+    }
+  ],
+  "materials": [
+    {
+      "name": "GL_CA_king02",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.3,
+          0.3,
+          0.3,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    },
+    {
+      "name": "GL_CA_king01",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.9,
+          0.3,
+          0.3,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    },
+    {
+      "name": "GL_CA_king10_sh",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.3,
+          0.9,
+          0.3,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    },
+    {
+      "name": "GL_CA_king03-1",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.3,
+          0.3,
+          0.9,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    }
+  ],
+  "meshes": [
+    {
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 1,
+            "NORMAL": 2,
+            "TANGENT": 3,
+            "TEXCOORD_0": 4
+          },
+          "indices": 0,
+          "material": 0
+        },
+        {
+          "attributes": {
+            "POSITION": 6,
+            "NORMAL": 7,
+            "TANGENT": 8,
+            "TEXCOORD_0": 9
+          },
+          "indices": 5,
+          "material": 2
+        },
+        {
+          "attributes": {
+            "POSITION": 11,
+            "NORMAL": 12,
+            "TANGENT": 13,
+            "TEXCOORD_0": 14
+          },
+          "indices": 10,
+          "material": 3
+        }
+      ],
+      "name": "Castle_Kent_in02"
+    }
+  ],
+  "buffers": [
+    {
+      "uri": "Castle_Kent_in02.bin",
+      "byteLength": 11952
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 0,
+      "byteOffset": 0,
+      "byteLength": 420
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 420,
+      "byteLength": 1584
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 2004,
+      "byteLength": 1584
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 3588,
+      "byteLength": 2112
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 5700,
+      "byteLength": 1056
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 6756,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 6756,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 6756,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 6756,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 6756,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 6756,
+      "byteLength": 348
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 7104,
+      "byteLength": 1008
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 8112,
+      "byteLength": 1008
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 9120,
+      "byteLength": 1344
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 10464,
+      "byteLength": 672
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 11136,
+      "byteLength": 48
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 11184,
+      "byteLength": 192
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 11376,
+      "byteLength": 192
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 11568,
+      "byteLength": 256
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 11824,
+      "byteLength": 128
+    }
+  ],
+  "accessors": [
+    {
+      "bufferView": 0,
+      "componentType": 5123,
+      "count": 210,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 1,
+      "min": [
+        -0.415347,
+        -1.07362,
+        -3.67823
+      ],
+      "max": [
+        0.411513,
+        -0.833139,
+        2.85891
+      ],
+      "componentType": 5126,
+      "count": 132,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 2,
+      "componentType": 5126,
+      "count": 132,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 3,
+      "componentType": 5126,
+      "count": 132,
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 4,
+      "componentType": 5126,
+      "count": 132,
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 10,
+      "componentType": 5123,
+      "count": 174,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 11,
+      "min": [
+        -0.888154,
+        -0.918767,
+        2.83322
+      ],
+      "max": [
+        0.888154,
+        1.07362,
+        2.864
+      ],
+      "componentType": 5126,
+      "count": 84,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 12,
+      "componentType": 5126,
+      "count": 84,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 13,
+      "componentType": 5126,
+      "count": 84,
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 14,
+      "componentType": 5126,
+      "count": 84,
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 15,
+      "componentType": 5123,
+      "count": 24,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 16,
+      "min": [
+        -0.459003,
+        -0.918634,
+        2.22252
+      ],
+      "max": [
+        0.458335,
+        -0.898215,
+        3.10823
+      ],
+      "componentType": 5126,
+      "count": 16,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 17,
+      "componentType": 5126,
+      "count": 16,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 18,
+      "componentType": 5126,
+      "count": 16,
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 19,
+      "componentType": 5126,
+      "count": 16,
+      "type": "VEC2"
+    }
+  ]
+}

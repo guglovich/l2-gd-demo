@@ -1,0 +1,379 @@
+{
+  "asset": {
+    "generator": "UE Viewer (umodel) build 1573",
+    "version": "2.0"
+  },
+  "scene": 0,
+  "scenes": [
+    {
+      "nodes": [
+        0
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "human_castle_ruin05",
+      "mesh": 0
+    }
+  ],
+  "materials": [
+    {
+      "name": "castle_ruin01",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.3,
+          0.3,
+          0.3,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    },
+    {
+      "name": "castle_ruin02",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.9,
+          0.3,
+          0.3,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    },
+    {
+      "name": "dummy_material_2",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.3,
+          0.9,
+          0.3,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    },
+    {
+      "name": "dummy_material_3",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.3,
+          0.3,
+          0.9,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    },
+    {
+      "name": "castle_ruin05",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.9,
+          0.9,
+          0.9,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    }
+  ],
+  "meshes": [
+    {
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 1,
+            "NORMAL": 2,
+            "TANGENT": 3,
+            "TEXCOORD_0": 4
+          },
+          "indices": 0,
+          "material": 0
+        },
+        {
+          "attributes": {
+            "POSITION": 6,
+            "NORMAL": 7,
+            "TANGENT": 8,
+            "TEXCOORD_0": 9
+          },
+          "indices": 5,
+          "material": 1
+        },
+        {
+          "attributes": {
+            "POSITION": 11,
+            "NORMAL": 12,
+            "TANGENT": 13,
+            "TEXCOORD_0": 14
+          },
+          "indices": 10,
+          "material": 4
+        }
+      ],
+      "name": "human_castle_ruin05"
+    }
+  ],
+  "buffers": [
+    {
+      "uri": "human_castle_ruin05.bin",
+      "byteLength": 34320
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 0,
+      "byteOffset": 0,
+      "byteLength": 732
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 732,
+      "byteLength": 3840
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 4572,
+      "byteLength": 3840
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 8412,
+      "byteLength": 5120
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 13532,
+      "byteLength": 2560
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 16092,
+      "byteLength": 180
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 16272,
+      "byteLength": 744
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 17016,
+      "byteLength": 744
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 17760,
+      "byteLength": 992
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 18752,
+      "byteLength": 496
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 19248,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 19248,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 19248,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 19248,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 19248,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 19248,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 19248,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 19248,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 19248,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 19248,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 19248,
+      "byteLength": 768
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 20016,
+      "byteLength": 3576
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 23592,
+      "byteLength": 3576
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 27168,
+      "byteLength": 4768
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 31936,
+      "byteLength": 2384
+    }
+  ],
+  "accessors": [
+    {
+      "bufferView": 0,
+      "componentType": 5123,
+      "count": 366,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 1,
+      "min": [
+        -2.19174,
+        0.643783,
+        -0.444486
+      ],
+      "max": [
+        2.2115,
+        5.51335,
+        0.171243
+      ],
+      "componentType": 5126,
+      "count": 320,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 2,
+      "componentType": 5126,
+      "count": 320,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 3,
+      "componentType": 5126,
+      "count": 320,
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 4,
+      "componentType": 5126,
+      "count": 320,
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 5,
+      "componentType": 5123,
+      "count": 90,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 6,
+      "min": [
+        -2.34983,
+        -0.006863,
+        -0.362882
+      ],
+      "max": [
+        1.93231,
+        1.97636,
+        0.16464
+      ],
+      "componentType": 5126,
+      "count": 62,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 7,
+      "componentType": 5126,
+      "count": 62,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 8,
+      "componentType": 5126,
+      "count": 62,
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 9,
+      "componentType": 5126,
+      "count": 62,
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 20,
+      "componentType": 5123,
+      "count": 384,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 21,
+      "min": [
+        -2.34983,
+        -0.006863,
+        -0.444486
+      ],
+      "max": [
+        2.24937,
+        5.51335,
+        0.166226
+      ],
+      "componentType": 5126,
+      "count": 298,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 22,
+      "componentType": 5126,
+      "count": 298,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 23,
+      "componentType": 5126,
+      "count": 298,
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 24,
+      "componentType": 5126,
+      "count": 298,
+      "type": "VEC2"
+    }
+  ]
+}

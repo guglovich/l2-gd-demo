@@ -1,0 +1,215 @@
+{
+  "asset": {
+    "generator": "UE Viewer (umodel) build 1573",
+    "version": "2.0"
+  },
+  "scene": 0,
+  "scenes": [
+    {
+      "nodes": [
+        0
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "oren_crumadungeon_add01",
+      "mesh": 0
+    }
+  ],
+  "materials": [
+    {
+      "name": "cm_dg_deco2_sh",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.3,
+          0.3,
+          0.3,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    },
+    {
+      "name": "cm_dg_deco6a_sh",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.9,
+          0.3,
+          0.3,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    }
+  ],
+  "meshes": [
+    {
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 1,
+            "NORMAL": 2,
+            "TANGENT": 3,
+            "TEXCOORD_0": 4
+          },
+          "indices": 0,
+          "material": 0
+        },
+        {
+          "attributes": {
+            "POSITION": 6,
+            "NORMAL": 7,
+            "TANGENT": 8,
+            "TEXCOORD_0": 9
+          },
+          "indices": 5,
+          "material": 1
+        }
+      ],
+      "name": "oren_crumadungeon_add01"
+    }
+  ],
+  "buffers": [
+    {
+      "uri": "oren_crumadungeon_add01.bin",
+      "byteLength": 3576
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 0,
+      "byteOffset": 0,
+      "byteLength": 72
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 72,
+      "byteLength": 144
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 216,
+      "byteLength": 144
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 360,
+      "byteLength": 192
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 552,
+      "byteLength": 96
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 648,
+      "byteLength": 240
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 888,
+      "byteLength": 672
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1560,
+      "byteLength": 672
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 2232,
+      "byteLength": 896
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 3128,
+      "byteLength": 448
+    }
+  ],
+  "accessors": [
+    {
+      "bufferView": 0,
+      "componentType": 5123,
+      "count": 36,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 1,
+      "min": [
+        -1.64683,
+        0.005648,
+        -0.080941
+      ],
+      "max": [
+        1.63913,
+        0.005648,
+        0.081791
+      ],
+      "componentType": 5126,
+      "count": 12,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 2,
+      "componentType": 5126,
+      "count": 12,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 3,
+      "componentType": 5126,
+      "count": 12,
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 4,
+      "componentType": 5126,
+      "count": 12,
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 5,
+      "componentType": 5123,
+      "count": 120,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 6,
+      "min": [
+        -1.7293,
+        -0.005648,
+        -0.184207
+      ],
+      "max": [
+        1.7293,
+        0.005648,
+        0.184207
+      ],
+      "componentType": 5126,
+      "count": 56,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 7,
+      "componentType": 5126,
+      "count": 56,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 8,
+      "componentType": 5126,
+      "count": 56,
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 9,
+      "componentType": 5126,
+      "count": 56,
+      "type": "VEC2"
+    }
+  ]
+}

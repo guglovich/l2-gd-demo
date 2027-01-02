@@ -104,6 +104,13 @@ def _canonical_ref(ref: dict | None, pool: PackageSet) -> dict | None:
     }
 
 
+# DEVLOG-222: an optional hook the pipeline installs — "stage <package> and
+# return its decrypted path". A neighbour's TerrainMap can live in a package
+# named after ANOTHER tile (15_21's heightmap is T_15_20.utx); the pipeline
+# stages only t_<neighbor> up front, so the reader asks the hook on a miss.
+STAGE_HOOK = None
+
+
 def _read_height_texture(
     pool: PackageSet,
     ref: dict,
@@ -111,6 +118,11 @@ def _read_height_texture(
     context: str,
 ) -> tuple[np.ndarray, int, int]:
     package = pool.get(ref["package"])
+    if package is None and STAGE_HOOK is not None:
+        staged = STAGE_HOOK(ref["package"])
+        if staged:
+            pool.add_path(staged)
+            package = pool.get(ref["package"])
     if package is None:
         raise AssetError(f"{context}: heightmap package is not staged: {ref['package']}")
     index = package.export_by_name(ref["object"], "Texture")

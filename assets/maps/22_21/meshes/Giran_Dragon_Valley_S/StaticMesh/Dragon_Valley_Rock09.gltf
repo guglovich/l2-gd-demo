@@ -1,0 +1,215 @@
+{
+  "asset": {
+    "generator": "UE Viewer (umodel) build 1573",
+    "version": "2.0"
+  },
+  "scene": 0,
+  "scenes": [
+    {
+      "nodes": [
+        0
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "Dragon_Valley_Rock09",
+      "mesh": 0
+    }
+  ],
+  "materials": [
+    {
+      "name": "dv_wall01",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.3,
+          0.3,
+          0.3,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    },
+    {
+      "name": "dv_wall02",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.9,
+          0.3,
+          0.3,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    }
+  ],
+  "meshes": [
+    {
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 1,
+            "NORMAL": 2,
+            "TANGENT": 3,
+            "TEXCOORD_0": 4
+          },
+          "indices": 0,
+          "material": 0
+        },
+        {
+          "attributes": {
+            "POSITION": 6,
+            "NORMAL": 7,
+            "TANGENT": 8,
+            "TEXCOORD_0": 9
+          },
+          "indices": 5,
+          "material": 1
+        }
+      ],
+      "name": "Dragon_Valley_Rock09"
+    }
+  ],
+  "buffers": [
+    {
+      "uri": "Dragon_Valley_Rock09.bin",
+      "byteLength": 8888
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 0,
+      "byteOffset": 0,
+      "byteLength": 368
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 368,
+      "byteLength": 1356
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1724,
+      "byteLength": 1356
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 3080,
+      "byteLength": 1808
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 4888,
+      "byteLength": 904
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 5792,
+      "byteLength": 216
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 6008,
+      "byteLength": 720
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 6728,
+      "byteLength": 720
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 7448,
+      "byteLength": 960
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 8408,
+      "byteLength": 480
+    }
+  ],
+  "accessors": [
+    {
+      "bufferView": 0,
+      "componentType": 5123,
+      "count": 183,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 1,
+      "min": [
+        -1.41198,
+        -7.4096,
+        -2.35208
+      ],
+      "max": [
+        1.41199,
+        7.4096,
+        2.35207
+      ],
+      "componentType": 5126,
+      "count": 113,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 2,
+      "componentType": 5126,
+      "count": 113,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 3,
+      "componentType": 5126,
+      "count": 113,
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 4,
+      "componentType": 5126,
+      "count": 113,
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 5,
+      "componentType": 5123,
+      "count": 108,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 6,
+      "min": [
+        -1.08085,
+        -7.4096,
+        -0.386308
+      ],
+      "max": [
+        1.08085,
+        -0.525266,
+        2.35207
+      ],
+      "componentType": 5126,
+      "count": 60,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 7,
+      "componentType": 5126,
+      "count": 60,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 8,
+      "componentType": 5126,
+      "count": 60,
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 9,
+      "componentType": 5126,
+      "count": 60,
+      "type": "VEC2"
+    }
+  ]
+}

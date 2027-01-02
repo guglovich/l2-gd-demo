@@ -1,0 +1,303 @@
+{
+  "asset": {
+    "generator": "UE Viewer (umodel) build 1573",
+    "version": "2.0"
+  },
+  "scene": 0,
+  "scenes": [
+    {
+      "nodes": [
+        0
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "Dragon_Valley_Bridge01",
+      "mesh": 0
+    }
+  ],
+  "materials": [
+    {
+      "name": "dv_wall01",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.3,
+          0.3,
+          0.3,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    },
+    {
+      "name": "dv_bg01",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.9,
+          0.3,
+          0.3,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    },
+    {
+      "name": "dv_wall02",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.3,
+          0.9,
+          0.3,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    }
+  ],
+  "meshes": [
+    {
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 1,
+            "NORMAL": 2,
+            "TANGENT": 3,
+            "TEXCOORD_0": 4
+          },
+          "indices": 0,
+          "material": 0
+        },
+        {
+          "attributes": {
+            "POSITION": 6,
+            "NORMAL": 7,
+            "TANGENT": 8,
+            "TEXCOORD_0": 9
+          },
+          "indices": 5,
+          "material": 1
+        },
+        {
+          "attributes": {
+            "POSITION": 11,
+            "NORMAL": 12,
+            "TANGENT": 13,
+            "TEXCOORD_0": 14
+          },
+          "indices": 10,
+          "material": 2
+        }
+      ],
+      "name": "Dragon_Valley_Bridge01"
+    }
+  ],
+  "buffers": [
+    {
+      "uri": "Dragon_Valley_Bridge01.bin",
+      "byteLength": 34232
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 0,
+      "byteOffset": 0,
+      "byteLength": 896
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 896,
+      "byteLength": 4140
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 5036,
+      "byteLength": 4140
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 9176,
+      "byteLength": 5520
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 14696,
+      "byteLength": 2760
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 17456,
+      "byteLength": 336
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 17792,
+      "byteLength": 1620
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 19412,
+      "byteLength": 1620
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 21032,
+      "byteLength": 2160
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 23192,
+      "byteLength": 1080
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 24272,
+      "byteLength": 408
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 24680,
+      "byteLength": 2388
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 27068,
+      "byteLength": 2388
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 29456,
+      "byteLength": 3184
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 32640,
+      "byteLength": 1592
+    }
+  ],
+  "accessors": [
+    {
+      "bufferView": 0,
+      "componentType": 5123,
+      "count": 447,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 1,
+      "min": [
+        -3.15881,
+        -0.211392,
+        -11.5353
+      ],
+      "max": [
+        3.23344,
+        3.81247,
+        11.5353
+      ],
+      "componentType": 5126,
+      "count": 345,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 2,
+      "componentType": 5126,
+      "count": 345,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 3,
+      "componentType": 5126,
+      "count": 345,
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 4,
+      "componentType": 5126,
+      "count": 345,
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 5,
+      "componentType": 5123,
+      "count": 168,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 6,
+      "min": [
+        -2.86621,
+        3.10391,
+        -11.5353
+      ],
+      "max": [
+        2.86621,
+        3.81247,
+        11.5353
+      ],
+      "componentType": 5126,
+      "count": 135,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 7,
+      "componentType": 5126,
+      "count": 135,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 8,
+      "componentType": 5126,
+      "count": 135,
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 9,
+      "componentType": 5126,
+      "count": 135,
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 10,
+      "componentType": 5123,
+      "count": 204,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 11,
+      "min": [
+        -2.49443,
+        -2.71217,
+        -11.5353
+      ],
+      "max": [
+        2.49443,
+        1.91989,
+        11.5352
+      ],
+      "componentType": 5126,
+      "count": 199,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 12,
+      "componentType": 5126,
+      "count": 199,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 13,
+      "componentType": 5126,
+      "count": 199,
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 14,
+      "componentType": 5126,
+      "count": 199,
+      "type": "VEC2"
+    }
+  ]
+}

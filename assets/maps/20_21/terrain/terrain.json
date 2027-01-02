@@ -1,0 +1,718 @@
+{
+  "schema": "l2-terrain-export-v1",
+  "map": "20_21",
+  "terrain_info": "TerrainInfo0",
+  "source_height_size": [
+    256,
+    256
+  ],
+  "height_world_size": [
+    257,
+    257
+  ],
+  "cell_size_game_xy": [
+    128.0,
+    128.0
+  ],
+  "origin_game_xy": [
+    0.0,
+    98304.0
+  ],
+  "origin_game_z": -9567.348724365234,
+  "extent_game_xy": [
+    32768.0,
+    32768.0
+  ],
+  "terrain_scale": [
+    128.0,
+    128.0,
+    76.0
+  ],
+  "location": [
+    16384.0,
+    114688.0,
+    160.65127563476562
+  ],
+  "map_x": 20,
+  "map_y": 21,
+  "height_encoding": "float32-le",
+  "height_semantics": "absolute-game-z",
+  "row_order": "increasing-game-y",
+  "column_order": "increasing-game-x",
+  "surface_present_encoding": "uint8-0-hole-1-surface",
+  "edge_turn_encoding": "uint8-0-or-1",
+  "border_policy": "sample-neighbours-in-world-coordinates",
+  "clamped_border_samples": 0,
+  "visible_quad_count": 65494,
+  "hole_quad_count": 42,
+  "edge_turn_quad_count": 4424,
+  "height_min": -4086.1455078125,
+  "height_max": -1016.3487548828125,
+  "layers": [
+    {
+      "slot": 0,
+      "texture": {
+        "package": "T_texture",
+        "owner": "T_texture",
+        "object": "Base",
+        "class": "Texture",
+        "kind": "import",
+        "outer_chain": [
+          "Texture",
+          "T_texture"
+        ]
+      },
+      "mask": {
+        "package": "T_texture",
+        "owner": "T_texture",
+        "object": "layer0",
+        "class": "Texture",
+        "kind": "import",
+        "outer_chain": [
+          "Texture",
+          "T_texture"
+        ]
+      },
+      "u_scale": 1.0,
+      "v_scale": 1.0,
+      "u_pan": 0.0,
+      "v_pan": 0.0,
+      "texture_map_axis": 0,
+      "texture_rotation": 0.0,
+      "layer_rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        128.0,
+        128.0,
+        76.0
+      ],
+      "use_alpha": false,
+      "mapping": {
+        "verified": true,
+        "uv_scale": [
+          0.015625,
+          0.015625
+        ],
+        "uv_offset": [
+          -0.0,
+          -1536.0
+        ],
+        "mask_uv": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "slot": 1,
+      "texture": {
+        "package": "t_dion",
+        "owner": "T_Dion",
+        "object": "DI_S6",
+        "class": "Texture",
+        "kind": "import",
+        "outer_chain": [
+          "T_Dion"
+        ]
+      },
+      "mask": {
+        "package": "T_20_21",
+        "owner": "T_20_21",
+        "object": "20_21_S",
+        "class": "Texture",
+        "kind": "import",
+        "outer_chain": [
+          "Height",
+          "T_20_21"
+        ]
+      },
+      "u_scale": 1.0,
+      "v_scale": 1.0,
+      "u_pan": 0.0,
+      "v_pan": 0.0,
+      "texture_map_axis": 0,
+      "texture_rotation": 0.0,
+      "layer_rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        32.0,
+        32.0,
+        76.0
+      ],
+      "use_alpha": false,
+      "mapping": {
+        "verified": true,
+        "uv_scale": [
+          0.00390625,
+          0.00390625
+        ],
+        "uv_offset": [
+          -0.0,
+          -384.0
+        ],
+        "mask_uv": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "slot": 2,
+      "texture": {
+        "package": "t_dion",
+        "owner": "T_Dion",
+        "object": "DI_G3",
+        "class": "Texture",
+        "kind": "import",
+        "outer_chain": [
+          "T_Dion"
+        ]
+      },
+      "mask": {
+        "package": "T_20_21",
+        "owner": "T_20_21",
+        "object": "20_21_S2",
+        "class": "Texture",
+        "kind": "import",
+        "outer_chain": [
+          "Height",
+          "T_20_21"
+        ]
+      },
+      "u_scale": 1.0,
+      "v_scale": 1.0,
+      "u_pan": 0.0,
+      "v_pan": 0.0,
+      "texture_map_axis": 0,
+      "texture_rotation": 0.0,
+      "layer_rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        32.0,
+        32.0,
+        76.0
+      ],
+      "use_alpha": false,
+      "mapping": {
+        "verified": true,
+        "uv_scale": [
+          0.00390625,
+          0.00390625
+        ],
+        "uv_offset": [
+          -0.0,
+          -384.0
+        ],
+        "mask_uv": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "slot": 3,
+      "texture": {
+        "package": "t_dion",
+        "owner": "T_Dion",
+        "object": "DI_G5",
+        "class": "Texture",
+        "kind": "import",
+        "outer_chain": [
+          "T_Dion"
+        ]
+      },
+      "mask": {
+        "package": "T_20_21",
+        "owner": "T_20_21",
+        "object": "20_21_S1",
+        "class": "Texture",
+        "kind": "import",
+        "outer_chain": [
+          "Height",
+          "T_20_21"
+        ]
+      },
+      "u_scale": 1.0,
+      "v_scale": 1.0,
+      "u_pan": 0.0,
+      "v_pan": 0.0,
+      "texture_map_axis": 0,
+      "texture_rotation": 0.0,
+      "layer_rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        32.0,
+        32.0,
+        76.0
+      ],
+      "use_alpha": false,
+      "mapping": {
+        "verified": true,
+        "uv_scale": [
+          0.00390625,
+          0.00390625
+        ],
+        "uv_offset": [
+          -0.0,
+          -384.0
+        ],
+        "mask_uv": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "slot": 4,
+      "texture": {
+        "package": "t_dion",
+        "owner": "T_Dion",
+        "object": "DI_G6",
+        "class": "Texture",
+        "kind": "import",
+        "outer_chain": [
+          "T_Dion"
+        ]
+      },
+      "mask": {
+        "package": "T_20_21",
+        "owner": "T_20_21",
+        "object": "20_21_G2",
+        "class": "Texture",
+        "kind": "import",
+        "outer_chain": [
+          "Height",
+          "T_20_21"
+        ]
+      },
+      "u_scale": 1.0,
+      "v_scale": 1.0,
+      "u_pan": 0.0,
+      "v_pan": 0.0,
+      "texture_map_axis": 0,
+      "texture_rotation": 0.0,
+      "layer_rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        32.0,
+        32.0,
+        76.0
+      ],
+      "use_alpha": false,
+      "mapping": {
+        "verified": true,
+        "uv_scale": [
+          0.00390625,
+          0.00390625
+        ],
+        "uv_offset": [
+          -0.0,
+          -384.0
+        ],
+        "mask_uv": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "slot": 5,
+      "texture": {
+        "package": "t_dion",
+        "owner": "T_Dion",
+        "object": "DI_G4",
+        "class": "Texture",
+        "kind": "import",
+        "outer_chain": [
+          "T_Dion"
+        ]
+      },
+      "mask": {
+        "package": "T_20_21",
+        "owner": "T_20_21",
+        "object": "20_21_G1",
+        "class": "Texture",
+        "kind": "import",
+        "outer_chain": [
+          "Height",
+          "T_20_21"
+        ]
+      },
+      "u_scale": 1.0,
+      "v_scale": 1.0,
+      "u_pan": 0.0,
+      "v_pan": 0.0,
+      "texture_map_axis": 0,
+      "texture_rotation": 0.0,
+      "layer_rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        32.0,
+        32.0,
+        76.0
+      ],
+      "use_alpha": false,
+      "mapping": {
+        "verified": true,
+        "uv_scale": [
+          0.00390625,
+          0.00390625
+        ],
+        "uv_offset": [
+          -0.0,
+          -384.0
+        ],
+        "mask_uv": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "slot": 6,
+      "texture": {
+        "package": "t_dion",
+        "owner": "T_Dion",
+        "object": "DI_C3",
+        "class": "Texture",
+        "kind": "import",
+        "outer_chain": [
+          "T_Dion"
+        ]
+      },
+      "mask": {
+        "package": "T_20_21",
+        "owner": "T_20_21",
+        "object": "20_21_C",
+        "class": "Texture",
+        "kind": "import",
+        "outer_chain": [
+          "Height",
+          "T_20_21"
+        ]
+      },
+      "u_scale": 3.0,
+      "v_scale": 3.0,
+      "u_pan": 0.0,
+      "v_pan": 0.0,
+      "texture_map_axis": 0,
+      "texture_rotation": 0.0,
+      "layer_rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        128.0,
+        128.0,
+        76.0
+      ],
+      "use_alpha": true,
+      "mapping": {
+        "verified": true,
+        "uv_scale": [
+          0.005208333333333333,
+          0.005208333333333333
+        ],
+        "uv_offset": [
+          -0.0,
+          -512.0
+        ],
+        "mask_uv": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "slot": 7,
+      "texture": {
+        "package": "t_dion",
+        "owner": "T_Dion",
+        "object": "DI_C4",
+        "class": "Texture",
+        "kind": "import",
+        "outer_chain": [
+          "T_Dion"
+        ]
+      },
+      "mask": {
+        "package": "T_20_21",
+        "owner": "T_20_21",
+        "object": "20_21_C1",
+        "class": "Texture",
+        "kind": "import",
+        "outer_chain": [
+          "Height",
+          "T_20_21"
+        ]
+      },
+      "u_scale": 1.0,
+      "v_scale": 1.0,
+      "u_pan": 0.0,
+      "v_pan": 0.0,
+      "texture_map_axis": 0,
+      "texture_rotation": 0.0,
+      "layer_rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        32.0,
+        32.0,
+        76.0
+      ],
+      "use_alpha": false,
+      "mapping": {
+        "verified": true,
+        "uv_scale": [
+          0.00390625,
+          0.00390625
+        ],
+        "uv_offset": [
+          -0.0,
+          -384.0
+        ],
+        "mask_uv": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "slot": 8,
+      "texture": {
+        "package": "t_dion",
+        "owner": "T_Dion",
+        "object": "DI_G8",
+        "class": "Texture",
+        "kind": "import",
+        "outer_chain": [
+          "T_Dion"
+        ]
+      },
+      "mask": {
+        "package": "T_20_21",
+        "owner": "T_20_21",
+        "object": "20_21_G",
+        "class": "Texture",
+        "kind": "import",
+        "outer_chain": [
+          "Height",
+          "T_20_21"
+        ]
+      },
+      "u_scale": 1.0,
+      "v_scale": 1.0,
+      "u_pan": 0.0,
+      "v_pan": 0.0,
+      "texture_map_axis": 0,
+      "texture_rotation": 0.0,
+      "layer_rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        64.0,
+        64.0,
+        76.0
+      ],
+      "use_alpha": false,
+      "mapping": {
+        "verified": true,
+        "uv_scale": [
+          0.0078125,
+          0.0078125
+        ],
+        "uv_offset": [
+          -0.0,
+          -768.0
+        ],
+        "mask_uv": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  ],
+  "warnings": [],
+  "neighbours": [
+    {
+      "map": "19_20",
+      "origin": [
+        -32768.0,
+        65536.0,
+        -9567.348739624023
+      ],
+      "scale": [
+        128.0,
+        128.0,
+        0.296875
+      ],
+      "terrain_info": "TerrainInfo0"
+    },
+    {
+      "map": "19_21",
+      "origin": [
+        -32768.0,
+        98304.0,
+        -9567.348739624023
+      ],
+      "scale": [
+        128.0,
+        128.0,
+        0.296875
+      ],
+      "terrain_info": "TerrainInfo0"
+    },
+    {
+      "map": "19_22",
+      "origin": [
+        -32768.0,
+        131072.0,
+        -9567.348739624023
+      ],
+      "scale": [
+        128.0,
+        128.0,
+        0.296875
+      ],
+      "terrain_info": "TerrainInfo0"
+    },
+    {
+      "map": "20_20",
+      "origin": [
+        0.0,
+        65536.0,
+        -9567.348739624023
+      ],
+      "scale": [
+        128.0,
+        128.0,
+        0.296875
+      ],
+      "terrain_info": "TerrainInfo0"
+    },
+    {
+      "map": "20_22",
+      "origin": [
+        0.0,
+        131072.0,
+        -9567.348724365234
+      ],
+      "scale": [
+        128.0,
+        128.0,
+        0.296875
+      ],
+      "terrain_info": "TerrainInfo0"
+    },
+    {
+      "map": "21_20",
+      "origin": [
+        32768.0,
+        65536.0,
+        -9567.348724365234
+      ],
+      "scale": [
+        128.0,
+        128.0,
+        0.296875
+      ],
+      "terrain_info": "TerrainInfo0"
+    },
+    {
+      "map": "21_21",
+      "origin": [
+        32768.0,
+        98304.0,
+        -9566.348724365234
+      ],
+      "scale": [
+        128.0,
+        128.0,
+        0.296875
+      ],
+      "terrain_info": "TerrainInfo0"
+    },
+    {
+      "map": "21_22",
+      "origin": [
+        32768.0,
+        131072.0,
+        -9567.348724365234
+      ],
+      "scale": [
+        128.0,
+        128.0,
+        0.296875
+      ],
+      "terrain_info": "TerrainInfo0"
+    }
+  ],
+  "files": {
+    "height_source_g16": {
+      "path": "tmp/l2/20_21/terrain/height_source_g16.raw",
+      "sha256": "8350ef7b55a52e9f18458c8868c8a423ac2a87206bb6511534eb0290c28577d1",
+      "size": 131072
+    },
+    "height_world_f32": {
+      "path": "tmp/l2/20_21/terrain/height_world_f32.raw",
+      "sha256": "55e12148711f7b82b1e2a672dd85dd50dee54cb6aa26c0992813fc262fdd7112",
+      "size": 264196
+    },
+    "surface_present_u8": {
+      "path": "tmp/l2/20_21/terrain/surface_present_u8.raw",
+      "sha256": "6ed78152c1651e027d9fd422fb62525c1e922950a22550d314294920c1a12eb2",
+      "size": 65536
+    },
+    "edge_turn_u8": {
+      "path": "tmp/l2/20_21/terrain/edge_turn_u8.raw",
+      "sha256": "89e6ddc1232850194d12b97c3daae12b578e13a14cb3ed81743a8fd464ac4ccc",
+      "size": 65536
+    },
+    "heightmap_preview_png": {
+      "path": "tmp/l2/20_21/terrain/heightmap_preview.png",
+      "sha256": "aaeae874c12525741dd45951ab7da7b9f10c3237bcac25df1ce411b1b77d861b",
+      "size": 21578
+    }
+  }
+}

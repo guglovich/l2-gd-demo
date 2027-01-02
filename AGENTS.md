@@ -360,6 +360,17 @@ Details: `Docs/craft-anything.md`.
   next to the full world.
 - A headless `L2_TRACE_RAY` on the 17-tile world exceeds a 200 s timeout
   (rc=124) and prints nothing — never read it as "no hit".
+- **An UNSET `sampler2D` uniform samples WHITE (DEVLOG-222).** A shader
+  with a fixed number of optional slots must have EVERY slot bound — the
+  terrain shader's `mask_6`/`mask_7` stayed unset on the 6-layer 16_21,
+  `mw = 1.0` mixed the white default in, and the whole tile rendered as a
+  white square (98.6% near-white pixels). `world.gd` binds a solid black
+  texture into every unused slot (`_black_texture()`); the terrain shader
+  now carries 12 layer slots (the client maps have 6..12 layers).
+- `tools/capture.sh` renders ONE frame per boot; for a per-tile survey use
+  the multi-view diagnostic `tmp/trace_222/views.gd` (hidden gamescope run,
+  the diagnostic camera per view, the near-white fraction + the bottom-half
+  mean colour per view) — numbers, no picture reading.
 - `PackedByteArray` (from `Image.get_data()`) has no `get_pixel()`; use
   `Image.get_pixel(x, y)` directly on the `Image`.
 - GDScript has no accessible enum path for material blend modes
@@ -410,10 +421,29 @@ Details: `Docs/craft-anything.md`.
   samples = a real seam (18_19 stood 215 u off 18_20 until both were
   rebuilt together; "the neighbour heightmap is absent" in an old entry is
   a claim — `ls` the `T_<x>_<y>.utx` first). After any tile build run
-  `python3 -m tools.l2strict seams` (exit 1 on a seam > 0.5 u or any
-  clamp; the 17 built tiles = 23 seams, all 0.00). Then: the `TILES`
-  entry in `scripts/world.gd`, the gates in `verify.py`, a fresh import,
-  and the boot accounting (statics = foliage + placed).
+  `python3 -m tools.l2strict seams` (exit 1 on a seam > 0.5 u or a clamp
+  where a built neighbour exists; the 38 built tiles = 61 seams, all 0.00;
+  the block-edge clamps of 15_20/15_21 are listed separately). Then: the
+  `TILES` entry in `scripts/world.gd`, the gates in `verify.py`, a fresh
+  import, and the boot accounting (statics = foliage + placed).
+- **The level BSP is part of "the tile is built" (DEVLOG-222).** After
+  `build`, run `python3 -m tools.l2strict bsp --source-root /Games/ElmoreX3
+  --work-dir tmp/l2/<map> --map <map> --assets-dir assets/maps/<map>`. It
+  writes `shader_diffuse.json`, `levelbsp.json`, `bsp.json`, `meshes_bsp/`
+  and the BSP textures, and reports `bound_tex_refs` / `unbound_tex_refs`
+  in `bsp_summary.json`. Without it the tile has NO brush geometry — the
+  floors, walls and roads of every town are brushes ("there is no ground in
+  Gludio", 2027-01-02). The boot log must show `levelbsp: surfaces N,
+  textured N` and `bsp brushes built N` for every tile with a level Model.
+- **Build tolerances (DEVLOG-222, the "quantity first" order):**
+  `--skip-bad-actors` records the actors the strict parser rejects under
+  `skipped_actors` in map.json instead of failing the tile (21_21: 25
+  StaticMeshActors, 22_19: 29 Lights — a `Region<PointRegion>` the parser
+  cannot close; the parser fix is a pending item). A neighbour map the
+  strict reader cannot open (21_16.unr) is skipped and listed under
+  `neighbors_skipped`. A neighbour heightmap in an oddly named package
+  (15_21 → T_15_20) is staged on demand (`terrain.STAGE_HOOK`). Materials
+  chain through `TexCoordSource` (the Rune shaders of 21_17).
 - The strict property parser also extracts legacy `18_20` with zero errors;
   it is not specific to `20_18`.
 - `assets/maps/<map>/map.json` is a BUILD ARTIFACT — never hand-edit it
@@ -519,9 +549,12 @@ CHECK them against all five points before the tile is called done:
 
 The overcast sky + the day/night cycle (DEVLOG-120..122) apply ONLY to
 the currently built maps (the Dark Elf territories: 20_18, 20_17, 21_18,
-19_18, 19_19, 18_19, 20_19 — and, since DEVLOG-221, ten more tiles
+19_18, 19_19, 18_19, 20_19 — and, since DEVLOG-221/222, 31 more tiles
 registered with the same `"overcast"` key as a PLACEHOLDER: 18_20, 19_20,
-20_20, 21_19, 21_20, 17_20, 16_21, 17_21, 18_21, 19_21; their own weather
+20_20, 21_19, 21_20, 17_20, 16_21, 17_21, 18_21, 19_21, 20_21, 21_21,
+22_21, 17_22, 18_22, 19_22, 20_22, 21_22, 22_20, 22_19, 22_18, 19_17,
+21_17, 17_18, 18_18, 17_19, 16_19, 16_20, 15_20, 15_21, 16_22 (the block
+15..22 x 17..22, 38 tiles in `TILES`); their own weather
 is NOT made and the cloud atlas is NOT re-baked). The border zones between the DE territory and the
 rest of the world will be adjusted MANUALLY per-zone, never as a global
 weather for all maps. Every NEW map (a new territory) gets its OWN

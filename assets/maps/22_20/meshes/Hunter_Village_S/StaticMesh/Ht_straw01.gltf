@@ -1,0 +1,215 @@
+{
+  "asset": {
+    "generator": "UE Viewer (umodel) build 1573",
+    "version": "2.0"
+  },
+  "scene": 0,
+  "scenes": [
+    {
+      "nodes": [
+        0
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "Ht_straw01",
+      "mesh": 0
+    }
+  ],
+  "materials": [
+    {
+      "name": "Ht_Vi_1",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.3,
+          0.3,
+          0.3,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    },
+    {
+      "name": "Ht_vi_fence001",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.9,
+          0.3,
+          0.3,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    }
+  ],
+  "meshes": [
+    {
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 1,
+            "NORMAL": 2,
+            "TANGENT": 3,
+            "TEXCOORD_0": 4
+          },
+          "indices": 0,
+          "material": 0
+        },
+        {
+          "attributes": {
+            "POSITION": 6,
+            "NORMAL": 7,
+            "TANGENT": 8,
+            "TEXCOORD_0": 9
+          },
+          "indices": 5,
+          "material": 1
+        }
+      ],
+      "name": "Ht_straw01"
+    }
+  ],
+  "buffers": [
+    {
+      "uri": "Ht_straw01.bin",
+      "byteLength": 6180
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 0,
+      "byteOffset": 0,
+      "byteLength": 336
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 336,
+      "byteLength": 1200
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1536,
+      "byteLength": 1200
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 2736,
+      "byteLength": 1600
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 4336,
+      "byteLength": 800
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 5136,
+      "byteLength": 84
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 5220,
+      "byteLength": 240
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 5460,
+      "byteLength": 240
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 5700,
+      "byteLength": 320
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 6020,
+      "byteLength": 160
+    }
+  ],
+  "accessors": [
+    {
+      "bufferView": 0,
+      "componentType": 5123,
+      "count": 168,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 1,
+      "min": [
+        -0.198521,
+        -0.352765,
+        -1.36889
+      ],
+      "max": [
+        0.324943,
+        0.246458,
+        0.114264
+      ],
+      "componentType": 5126,
+      "count": 100,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 2,
+      "componentType": 5126,
+      "count": 100,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 3,
+      "componentType": 5126,
+      "count": 100,
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 4,
+      "componentType": 5126,
+      "count": 100,
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 5,
+      "componentType": 5123,
+      "count": 42,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 6,
+      "min": [
+        -0.059865,
+        -0.176093,
+        -1.34677
+      ],
+      "max": [
+        0.089362,
+        0.162162,
+        0.162648
+      ],
+      "componentType": 5126,
+      "count": 20,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 7,
+      "componentType": 5126,
+      "count": 20,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 8,
+      "componentType": 5126,
+      "count": 20,
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 9,
+      "componentType": 5126,
+      "count": 20,
+      "type": "VEC2"
+    }
+  ]
+}

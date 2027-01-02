@@ -1,0 +1,341 @@
+{
+  "asset": {
+    "generator": "UE Viewer (umodel) build 1573",
+    "version": "2.0"
+  },
+  "scene": 0,
+  "scenes": [
+    {
+      "nodes": [
+        0
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "talking_island_rock08",
+      "mesh": 0
+    }
+  ],
+  "materials": [
+    {
+      "name": "sl_wf_001",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.3,
+          0.3,
+          0.3,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    },
+    {
+      "name": "sl_wf_002",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.9,
+          0.3,
+          0.3,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    },
+    {
+      "name": "sl_wf_003",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.3,
+          0.9,
+          0.3,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    },
+    {
+      "name": "sl_wf_004",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.3,
+          0.3,
+          0.9,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    }
+  ],
+  "meshes": [
+    {
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 1,
+            "NORMAL": 2,
+            "TANGENT": 3,
+            "TEXCOORD_0": 4
+          },
+          "indices": 0,
+          "material": 0
+        },
+        {
+          "attributes": {
+            "POSITION": 6,
+            "NORMAL": 7,
+            "TANGENT": 8,
+            "TEXCOORD_0": 9
+          },
+          "indices": 5,
+          "material": 1
+        },
+        {
+          "attributes": {
+            "POSITION": 11,
+            "NORMAL": 12,
+            "TANGENT": 13,
+            "TEXCOORD_0": 14
+          },
+          "indices": 10,
+          "material": 2
+        }
+      ],
+      "name": "talking_island_rock08"
+    }
+  ],
+  "buffers": [
+    {
+      "uri": "talking_island_rock08.bin",
+      "byteLength": 4388
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 0,
+      "byteOffset": 0,
+      "byteLength": 240
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 240,
+      "byteLength": 564
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 804,
+      "byteLength": 564
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1368,
+      "byteLength": 752
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 2120,
+      "byteLength": 376
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 2496,
+      "byteLength": 96
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 2592,
+      "byteLength": 180
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 2772,
+      "byteLength": 180
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 2952,
+      "byteLength": 240
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 3192,
+      "byteLength": 120
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 3312,
+      "byteLength": 116
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 3428,
+      "byteLength": 240
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 3668,
+      "byteLength": 240
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 3908,
+      "byteLength": 320
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 4228,
+      "byteLength": 160
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 4388,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 4388,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 4388,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 4388,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 4388,
+      "byteLength": 0
+    }
+  ],
+  "accessors": [
+    {
+      "bufferView": 0,
+      "componentType": 5123,
+      "count": 120,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 1,
+      "min": [
+        -3.73482,
+        -4.3288,
+        -2.74029
+      ],
+      "max": [
+        3.12264,
+        4.00674,
+        2.13275
+      ],
+      "componentType": 5126,
+      "count": 47,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 2,
+      "componentType": 5126,
+      "count": 47,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 3,
+      "componentType": 5126,
+      "count": 47,
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 4,
+      "componentType": 5126,
+      "count": 47,
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 5,
+      "componentType": 5123,
+      "count": 48,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 6,
+      "min": [
+        -2.848,
+        3.57444,
+        -1.47837
+      ],
+      "max": [
+        3.03939,
+        4.3288,
+        2.13275
+      ],
+      "componentType": 5126,
+      "count": 15,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 7,
+      "componentType": 5126,
+      "count": 15,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 8,
+      "componentType": 5126,
+      "count": 15,
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 9,
+      "componentType": 5126,
+      "count": 15,
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 10,
+      "componentType": 5123,
+      "count": 57,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 11,
+      "min": [
+        -3.73482,
+        -1.97426,
+        -2.74029
+      ],
+      "max": [
+        3.12264,
+        1.73865,
+        2.0811
+      ],
+      "componentType": 5126,
+      "count": 20,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 12,
+      "componentType": 5126,
+      "count": 20,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 13,
+      "componentType": 5126,
+      "count": 20,
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 14,
+      "componentType": 5126,
+      "count": 20,
+      "type": "VEC2"
+    }
+  ]
+}

@@ -1,0 +1,443 @@
+{
+  "asset": {
+    "generator": "UE Viewer (umodel) build 1573",
+    "version": "2.0"
+  },
+  "scene": 0,
+  "scenes": [
+    {
+      "nodes": [
+        0
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "olmahum_altar01",
+      "mesh": 0
+    }
+  ],
+  "materials": [
+    {
+      "name": "Old_War_stone001",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.3,
+          0.3,
+          0.3,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    },
+    {
+      "name": "Old_War_tent001",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.9,
+          0.3,
+          0.3,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    },
+    {
+      "name": "Old_War_wood06",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.3,
+          0.9,
+          0.3,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    },
+    {
+      "name": "Ulmahop_ston02",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.3,
+          0.3,
+          0.9,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    },
+    {
+      "name": "Ulmahop_ston03",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.9,
+          0.9,
+          0.9,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    },
+    {
+      "name": "Old_War_wood06",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.9,
+          0.9,
+          0.3,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    },
+    {
+      "name": "Ulmahop_tigerskin001",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.9,
+          0.3,
+          0.9,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    },
+    {
+      "name": "Ulmahop_tigerskin002",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.3,
+          0.9,
+          0.9,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    }
+  ],
+  "meshes": [
+    {
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 1,
+            "NORMAL": 2,
+            "TANGENT": 3,
+            "TEXCOORD_0": 4
+          },
+          "indices": 0,
+          "material": 3
+        },
+        {
+          "attributes": {
+            "POSITION": 6,
+            "NORMAL": 7,
+            "TANGENT": 8,
+            "TEXCOORD_0": 9
+          },
+          "indices": 5,
+          "material": 4
+        }
+      ],
+      "name": "olmahum_altar01"
+    }
+  ],
+  "buffers": [
+    {
+      "uri": "olmahum_altar01.bin",
+      "byteLength": 6468
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 0,
+      "byteOffset": 0,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 0,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 0,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 0,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 0,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 0,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 0,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 0,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 0,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 0,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 0,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 0,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 0,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 0,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 0,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 0,
+      "byteLength": 312
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 312,
+      "byteLength": 828
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1140,
+      "byteLength": 828
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1968,
+      "byteLength": 1104
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 3072,
+      "byteLength": 552
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 3624,
+      "byteLength": 348
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 3972,
+      "byteLength": 624
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 4596,
+      "byteLength": 624
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 5220,
+      "byteLength": 832
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 6052,
+      "byteLength": 416
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 6468,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 6468,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 6468,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 6468,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 6468,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 6468,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 6468,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 6468,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 6468,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 6468,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 6468,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 6468,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 6468,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 6468,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 6468,
+      "byteLength": 0
+    }
+  ],
+  "accessors": [
+    {
+      "bufferView": 15,
+      "componentType": 5123,
+      "count": 156,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 16,
+      "min": [
+        -0.379833,
+        -0.421539,
+        -0.379834
+      ],
+      "max": [
+        0.379835,
+        0.421539,
+        0.379834
+      ],
+      "componentType": 5126,
+      "count": 69,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 17,
+      "componentType": 5126,
+      "count": 69,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 18,
+      "componentType": 5126,
+      "count": 69,
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 19,
+      "componentType": 5126,
+      "count": 69,
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 20,
+      "componentType": 5123,
+      "count": 174,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 21,
+      "min": [
+        -1.45323,
+        -0.376145,
+        -1.45323
+      ],
+      "max": [
+        1.45323,
+        0.247346,
+        1.45323
+      ],
+      "componentType": 5126,
+      "count": 52,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 22,
+      "componentType": 5126,
+      "count": 52,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 23,
+      "componentType": 5126,
+      "count": 52,
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 24,
+      "componentType": 5126,
+      "count": 52,
+      "type": "VEC2"
+    }
+  ]
+}

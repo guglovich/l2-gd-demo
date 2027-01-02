@@ -1,0 +1,3859 @@
+{
+  "schema": 1,
+  "map": "20_22",
+  "meshes": {
+    "Aden_Castle_Etc_S:aden_castle_statussupport01": {
+      "package": "Aden_Castle_Etc_S",
+      "gltf": "res://assets/maps/20_22/meshes/Aden_Castle_Etc_S/StaticMesh/aden_castle_statussupport01.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "Castle_Kent_s:Castle_2F_Fence": {
+      "package": "Castle_Kent_s",
+      "gltf": "res://assets/maps/20_22/meshes/Castle_Kent_s/StaticMesh/Castle_2F_Fence.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2
+      ]
+    },
+    "Castle_Kent_s:Castle_HolyRoom_Fence": {
+      "package": "Castle_Kent_s",
+      "gltf": "res://assets/maps/20_22/meshes/Castle_Kent_s/StaticMesh/Castle_HolyRoom_Fence.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2
+      ]
+    },
+    "Castle_Kent_s:Castle_Kent_in01": {
+      "package": "Castle_Kent_s",
+      "gltf": "res://assets/maps/20_22/meshes/Castle_Kent_s/StaticMesh/Castle_Kent_in01.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2
+      ]
+    },
+    "Castle_Kent_s:Castle_Kent_in02": {
+      "package": "Castle_Kent_s",
+      "gltf": "res://assets/maps/20_22/meshes/Castle_Kent_s/StaticMesh/Castle_Kent_in02.gltf",
+      "primitive_material_indices": [
+        0,
+        2,
+        3
+      ]
+    },
+    "Castle_Kent_s:Castle_Kent_in03": {
+      "package": "Castle_Kent_s",
+      "gltf": "res://assets/maps/20_22/meshes/Castle_Kent_s/StaticMesh/Castle_Kent_in03.gltf",
+      "primitive_material_indices": [
+        0
+      ]
+    },
+    "Castle_Kent_s:Castle_wall_stairs": {
+      "package": "Castle_Kent_s",
+      "gltf": "res://assets/maps/20_22/meshes/Castle_Kent_s/StaticMesh/Castle_wall_stairs.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        3
+      ]
+    },
+    "Castle_Kent_s:Front_Tower": {
+      "package": "Castle_Kent_s",
+      "gltf": "res://assets/maps/20_22/meshes/Castle_Kent_s/StaticMesh/Front_Tower.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ]
+    },
+    "Castle_Kent_s:Front_bridge": {
+      "package": "Castle_Kent_s",
+      "gltf": "res://assets/maps/20_22/meshes/Castle_Kent_s/StaticMesh/Front_bridge.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "Castle_Kent_s:Hall_Roof": {
+      "package": "Castle_Kent_s",
+      "gltf": "res://assets/maps/20_22/meshes/Castle_Kent_s/StaticMesh/Hall_Roof.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "Castle_Kent_s:Hall_Side_Wall": {
+      "package": "Castle_Kent_s",
+      "gltf": "res://assets/maps/20_22/meshes/Castle_Kent_s/StaticMesh/Hall_Side_Wall.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        6,
+        7,
+        8,
+        10
+      ]
+    },
+    "Castle_Kent_s:Hall_Stairs": {
+      "package": "Castle_Kent_s",
+      "gltf": "res://assets/maps/20_22/meshes/Castle_Kent_s/StaticMesh/Hall_Stairs.gltf",
+      "primitive_material_indices": [
+        0,
+        1
+      ]
+    },
+    "Castle_Kent_s:Hall_Throne": {
+      "package": "Castle_Kent_s",
+      "gltf": "res://assets/maps/20_22/meshes/Castle_Kent_s/StaticMesh/Hall_Throne.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "Castle_Kent_s:Hall_door01": {
+      "package": "Castle_Kent_s",
+      "gltf": "res://assets/maps/20_22/meshes/Castle_Kent_s/StaticMesh/Hall_door01.gltf",
+      "primitive_material_indices": [
+        0,
+        2,
+        3
+      ]
+    },
+    "Castle_Kent_s:Hall_door02": {
+      "package": "Castle_Kent_s",
+      "gltf": "res://assets/maps/20_22/meshes/Castle_Kent_s/StaticMesh/Hall_door02.gltf",
+      "primitive_material_indices": [
+        0,
+        2,
+        3
+      ]
+    },
+    "Castle_Kent_s:Main_Gate_Tower": {
+      "package": "Castle_Kent_s",
+      "gltf": "res://assets/maps/20_22/meshes/Castle_Kent_s/StaticMesh/Main_Gate_Tower.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ]
+    },
+    "Castle_Kent_s:Middle_Body": {
+      "package": "Castle_Kent_s",
+      "gltf": "res://assets/maps/20_22/meshes/Castle_Kent_s/StaticMesh/Middle_Body.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        32
+      ]
+    },
+    "Castle_Kent_s:Teleport_pad": {
+      "package": "Castle_Kent_s",
+      "gltf": "res://assets/maps/20_22/meshes/Castle_Kent_s/StaticMesh/Teleport_pad.gltf",
+      "primitive_material_indices": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7
+      ]
+    },
+    "Castle_Kent_s:back_damagezone": {
+      "package": "Castle_Kent_s",
+      "gltf": "res://assets/maps/20_22/meshes/Castle_Kent_s/StaticMesh/back_damagezone.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "Castle_Kent_s:front_damagezone": {
+      "package": "Castle_Kent_s",
+      "gltf": "res://assets/maps/20_22/meshes/Castle_Kent_s/StaticMesh/front_damagezone.gltf",
+      "primitive_material_indices": [
+        1,
+        2
+      ]
+    },
+    "Dion_NorthVillage_S:DIon_NV_SH01_Top": {
+      "package": "Dion_NorthVillage_S",
+      "gltf": "res://assets/maps/20_22/meshes/Dion_NorthVillage_S/StaticMesh/DIon_NV_SH01_Top.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "Dion_NorthVillage_S:Dion_NV_Agit01": {
+      "package": "Dion_NorthVillage_S",
+      "gltf": "res://assets/maps/20_22/meshes/Dion_NorthVillage_S/StaticMesh/Dion_NV_Agit01.gltf",
+      "primitive_material_indices": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        12,
+        13,
+        17
+      ]
+    },
+    "Dion_NorthVillage_S:Dion_NV_Agit01_Top": {
+      "package": "Dion_NorthVillage_S",
+      "gltf": "res://assets/maps/20_22/meshes/Dion_NorthVillage_S/StaticMesh/Dion_NV_Agit01_Top.gltf",
+      "primitive_material_indices": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        8,
+        9,
+        12,
+        13,
+        14
+      ]
+    },
+    "Dion_NorthVillage_S:Dion_NV_BS": {
+      "package": "Dion_NorthVillage_S",
+      "gltf": "res://assets/maps/20_22/meshes/Dion_NorthVillage_S/StaticMesh/Dion_NV_BS.gltf",
+      "primitive_material_indices": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "Dion_NorthVillage_S:Dion_NV_BS_Top": {
+      "package": "Dion_NorthVillage_S",
+      "gltf": "res://assets/maps/20_22/meshes/Dion_NorthVillage_S/StaticMesh/Dion_NV_BS_Top.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8
+      ]
+    },
+    "Dion_NorthVillage_S:Dion_NV_CH": {
+      "package": "Dion_NorthVillage_S",
+      "gltf": "res://assets/maps/20_22/meshes/Dion_NorthVillage_S/StaticMesh/Dion_NV_CH.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "Dion_NorthVillage_S:Dion_NV_CH_EX_Pir": {
+      "package": "Dion_NorthVillage_S",
+      "gltf": "res://assets/maps/20_22/meshes/Dion_NorthVillage_S/StaticMesh/Dion_NV_CH_EX_Pir.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "Dion_NorthVillage_S:Dion_NV_CH_Elevation": {
+      "package": "Dion_NorthVillage_S",
+      "gltf": "res://assets/maps/20_22/meshes/Dion_NorthVillage_S/StaticMesh/Dion_NV_CH_Elevation.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "Dion_NorthVillage_S:Dion_NV_DE": {
+      "package": "Dion_NorthVillage_S",
+      "gltf": "res://assets/maps/20_22/meshes/Dion_NorthVillage_S/StaticMesh/Dion_NV_DE.gltf",
+      "primitive_material_indices": [
+        1,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        11,
+        14,
+        15,
+        16
+      ]
+    },
+    "Dion_NorthVillage_S:Dion_NV_DE_Top": {
+      "package": "Dion_NorthVillage_S",
+      "gltf": "res://assets/maps/20_22/meshes/Dion_NorthVillage_S/StaticMesh/Dion_NV_DE_Top.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10,
+        13,
+        14
+      ]
+    },
+    "Dion_NorthVillage_S:Dion_NV_Elevation": {
+      "package": "Dion_NorthVillage_S",
+      "gltf": "res://assets/maps/20_22/meshes/Dion_NorthVillage_S/StaticMesh/Dion_NV_Elevation.gltf",
+      "primitive_material_indices": [
+        0,
+        1
+      ]
+    },
+    "Dion_NorthVillage_S:Dion_NV_Gate": {
+      "package": "Dion_NorthVillage_S",
+      "gltf": "res://assets/maps/20_22/meshes/Dion_NorthVillage_S/StaticMesh/Dion_NV_Gate.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    "Dion_NorthVillage_S:Dion_NV_H01": {
+      "package": "Dion_NorthVillage_S",
+      "gltf": "res://assets/maps/20_22/meshes/Dion_NorthVillage_S/StaticMesh/Dion_NV_H01.gltf",
+      "primitive_material_indices": [
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13
+      ]
+    },
+    "Dion_NorthVillage_S:Dion_NV_H01_Top": {
+      "package": "Dion_NorthVillage_S",
+      "gltf": "res://assets/maps/20_22/meshes/Dion_NorthVillage_S/StaticMesh/Dion_NV_H01_Top.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        5,
+        9,
+        12,
+        15
+      ]
+    },
+    "Dion_NorthVillage_S:Dion_NV_H02": {
+      "package": "Dion_NorthVillage_S",
+      "gltf": "res://assets/maps/20_22/meshes/Dion_NorthVillage_S/StaticMesh/Dion_NV_H02.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6,
+        8,
+        9,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "Dion_NorthVillage_S:Dion_NV_H02_Top": {
+      "package": "Dion_NorthVillage_S",
+      "gltf": "res://assets/maps/20_22/meshes/Dion_NorthVillage_S/StaticMesh/Dion_NV_H02_Top.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    "Dion_NorthVillage_S:Dion_NV_H03_A": {
+      "package": "Dion_NorthVillage_S",
+      "gltf": "res://assets/maps/20_22/meshes/Dion_NorthVillage_S/StaticMesh/Dion_NV_H03_A.gltf",
+      "primitive_material_indices": [
+        2,
+        4,
+        8,
+        9,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ]
+    },
+    "Dion_NorthVillage_S:Dion_NV_H03_A_Top": {
+      "package": "Dion_NorthVillage_S",
+      "gltf": "res://assets/maps/20_22/meshes/Dion_NorthVillage_S/StaticMesh/Dion_NV_H03_A_Top.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        18
+      ]
+    },
+    "Dion_NorthVillage_S:Dion_NV_H03_B": {
+      "package": "Dion_NorthVillage_S",
+      "gltf": "res://assets/maps/20_22/meshes/Dion_NorthVillage_S/StaticMesh/Dion_NV_H03_B.gltf",
+      "primitive_material_indices": [
+        2,
+        4,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "Dion_NorthVillage_S:Dion_NV_H03_B_Top": {
+      "package": "Dion_NorthVillage_S",
+      "gltf": "res://assets/maps/20_22/meshes/Dion_NorthVillage_S/StaticMesh/Dion_NV_H03_B_Top.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9
+      ]
+    },
+    "Dion_NorthVillage_S:Dion_NV_H04": {
+      "package": "Dion_NorthVillage_S",
+      "gltf": "res://assets/maps/20_22/meshes/Dion_NorthVillage_S/StaticMesh/Dion_NV_H04.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ]
+    },
+    "Dion_NorthVillage_S:Dion_NV_H04_Top": {
+      "package": "Dion_NorthVillage_S",
+      "gltf": "res://assets/maps/20_22/meshes/Dion_NorthVillage_S/StaticMesh/Dion_NV_H04_Top.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        9
+      ]
+    },
+    "Dion_NorthVillage_S:Dion_NV_SH01": {
+      "package": "Dion_NorthVillage_S",
+      "gltf": "res://assets/maps/20_22/meshes/Dion_NorthVillage_S/StaticMesh/Dion_NV_SH01.gltf",
+      "primitive_material_indices": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        9,
+        10
+      ]
+    },
+    "Dion_NorthVillage_S:Dion_NV_Tent01": {
+      "package": "Dion_NorthVillage_S",
+      "gltf": "res://assets/maps/20_22/meshes/Dion_NorthVillage_S/StaticMesh/Dion_NV_Tent01.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "Dion_NorthVillage_S:Dion_NV_WG": {
+      "package": "Dion_NorthVillage_S",
+      "gltf": "res://assets/maps/20_22/meshes/Dion_NorthVillage_S/StaticMesh/Dion_NV_WG.gltf",
+      "primitive_material_indices": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12
+      ]
+    },
+    "Dion_NorthVillage_S:Dion_NV_WG_Top": {
+      "package": "Dion_NorthVillage_S",
+      "gltf": "res://assets/maps/20_22/meshes/Dion_NorthVillage_S/StaticMesh/Dion_NV_WG_Top.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        7,
+        11
+      ]
+    },
+    "Dion_NorthVillage_S:Dion_NV_WH": {
+      "package": "Dion_NorthVillage_S",
+      "gltf": "res://assets/maps/20_22/meshes/Dion_NorthVillage_S/StaticMesh/Dion_NV_WH.gltf",
+      "primitive_material_indices": [
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    "Dion_NorthVillage_S:Dion_NV_WH_Top": {
+      "package": "Dion_NorthVillage_S",
+      "gltf": "res://assets/maps/20_22/meshes/Dion_NorthVillage_S/StaticMesh/Dion_NV_WH_Top.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        8,
+        9,
+        13
+      ]
+    },
+    "Dion_NorthVillage_S:Dion_NV_Wall01": {
+      "package": "Dion_NorthVillage_S",
+      "gltf": "res://assets/maps/20_22/meshes/Dion_NorthVillage_S/StaticMesh/Dion_NV_Wall01.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "Dion_NorthVillage_S:Dion_NV_Wall02": {
+      "package": "Dion_NorthVillage_S",
+      "gltf": "res://assets/maps/20_22/meshes/Dion_NorthVillage_S/StaticMesh/Dion_NV_Wall02.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "Dion_NorthVillage_S:Dion_NV_Wall03": {
+      "package": "Dion_NorthVillage_S",
+      "gltf": "res://assets/maps/20_22/meshes/Dion_NorthVillage_S/StaticMesh/Dion_NV_Wall03.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "Dion_NorthVillage_S:Dion_NV_Wall04": {
+      "package": "Dion_NorthVillage_S",
+      "gltf": "res://assets/maps/20_22/meshes/Dion_NorthVillage_S/StaticMesh/Dion_NV_Wall04.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "Dion_NorthVillage_S:Dion_NV_Wall05": {
+      "package": "Dion_NorthVillage_S",
+      "gltf": "res://assets/maps/20_22/meshes/Dion_NorthVillage_S/StaticMesh/Dion_NV_Wall05.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "Dion_Partisan_S:Dn_Par_Campfire01": {
+      "package": "Dion_Partisan_S",
+      "gltf": "res://assets/maps/20_22/meshes/Dion_Partisan_S/StaticMesh/Dn_Par_Campfire01.gltf",
+      "primitive_material_indices": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7
+      ]
+    },
+    "Dion_Partisan_S:Dn_Par_barricade06": {
+      "package": "Dion_Partisan_S",
+      "gltf": "res://assets/maps/20_22/meshes/Dion_Partisan_S/StaticMesh/Dn_Par_barricade06.gltf",
+      "primitive_material_indices": [
+        1,
+        2,
+        3,
+        4,
+        7,
+        9,
+        10
+      ]
+    },
+    "Dion_Partisan_S:Dn_Par_cart": {
+      "package": "Dion_Partisan_S",
+      "gltf": "res://assets/maps/20_22/meshes/Dion_Partisan_S/StaticMesh/Dn_Par_cart.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "Dion_Partisan_S:Dn_Par_etc03": {
+      "package": "Dion_Partisan_S",
+      "gltf": "res://assets/maps/20_22/meshes/Dion_Partisan_S/StaticMesh/Dn_Par_etc03.gltf",
+      "primitive_material_indices": [
+        8,
+        22
+      ]
+    },
+    "Dion_Partisan_S:Dn_Par_wood-log_01": {
+      "package": "Dion_Partisan_S",
+      "gltf": "res://assets/maps/20_22/meshes/Dion_Partisan_S/StaticMesh/Dn_Par_wood-log_01.gltf",
+      "primitive_material_indices": [
+        0,
+        1
+      ]
+    },
+    "Dion_Partisan_S:Dn_Par_wood-log_02": {
+      "package": "Dion_Partisan_S",
+      "gltf": "res://assets/maps/20_22/meshes/Dion_Partisan_S/StaticMesh/Dn_Par_wood-log_02.gltf",
+      "primitive_material_indices": [
+        1,
+        2
+      ]
+    },
+    "Dion_Partisan_S:Dn_Par_wood-log_03": {
+      "package": "Dion_Partisan_S",
+      "gltf": "res://assets/maps/20_22/meshes/Dion_Partisan_S/StaticMesh/Dn_Par_wood-log_03.gltf",
+      "primitive_material_indices": [
+        2,
+        3
+      ]
+    },
+    "Dion_SV_S:DS_Sh01": {
+      "package": "Dion_SV_S",
+      "gltf": "res://assets/maps/20_22/meshes/Dion_SV_S/StaticMesh/DS_Sh01.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    "Dion_SV_S:DS_Sh03": {
+      "package": "Dion_SV_S",
+      "gltf": "res://assets/maps/20_22/meshes/Dion_SV_S/StaticMesh/DS_Sh03.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ]
+    },
+    "Dion_SV_S:DS_Wall01": {
+      "package": "Dion_SV_S",
+      "gltf": "res://assets/maps/20_22/meshes/Dion_SV_S/StaticMesh/DS_Wall01.gltf",
+      "primitive_material_indices": [
+        0
+      ]
+    },
+    "Dion_SV_S:DS_Wall02": {
+      "package": "Dion_SV_S",
+      "gltf": "res://assets/maps/20_22/meshes/Dion_SV_S/StaticMesh/DS_Wall02.gltf",
+      "primitive_material_indices": [
+        0
+      ]
+    },
+    "Dion_SV_S:DS_Wall_obj": {
+      "package": "Dion_SV_S",
+      "gltf": "res://assets/maps/20_22/meshes/Dion_SV_S/StaticMesh/DS_Wall_obj.gltf",
+      "primitive_material_indices": [
+        2
+      ]
+    },
+    "Dion_V_SX:DN_Obj_SBox02": {
+      "package": "Dion_V_SX",
+      "gltf": "res://assets/maps/20_22/meshes/Dion_V_SX/StaticMesh/DN_Obj_SBox02.gltf",
+      "primitive_material_indices": [
+        0
+      ]
+    },
+    "Dion_V_SX:DN_Obj_Well01": {
+      "package": "Dion_V_SX",
+      "gltf": "res://assets/maps/20_22/meshes/Dion_V_SX/StaticMesh/DN_Obj_Well01.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "Dion_V_SX:DS_Obj_Wood": {
+      "package": "Dion_V_SX",
+      "gltf": "res://assets/maps/20_22/meshes/Dion_V_SX/StaticMesh/DS_Obj_Wood.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "Dion_V_SX:DS_Sh03_Ob01": {
+      "package": "Dion_V_SX",
+      "gltf": "res://assets/maps/20_22/meshes/Dion_V_SX/StaticMesh/DS_Sh03_Ob01.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "Dion_V_SX:Di_obj_pack01": {
+      "package": "Dion_V_SX",
+      "gltf": "res://assets/maps/20_22/meshes/Dion_V_SX/StaticMesh/Di_obj_pack01.gltf",
+      "primitive_material_indices": [
+        0
+      ]
+    },
+    "Dion_V_SX:Di_obj_pack03": {
+      "package": "Dion_V_SX",
+      "gltf": "res://assets/maps/20_22/meshes/Dion_V_SX/StaticMesh/Di_obj_pack03.gltf",
+      "primitive_material_indices": [
+        0
+      ]
+    },
+    "Dion_tree_S:DionRtree2": {
+      "package": "Dion_tree_S",
+      "gltf": "res://assets/maps/20_22/meshes/Dion_tree_S/StaticMesh/DionRtree2.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2
+      ]
+    },
+    "Dion_tree_S:DionRtree3": {
+      "package": "Dion_tree_S",
+      "gltf": "res://assets/maps/20_22/meshes/Dion_tree_S/StaticMesh/DionRtree3.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2
+      ]
+    },
+    "Dion_tree_S:DionRtree4": {
+      "package": "Dion_tree_S",
+      "gltf": "res://assets/maps/20_22/meshes/Dion_tree_S/StaticMesh/DionRtree4.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2
+      ]
+    },
+    "Dion_tree_S:Dion_general_tree1": {
+      "package": "Dion_tree_S",
+      "gltf": "res://assets/maps/20_22/meshes/Dion_tree_S/StaticMesh/Dion_general_tree1.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2
+      ]
+    },
+    "Dion_tree_S:Dion_general_tree2": {
+      "package": "Dion_tree_S",
+      "gltf": "res://assets/maps/20_22/meshes/Dion_tree_S/StaticMesh/Dion_general_tree2.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2
+      ]
+    },
+    "Dion_tree_S:Dion_kill_tree1": {
+      "package": "Dion_tree_S",
+      "gltf": "res://assets/maps/20_22/meshes/Dion_tree_S/StaticMesh/Dion_kill_tree1.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2
+      ]
+    },
+    "Dion_tree_S:dion_excute_tree1": {
+      "package": "Dion_tree_S",
+      "gltf": "res://assets/maps/20_22/meshes/Dion_tree_S/StaticMesh/dion_excute_tree1.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2
+      ]
+    },
+    "Dion_tree_S:dion_mt_tree01": {
+      "package": "Dion_tree_S",
+      "gltf": "res://assets/maps/20_22/meshes/Dion_tree_S/StaticMesh/dion_mt_tree01.gltf",
+      "primitive_material_indices": [
+        0,
+        1
+      ]
+    },
+    "Dion_tree_S:dion_mt_tree02": {
+      "package": "Dion_tree_S",
+      "gltf": "res://assets/maps/20_22/meshes/Dion_tree_S/StaticMesh/dion_mt_tree02.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2
+      ]
+    },
+    "Dion_tree_S:girantree1": {
+      "package": "Dion_tree_S",
+      "gltf": "res://assets/maps/20_22/meshes/Dion_tree_S/StaticMesh/girantree1.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2
+      ]
+    },
+    "Dion_tree_S:girantree2": {
+      "package": "Dion_tree_S",
+      "gltf": "res://assets/maps/20_22/meshes/Dion_tree_S/StaticMesh/girantree2.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2
+      ]
+    },
+    "Dion_tree_S:guillotinetree3": {
+      "package": "Dion_tree_S",
+      "gltf": "res://assets/maps/20_22/meshes/Dion_tree_S/StaticMesh/guillotinetree3.gltf",
+      "primitive_material_indices": [
+        1,
+        2
+      ]
+    },
+    "FX_E_S:Default_Flame01": {
+      "package": "fx_e_s",
+      "gltf": "res://assets/maps/20_22/meshes/fx_e_s/StaticMesh/Default_Flame01.gltf",
+      "primitive_material_indices": [
+        0,
+        1
+      ]
+    },
+    "Field_Deco_Artifact_S:FDeco_House01": {
+      "package": "field_deco_artifact_s",
+      "gltf": "res://assets/maps/20_22/meshes/field_deco_artifact_s/StaticMesh/FDeco_House01.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ]
+    },
+    "Field_Deco_Artifact_S:GL_fence": {
+      "package": "field_deco_artifact_s",
+      "gltf": "res://assets/maps/20_22/meshes/field_deco_artifact_s/StaticMesh/GL_fence.gltf",
+      "primitive_material_indices": [
+        1,
+        2,
+        3
+      ]
+    },
+    "Field_Deco_Artifact_S:GL_fence_01": {
+      "package": "field_deco_artifact_s",
+      "gltf": "res://assets/maps/20_22/meshes/field_deco_artifact_s/StaticMesh/GL_fence_01.gltf",
+      "primitive_material_indices": [
+        0,
+        1
+      ]
+    },
+    "Field_Deco_Artifact_S:GL_straw03": {
+      "package": "field_deco_artifact_s",
+      "gltf": "res://assets/maps/20_22/meshes/field_deco_artifact_s/StaticMesh/GL_straw03.gltf",
+      "primitive_material_indices": [
+        0
+      ]
+    },
+    "Field_Deco_Artifact_S:GRASS_House_straw": {
+      "package": "field_deco_artifact_s",
+      "gltf": "res://assets/maps/20_22/meshes/field_deco_artifact_s/StaticMesh/GRASS_House_straw.gltf",
+      "primitive_material_indices": [
+        0,
+        1
+      ]
+    },
+    "Field_Deco_Artifact_S:GRASS_House_straw_01": {
+      "package": "field_deco_artifact_s",
+      "gltf": "res://assets/maps/20_22/meshes/field_deco_artifact_s/StaticMesh/GRASS_House_straw_01.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "Godard_Village_S:godard_obj_box_B": {
+      "package": "godard_village_s",
+      "gltf": "res://assets/maps/20_22/meshes/godard_village_s/StaticMesh/godard_obj_box_B.gltf",
+      "primitive_material_indices": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "Godard_Village_S:godard_obj_box_C": {
+      "package": "godard_village_s",
+      "gltf": "res://assets/maps/20_22/meshes/godard_village_s/StaticMesh/godard_obj_box_C.gltf",
+      "primitive_material_indices": [
+        1,
+        2,
+        3
+      ]
+    },
+    "Godard_Village_S:godard_obj_cart": {
+      "package": "godard_village_s",
+      "gltf": "res://assets/maps/20_22/meshes/godard_village_s/StaticMesh/godard_obj_cart.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    "Hunter_Village_S:Hunter_V_Bridge_BT": {
+      "package": "Hunter_Village_S",
+      "gltf": "res://assets/maps/20_22/meshes/Hunter_Village_S/StaticMesh/Hunter_V_Bridge_BT.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "Hunter_Village_S:Hunter_V_Bridge_L": {
+      "package": "Hunter_Village_S",
+      "gltf": "res://assets/maps/20_22/meshes/Hunter_Village_S/StaticMesh/Hunter_V_Bridge_L.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "L2fortress_01_S:Fort01_deffense": {
+      "package": "l2fortress_01_s",
+      "gltf": "res://assets/maps/20_22/meshes/l2fortress_01_s/StaticMesh/Fort01_deffense.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    "L2fortress_01_S:Fort01_medic_base": {
+      "package": "l2fortress_01_s",
+      "gltf": "res://assets/maps/20_22/meshes/l2fortress_01_s/StaticMesh/Fort01_medic_base.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "L2fortress_01_S:Fort01_medic_cap": {
+      "package": "l2fortress_01_s",
+      "gltf": "res://assets/maps/20_22/meshes/l2fortress_01_s/StaticMesh/Fort01_medic_cap.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "L2fortress_01_S:Fort01_medic_pole": {
+      "package": "l2fortress_01_s",
+      "gltf": "res://assets/maps/20_22/meshes/l2fortress_01_s/StaticMesh/Fort01_medic_pole.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "L2fortress_01_S:Fort01_medic_trans": {
+      "package": "l2fortress_01_s",
+      "gltf": "res://assets/maps/20_22/meshes/l2fortress_01_s/StaticMesh/Fort01_medic_trans.gltf",
+      "primitive_material_indices": [
+        0
+      ]
+    },
+    "L2fortress_01_S:Fort01_protection": {
+      "package": "l2fortress_01_s",
+      "gltf": "res://assets/maps/20_22/meshes/l2fortress_01_s/StaticMesh/Fort01_protection.gltf",
+      "primitive_material_indices": [
+        0,
+        1
+      ]
+    },
+    "L2fortress_01_S:Fort01_tower": {
+      "package": "l2fortress_01_s",
+      "gltf": "res://assets/maps/20_22/meshes/l2fortress_01_s/StaticMesh/Fort01_tower.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "L2fortress_01_S:Fort01_tower_arrow": {
+      "package": "l2fortress_01_s",
+      "gltf": "res://assets/maps/20_22/meshes/l2fortress_01_s/StaticMesh/Fort01_tower_arrow.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "L2fortress_01_S:Fort01_tower_stair": {
+      "package": "l2fortress_01_s",
+      "gltf": "res://assets/maps/20_22/meshes/l2fortress_01_s/StaticMesh/Fort01_tower_stair.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2
+      ]
+    },
+    "L2fortress_01_S:Fort01_warehouse": {
+      "package": "l2fortress_01_s",
+      "gltf": "res://assets/maps/20_22/meshes/l2fortress_01_s/StaticMesh/Fort01_warehouse.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "L2fortress_01_S:Fort02_warehouse_pole": {
+      "package": "l2fortress_01_s",
+      "gltf": "res://assets/maps/20_22/meshes/l2fortress_01_s/StaticMesh/Fort02_warehouse_pole.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "L2fortress_01_S:fort01_archer": {
+      "package": "l2fortress_01_s",
+      "gltf": "res://assets/maps/20_22/meshes/l2fortress_01_s/StaticMesh/fort01_archer.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "L2fortress_01_S:fort01_archer_a": {
+      "package": "l2fortress_01_s",
+      "gltf": "res://assets/maps/20_22/meshes/l2fortress_01_s/StaticMesh/fort01_archer_a.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "L2fortress_01_S:fort01_archer_stair": {
+      "package": "l2fortress_01_s",
+      "gltf": "res://assets/maps/20_22/meshes/l2fortress_01_s/StaticMesh/fort01_archer_stair.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "L2fortress_01_S:fort01_command_a": {
+      "package": "l2fortress_01_s",
+      "gltf": "res://assets/maps/20_22/meshes/l2fortress_01_s/StaticMesh/fort01_command_a.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "L2fortress_01_S:fort01_command_b": {
+      "package": "l2fortress_01_s",
+      "gltf": "res://assets/maps/20_22/meshes/l2fortress_01_s/StaticMesh/fort01_command_b.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    "L2fortress_01_S:fort01_command_in": {
+      "package": "l2fortress_01_s",
+      "gltf": "res://assets/maps/20_22/meshes/l2fortress_01_s/StaticMesh/fort01_command_in.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    "L2fortress_01_S:fort01_command_in_obj05": {
+      "package": "l2fortress_01_s",
+      "gltf": "res://assets/maps/20_22/meshes/l2fortress_01_s/StaticMesh/fort01_command_in_obj05.gltf",
+      "primitive_material_indices": [
+        0
+      ]
+    },
+    "L2fortress_01_S:fort01_command_in_obj06": {
+      "package": "l2fortress_01_s",
+      "gltf": "res://assets/maps/20_22/meshes/l2fortress_01_s/StaticMesh/fort01_command_in_obj06.gltf",
+      "primitive_material_indices": [
+        0,
+        1
+      ]
+    },
+    "L2fortress_01_S:fort01_command_in_obj07": {
+      "package": "l2fortress_01_s",
+      "gltf": "res://assets/maps/20_22/meshes/l2fortress_01_s/StaticMesh/fort01_command_in_obj07.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "L2fortress_01_S:fort01_command_in_obj08": {
+      "package": "l2fortress_01_s",
+      "gltf": "res://assets/maps/20_22/meshes/l2fortress_01_s/StaticMesh/fort01_command_in_obj08.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "L2fortress_01_S:fort01_command_in_obj09": {
+      "package": "l2fortress_01_s",
+      "gltf": "res://assets/maps/20_22/meshes/l2fortress_01_s/StaticMesh/fort01_command_in_obj09.gltf",
+      "primitive_material_indices": [
+        0
+      ]
+    },
+    "L2fortress_01_S:fort01_command_in_stair": {
+      "package": "l2fortress_01_s",
+      "gltf": "res://assets/maps/20_22/meshes/l2fortress_01_s/StaticMesh/fort01_command_in_stair.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "L2fortress_01_S:fort01_command_stair01": {
+      "package": "l2fortress_01_s",
+      "gltf": "res://assets/maps/20_22/meshes/l2fortress_01_s/StaticMesh/fort01_command_stair01.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "L2fortress_01_S:fort01_command_stair02": {
+      "package": "l2fortress_01_s",
+      "gltf": "res://assets/maps/20_22/meshes/l2fortress_01_s/StaticMesh/fort01_command_stair02.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "L2fortress_01_S:fort01_engin": {
+      "package": "l2fortress_01_s",
+      "gltf": "res://assets/maps/20_22/meshes/l2fortress_01_s/StaticMesh/fort01_engin.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ]
+    },
+    "L2fortress_01_S:fort01_officer_cap": {
+      "package": "l2fortress_01_s",
+      "gltf": "res://assets/maps/20_22/meshes/l2fortress_01_s/StaticMesh/fort01_officer_cap.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ]
+    },
+    "L2fortress_01_S:fort01_officer_frame": {
+      "package": "l2fortress_01_s",
+      "gltf": "res://assets/maps/20_22/meshes/l2fortress_01_s/StaticMesh/fort01_officer_frame.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "L2fortress_01_S:fort01_officer_wall": {
+      "package": "l2fortress_01_s",
+      "gltf": "res://assets/maps/20_22/meshes/l2fortress_01_s/StaticMesh/fort01_officer_wall.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "L2fortress_01_S:fort01_wall_deco01": {
+      "package": "l2fortress_01_s",
+      "gltf": "res://assets/maps/20_22/meshes/l2fortress_01_s/StaticMesh/fort01_wall_deco01.gltf",
+      "primitive_material_indices": [
+        0
+      ]
+    },
+    "L2fortress_01_S:fort01_wall_deco02": {
+      "package": "l2fortress_01_s",
+      "gltf": "res://assets/maps/20_22/meshes/l2fortress_01_s/StaticMesh/fort01_wall_deco02.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "L2fortress_01_S:fort01_wall_deco03": {
+      "package": "l2fortress_01_s",
+      "gltf": "res://assets/maps/20_22/meshes/l2fortress_01_s/StaticMesh/fort01_wall_deco03.gltf",
+      "primitive_material_indices": [
+        0,
+        1
+      ]
+    },
+    "L2fortress_01_S:fort01_wall_square01": {
+      "package": "l2fortress_01_s",
+      "gltf": "res://assets/maps/20_22/meshes/l2fortress_01_s/StaticMesh/fort01_wall_square01.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ]
+    },
+    "L2fortress_02_s:Fort02_medic_bed": {
+      "package": "l2fortress_02_s",
+      "gltf": "res://assets/maps/20_22/meshes/l2fortress_02_s/StaticMesh/Fort02_medic_bed.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "L2fortress_02_s:fort02_engin_in": {
+      "package": "l2fortress_02_s",
+      "gltf": "res://assets/maps/20_22/meshes/l2fortress_02_s/StaticMesh/fort02_engin_in.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
+    },
+    "L2fortress_02_s:fort02_engin_stair": {
+      "package": "l2fortress_02_s",
+      "gltf": "res://assets/maps/20_22/meshes/l2fortress_02_s/StaticMesh/fort02_engin_stair.gltf",
+      "primitive_material_indices": [
+        0,
+        1
+      ]
+    },
+    "L2fortress_02_s:fort02_jail": {
+      "package": "l2fortress_02_s",
+      "gltf": "res://assets/maps/20_22/meshes/l2fortress_02_s/StaticMesh/fort02_jail.gltf",
+      "primitive_material_indices": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9
+      ]
+    },
+    "Manor_system_object_S:Manor_Dion": {
+      "package": "Manor_system_object_S",
+      "gltf": "res://assets/maps/20_22/meshes/Manor_system_object_S/StaticMesh/Manor_Dion.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41
+      ]
+    },
+    "Old_War_s:Belfry_01": {
+      "package": "Old_War_s",
+      "gltf": "res://assets/maps/20_22/meshes/Old_War_s/StaticMesh/Belfry_01.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        9,
+        10,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "Old_War_s:Belfry_03": {
+      "package": "Old_War_s",
+      "gltf": "res://assets/maps/20_22/meshes/Old_War_s/StaticMesh/Belfry_03.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ]
+    },
+    "Old_War_s:WatchTower01": {
+      "package": "Old_War_s",
+      "gltf": "res://assets/maps/20_22/meshes/Old_War_s/StaticMesh/WatchTower01.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    "Old_War_s:barricade01": {
+      "package": "Old_War_s",
+      "gltf": "res://assets/maps/20_22/meshes/Old_War_s/StaticMesh/barricade01.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "Old_War_s:barricade03": {
+      "package": "Old_War_s",
+      "gltf": "res://assets/maps/20_22/meshes/Old_War_s/StaticMesh/barricade03.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "Old_War_s:barricade04": {
+      "package": "Old_War_s",
+      "gltf": "res://assets/maps/20_22/meshes/Old_War_s/StaticMesh/barricade04.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "Old_War_s:barricade05": {
+      "package": "Old_War_s",
+      "gltf": "res://assets/maps/20_22/meshes/Old_War_s/StaticMesh/barricade05.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "Old_War_s:barricade06": {
+      "package": "Old_War_s",
+      "gltf": "res://assets/maps/20_22/meshes/Old_War_s/StaticMesh/barricade06.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "Old_War_s:catapult_human": {
+      "package": "Old_War_s",
+      "gltf": "res://assets/maps/20_22/meshes/Old_War_s/StaticMesh/catapult_human.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    "Ruins_Renewal_s:Rebuild_Etc01": {
+      "package": "Ruins_Renewal_s",
+      "gltf": "res://assets/maps/20_22/meshes/Ruins_Renewal_s/StaticMesh/Rebuild_Etc01.gltf",
+      "primitive_material_indices": [
+        23,
+        26,
+        28
+      ]
+    },
+    "Ruins_Renewal_s:Rebuild_Etc03": {
+      "package": "Ruins_Renewal_s",
+      "gltf": "res://assets/maps/20_22/meshes/Ruins_Renewal_s/StaticMesh/Rebuild_Etc03.gltf",
+      "primitive_material_indices": [
+        23,
+        26
+      ]
+    },
+    "Ruins_Renewal_s:Rebuild_Etc10": {
+      "package": "Ruins_Renewal_s",
+      "gltf": "res://assets/maps/20_22/meshes/Ruins_Renewal_s/StaticMesh/Rebuild_Etc10.gltf",
+      "primitive_material_indices": [
+        8,
+        19,
+        22,
+        23,
+        24
+      ]
+    },
+    "Rune_Village_S:rune_c_amorboard": {
+      "package": "rune_village_s",
+      "gltf": "res://assets/maps/20_22/meshes/rune_village_s/StaticMesh/rune_c_amorboard.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "Statues_S:statue_wingGirl_A": {
+      "package": "Statues_S",
+      "gltf": "res://assets/maps/20_22/meshes/Statues_S/StaticMesh/statue_wingGirl_A.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "V_Obj_S:O_Box01": {
+      "package": "v_obj_s",
+      "gltf": "res://assets/maps/20_22/meshes/v_obj_s/StaticMesh/O_Box01.gltf",
+      "primitive_material_indices": [
+        0
+      ]
+    },
+    "V_Obj_S:O_Box02": {
+      "package": "v_obj_s",
+      "gltf": "res://assets/maps/20_22/meshes/v_obj_s/StaticMesh/O_Box02.gltf",
+      "primitive_material_indices": [
+        0
+      ]
+    },
+    "V_Obj_S:O_Cart01": {
+      "package": "v_obj_s",
+      "gltf": "res://assets/maps/20_22/meshes/v_obj_s/StaticMesh/O_Cart01.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2
+      ]
+    },
+    "V_Obj_S:O_Hatchet-Axe": {
+      "package": "v_obj_s",
+      "gltf": "res://assets/maps/20_22/meshes/v_obj_s/StaticMesh/O_Hatchet-Axe.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2
+      ]
+    },
+    "V_Obj_S:O_Hatchet-Wood": {
+      "package": "v_obj_s",
+      "gltf": "res://assets/maps/20_22/meshes/v_obj_s/StaticMesh/O_Hatchet-Wood.gltf",
+      "primitive_material_indices": [
+        0,
+        1
+      ]
+    },
+    "V_Obj_S:O_LoadLamp01": {
+      "package": "v_obj_s",
+      "gltf": "res://assets/maps/20_22/meshes/v_obj_s/StaticMesh/O_LoadLamp01.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "V_Obj_S:O_Package01": {
+      "package": "v_obj_s",
+      "gltf": "res://assets/maps/20_22/meshes/v_obj_s/StaticMesh/O_Package01.gltf",
+      "primitive_material_indices": [
+        0
+      ]
+    },
+    "V_Obj_S:O_Package02": {
+      "package": "v_obj_s",
+      "gltf": "res://assets/maps/20_22/meshes/v_obj_s/StaticMesh/O_Package02.gltf",
+      "primitive_material_indices": [
+        0
+      ]
+    },
+    "V_Obj_S:O_Package05": {
+      "package": "v_obj_s",
+      "gltf": "res://assets/maps/20_22/meshes/v_obj_s/StaticMesh/O_Package05.gltf",
+      "primitive_material_indices": [
+        0
+      ]
+    },
+    "V_Obj_S:O_Package06": {
+      "package": "v_obj_s",
+      "gltf": "res://assets/maps/20_22/meshes/v_obj_s/StaticMesh/O_Package06.gltf",
+      "primitive_material_indices": [
+        0
+      ]
+    },
+    "V_Obj_S:O_Tank01": {
+      "package": "v_obj_s",
+      "gltf": "res://assets/maps/20_22/meshes/v_obj_s/StaticMesh/O_Tank01.gltf",
+      "primitive_material_indices": [
+        0,
+        1
+      ]
+    },
+    "V_Obj_S:O_Tank02": {
+      "package": "v_obj_s",
+      "gltf": "res://assets/maps/20_22/meshes/v_obj_s/StaticMesh/O_Tank02.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2
+      ]
+    },
+    "V_Obj_S:O_Tank03": {
+      "package": "v_obj_s",
+      "gltf": "res://assets/maps/20_22/meshes/v_obj_s/StaticMesh/O_Tank03.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "V_Obj_S:O_Tank04": {
+      "package": "v_obj_s",
+      "gltf": "res://assets/maps/20_22/meshes/v_obj_s/StaticMesh/O_Tank04.gltf",
+      "primitive_material_indices": [
+        0
+      ]
+    },
+    "V_Obj_S:O_Tank05": {
+      "package": "v_obj_s",
+      "gltf": "res://assets/maps/20_22/meshes/v_obj_s/StaticMesh/O_Tank05.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2
+      ]
+    },
+    "V_Obj_S:O_Tankful": {
+      "package": "v_obj_s",
+      "gltf": "res://assets/maps/20_22/meshes/v_obj_s/StaticMesh/O_Tankful.gltf",
+      "primitive_material_indices": [
+        0,
+        1
+      ]
+    },
+    "V_Obj_S:O_Tent01": {
+      "package": "v_obj_s",
+      "gltf": "res://assets/maps/20_22/meshes/v_obj_s/StaticMesh/O_Tent01.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "V_Obj_S:O_Well": {
+      "package": "v_obj_s",
+      "gltf": "res://assets/maps/20_22/meshes/v_obj_s/StaticMesh/O_Well.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    "V_Obj_S:O_Wine": {
+      "package": "v_obj_s",
+      "gltf": "res://assets/maps/20_22/meshes/v_obj_s/StaticMesh/O_Wine.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "V_Obj_S:O_Wood-Log": {
+      "package": "v_obj_s",
+      "gltf": "res://assets/maps/20_22/meshes/v_obj_s/StaticMesh/O_Wood-Log.gltf",
+      "primitive_material_indices": [
+        0,
+        1
+      ]
+    },
+    "V_Obj_S:O_Wood-Log-S": {
+      "package": "v_obj_s",
+      "gltf": "res://assets/maps/20_22/meshes/v_obj_s/StaticMesh/O_Wood-Log-S.gltf",
+      "primitive_material_indices": [
+        0,
+        1
+      ]
+    },
+    "deco01:Box01": {
+      "package": "deco01",
+      "gltf": "res://assets/maps/20_22/meshes/deco01/StaticMesh/Box01.gltf",
+      "primitive_material_indices": [
+        0
+      ]
+    },
+    "deco01:Fire01": {
+      "package": "deco01",
+      "gltf": "res://assets/maps/20_22/meshes/deco01/StaticMesh/Fire01.gltf",
+      "primitive_material_indices": [
+        0,
+        1
+      ]
+    },
+    "field_deco_S:Gludio_general_stone002": {
+      "package": "field_deco_S",
+      "gltf": "res://assets/maps/20_22/meshes/field_deco_S/StaticMesh/Gludio_general_stone002.gltf",
+      "primitive_material_indices": [
+        0,
+        1
+      ]
+    },
+    "field_deco_S:Gludio_general_stone002_1": {
+      "package": "field_deco_S",
+      "gltf": "res://assets/maps/20_22/meshes/field_deco_S/StaticMesh/Gludio_general_stone002_1.gltf",
+      "primitive_material_indices": [
+        0,
+        1
+      ]
+    },
+    "field_deco_S:Gludio_general_stone006": {
+      "package": "field_deco_S",
+      "gltf": "res://assets/maps/20_22/meshes/field_deco_S/StaticMesh/Gludio_general_stone006.gltf",
+      "primitive_material_indices": [
+        0,
+        1
+      ]
+    },
+    "field_deco_S:Gludio_general_stone012": {
+      "package": "field_deco_S",
+      "gltf": "res://assets/maps/20_22/meshes/field_deco_S/StaticMesh/Gludio_general_stone012.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2
+      ]
+    },
+    "field_deco_S:Gludio_general_stone013": {
+      "package": "field_deco_S",
+      "gltf": "res://assets/maps/20_22/meshes/field_deco_S/StaticMesh/Gludio_general_stone013.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2
+      ]
+    },
+    "field_deco_S:Gludio_general_stone014": {
+      "package": "field_deco_S",
+      "gltf": "res://assets/maps/20_22/meshes/field_deco_S/StaticMesh/Gludio_general_stone014.gltf",
+      "primitive_material_indices": [
+        0
+      ]
+    },
+    "field_deco_S:Gludio_general_stone015": {
+      "package": "field_deco_S",
+      "gltf": "res://assets/maps/20_22/meshes/field_deco_S/StaticMesh/Gludio_general_stone015.gltf",
+      "primitive_material_indices": [
+        0
+      ]
+    },
+    "field_deco_S:Gludio_general_stone016": {
+      "package": "field_deco_S",
+      "gltf": "res://assets/maps/20_22/meshes/field_deco_S/StaticMesh/Gludio_general_stone016.gltf",
+      "primitive_material_indices": [
+        0,
+        1
+      ]
+    },
+    "field_deco_S:Gludio_stone_hg01": {
+      "package": "field_deco_S",
+      "gltf": "res://assets/maps/20_22/meshes/field_deco_S/StaticMesh/Gludio_stone_hg01.gltf",
+      "primitive_material_indices": [
+        0,
+        1
+      ]
+    },
+    "field_deco_S:Gludio_stone_hg04": {
+      "package": "field_deco_S",
+      "gltf": "res://assets/maps/20_22/meshes/field_deco_S/StaticMesh/Gludio_stone_hg04.gltf",
+      "primitive_material_indices": [
+        0,
+        1
+      ]
+    },
+    "field_deco_S:Gludio_stone_hg05": {
+      "package": "field_deco_S",
+      "gltf": "res://assets/maps/20_22/meshes/field_deco_S/StaticMesh/Gludio_stone_hg05.gltf",
+      "primitive_material_indices": [
+        0,
+        1
+      ]
+    },
+    "field_deco_S:Gludio_stone_hg06": {
+      "package": "field_deco_S",
+      "gltf": "res://assets/maps/20_22/meshes/field_deco_S/StaticMesh/Gludio_stone_hg06.gltf",
+      "primitive_material_indices": [
+        0,
+        1
+      ]
+    },
+    "field_deco_S:Gludio_stone_hg07": {
+      "package": "field_deco_S",
+      "gltf": "res://assets/maps/20_22/meshes/field_deco_S/StaticMesh/Gludio_stone_hg07.gltf",
+      "primitive_material_indices": [
+        0,
+        1
+      ]
+    },
+    "field_deco_S:Gludio_stone_hg08": {
+      "package": "field_deco_S",
+      "gltf": "res://assets/maps/20_22/meshes/field_deco_S/StaticMesh/Gludio_stone_hg08.gltf",
+      "primitive_material_indices": [
+        0,
+        1
+      ]
+    },
+    "field_deco_S:Gludio_stone_hg10": {
+      "package": "field_deco_S",
+      "gltf": "res://assets/maps/20_22/meshes/field_deco_S/StaticMesh/Gludio_stone_hg10.gltf",
+      "primitive_material_indices": [
+        0
+      ]
+    },
+    "field_deco_S:Gludio_stone_hg11": {
+      "package": "field_deco_S",
+      "gltf": "res://assets/maps/20_22/meshes/field_deco_S/StaticMesh/Gludio_stone_hg11.gltf",
+      "primitive_material_indices": [
+        0
+      ]
+    },
+    "field_deco_S:Gludio_stone_hg12": {
+      "package": "field_deco_S",
+      "gltf": "res://assets/maps/20_22/meshes/field_deco_S/StaticMesh/Gludio_stone_hg12.gltf",
+      "primitive_material_indices": [
+        0,
+        1
+      ]
+    },
+    "field_deco_S:dgstone01": {
+      "package": "field_deco_S",
+      "gltf": "res://assets/maps/20_22/meshes/field_deco_S/StaticMesh/dgstone01.gltf",
+      "primitive_material_indices": [
+        0,
+        1
+      ]
+    },
+    "field_deco_S:dgstone02": {
+      "package": "field_deco_S",
+      "gltf": "res://assets/maps/20_22/meshes/field_deco_S/StaticMesh/dgstone02.gltf",
+      "primitive_material_indices": [
+        0,
+        1
+      ]
+    },
+    "field_deco_S:dgstone03": {
+      "package": "field_deco_S",
+      "gltf": "res://assets/maps/20_22/meshes/field_deco_S/StaticMesh/dgstone03.gltf",
+      "primitive_material_indices": [
+        0,
+        1
+      ]
+    },
+    "field_deco_S:dgstone04": {
+      "package": "field_deco_S",
+      "gltf": "res://assets/maps/20_22/meshes/field_deco_S/StaticMesh/dgstone04.gltf",
+      "primitive_material_indices": [
+        0,
+        1
+      ]
+    },
+    "field_deco_S:dgstone05": {
+      "package": "field_deco_S",
+      "gltf": "res://assets/maps/20_22/meshes/field_deco_S/StaticMesh/dgstone05.gltf",
+      "primitive_material_indices": [
+        0,
+        1
+      ]
+    },
+    "field_deco_S:dgstone06": {
+      "package": "field_deco_S",
+      "gltf": "res://assets/maps/20_22/meshes/field_deco_S/StaticMesh/dgstone06.gltf",
+      "primitive_material_indices": [
+        0,
+        1
+      ]
+    },
+    "field_deco_S:dgstone07": {
+      "package": "field_deco_S",
+      "gltf": "res://assets/maps/20_22/meshes/field_deco_S/StaticMesh/dgstone07.gltf",
+      "primitive_material_indices": [
+        1
+      ]
+    },
+    "field_deco_S:dgstone08": {
+      "package": "field_deco_S",
+      "gltf": "res://assets/maps/20_22/meshes/field_deco_S/StaticMesh/dgstone08.gltf",
+      "primitive_material_indices": [
+        0,
+        1
+      ]
+    },
+    "field_deco_S:dgstone09": {
+      "package": "field_deco_S",
+      "gltf": "res://assets/maps/20_22/meshes/field_deco_S/StaticMesh/dgstone09.gltf",
+      "primitive_material_indices": [
+        0,
+        1
+      ]
+    },
+    "field_deco_S:dgstone10": {
+      "package": "field_deco_S",
+      "gltf": "res://assets/maps/20_22/meshes/field_deco_S/StaticMesh/dgstone10.gltf",
+      "primitive_material_indices": [
+        0,
+        1
+      ]
+    },
+    "field_deco_S:dgstone11": {
+      "package": "field_deco_S",
+      "gltf": "res://assets/maps/20_22/meshes/field_deco_S/StaticMesh/dgstone11.gltf",
+      "primitive_material_indices": [
+        0,
+        1
+      ]
+    },
+    "field_deco_S:dgstoneA1": {
+      "package": "field_deco_S",
+      "gltf": "res://assets/maps/20_22/meshes/field_deco_S/StaticMesh/dgstoneA1.gltf",
+      "primitive_material_indices": [
+        0
+      ]
+    },
+    "field_deco_S:dgstoneA2": {
+      "package": "field_deco_S",
+      "gltf": "res://assets/maps/20_22/meshes/field_deco_S/StaticMesh/dgstoneA2.gltf",
+      "primitive_material_indices": [
+        0
+      ]
+    },
+    "field_deco_S:dgstoneA3": {
+      "package": "field_deco_S",
+      "gltf": "res://assets/maps/20_22/meshes/field_deco_S/StaticMesh/dgstoneA3.gltf",
+      "primitive_material_indices": [
+        0
+      ]
+    },
+    "field_deco_S:dgstoneA4": {
+      "package": "field_deco_S",
+      "gltf": "res://assets/maps/20_22/meshes/field_deco_S/StaticMesh/dgstoneA4.gltf",
+      "primitive_material_indices": [
+        0
+      ]
+    },
+    "field_deco_S:dgstoneA5": {
+      "package": "field_deco_S",
+      "gltf": "res://assets/maps/20_22/meshes/field_deco_S/StaticMesh/dgstoneA5.gltf",
+      "primitive_material_indices": [
+        0
+      ]
+    },
+    "field_deco_S:dgstoneB1": {
+      "package": "field_deco_S",
+      "gltf": "res://assets/maps/20_22/meshes/field_deco_S/StaticMesh/dgstoneB1.gltf",
+      "primitive_material_indices": [
+        0
+      ]
+    },
+    "field_deco_S:dgstoneB2": {
+      "package": "field_deco_S",
+      "gltf": "res://assets/maps/20_22/meshes/field_deco_S/StaticMesh/dgstoneB2.gltf",
+      "primitive_material_indices": [
+        0
+      ]
+    },
+    "field_deco_S:dgstoneB3": {
+      "package": "field_deco_S",
+      "gltf": "res://assets/maps/20_22/meshes/field_deco_S/StaticMesh/dgstoneB3.gltf",
+      "primitive_material_indices": [
+        0
+      ]
+    },
+    "field_deco_S:dgstoneB4": {
+      "package": "field_deco_S",
+      "gltf": "res://assets/maps/20_22/meshes/field_deco_S/StaticMesh/dgstoneB4.gltf",
+      "primitive_material_indices": [
+        0
+      ]
+    },
+    "field_deco_S:grass003": {
+      "package": "field_deco_S",
+      "gltf": "res://assets/maps/20_22/meshes/field_deco_S/StaticMesh/grass003.gltf",
+      "primitive_material_indices": [
+        0
+      ]
+    },
+    "field_deco_S:grass010": {
+      "package": "field_deco_S",
+      "gltf": "res://assets/maps/20_22/meshes/field_deco_S/StaticMesh/grass010.gltf",
+      "primitive_material_indices": [
+        0
+      ]
+    },
+    "interior_A_s:interior_A_d002": {
+      "package": "interior_a_s",
+      "gltf": "res://assets/maps/20_22/meshes/interior_a_s/StaticMesh/interior_A_d002.gltf",
+      "primitive_material_indices": [
+        0,
+        1
+      ]
+    },
+    "interior_A_s:interior_A_d004": {
+      "package": "interior_a_s",
+      "gltf": "res://assets/maps/20_22/meshes/interior_a_s/StaticMesh/interior_A_d004.gltf",
+      "primitive_material_indices": [
+        0,
+        1
+      ]
+    },
+    "interior_A_s:interior_A_d006": {
+      "package": "interior_a_s",
+      "gltf": "res://assets/maps/20_22/meshes/interior_a_s/StaticMesh/interior_A_d006.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "interior_A_s:interior_A_d007": {
+      "package": "interior_a_s",
+      "gltf": "res://assets/maps/20_22/meshes/interior_a_s/StaticMesh/interior_A_d007.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    "interior_A_s:interior_A_d008": {
+      "package": "interior_a_s",
+      "gltf": "res://assets/maps/20_22/meshes/interior_a_s/StaticMesh/interior_A_d008.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    "interior_A_s:interior_A_d009": {
+      "package": "interior_a_s",
+      "gltf": "res://assets/maps/20_22/meshes/interior_a_s/StaticMesh/interior_A_d009.gltf",
+      "primitive_material_indices": [
+        0
+      ]
+    },
+    "interior_A_s:interior_A_d010": {
+      "package": "interior_a_s",
+      "gltf": "res://assets/maps/20_22/meshes/interior_a_s/StaticMesh/interior_A_d010.gltf",
+      "primitive_material_indices": [
+        0
+      ]
+    },
+    "interior_A_s:interior_A_d011": {
+      "package": "interior_a_s",
+      "gltf": "res://assets/maps/20_22/meshes/interior_a_s/StaticMesh/interior_A_d011.gltf",
+      "primitive_material_indices": [
+        0,
+        1
+      ]
+    },
+    "interior_A_s:interior_A_d013": {
+      "package": "interior_a_s",
+      "gltf": "res://assets/maps/20_22/meshes/interior_a_s/StaticMesh/interior_A_d013.gltf",
+      "primitive_material_indices": [
+        0
+      ]
+    },
+    "interior_Aa_s:boox03_sadari": {
+      "package": "interior_Aa_s",
+      "gltf": "res://assets/maps/20_22/meshes/interior_Aa_s/StaticMesh/boox03_sadari.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9
+      ]
+    },
+    "interior_Aa_s:booxx": {
+      "package": "interior_Aa_s",
+      "gltf": "res://assets/maps/20_22/meshes/interior_Aa_s/StaticMesh/booxx.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        9,
+        10,
+        11,
+        13
+      ]
+    },
+    "interior_Aa_s:booxx4": {
+      "package": "interior_Aa_s",
+      "gltf": "res://assets/maps/20_22/meshes/interior_Aa_s/StaticMesh/booxx4.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "interior_Aa_s:boxgroup": {
+      "package": "interior_Aa_s",
+      "gltf": "res://assets/maps/20_22/meshes/interior_Aa_s/StaticMesh/boxgroup.gltf",
+      "primitive_material_indices": [
+        3,
+        6
+      ]
+    },
+    "interior_Aa_s:boxgroup2": {
+      "package": "interior_Aa_s",
+      "gltf": "res://assets/maps/20_22/meshes/interior_Aa_s/StaticMesh/boxgroup2.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        6,
+        25
+      ]
+    },
+    "interior_Aa_s:circlecarpet": {
+      "package": "interior_Aa_s",
+      "gltf": "res://assets/maps/20_22/meshes/interior_Aa_s/StaticMesh/circlecarpet.gltf",
+      "primitive_material_indices": [
+        0
+      ]
+    },
+    "interior_Aa_s:etcobject": {
+      "package": "interior_Aa_s",
+      "gltf": "res://assets/maps/20_22/meshes/interior_Aa_s/StaticMesh/etcobject.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ]
+    },
+    "interior_Aa_s:right_box": {
+      "package": "interior_Aa_s",
+      "gltf": "res://assets/maps/20_22/meshes/interior_Aa_s/StaticMesh/right_box.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "interior_B_S:interior_B_016": {
+      "package": "interior_B_S",
+      "gltf": "res://assets/maps/20_22/meshes/interior_B_S/StaticMesh/interior_B_016.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "interior_B_S:interior_B_017": {
+      "package": "interior_B_S",
+      "gltf": "res://assets/maps/20_22/meshes/interior_B_S/StaticMesh/interior_B_017.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    "interior_B_S:interior_B_018": {
+      "package": "interior_B_S",
+      "gltf": "res://assets/maps/20_22/meshes/interior_B_S/StaticMesh/interior_B_018.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "interior_B_S:interior_B_019": {
+      "package": "interior_B_S",
+      "gltf": "res://assets/maps/20_22/meshes/interior_B_S/StaticMesh/interior_B_019.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    "interior_B_S:interior_B_020": {
+      "package": "interior_B_S",
+      "gltf": "res://assets/maps/20_22/meshes/interior_B_S/StaticMesh/interior_B_020.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2
+      ]
+    },
+    "interior_B_S:interior_B_021": {
+      "package": "interior_B_S",
+      "gltf": "res://assets/maps/20_22/meshes/interior_B_S/StaticMesh/interior_B_021.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    "interior_B_S:interior_B_022": {
+      "package": "interior_B_S",
+      "gltf": "res://assets/maps/20_22/meshes/interior_B_S/StaticMesh/interior_B_022.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    "interior_B_S:interior_B_023": {
+      "package": "interior_B_S",
+      "gltf": "res://assets/maps/20_22/meshes/interior_B_S/StaticMesh/interior_B_023.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "interior_B_S:interior_B_024": {
+      "package": "interior_B_S",
+      "gltf": "res://assets/maps/20_22/meshes/interior_B_S/StaticMesh/interior_B_024.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    "interior_B_S:interior_B_025": {
+      "package": "interior_B_S",
+      "gltf": "res://assets/maps/20_22/meshes/interior_B_S/StaticMesh/interior_B_025.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "interior_B_S:interior_B_026": {
+      "package": "interior_B_S",
+      "gltf": "res://assets/maps/20_22/meshes/interior_B_S/StaticMesh/interior_B_026.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ]
+    },
+    "interior_B_S:interior_B_027": {
+      "package": "interior_B_S",
+      "gltf": "res://assets/maps/20_22/meshes/interior_B_S/StaticMesh/interior_B_027.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "interior_B_S:interior_B_028": {
+      "package": "interior_B_S",
+      "gltf": "res://assets/maps/20_22/meshes/interior_B_S/StaticMesh/interior_B_028.gltf",
+      "primitive_material_indices": [
+        0
+      ]
+    },
+    "interior_B_S:interior_B_114": {
+      "package": "interior_B_S",
+      "gltf": "res://assets/maps/20_22/meshes/interior_B_S/StaticMesh/interior_B_114.gltf",
+      "primitive_material_indices": [
+        0
+      ]
+    },
+    "interior_B_S:interior_B_115": {
+      "package": "interior_B_S",
+      "gltf": "res://assets/maps/20_22/meshes/interior_B_S/StaticMesh/interior_B_115.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33
+      ]
+    },
+    "interior_B_S:interior_B_116": {
+      "package": "interior_B_S",
+      "gltf": "res://assets/maps/20_22/meshes/interior_B_S/StaticMesh/interior_B_116.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    "interior_B_S:interior_B_117": {
+      "package": "interior_B_S",
+      "gltf": "res://assets/maps/20_22/meshes/interior_B_S/StaticMesh/interior_B_117.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    "interior_B_S:interior_B_118": {
+      "package": "interior_B_S",
+      "gltf": "res://assets/maps/20_22/meshes/interior_B_S/StaticMesh/interior_B_118.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
+    },
+    "interior_B_S:interior_B_119": {
+      "package": "interior_B_S",
+      "gltf": "res://assets/maps/20_22/meshes/interior_B_S/StaticMesh/interior_B_119.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ]
+    },
+    "interior_B_S:interior_B_120": {
+      "package": "interior_B_S",
+      "gltf": "res://assets/maps/20_22/meshes/interior_B_S/StaticMesh/interior_B_120.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    "interior_B_S:interior_B_121": {
+      "package": "interior_B_S",
+      "gltf": "res://assets/maps/20_22/meshes/interior_B_S/StaticMesh/interior_B_121.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    "interior_B_S:interior_B_122": {
+      "package": "interior_B_S",
+      "gltf": "res://assets/maps/20_22/meshes/interior_B_S/StaticMesh/interior_B_122.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    "interior_B_S:interior_B_125": {
+      "package": "interior_B_S",
+      "gltf": "res://assets/maps/20_22/meshes/interior_B_S/StaticMesh/interior_B_125.gltf",
+      "primitive_material_indices": [
+        0
+      ]
+    },
+    "interior_B_S:interior_B_127": {
+      "package": "interior_B_S",
+      "gltf": "res://assets/maps/20_22/meshes/interior_B_S/StaticMesh/interior_B_127.gltf",
+      "primitive_material_indices": [
+        0
+      ]
+    },
+    "interior_B_S:interior_B_129": {
+      "package": "interior_B_S",
+      "gltf": "res://assets/maps/20_22/meshes/interior_B_S/StaticMesh/interior_B_129.gltf",
+      "primitive_material_indices": [
+        0
+      ]
+    },
+    "interior_B_S:interior_B_211": {
+      "package": "interior_B_S",
+      "gltf": "res://assets/maps/20_22/meshes/interior_B_S/StaticMesh/interior_B_211.gltf",
+      "primitive_material_indices": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ]
+    },
+    "interior_B_S:interior_B_212": {
+      "package": "interior_B_S",
+      "gltf": "res://assets/maps/20_22/meshes/interior_B_S/StaticMesh/interior_B_212.gltf",
+      "primitive_material_indices": [
+        0,
+        1
+      ]
+    },
+    "interior_B_S:interior_B_213": {
+      "package": "interior_B_S",
+      "gltf": "res://assets/maps/20_22/meshes/interior_B_S/StaticMesh/interior_B_213.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "interior_B_S:interior_B_214": {
+      "package": "interior_B_S",
+      "gltf": "res://assets/maps/20_22/meshes/interior_B_S/StaticMesh/interior_B_214.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        20
+      ]
+    },
+    "interior_B_S:interior_B_215": {
+      "package": "interior_B_S",
+      "gltf": "res://assets/maps/20_22/meshes/interior_B_S/StaticMesh/interior_B_215.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "interior_B_S:interior_B_216": {
+      "package": "interior_B_S",
+      "gltf": "res://assets/maps/20_22/meshes/interior_B_S/StaticMesh/interior_B_216.gltf",
+      "primitive_material_indices": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ]
+    },
+    "interior_B_S:interior_B_217": {
+      "package": "interior_B_S",
+      "gltf": "res://assets/maps/20_22/meshes/interior_B_S/StaticMesh/interior_B_217.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
+    },
+    "interior_B_S:interior_B_218": {
+      "package": "interior_B_S",
+      "gltf": "res://assets/maps/20_22/meshes/interior_B_S/StaticMesh/interior_B_218.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ]
+    },
+    "interior_B_S:interior_B_219": {
+      "package": "interior_B_S",
+      "gltf": "res://assets/maps/20_22/meshes/interior_B_S/StaticMesh/interior_B_219.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ]
+    },
+    "interior_B_S:interior_B_301": {
+      "package": "interior_B_S",
+      "gltf": "res://assets/maps/20_22/meshes/interior_B_S/StaticMesh/interior_B_301.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    "interior_B_S:interior_B_302": {
+      "package": "interior_B_S",
+      "gltf": "res://assets/maps/20_22/meshes/interior_B_S/StaticMesh/interior_B_302.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "interior_B_S:interior_B_303": {
+      "package": "interior_B_S",
+      "gltf": "res://assets/maps/20_22/meshes/interior_B_S/StaticMesh/interior_B_303.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    "interior_B_S:interior_B_304": {
+      "package": "interior_B_S",
+      "gltf": "res://assets/maps/20_22/meshes/interior_B_S/StaticMesh/interior_B_304.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "interior_B_S:interior_B_305": {
+      "package": "interior_B_S",
+      "gltf": "res://assets/maps/20_22/meshes/interior_B_S/StaticMesh/interior_B_305.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2
+      ]
+    },
+    "interior_B_S:interior_B_306": {
+      "package": "interior_B_S",
+      "gltf": "res://assets/maps/20_22/meshes/interior_B_S/StaticMesh/interior_B_306.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    "interior_B_S:interior_B_307": {
+      "package": "interior_B_S",
+      "gltf": "res://assets/maps/20_22/meshes/interior_B_S/StaticMesh/interior_B_307.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    "interior_B_S:interior_B_308": {
+      "package": "interior_B_S",
+      "gltf": "res://assets/maps/20_22/meshes/interior_B_S/StaticMesh/interior_B_308.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ]
+    },
+    "interior_B_S:interior_B_309": {
+      "package": "interior_B_S",
+      "gltf": "res://assets/maps/20_22/meshes/interior_B_S/StaticMesh/interior_B_309.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2
+      ]
+    },
+    "interior_B_S:interior_B_311": {
+      "package": "interior_B_S",
+      "gltf": "res://assets/maps/20_22/meshes/interior_B_S/StaticMesh/interior_B_311.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        13,
+        14,
+        15
+      ]
+    },
+    "interior_B_S:interior_B_313": {
+      "package": "interior_B_S",
+      "gltf": "res://assets/maps/20_22/meshes/interior_B_S/StaticMesh/interior_B_313.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "interior_B_S:interior_B_314": {
+      "package": "interior_B_S",
+      "gltf": "res://assets/maps/20_22/meshes/interior_B_S/StaticMesh/interior_B_314.gltf",
+      "primitive_material_indices": [
+        0
+      ]
+    },
+    "interior_B_S:interior_B_fsign01": {
+      "package": "interior_B_S",
+      "gltf": "res://assets/maps/20_22/meshes/interior_B_S/StaticMesh/interior_B_fsign01.gltf",
+      "primitive_material_indices": [
+        0
+      ]
+    },
+    "interior_B_S:interior_B_fsign02": {
+      "package": "interior_B_S",
+      "gltf": "res://assets/maps/20_22/meshes/interior_B_S/StaticMesh/interior_B_fsign02.gltf",
+      "primitive_material_indices": [
+        0
+      ]
+    },
+    "interior_B_S:interior_B_fsign03": {
+      "package": "interior_B_S",
+      "gltf": "res://assets/maps/20_22/meshes/interior_B_S/StaticMesh/interior_B_fsign03.gltf",
+      "primitive_material_indices": [
+        0
+      ]
+    },
+    "interior_B_S:interior_B_fsign04": {
+      "package": "interior_B_S",
+      "gltf": "res://assets/maps/20_22/meshes/interior_B_S/StaticMesh/interior_B_fsign04.gltf",
+      "primitive_material_indices": [
+        0
+      ]
+    },
+    "interior_B_S:interior_B_fsign05": {
+      "package": "interior_B_S",
+      "gltf": "res://assets/maps/20_22/meshes/interior_B_S/StaticMesh/interior_B_fsign05.gltf",
+      "primitive_material_indices": [
+        0
+      ]
+    },
+    "interior_B_S:interior_B_fsign06": {
+      "package": "interior_B_S",
+      "gltf": "res://assets/maps/20_22/meshes/interior_B_S/StaticMesh/interior_B_fsign06.gltf",
+      "primitive_material_indices": [
+        0
+      ]
+    },
+    "interior_B_S:interior_B_sign01": {
+      "package": "interior_B_S",
+      "gltf": "res://assets/maps/20_22/meshes/interior_B_S/StaticMesh/interior_B_sign01.gltf",
+      "primitive_material_indices": [
+        0
+      ]
+    },
+    "interior_B_S:interior_B_sign02": {
+      "package": "interior_B_S",
+      "gltf": "res://assets/maps/20_22/meshes/interior_B_S/StaticMesh/interior_B_sign02.gltf",
+      "primitive_material_indices": [
+        0
+      ]
+    },
+    "interior_B_S:interior_B_sign03": {
+      "package": "interior_B_S",
+      "gltf": "res://assets/maps/20_22/meshes/interior_B_S/StaticMesh/interior_B_sign03.gltf",
+      "primitive_material_indices": [
+        0
+      ]
+    },
+    "interior_B_S:interior_B_sign04": {
+      "package": "interior_B_S",
+      "gltf": "res://assets/maps/20_22/meshes/interior_B_S/StaticMesh/interior_B_sign04.gltf",
+      "primitive_material_indices": [
+        0
+      ]
+    },
+    "interior_B_S:interior_B_sign05": {
+      "package": "interior_B_S",
+      "gltf": "res://assets/maps/20_22/meshes/interior_B_S/StaticMesh/interior_B_sign05.gltf",
+      "primitive_material_indices": [
+        0
+      ]
+    },
+    "interior_B_S:interior_B_sign06": {
+      "package": "interior_B_S",
+      "gltf": "res://assets/maps/20_22/meshes/interior_B_S/StaticMesh/interior_B_sign06.gltf",
+      "primitive_material_indices": [
+        0
+      ]
+    },
+    "interior_B_ch_s:CH_In_Front": {
+      "package": "interior_B_ch_s",
+      "gltf": "res://assets/maps/20_22/meshes/interior_B_ch_s/StaticMesh/CH_In_Front.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "interior_B_ch_s:CH_In_Hall": {
+      "package": "interior_B_ch_s",
+      "gltf": "res://assets/maps/20_22/meshes/interior_B_ch_s/StaticMesh/CH_In_Hall.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "interior_B_ch_s:CH_In_Pir": {
+      "package": "interior_B_ch_s",
+      "gltf": "res://assets/maps/20_22/meshes/interior_B_ch_s/StaticMesh/CH_In_Pir.gltf",
+      "primitive_material_indices": [
+        0
+      ]
+    },
+    "interior_B_ch_s:CH_In_Pir_obj": {
+      "package": "interior_B_ch_s",
+      "gltf": "res://assets/maps/20_22/meshes/interior_B_ch_s/StaticMesh/CH_In_Pir_obj.gltf",
+      "primitive_material_indices": [
+        0
+      ]
+    },
+    "interior_B_ch_s:Dion_NV_CH_Inner": {
+      "package": "interior_B_ch_s",
+      "gltf": "res://assets/maps/20_22/meshes/interior_B_ch_s/StaticMesh/Dion_NV_CH_Inner.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "interior_B_delf_s:interior_B_delf_store_05": {
+      "package": "interior_B_delf_s",
+      "gltf": "res://assets/maps/20_22/meshes/interior_B_delf_s/StaticMesh/interior_B_delf_store_05.gltf",
+      "primitive_material_indices": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "interior_B_delf_s:interior_B_delf_store_11": {
+      "package": "interior_B_delf_s",
+      "gltf": "res://assets/maps/20_22/meshes/interior_B_delf_s/StaticMesh/interior_B_delf_store_11.gltf",
+      "primitive_material_indices": [
+        0
+      ]
+    },
+    "interior_B_delf_s:interior_B_delf_store_15": {
+      "package": "interior_B_delf_s",
+      "gltf": "res://assets/maps/20_22/meshes/interior_B_delf_s/StaticMesh/interior_B_delf_store_15.gltf",
+      "primitive_material_indices": [
+        0
+      ]
+    },
+    "interior_B_delf_s:interior_B_delf_store_17": {
+      "package": "interior_B_delf_s",
+      "gltf": "res://assets/maps/20_22/meshes/interior_B_delf_s/StaticMesh/interior_B_delf_store_17.gltf",
+      "primitive_material_indices": [
+        0
+      ]
+    },
+    "interior_B_delf_s:interior_B_delf_store_22": {
+      "package": "interior_B_delf_s",
+      "gltf": "res://assets/maps/20_22/meshes/interior_B_delf_s/StaticMesh/interior_B_delf_store_22.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "interior_B_delf_s:interior_B_delf_store_23": {
+      "package": "interior_B_delf_s",
+      "gltf": "res://assets/maps/20_22/meshes/interior_B_delf_s/StaticMesh/interior_B_delf_store_23.gltf",
+      "primitive_material_indices": [
+        0,
+        3,
+        4,
+        5,
+        6,
+        8
+      ]
+    },
+    "interior_B_orc_S:Orc_in_weapon_04": {
+      "package": "interior_B_orc_S",
+      "gltf": "res://assets/maps/20_22/meshes/interior_B_orc_S/StaticMesh/Orc_in_weapon_04.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "orcguild_obj_s:Orcguild_fireport001": {
+      "package": "orcguild_obj_s",
+      "gltf": "res://assets/maps/20_22/meshes/orcguild_obj_s/StaticMesh/Orcguild_fireport001.gltf",
+      "primitive_material_indices": [
+        0,
+        1
+      ]
+    },
+    "orcguild_obj_s:Orcguild_flag001": {
+      "package": "orcguild_obj_s",
+      "gltf": "res://assets/maps/20_22/meshes/orcguild_obj_s/StaticMesh/Orcguild_flag001.gltf",
+      "primitive_material_indices": [
+        0
+      ]
+    },
+    "orcguild_obj_s:Orcguild_flag002": {
+      "package": "orcguild_obj_s",
+      "gltf": "res://assets/maps/20_22/meshes/orcguild_obj_s/StaticMesh/Orcguild_flag002.gltf",
+      "primitive_material_indices": [
+        0
+      ]
+    },
+    "orcguild_obj_s:Orcguild_obj001": {
+      "package": "orcguild_obj_s",
+      "gltf": "res://assets/maps/20_22/meshes/orcguild_obj_s/StaticMesh/Orcguild_obj001.gltf",
+      "primitive_material_indices": [
+        0,
+        1
+      ]
+    },
+    "orcguild_obj_s:Orcguild_obj002": {
+      "package": "orcguild_obj_s",
+      "gltf": "res://assets/maps/20_22/meshes/orcguild_obj_s/StaticMesh/Orcguild_obj002.gltf",
+      "primitive_material_indices": [
+        0
+      ]
+    },
+    "orcguild_obj_s:Orcguild_obj003": {
+      "package": "orcguild_obj_s",
+      "gltf": "res://assets/maps/20_22/meshes/orcguild_obj_s/StaticMesh/Orcguild_obj003.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2
+      ]
+    },
+    "orcguild_obj_s:Orcguild_obj004": {
+      "package": "orcguild_obj_s",
+      "gltf": "res://assets/maps/20_22/meshes/orcguild_obj_s/StaticMesh/Orcguild_obj004.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "orcguild_obj_s:Orcguild_simbol001": {
+      "package": "orcguild_obj_s",
+      "gltf": "res://assets/maps/20_22/meshes/orcguild_obj_s/StaticMesh/Orcguild_simbol001.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    "orcguild_obj_s:Orcguild_tent001": {
+      "package": "orcguild_obj_s",
+      "gltf": "res://assets/maps/20_22/meshes/orcguild_obj_s/StaticMesh/Orcguild_tent001.gltf",
+      "primitive_material_indices": [
+        0,
+        1
+      ]
+    },
+    "orcguild_obj_s:orcguild_box001": {
+      "package": "orcguild_obj_s",
+      "gltf": "res://assets/maps/20_22/meshes/orcguild_obj_s/StaticMesh/orcguild_box001.gltf",
+      "primitive_material_indices": [
+        0
+      ]
+    },
+    "orcguild_obj_s:orcguild_box002": {
+      "package": "orcguild_obj_s",
+      "gltf": "res://assets/maps/20_22/meshes/orcguild_obj_s/StaticMesh/orcguild_box002.gltf",
+      "primitive_material_indices": [
+        0,
+        1
+      ]
+    },
+    "orcguild_obj_s:orcguild_box004": {
+      "package": "orcguild_obj_s",
+      "gltf": "res://assets/maps/20_22/meshes/orcguild_obj_s/StaticMesh/orcguild_box004.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2
+      ]
+    },
+    "orcguild_obj_s:orcguild_box005": {
+      "package": "orcguild_obj_s",
+      "gltf": "res://assets/maps/20_22/meshes/orcguild_obj_s/StaticMesh/orcguild_box005.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2
+      ]
+    },
+    "orcguild_obj_s:orcguild_carpet001": {
+      "package": "orcguild_obj_s",
+      "gltf": "res://assets/maps/20_22/meshes/orcguild_obj_s/StaticMesh/orcguild_carpet001.gltf",
+      "primitive_material_indices": [
+        0
+      ]
+    },
+    "speaking1F_S:Cylinder01": {
+      "package": "speaking1F_S",
+      "gltf": "res://assets/maps/20_22/meshes/speaking1F_S/StaticMesh/Cylinder01.gltf",
+      "primitive_material_indices": [
+        0,
+        1,
+        2
+      ]
+    },
+    "world_bridge_S:world_bridge01": {
+      "package": "world_bridge_S",
+      "gltf": "res://assets/maps/20_22/meshes/world_bridge_S/StaticMesh/world_bridge01.gltf",
+      "primitive_material_indices": [
+        0
+      ]
+    }
+  }
+}

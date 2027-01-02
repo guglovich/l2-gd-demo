@@ -39,6 +39,33 @@ const TILES := [
 	{"dir": "res://assets/maps/17_21", "root": false, "weather": "overcast"},
 	{"dir": "res://assets/maps/18_21", "root": false, "weather": "overcast"},
 	{"dir": "res://assets/maps/19_21", "root": false, "weather": "overcast"},
+	# DEVLOG-222: the ring around the first 17 tiles (21 more: the Gludio
+	# surroundings, Dion 20_22, Gludin 17_22, the DE north/east edges and the
+	# sea tiles that close the block 15..22 x 17..22). Every tile now also
+	# carries its level BSP (tools/l2strict bsp) — the brush geometry the
+	# first 17 tiles lacked. "overcast" stays the placeholder key (the
+	# weather scope rule, AGENTS.md).
+	{"dir": "res://assets/maps/20_21", "root": false, "weather": "overcast"},
+	{"dir": "res://assets/maps/21_21", "root": false, "weather": "overcast"},
+	{"dir": "res://assets/maps/22_21", "root": false, "weather": "overcast"},
+	{"dir": "res://assets/maps/17_22", "root": false, "weather": "overcast"},
+	{"dir": "res://assets/maps/18_22", "root": false, "weather": "overcast"},
+	{"dir": "res://assets/maps/19_22", "root": false, "weather": "overcast"},
+	{"dir": "res://assets/maps/20_22", "root": false, "weather": "overcast"},
+	{"dir": "res://assets/maps/21_22", "root": false, "weather": "overcast"},
+	{"dir": "res://assets/maps/22_20", "root": false, "weather": "overcast"},
+	{"dir": "res://assets/maps/22_19", "root": false, "weather": "overcast"},
+	{"dir": "res://assets/maps/22_18", "root": false, "weather": "overcast"},
+	{"dir": "res://assets/maps/19_17", "root": false, "weather": "overcast"},
+	{"dir": "res://assets/maps/21_17", "root": false, "weather": "overcast"},
+	{"dir": "res://assets/maps/17_18", "root": false, "weather": "overcast"},
+	{"dir": "res://assets/maps/18_18", "root": false, "weather": "overcast"},
+	{"dir": "res://assets/maps/17_19", "root": false, "weather": "overcast"},
+	{"dir": "res://assets/maps/16_19", "root": false, "weather": "overcast"},
+	{"dir": "res://assets/maps/16_20", "root": false, "weather": "overcast"},
+	{"dir": "res://assets/maps/15_20", "root": false, "weather": "overcast"},
+	{"dir": "res://assets/maps/15_21", "root": false, "weather": "overcast"},
+	{"dir": "res://assets/maps/16_22", "root": false, "weather": "overcast"},
 ]
 var active_dir := MAP_DIR
 var active_root := true
@@ -99,6 +126,11 @@ var _terrain_body: StaticBody3D
 # heightfield grid — one launch localizes whether the missing sun on the
 # grass follows the normals path or the shadow map (L2_SUN_NOSHADOW).
 var _terrain_flat_normals := false
+# DEVLOG-222: the terrain shader's layer slots (scripts/terrain.gdshader
+# declares layer_0..11 / mask_0..11). Every slot is bound — a black texture
+# for the ones a tile does not use (see _build_terrain).
+const TERRAIN_MAX_LAYERS := 12
+var _black_tex: ImageTexture = null
 var map_data := {}
 var materials_data := {}
 var asset_map_data := {}
@@ -1328,6 +1360,16 @@ func _find_texture_path(pkg: String, obj: String) -> String:
 	return ""
 
 
+## A shared 4x4 solid black texture — the explicit binding for unused
+## sampler slots (DEVLOG-222: an UNSET sampler samples WHITE in Godot).
+func _black_texture() -> ImageTexture:
+	if _black_tex == null:
+		var img := Image.create(4, 4, false, Image.FORMAT_RGBA8)
+		img.fill(Color(0.0, 0.0, 0.0, 1.0))
+		_black_tex = ImageTexture.create_from_image(img)
+	return _black_tex
+
+
 func _build_terrain() -> void:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -1464,45 +1506,85 @@ func _build_terrain() -> void:
 		mat.shader = load("res://scripts/terrain.gdshader") as Shader
 	print("TERRAIN MATERIAL [%s]: shader=%s" % [active_dir,
 			mat.shader.resource_path if mat.shader else "NULL"])
-	# Original 8 terrain color layers with per-layer masks and UV scales
+	# Original terrain color layers with per-layer masks and UV scales
 	# from terrain.json "layers" (verified mappings by the strict pipeline).
+	# DEVLOG-222: up to TERRAIN_MAX_LAYERS slots (the client maps carry 6..12
+	# layers; the old 8-layer cap never drew 20_17's top four = 16% of the
+	# tile). Every slot beyond the tile's layer count is bound to a solid
+	# BLACK texture: Godot's default for an UNSET sampler is WHITE, and the
+	# 6-layer 16_21 rendered as a white square (mw = 1 mixing the white
+	# default in). A declared layer whose texture file is missing gets a
+	# black MASK too (the layer is skipped, not painted black).
 	var layers: Array = map_data.get("terrain_layers", [])
 	var td2 := _load_json(active_dir + "/terrain/terrain.json")
 	if layers.is_empty():
 		layers = td2.get("layers", [])
-	for li in range(mini(layers.size(), 8)):
-		var l: Dictionary = layers[li]
+	var nlay: int = mini(layers.size(), TERRAIN_MAX_LAYERS)
+	var black := _black_texture()
+	var unbound := 0
+	print("TERRAIN LAYERS [%s]: %d in terrain.json, %d bound (max %d)" % [
+			active_dir, layers.size(), nlay, TERRAIN_MAX_LAYERS])
+	for li in range(TERRAIN_MAX_LAYERS):
+		var has_layer: bool = li < nlay
+		var l: Dictionary = layers[li] if has_layer else {}
 		var tex: Dictionary = l.get("texture", {})
 		var mask: Dictionary = l.get("mask", {})
-		var tp := _find_texture_path(tex.get("package", ""), tex.get("object", ""))
-		var mp := _find_texture_path(mask.get("package", ""), mask.get("object", ""))
+		var tp := _find_texture_path(tex.get("package", ""), tex.get("object", "")) if has_layer else ""
+		var mp := _find_texture_path(mask.get("package", ""), mask.get("object", "")) if has_layer else ""
+		var tex_param: Texture2D = black
 		if tp != "":
 			var img := Image.new()
 			if img.load(tp) == OK:
-				mat.set_shader_parameter("layer_%d_texture" % li, ImageTexture.create_from_image(img))
+				tex_param = ImageTexture.create_from_image(img)
+			else:
+				print("TERRAIN LAYER %d [%s]: texture failed to load %s" % [li, active_dir, tp])
+		else:
+			if has_layer:
+				unbound += 1
+				print("TERRAIN LAYER %d [%s]: texture not found %s:%s" % [li, active_dir,
+						tex.get("package", ""), tex.get("object", "")])
+			# no layer texture: the layer must contribute nothing
+			mp = ""
+		mat.set_shader_parameter("layer_%d_texture" % li, tex_param)
+		var mask_param: Texture2D = black
 		if mp != "":
 			var mimg := Image.new()
 			if mimg.load(mp) == OK:
-				mat.set_shader_parameter("mask_%d" % li, ImageTexture.create_from_image(mimg))
+				mask_param = ImageTexture.create_from_image(mimg)
+		mat.set_shader_parameter("mask_%d" % li, mask_param)
 		# Layer tiling per L2: uv = quad * 64/Scale — detail layers (small
 		# Scale) tile DENSELY, the base layer (Scale 128) sparsely
 		# (Obase 2.56 m/repeat, OG grass 0.64 m/repeat). tile_uv spans the
 		# whole tile (256 quads): shader scale = 256 * 64 / Scale = 16384/Scale.
 		var sc: Array = l.get("scale", [128.0, 128.0, 76.0])
-		var uscale: Vector2 = Vector2(16384.0 / float(sc[0]), 16384.0 / float(sc[1]))
+		var uscale: Vector2 = Vector2(16384.0 / float(sc[0]), 16384.0 / float(sc[1])) \
+				if has_layer else Vector2(1.0, 1.0)
 		mat.set_shader_parameter("layer_%d_uv_scale" % li, uscale)
-		mat.set_shader_parameter("layer_%d_uv_offset" % li, Vector2.ZERO)
+		if li < 8:
+			mat.set_shader_parameter("layer_%d_uv_offset" % li, Vector2.ZERO)
+	if layers.size() > TERRAIN_MAX_LAYERS:
+		print("TERRAIN LAYERS [%s]: WARNING %d layers beyond the shader cap are not drawn" % [
+				active_dir, layers.size() - TERRAIN_MAX_LAYERS])
 	# DEVLOG-129: the terrain SPOM — the height ARRAY (8 layers, 512x512,
 	# the height = the texgen albedo's A channel, low-frequency per the
 	# DEVLOG-89 lesson) + the per-layer uv scales for the dominant-layer
 	# march. A missing set falls back to the flat 0.5 gray.
 	# DEVLOG-138: loaded for EVERY tile (the DEVLOG-136 control skip is
-	# retired — one terrain path everywhere).
+	# retired — one terrain path everywhere). DEVLOG-222: the array is as
+	# deep as the tile's layer count; the shader only indexes a DOMINANT
+	# layer, and the slots beyond the count can never dominate (black masks).
 	var himgs: Array = []
 	var ls: PackedVector2Array = PackedVector2Array()
-	for li in range(8):
-		var l: Dictionary = layers[li] if li < layers.size() else {}
+	for li in range(TERRAIN_MAX_LAYERS):
+		var l: Dictionary = layers[li] if li < nlay else {}
 		var tex: Dictionary = l.get("texture", {})
+		var uscale: Vector2 = Vector2(1.0, 1.0)
+		if li < nlay:
+			var sc: Array = l.get("scale", [128.0, 128.0, 76.0])
+			uscale = Vector2(16384.0 / float(sc[0]), 16384.0 / float(sc[1]))
+		ls.append(uscale)
+		if li >= nlay:
+			continue
 		var img := Image.create(512, 512, false, Image.FORMAT_RGBA8)
 		img.fill(Color(0.5, 0.5, 0.5, 0.5))
 		var hp := _find_texture_path(tex.get("package", ""), tex.get("object", ""))
@@ -1516,8 +1598,6 @@ func _build_terrain() -> void:
 		if img.get_format() != Image.FORMAT_RGBA8:
 			img.convert(Image.FORMAT_RGBA8)
 		himgs.append(img)
-		var sc: Array = l.get("scale", [128.0, 128.0, 76.0])
-		ls.append(Vector2(16384.0 / float(sc[0]), 16384.0 / float(sc[1])))
 	var harr := Texture2DArray.new()
 	harr.create_from_images(himgs)
 	mat.set_shader_parameter("layer_heights", harr)

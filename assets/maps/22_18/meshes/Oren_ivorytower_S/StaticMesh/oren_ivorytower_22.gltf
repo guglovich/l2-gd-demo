@@ -1,0 +1,215 @@
+{
+  "asset": {
+    "generator": "UE Viewer (umodel) build 1573",
+    "version": "2.0"
+  },
+  "scene": 0,
+  "scenes": [
+    {
+      "nodes": [
+        0
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "oren_ivorytower_22",
+      "mesh": 0
+    }
+  ],
+  "materials": [
+    {
+      "name": "Oren_IVTO_11",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.3,
+          0.3,
+          0.3,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    },
+    {
+      "name": "Oren_IVTO_26",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.9,
+          0.3,
+          0.3,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    }
+  ],
+  "meshes": [
+    {
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 1,
+            "NORMAL": 2,
+            "TANGENT": 3,
+            "TEXCOORD_0": 4
+          },
+          "indices": 0,
+          "material": 0
+        },
+        {
+          "attributes": {
+            "POSITION": 6,
+            "NORMAL": 7,
+            "TANGENT": 8,
+            "TEXCOORD_0": 9
+          },
+          "indices": 5,
+          "material": 1
+        }
+      ],
+      "name": "oren_ivorytower_22"
+    }
+  ],
+  "buffers": [
+    {
+      "uri": "oren_ivorytower_22.bin",
+      "byteLength": 25152
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 0,
+      "byteOffset": 0,
+      "byteLength": 1632
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1632,
+      "byteLength": 4416
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 6048,
+      "byteLength": 4416
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 10464,
+      "byteLength": 5888
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 16352,
+      "byteLength": 2944
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 19296,
+      "byteLength": 480
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 19776,
+      "byteLength": 1344
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 21120,
+      "byteLength": 1344
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 22464,
+      "byteLength": 1792
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 24256,
+      "byteLength": 896
+    }
+  ],
+  "accessors": [
+    {
+      "bufferView": 0,
+      "componentType": 5123,
+      "count": 816,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 1,
+      "min": [
+        -16.3816,
+        -2.12832,
+        -16.3816
+      ],
+      "max": [
+        16.3816,
+        1.12812,
+        16.3816
+      ],
+      "componentType": 5126,
+      "count": 368,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 2,
+      "componentType": 5126,
+      "count": 368,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 3,
+      "componentType": 5126,
+      "count": 368,
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 4,
+      "componentType": 5126,
+      "count": 368,
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 5,
+      "componentType": 5123,
+      "count": 240,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 6,
+      "min": [
+        -16.3816,
+        -1.46545,
+        -16.3816
+      ],
+      "max": [
+        16.3816,
+        1.12812,
+        16.3816
+      ],
+      "componentType": 5126,
+      "count": 112,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 7,
+      "componentType": 5126,
+      "count": 112,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 8,
+      "componentType": 5126,
+      "count": 112,
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 9,
+      "componentType": 5126,
+      "count": 112,
+      "type": "VEC2"
+    }
+  ]
+}

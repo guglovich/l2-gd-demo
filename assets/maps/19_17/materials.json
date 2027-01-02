@@ -1,0 +1,1014 @@
+{
+  "schema": 1,
+  "meshes": {
+    "Aden_Colosseum": {
+      "track": [
+        {
+          "package": "aden_colosseum_t",
+          "owner": "Aden_Colosseum_T",
+          "object": "Aden_Colosseum_track01l",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Aden_Colosseum_T"
+          ],
+          "raw": -20
+        },
+        {
+          "package": "aden_colosseum_t",
+          "owner": "Aden_Colosseum_T",
+          "object": "Aden_Colosseum_brim",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Aden_Colosseum_T"
+          ],
+          "raw": -11
+        }
+      ]
+    },
+    "Aden_tree_S": {
+      "aden_Ctree001": [
+        {
+          "package": "aden_tree_t",
+          "owner": "Aden_tree_T",
+          "object": "adenCastletree_bark01",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "aden_castletree",
+            "Aden_tree_T"
+          ],
+          "raw": -31
+        },
+        {
+          "package": "aden_tree_t",
+          "owner": "Aden_tree_T",
+          "object": "adenCastletree_bark02",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "aden_castletree",
+            "Aden_tree_T"
+          ],
+          "raw": -27
+        },
+        {
+          "package": "aden_tree_t",
+          "owner": "aden_tree_t",
+          "object": "adenCastletree_leaf",
+          "class": "Texture",
+          "kind": "export",
+          "outer_chain": [],
+          "raw": 54
+        }
+      ],
+      "aden_Ctree002": [
+        {
+          "package": "aden_tree_t",
+          "owner": "Aden_tree_T",
+          "object": "adenCastletree_bark01",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "aden_castletree",
+            "Aden_tree_T"
+          ],
+          "raw": -31
+        },
+        {
+          "package": "aden_tree_t",
+          "owner": "Aden_tree_T",
+          "object": "adenCastletree_bark02",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "aden_castletree",
+            "Aden_tree_T"
+          ],
+          "raw": -27
+        },
+        {
+          "package": "aden_tree_t",
+          "owner": "aden_tree_t",
+          "object": "adenCastletree_leaf",
+          "class": "Texture",
+          "kind": "export",
+          "outer_chain": [],
+          "raw": 54
+        }
+      ],
+      "aden_Ctree003": [
+        {
+          "package": "aden_tree_t",
+          "owner": "Aden_tree_T",
+          "object": "adenCastletree_bark01",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "aden_castletree",
+            "Aden_tree_T"
+          ],
+          "raw": -31
+        },
+        {
+          "package": "aden_tree_t",
+          "owner": "Aden_tree_T",
+          "object": "adenCastletree_bark02",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "aden_castletree",
+            "Aden_tree_T"
+          ],
+          "raw": -27
+        },
+        {
+          "package": "aden_tree_t",
+          "owner": "aden_tree_t",
+          "object": "adenCastletree_leaf",
+          "class": "Texture",
+          "kind": "export",
+          "outer_chain": [],
+          "raw": 54
+        }
+      ],
+      "aden_sapling000": [
+        {
+          "package": "aden_tree_t",
+          "owner": "Aden_tree_T",
+          "object": "aden_sapling_bark01",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "aden_castletree",
+            "Aden_tree_T"
+          ],
+          "raw": -87
+        },
+        {
+          "package": "aden_tree_t",
+          "owner": "Aden_tree_T",
+          "object": "aden_sapling_bark02",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "aden_castletree",
+            "Aden_tree_T"
+          ],
+          "raw": -86
+        },
+        {
+          "package": "aden_tree_t",
+          "owner": "aden_tree_t",
+          "object": "aden_sapling_leaf",
+          "class": "Texture",
+          "kind": "export",
+          "outer_chain": [],
+          "raw": 60
+        }
+      ],
+      "aden_sapling01": [
+        {
+          "package": "aden_tree_t",
+          "owner": "Aden_tree_T",
+          "object": "aden_sapling_bark01",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "aden_castletree",
+            "Aden_tree_T"
+          ],
+          "raw": -87
+        },
+        {
+          "package": "aden_tree_t",
+          "owner": "Aden_tree_T",
+          "object": "aden_sapling_bark02",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "aden_castletree",
+            "Aden_tree_T"
+          ],
+          "raw": -86
+        },
+        {
+          "package": "aden_tree_t",
+          "owner": "aden_tree_t",
+          "object": "aden_sapling_leaf",
+          "class": "Texture",
+          "kind": "export",
+          "outer_chain": [],
+          "raw": 60
+        }
+      ]
+    },
+    "Broken_coloseum_S": {
+      "ruin_coloseum": [
+        {
+          "package": "broken_coloseum_t",
+          "owner": "Broken_coloseum_T",
+          "object": "broken_Colosseum_roofa",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Broken_coloseum_T"
+          ],
+          "raw": -4
+        },
+        {
+          "package": "broken_coloseum_t",
+          "owner": "Broken_coloseum_T",
+          "object": "broken_Colosseu_brail_001",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Broken_coloseum_T"
+          ],
+          "raw": -5
+        },
+        {
+          "package": "broken_coloseum_t",
+          "owner": "Broken_coloseum_T",
+          "object": "broken_Colosseum_wall01b",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Broken_coloseum_T"
+          ],
+          "raw": -6
+        },
+        {
+          "package": "broken_coloseum_t",
+          "owner": "Broken_coloseum_T",
+          "object": "broken_Colosseum_wall01",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Broken_coloseum_T"
+          ],
+          "raw": -7
+        },
+        {
+          "package": "broken_coloseum_t",
+          "owner": "Broken_coloseum_T",
+          "object": "broken_Colosseum_wall04a",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Broken_coloseum_T"
+          ],
+          "raw": -8
+        },
+        {
+          "package": "broken_coloseum_t",
+          "owner": "Broken_coloseum_T",
+          "object": "broken_Colosseu_brail_002",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Broken_coloseum_T"
+          ],
+          "raw": -9
+        },
+        {
+          "package": "broken_coloseum_t",
+          "owner": "Broken_coloseum_T",
+          "object": "broken_Colosseu_brail_003",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Broken_coloseum_T"
+          ],
+          "raw": -10
+        },
+        {
+          "package": "broken_coloseum_t",
+          "owner": "Broken_coloseum_T",
+          "object": "broken_Colosseu_brail_004",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Broken_coloseum_T"
+          ],
+          "raw": -11
+        },
+        {
+          "package": "broken_coloseum_t",
+          "owner": "Broken_coloseum_T",
+          "object": "broken_Colosseu_brail_005",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Broken_coloseum_T"
+          ],
+          "raw": -12
+        },
+        {
+          "package": "broken_coloseum_t",
+          "owner": "Broken_coloseum_T",
+          "object": "broken_Colosseu_brail_006",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Broken_coloseum_T"
+          ],
+          "raw": -13
+        },
+        {
+          "package": "broken_coloseum_t",
+          "owner": "Broken_coloseum_T",
+          "object": "broken_Colosseu_brail_007",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Broken_coloseum_T"
+          ],
+          "raw": -14
+        },
+        {
+          "package": "broken_coloseum_t",
+          "owner": "Broken_coloseum_T",
+          "object": "broken_Colosseu_brail_008",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Broken_coloseum_T"
+          ],
+          "raw": -15
+        },
+        {
+          "package": "broken_coloseum_t",
+          "owner": "Broken_coloseum_T",
+          "object": "broken_Colosseu_brail_009",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Broken_coloseum_T"
+          ],
+          "raw": -16
+        },
+        {
+          "package": "broken_coloseum_t",
+          "owner": "Broken_coloseum_T",
+          "object": "broken_Colosseu_brail_010",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Broken_coloseum_T"
+          ],
+          "raw": -17
+        },
+        {
+          "package": "broken_coloseum_t",
+          "owner": "Broken_coloseum_T",
+          "object": "broken_Colosseu_brail_011",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Broken_coloseum_T"
+          ],
+          "raw": -18
+        },
+        {
+          "package": "broken_coloseum_t",
+          "owner": "Broken_coloseum_T",
+          "object": "broken_Colosseu_brail_012",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Broken_coloseum_T"
+          ],
+          "raw": -19
+        },
+        {
+          "package": "broken_coloseum_t",
+          "owner": "Broken_coloseum_T",
+          "object": "broken_Colosseum_up",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Broken_coloseum_T"
+          ],
+          "raw": -20
+        },
+        {
+          "package": "broken_coloseum_t",
+          "owner": "Broken_coloseum_T",
+          "object": "broken_Colosseu_brail_013",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Broken_coloseum_T"
+          ],
+          "raw": -21
+        },
+        {
+          "package": "broken_coloseum_t",
+          "owner": "Broken_coloseum_T",
+          "object": "broken_Colosseu_brail_014",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Broken_coloseum_T"
+          ],
+          "raw": -22
+        },
+        {
+          "package": "broken_coloseum_t",
+          "owner": "Broken_coloseum_T",
+          "object": "broken_Colosseu_brail_015",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Broken_coloseum_T"
+          ],
+          "raw": -2
+        },
+        {
+          "package": "broken_coloseum_t",
+          "owner": "Broken_coloseum_T",
+          "object": "broken_Colosseu_brail_016",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Broken_coloseum_T"
+          ],
+          "raw": -24
+        },
+        {
+          "package": "broken_coloseum_t",
+          "owner": "Broken_coloseum_T",
+          "object": "broken_Colosseum_base02",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Broken_coloseum_T"
+          ],
+          "raw": -25
+        },
+        {
+          "package": "broken_coloseum_t",
+          "owner": "Broken_coloseum_T",
+          "object": "broken_Colosseu_brail_017",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Broken_coloseum_T"
+          ],
+          "raw": -26
+        },
+        {
+          "package": "broken_coloseum_t",
+          "owner": "Broken_coloseum_T",
+          "object": "broken_Colosseu_brail_018",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Broken_coloseum_T"
+          ],
+          "raw": -27
+        },
+        {
+          "package": "broken_coloseum_t",
+          "owner": "Broken_coloseum_T",
+          "object": "broken_Colosseu_brail_019",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Broken_coloseum_T"
+          ],
+          "raw": -28
+        },
+        {
+          "package": "broken_coloseum_t",
+          "owner": "Broken_coloseum_T",
+          "object": "broken_Colosseum_3floor",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Broken_coloseum_T"
+          ],
+          "raw": -29
+        },
+        {
+          "package": "broken_coloseum_t",
+          "owner": "Broken_coloseum_T",
+          "object": "broken_Colosseum_down",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Broken_coloseum_T"
+          ],
+          "raw": -30
+        },
+        {
+          "package": "broken_coloseum_t",
+          "owner": "Broken_coloseum_T",
+          "object": "broken_Colosseu_brail_020",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Broken_coloseum_T"
+          ],
+          "raw": -31
+        },
+        {
+          "package": "broken_coloseum_t",
+          "owner": "Broken_coloseum_T",
+          "object": "broken_Colosseu_brail_021",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Broken_coloseum_T"
+          ],
+          "raw": -32
+        },
+        {
+          "package": "broken_coloseum_t",
+          "owner": "Broken_coloseum_T",
+          "object": "broken_Colosseu_brail_022",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Broken_coloseum_T"
+          ],
+          "raw": -33
+        },
+        {
+          "package": "broken_coloseum_t",
+          "owner": "Broken_coloseum_T",
+          "object": "broken_Colosseu_brail_023",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Broken_coloseum_T"
+          ],
+          "raw": -34
+        },
+        {
+          "package": "broken_coloseum_t",
+          "owner": "Broken_coloseum_T",
+          "object": "broken_Colosseum_stair",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Broken_coloseum_T"
+          ],
+          "raw": -35
+        },
+        {
+          "package": "broken_coloseum_t",
+          "owner": "Broken_coloseum_T",
+          "object": "broken_Colosseum_inwall",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Broken_coloseum_T"
+          ],
+          "raw": -36
+        },
+        {
+          "package": "broken_coloseum_t",
+          "owner": "Broken_coloseum_T",
+          "object": "broken_Colosseu_brail_024",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Broken_coloseum_T"
+          ],
+          "raw": -37
+        },
+        {
+          "package": "broken_coloseum_t",
+          "owner": "Broken_coloseum_T",
+          "object": "broken_Colosseu_brail_025",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Broken_coloseum_T"
+          ],
+          "raw": -38
+        },
+        {
+          "package": "broken_coloseum_t",
+          "owner": "Broken_coloseum_T",
+          "object": "broken_Colosseu_brail_026",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Broken_coloseum_T"
+          ],
+          "raw": -39
+        },
+        {
+          "package": "broken_coloseum_t",
+          "owner": "Broken_coloseum_T",
+          "object": "broken_Colosseu_brail_027",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Broken_coloseum_T"
+          ],
+          "raw": -40
+        },
+        {
+          "package": "broken_coloseum_t",
+          "owner": "Broken_coloseum_T",
+          "object": "broken_Colosseu_brail_028",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Broken_coloseum_T"
+          ],
+          "raw": -41
+        },
+        {
+          "package": "broken_coloseum_t",
+          "owner": "Broken_coloseum_T",
+          "object": "broken_Colosseum_rail01",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Broken_coloseum_T"
+          ],
+          "raw": -42
+        },
+        {
+          "package": "broken_coloseum_t",
+          "owner": "Broken_coloseum_T",
+          "object": "broken_Colosseum_base",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Broken_coloseum_T"
+          ],
+          "raw": -43
+        },
+        {
+          "package": "broken_coloseum_t",
+          "owner": "Broken_coloseum_T",
+          "object": "broken_Colosseum_gate01",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Broken_coloseum_T"
+          ],
+          "raw": -44
+        },
+        {
+          "package": "broken_coloseum_t",
+          "owner": "Broken_coloseum_T",
+          "object": "broken_Colosseu_brail_015",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Broken_coloseum_T"
+          ],
+          "raw": -2
+        },
+        {
+          "package": "broken_coloseum_t",
+          "owner": "Broken_coloseum_T",
+          "object": "broken_Colosseu_railtop",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Broken_coloseum_T"
+          ],
+          "raw": -45
+        },
+        {
+          "package": "broken_coloseum_t",
+          "owner": "Broken_coloseum_T",
+          "object": "broken_Colosseu_door",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Broken_coloseum_T"
+          ],
+          "raw": -46
+        }
+      ]
+    },
+    "field_deco_S": {
+      "Aden_OmanStone003": [
+        {
+          "package": "field_deco_T",
+          "owner": "field_deco_T",
+          "object": "aden_Omanstone001",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Aden_Stone",
+            "field_deco_T"
+          ],
+          "raw": -72
+        },
+        {
+          "package": "field_deco_T",
+          "owner": "field_deco_T",
+          "object": "aden_Omanstone002",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Aden_Stone",
+            "field_deco_T"
+          ],
+          "raw": -67
+        }
+      ],
+      "Aden_OmanStone004": [
+        {
+          "package": "field_deco_T",
+          "owner": "field_deco_T",
+          "object": "aden_Omanstone001",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Aden_Stone",
+            "field_deco_T"
+          ],
+          "raw": -72
+        },
+        {
+          "package": "field_deco_T",
+          "owner": "field_deco_T",
+          "object": "aden_Omanstone002",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Aden_Stone",
+            "field_deco_T"
+          ],
+          "raw": -67
+        }
+      ],
+      "Aden_OmanStone005": [
+        {
+          "package": "field_deco_T",
+          "owner": "field_deco_T",
+          "object": "aden_Omanstone001",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Aden_Stone",
+            "field_deco_T"
+          ],
+          "raw": -72
+        },
+        {
+          "package": "field_deco_T",
+          "owner": "field_deco_T",
+          "object": "aden_Omanstone002",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Aden_Stone",
+            "field_deco_T"
+          ],
+          "raw": -67
+        }
+      ],
+      "aden_Omanstone001": [
+        {
+          "package": "field_deco_T",
+          "owner": "field_deco_T",
+          "object": "aden_Omanstone001",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Aden_Stone",
+            "field_deco_T"
+          ],
+          "raw": -72
+        },
+        {
+          "package": "field_deco_T",
+          "owner": "field_deco_T",
+          "object": "aden_Omanstone002",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Aden_Stone",
+            "field_deco_T"
+          ],
+          "raw": -67
+        }
+      ],
+      "aden_Omanstone002": [
+        {
+          "package": "field_deco_T",
+          "owner": "field_deco_T",
+          "object": "aden_Omanstone001",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Aden_Stone",
+            "field_deco_T"
+          ],
+          "raw": -72
+        },
+        {
+          "package": "field_deco_T",
+          "owner": "field_deco_T",
+          "object": "aden_Omanstone002",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Aden_Stone",
+            "field_deco_T"
+          ],
+          "raw": -67
+        }
+      ]
+    }
+  },
+  "material_packages": {
+    "Aden_Colosseum_T": [
+      "Aden_Colosseum_brim",
+      "Aden_Colosseum_track01l"
+    ],
+    "Aden_tree_T": [
+      "adenCastletree_bark01",
+      "adenCastletree_bark02",
+      "adenCastletree_leaf_1",
+      "aden_sapling_bark01",
+      "aden_sapling_bark02",
+      "aden_sapling_leaf_1"
+    ],
+    "Broken_coloseum_T": [
+      "broken_Colosseu_brail_001",
+      "broken_Colosseu_brail_002",
+      "broken_Colosseu_brail_003",
+      "broken_Colosseu_brail_004",
+      "broken_Colosseu_brail_005",
+      "broken_Colosseu_brail_006",
+      "broken_Colosseu_brail_007",
+      "broken_Colosseu_brail_008",
+      "broken_Colosseu_brail_009",
+      "broken_Colosseu_brail_010",
+      "broken_Colosseu_brail_011",
+      "broken_Colosseu_brail_012",
+      "broken_Colosseu_brail_013",
+      "broken_Colosseu_brail_014",
+      "broken_Colosseu_brail_015",
+      "broken_Colosseu_brail_016",
+      "broken_Colosseu_brail_017",
+      "broken_Colosseu_brail_018",
+      "broken_Colosseu_brail_019",
+      "broken_Colosseu_brail_020",
+      "broken_Colosseu_brail_021",
+      "broken_Colosseu_brail_022",
+      "broken_Colosseu_brail_023",
+      "broken_Colosseu_brail_024",
+      "broken_Colosseu_brail_025",
+      "broken_Colosseu_brail_026",
+      "broken_Colosseu_brail_027",
+      "broken_Colosseu_brail_028",
+      "broken_Colosseu_door",
+      "broken_Colosseu_railtop",
+      "broken_Colosseum_3floor",
+      "broken_Colosseum_base",
+      "broken_Colosseum_base02",
+      "broken_Colosseum_down",
+      "broken_Colosseum_gate01",
+      "broken_Colosseum_inwall",
+      "broken_Colosseum_rail01",
+      "broken_Colosseum_roofa",
+      "broken_Colosseum_stair",
+      "broken_Colosseum_up",
+      "broken_Colosseum_wall01",
+      "broken_Colosseum_wall01b",
+      "broken_Colosseum_wall04a"
+    ],
+    "aden_colosseum_t": [
+      "Aden_Colosseum_brim",
+      "Aden_Colosseum_track01l"
+    ],
+    "aden_tree_t": [
+      "adenCastletree_bark01",
+      "adenCastletree_bark02",
+      "adenCastletree_leaf",
+      "adenCastletree_leaf_1",
+      "aden_sapling_bark01",
+      "aden_sapling_bark02",
+      "aden_sapling_leaf",
+      "aden_sapling_leaf_1"
+    ],
+    "broken_coloseum_t": [
+      "broken_Colosseu_brail_001",
+      "broken_Colosseu_brail_002",
+      "broken_Colosseu_brail_003",
+      "broken_Colosseu_brail_004",
+      "broken_Colosseu_brail_005",
+      "broken_Colosseu_brail_006",
+      "broken_Colosseu_brail_007",
+      "broken_Colosseu_brail_008",
+      "broken_Colosseu_brail_009",
+      "broken_Colosseu_brail_010",
+      "broken_Colosseu_brail_011",
+      "broken_Colosseu_brail_012",
+      "broken_Colosseu_brail_013",
+      "broken_Colosseu_brail_014",
+      "broken_Colosseu_brail_015",
+      "broken_Colosseu_brail_016",
+      "broken_Colosseu_brail_017",
+      "broken_Colosseu_brail_018",
+      "broken_Colosseu_brail_019",
+      "broken_Colosseu_brail_020",
+      "broken_Colosseu_brail_021",
+      "broken_Colosseu_brail_022",
+      "broken_Colosseu_brail_023",
+      "broken_Colosseu_brail_024",
+      "broken_Colosseu_brail_025",
+      "broken_Colosseu_brail_026",
+      "broken_Colosseu_brail_027",
+      "broken_Colosseu_brail_028",
+      "broken_Colosseu_door",
+      "broken_Colosseu_railtop",
+      "broken_Colosseum_3floor",
+      "broken_Colosseum_base",
+      "broken_Colosseum_base02",
+      "broken_Colosseum_down",
+      "broken_Colosseum_gate01",
+      "broken_Colosseum_inwall",
+      "broken_Colosseum_rail01",
+      "broken_Colosseum_roofa",
+      "broken_Colosseum_stair",
+      "broken_Colosseum_up",
+      "broken_Colosseum_wall01",
+      "broken_Colosseum_wall01b",
+      "broken_Colosseum_wall04a"
+    ],
+    "field_deco_T": [
+      "aden_Omanstone001",
+      "aden_Omanstone002"
+    ]
+  },
+  "texture_packages": {
+    "aden_colosseum_t": [
+      "Aden_Colosseum_brim",
+      "Aden_Colosseum_track01l"
+    ],
+    "aden_tree_t": [
+      "adenCastletree_bark01",
+      "adenCastletree_bark02",
+      "adenCastletree_leaf",
+      "aden_sapling_bark01",
+      "aden_sapling_bark02",
+      "aden_sapling_leaf"
+    ],
+    "broken_coloseum_t": [
+      "broken_Colosseu_brail_001",
+      "broken_Colosseu_brail_002",
+      "broken_Colosseu_brail_003",
+      "broken_Colosseu_brail_004",
+      "broken_Colosseu_brail_005",
+      "broken_Colosseu_brail_006",
+      "broken_Colosseu_brail_007",
+      "broken_Colosseu_brail_008",
+      "broken_Colosseu_brail_009",
+      "broken_Colosseu_brail_010",
+      "broken_Colosseu_brail_011",
+      "broken_Colosseu_brail_012",
+      "broken_Colosseu_brail_013",
+      "broken_Colosseu_brail_014",
+      "broken_Colosseu_brail_015",
+      "broken_Colosseu_brail_016",
+      "broken_Colosseu_brail_017",
+      "broken_Colosseu_brail_018",
+      "broken_Colosseu_brail_019",
+      "broken_Colosseu_brail_020",
+      "broken_Colosseu_brail_021",
+      "broken_Colosseu_brail_022",
+      "broken_Colosseu_brail_023",
+      "broken_Colosseu_brail_024",
+      "broken_Colosseu_brail_025",
+      "broken_Colosseu_brail_026",
+      "broken_Colosseu_brail_027",
+      "broken_Colosseu_brail_028",
+      "broken_Colosseu_door",
+      "broken_Colosseu_railtop",
+      "broken_Colosseum_3floor",
+      "broken_Colosseum_base",
+      "broken_Colosseum_base02",
+      "broken_Colosseum_down",
+      "broken_Colosseum_gate01",
+      "broken_Colosseum_inwall",
+      "broken_Colosseum_rail01",
+      "broken_Colosseum_roofa",
+      "broken_Colosseum_stair",
+      "broken_Colosseum_up",
+      "broken_Colosseum_wall01",
+      "broken_Colosseum_wall01b",
+      "broken_Colosseum_wall04a"
+    ],
+    "field_deco_T": [
+      "aden_Omanstone001",
+      "aden_Omanstone002"
+    ]
+  },
+  "unresolved": []
+}

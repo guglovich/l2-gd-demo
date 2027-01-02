@@ -1,0 +1,391 @@
+{
+  "asset": {
+    "generator": "UE Viewer (umodel) build 1573",
+    "version": "2.0"
+  },
+  "scene": 0,
+  "scenes": [
+    {
+      "nodes": [
+        0
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "Orcguild_obj004",
+      "mesh": 0
+    }
+  ],
+  "materials": [
+    {
+      "name": "orcguild_inner",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.3,
+          0.3,
+          0.3,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    },
+    {
+      "name": "orcguild_skin07_a",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.9,
+          0.3,
+          0.3,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    },
+    {
+      "name": "orcguild_stone02",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.3,
+          0.9,
+          0.3,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    },
+    {
+      "name": "orcguild_skeleton_t00",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.3,
+          0.3,
+          0.9,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    }
+  ],
+  "meshes": [
+    {
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 1,
+            "NORMAL": 2,
+            "TANGENT": 3,
+            "TEXCOORD_0": 4
+          },
+          "indices": 0,
+          "material": 0
+        },
+        {
+          "attributes": {
+            "POSITION": 6,
+            "NORMAL": 7,
+            "TANGENT": 8,
+            "TEXCOORD_0": 9
+          },
+          "indices": 5,
+          "material": 1
+        },
+        {
+          "attributes": {
+            "POSITION": 11,
+            "NORMAL": 12,
+            "TANGENT": 13,
+            "TEXCOORD_0": 14
+          },
+          "indices": 10,
+          "material": 2
+        },
+        {
+          "attributes": {
+            "POSITION": 16,
+            "NORMAL": 17,
+            "TANGENT": 18,
+            "TEXCOORD_0": 19
+          },
+          "indices": 15,
+          "material": 3
+        }
+      ],
+      "name": "Orcguild_obj004"
+    }
+  ],
+  "buffers": [
+    {
+      "uri": "Orcguild_obj004.bin",
+      "byteLength": 14052
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 0,
+      "byteOffset": 0,
+      "byteLength": 60
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 60,
+      "byteLength": 240
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 300,
+      "byteLength": 240
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 540,
+      "byteLength": 320
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 860,
+      "byteLength": 160
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1020,
+      "byteLength": 264
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1284,
+      "byteLength": 432
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1716,
+      "byteLength": 432
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 2148,
+      "byteLength": 576
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 2724,
+      "byteLength": 288
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 3012,
+      "byteLength": 648
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 3660,
+      "byteLength": 1200
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 4860,
+      "byteLength": 1200
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 6060,
+      "byteLength": 1600
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 7660,
+      "byteLength": 800
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 8460,
+      "byteLength": 984
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 9444,
+      "byteLength": 1152
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 10596,
+      "byteLength": 1152
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 11748,
+      "byteLength": 1536
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 13284,
+      "byteLength": 768
+    }
+  ],
+  "accessors": [
+    {
+      "bufferView": 0,
+      "componentType": 5123,
+      "count": 30,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 1,
+      "min": [
+        -1.1459,
+        -0.157885,
+        -0.147181
+      ],
+      "max": [
+        -0.793696,
+        0.212887,
+        0.205028
+      ],
+      "componentType": 5126,
+      "count": 20,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 2,
+      "componentType": 5126,
+      "count": 20,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 3,
+      "componentType": 5126,
+      "count": 20,
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 4,
+      "componentType": 5126,
+      "count": 20,
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 5,
+      "componentType": 5123,
+      "count": 132,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 6,
+      "min": [
+        -1.20619,
+        -0.163146,
+        -0.283401
+      ],
+      "max": [
+        -0.807581,
+        0.215304,
+        0.104029
+      ],
+      "componentType": 5126,
+      "count": 36,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 7,
+      "componentType": 5126,
+      "count": 36,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 8,
+      "componentType": 5126,
+      "count": 36,
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 9,
+      "componentType": 5126,
+      "count": 36,
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 10,
+      "componentType": 5123,
+      "count": 324,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 11,
+      "min": [
+        -1.08429,
+        0.212883,
+        -0.010309
+      ],
+      "max": [
+        -0.934916,
+        0.437043,
+        0.132821
+      ],
+      "componentType": 5126,
+      "count": 100,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 12,
+      "componentType": 5126,
+      "count": 100,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 13,
+      "componentType": 5126,
+      "count": 100,
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 14,
+      "componentType": 5126,
+      "count": 100,
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 15,
+      "componentType": 5123,
+      "count": 492,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 16,
+      "min": [
+        -1.00256,
+        0.217411,
+        -0.002492
+      ],
+      "max": [
+        -0.93583,
+        0.268201,
+        0.061423
+      ],
+      "componentType": 5126,
+      "count": 96,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 17,
+      "componentType": 5126,
+      "count": 96,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 18,
+      "componentType": 5126,
+      "count": 96,
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 19,
+      "componentType": 5126,
+      "count": 96,
+      "type": "VEC2"
+    }
+  ]
+}

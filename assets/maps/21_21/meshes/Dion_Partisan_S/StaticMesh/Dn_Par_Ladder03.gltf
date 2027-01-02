@@ -1,0 +1,215 @@
+{
+  "asset": {
+    "generator": "UE Viewer (umodel) build 1573",
+    "version": "2.0"
+  },
+  "scene": 0,
+  "scenes": [
+    {
+      "nodes": [
+        0
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "Dn_Par_Ladder03",
+      "mesh": 0
+    }
+  ],
+  "materials": [
+    {
+      "name": "D_pt_wood003",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.3,
+          0.3,
+          0.3,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    },
+    {
+      "name": "D_pt_wood008",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.9,
+          0.3,
+          0.3,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    }
+  ],
+  "meshes": [
+    {
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 1,
+            "NORMAL": 2,
+            "TANGENT": 3,
+            "TEXCOORD_0": 4
+          },
+          "indices": 0,
+          "material": 0
+        },
+        {
+          "attributes": {
+            "POSITION": 6,
+            "NORMAL": 7,
+            "TANGENT": 8,
+            "TEXCOORD_0": 9
+          },
+          "indices": 5,
+          "material": 1
+        }
+      ],
+      "name": "Dn_Par_Ladder03"
+    }
+  ],
+  "buffers": [
+    {
+      "uri": "Dn_Par_Ladder03.bin",
+      "byteLength": 15096
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 0,
+      "byteOffset": 0,
+      "byteLength": 648
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 648,
+      "byteLength": 2592
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 3240,
+      "byteLength": 2592
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 5832,
+      "byteLength": 3456
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 9288,
+      "byteLength": 1728
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 11016,
+      "byteLength": 240
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 11256,
+      "byteLength": 960
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 12216,
+      "byteLength": 960
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 13176,
+      "byteLength": 1280
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 14456,
+      "byteLength": 640
+    }
+  ],
+  "accessors": [
+    {
+      "bufferView": 0,
+      "componentType": 5123,
+      "count": 324,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 1,
+      "min": [
+        -0.163431,
+        0.099696,
+        -0.157246
+      ],
+      "max": [
+        0.155749,
+        0.656507,
+        0.155584
+      ],
+      "componentType": 5126,
+      "count": 216,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 2,
+      "componentType": 5126,
+      "count": 216,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 3,
+      "componentType": 5126,
+      "count": 216,
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 4,
+      "componentType": 5126,
+      "count": 216,
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 5,
+      "componentType": 5123,
+      "count": 120,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 6,
+      "min": [
+        -0.171502,
+        -0.009401,
+        -0.162619
+      ],
+      "max": [
+        0.166524,
+        0.707653,
+        0.158916
+      ],
+      "componentType": 5126,
+      "count": 80,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 7,
+      "componentType": 5126,
+      "count": 80,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 8,
+      "componentType": 5126,
+      "count": 80,
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 9,
+      "componentType": 5126,
+      "count": 80,
+      "type": "VEC2"
+    }
+  ]
+}

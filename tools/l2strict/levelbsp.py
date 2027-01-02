@@ -63,6 +63,25 @@ def read_compact(d, p):
     return (-mag if b0 & 0x80 else mag), p
 
 
+# DEVLOG-222: the material classes the surf/polys material refs may name
+# (Gludio's faces are ColorModifiers, its water is a Shader; the 20_18-only
+# "Shader" test dropped every other kind). All resolve through the
+# shader_diffuse map written by tools/l2strict bsp.
+MATERIAL_CLASSES = ("Shader", "Combiner", "FinalBlend", "TexEnvMap",
+                    "TexOscillator", "TexPanner", "TexRotator", "FadeColor",
+                    "Modifier", "ColorModifier", "TexCoordSource")
+
+
+def _diffuse_pair(pkg_file, diff):
+    """A shader_diffuse value "<package>::<object>" names the diffuse
+    texture's package explicitly (the texture may live in another package
+    than the material); a legacy bare name keeps the material's package."""
+    if "::" in diff:
+        p, o = diff.split("::", 1)
+        return [p.lower(), o]
+    return [pkg_file.lower() if pkg_file else pkg_file, diff]
+
+
 def resolve_tex(pkg, ref, shaders):
     """Resolve an object ref to a staged [package, object] texture pair."""
     if not isinstance(ref, int) or ref == 0:
@@ -75,10 +94,10 @@ def resolve_tex(pkg, ref, shaders):
         nm = pkg.name(pkg.exports[j][3])
         if cls == "Texture":
             return [None, nm]
-        if cls == "Shader":
+        if cls in MATERIAL_CLASSES:
             diff = shaders.get(f"::{nm}") or shaders.get(nm)
             if diff:
-                return [None, diff]
+                return _diffuse_pair(None, diff)
         return None
     imp = -ref - 1
     if not (0 <= imp < len(pkg.imports)):
@@ -101,11 +120,16 @@ def resolve_tex(pkg, ref, shaders):
             break
         cur = o_pk
     if cls == "Texture":
-        return [pkg_file.lower() if pkg_file else pkg_file, obj]
-    if cls == "Shader":
+        # DEVLOG-222: an import package name may be an ALIAS of the file
+        # package (L2 imports "Texture.g_01" / "Height.19_21_S1_C"; the files
+        # are T_texture.utx / T_19_21.utx). The exporter records the real
+        # staged package as "@pkg::<alias>" in shader_diffuse.json.
+        alias = shaders.get(f"@pkg::{pkg_file.lower()}") if pkg_file else None
+        return [alias or (pkg_file.lower() if pkg_file else pkg_file), obj]
+    if cls in MATERIAL_CLASSES:
         diff = shaders.get(f"{pkg_file}::{obj}") if pkg_file else None
         if diff:
-            return [pkg_file.lower() if pkg_file else pkg_file, diff]
+            return _diffuse_pair(pkg_file, diff)
     return None
 
 

@@ -1,0 +1,215 @@
+{
+  "asset": {
+    "generator": "UE Viewer (umodel) build 1573",
+    "version": "2.0"
+  },
+  "scene": 0,
+  "scenes": [
+    {
+      "nodes": [
+        0
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "Curuma_tower_Deco10",
+      "mesh": 0
+    }
+  ],
+  "materials": [
+    {
+      "name": "Cm_inner_deco9",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.3,
+          0.3,
+          0.3,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    },
+    {
+      "name": "Cm_o_wall001",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.9,
+          0.3,
+          0.3,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    }
+  ],
+  "meshes": [
+    {
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 1,
+            "NORMAL": 2,
+            "TANGENT": 3,
+            "TEXCOORD_0": 4
+          },
+          "indices": 0,
+          "material": 0
+        },
+        {
+          "attributes": {
+            "POSITION": 6,
+            "NORMAL": 7,
+            "TANGENT": 8,
+            "TEXCOORD_0": 9
+          },
+          "indices": 5,
+          "material": 1
+        }
+      ],
+      "name": "Curuma_tower_Deco10"
+    }
+  ],
+  "buffers": [
+    {
+      "uri": "Curuma_tower_Deco10.bin",
+      "byteLength": 11688
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 0,
+      "byteOffset": 0,
+      "byteLength": 192
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 192,
+      "byteLength": 552
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 744,
+      "byteLength": 552
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1296,
+      "byteLength": 736
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 2032,
+      "byteLength": 368
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 2400,
+      "byteLength": 552
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 2952,
+      "byteLength": 2184
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 5136,
+      "byteLength": 2184
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 7320,
+      "byteLength": 2912
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 10232,
+      "byteLength": 1456
+    }
+  ],
+  "accessors": [
+    {
+      "bufferView": 0,
+      "componentType": 5123,
+      "count": 96,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 1,
+      "min": [
+        -1.624,
+        -2.76072,
+        -0.105932
+      ],
+      "max": [
+        1.624,
+        2.76072,
+        -0.105932
+      ],
+      "componentType": 5126,
+      "count": 46,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 2,
+      "componentType": 5126,
+      "count": 46,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 3,
+      "componentType": 5126,
+      "count": 46,
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 4,
+      "componentType": 5126,
+      "count": 46,
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 5,
+      "componentType": 5123,
+      "count": 276,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 6,
+      "min": [
+        -1.624,
+        -2.76072,
+        -0.105932
+      ],
+      "max": [
+        1.624,
+        2.76072,
+        0.105932
+      ],
+      "componentType": 5126,
+      "count": 182,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 7,
+      "componentType": 5126,
+      "count": 182,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 8,
+      "componentType": 5126,
+      "count": 182,
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 9,
+      "componentType": 5126,
+      "count": 182,
+      "type": "VEC2"
+    }
+  ]
+}

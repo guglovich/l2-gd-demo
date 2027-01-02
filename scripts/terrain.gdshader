@@ -52,9 +52,26 @@ uniform vec2 layer_4_uv_offset = vec2(0.0);
 uniform vec2 layer_5_uv_offset = vec2(0.0);
 uniform vec2 layer_6_uv_offset = vec2(0.0);
 uniform vec2 layer_7_uv_offset = vec2(0.0);
+// DEVLOG-222: layers 8..11 — the client maps carry up to 12 terrain layers
+// (20_17 has 12, 21_18/19_19/18_20/18_21 have 10); the old 8-layer cap never
+// drew them (16% of 20_17 showed the layer below). Every unused slot MUST be
+// bound by world.gd to a solid BLACK texture: Godot's default for an unset
+// sampler is WHITE — the 6-layer 16_21 rendered as a white square (mw = 1).
+uniform sampler2D layer_8_texture : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
+uniform sampler2D layer_9_texture : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
+uniform sampler2D layer_10_texture : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
+uniform sampler2D layer_11_texture : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
+uniform sampler2D mask_8;
+uniform sampler2D mask_9;
+uniform sampler2D mask_10;
+uniform sampler2D mask_11;
+uniform vec2 layer_8_uv_scale = vec2(1.0);
+uniform vec2 layer_9_uv_scale = vec2(1.0);
+uniform vec2 layer_10_uv_scale = vec2(1.0);
+uniform vec2 layer_11_uv_scale = vec2(1.0);
 
 uniform sampler2DArray layer_heights : filter_linear_mipmap, repeat_enable;
-uniform vec2 lscales[8];
+uniform vec2 lscales[12];
 uniform float pom_scale = 0.04;  // the terrain relief depth, meters
 uniform int pom_min_layers : hint_range(8, 64, 1) = 8;
 uniform int pom_max_layers : hint_range(8, 64, 1) = 32;
@@ -76,6 +93,10 @@ void fragment() {
 	float mw4 = texture(mask_5, mask_uv).r;
 	float mw5 = texture(mask_6, mask_uv).r;
 	float mw6 = texture(mask_7, mask_uv).r;
+	float mw7 = texture(mask_8, mask_uv).r;
+	float mw8 = texture(mask_9, mask_uv).r;
+	float mw9 = texture(mask_10, mask_uv).r;
+	float mw10 = texture(mask_11, mask_uv).r;
 	int dom = 0;
 	float wmax = 0.15;
 	if (mw0 > wmax) { wmax = mw0; dom = 1; }
@@ -85,6 +106,10 @@ void fragment() {
 	if (mw4 > wmax) { wmax = mw4; dom = 5; }
 	if (mw5 > wmax) { wmax = mw5; dom = 6; }
 	if (mw6 > wmax) { wmax = mw6; dom = 7; }
+	if (mw7 > wmax) { wmax = mw7; dom = 8; }
+	if (mw8 > wmax) { wmax = mw8; dom = 9; }
+	if (mw9 > wmax) { wmax = mw9; dom = 10; }
+	if (mw10 > wmax) { wmax = mw10; dom = 11; }
 	// DEVLOG-131 (the user's "the film remains at night on the NEAR
 	// mountains"): at the layer boundaries the argmax flips between
 	// neighbors, and the march (computed from ONE layer's height field)
@@ -99,6 +124,10 @@ void fragment() {
 	if (dom != 5 && mw4 > w2) { w2 = mw4; }
 	if (dom != 6 && mw5 > w2) { w2 = mw5; }
 	if (dom != 7 && mw6 > w2) { w2 = mw6; }
+	if (dom != 8 && mw7 > w2) { w2 = mw7; }
+	if (dom != 9 && mw8 > w2) { w2 = mw8; }
+	if (dom != 10 && mw9 > w2) { w2 = mw9; }
+	if (dom != 11 && mw10 > w2) { w2 = mw10; }
 	float dom_margin = smoothstep(0.05, 0.3, wmax - w2);
 
 	// the POM march on the dominant layer's height field
@@ -174,6 +203,10 @@ void fragment() {
 	color = mix(color, texture(layer_5_texture, duv * layer_5_uv_scale + layer_5_uv_offset).rgb, mw4);
 	color = mix(color, texture(layer_6_texture, duv * layer_6_uv_scale + layer_6_uv_offset).rgb, mw5);
 	color = mix(color, texture(layer_7_texture, duv * layer_7_uv_scale + layer_7_uv_offset).rgb, mw6);
+	color = mix(color, texture(layer_8_texture, duv * layer_8_uv_scale).rgb, mw7);
+	color = mix(color, texture(layer_9_texture, duv * layer_9_uv_scale).rgb, mw8);
+	color = mix(color, texture(layer_10_texture, duv * layer_10_uv_scale).rgb, mw9);
+	color = mix(color, texture(layer_11_texture, duv * layer_11_uv_scale).rgb, mw10);
 
 	// L2_TERRAIN_DEBUG=uv -> paint tile_uv; =masks -> paint mask weights
 	if (do_debug > 0.5) {

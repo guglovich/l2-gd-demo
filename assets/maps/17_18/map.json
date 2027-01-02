@@ -1,0 +1,556 @@
+{
+  "schema": 1,
+  "map": "17_18",
+  "source": {
+    "path": "/home/jinseoyeon/Projects/Lineage 2 Godot/tmp/l2/17_18/decrypted/MAPS/17_18.unr",
+    "sha256": "e65611cbe39bd1d3ddf00ea97c1f8c771c8b8fc9465339bed54531615e292942",
+    "size": 2965158
+  },
+  "package": {
+    "version": 123,
+    "licensee": 18,
+    "names": 490,
+    "imports": 45,
+    "exports": 308
+  },
+  "stats": {
+    "actors": 1,
+    "static_mesh_actors": 0,
+    "player_starts": 1,
+    "terrain_infos": 1,
+    "legacy_terrain_sectors": 256,
+    "unique_meshes": 0,
+    "mesh_packages": 0,
+    "texture_packages": 3,
+    "terrain_layers": 8,
+    "terrain_valid_layers": 1,
+    "deleted_static_mesh_actors": 0,
+    "placeable_static_mesh_actors": 0
+  },
+  "class_counts": {
+    "Brush": 7,
+    "Camera": 15,
+    "Level": 1,
+    "LevelInfo": 1,
+    "LevelSummary": 1,
+    "Model": 9,
+    "NMoon": 1,
+    "NMovableSunLight": 1,
+    "NSun": 1,
+    "PhysicsVolume": 1,
+    "PlayerStart": 1,
+    "Polys": 9,
+    "SkyZoneInfo": 1,
+    "TerrainInfo": 1,
+    "TerrainSector": 256,
+    "WaterVolume": 1,
+    "ZoneInfo": 1
+  },
+  "actors": [
+    {
+      "index": 28,
+      "class": "PlayerStart",
+      "name": "PlayerStart9",
+      "deleted": false,
+      "hidden": false,
+      "location": [
+        -76371.953125,
+        21125.841796875,
+        -3860.10009765625
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "draw_scale": 1.0,
+      "draw_scale3d": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pre_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": null
+    }
+  ],
+  "terrain": {
+    "index": 0,
+    "name": "TerrainInfo0",
+    "terrain_map": {
+      "package": "T_17_18",
+      "object": "17_18",
+      "class": "Texture",
+      "kind": "import",
+      "outer_chain": [
+        "Height",
+        "T_17_18"
+      ],
+      "raw": -42
+    },
+    "terrain_scale": [
+      128.0,
+      128.0,
+      76.0
+    ],
+    "location": [
+      -81920.0,
+      16384.0,
+      -160.65127563476562
+    ],
+    "draw_scale": 50.0,
+    "map_x": 17,
+    "map_y": 18,
+    "layers": [
+      {
+        "slot": 0,
+        "texture": {
+          "package": "T_oren",
+          "object": "Obase_1",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "T_oren"
+          ],
+          "raw": -41
+        },
+        "alpha_map": {
+          "package": "T_texture",
+          "object": "layer0",
+          "class": "Texture",
+          "kind": "import",
+          "outer_chain": [
+            "Texture",
+            "T_texture"
+          ],
+          "raw": -34
+        },
+        "u_scale": 1.0,
+        "v_scale": 1.0,
+        "u_pan": 0.0,
+        "v_pan": 0.0,
+        "texture_map_axis": 0,
+        "texture_rotation": 0.0,
+        "layer_rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          128.0,
+          128.0,
+          76.0
+        ],
+        "terrain_matrix": {
+          "XPlane": {
+            "W": 0.0,
+            "X": 0.0078125,
+            "Y": 0.0,
+            "Z": 0.0
+          },
+          "YPlane": {
+            "W": 0.0,
+            "X": 0.0,
+            "Y": 0.0078125,
+            "Z": 0.0
+          },
+          "ZPlane": {
+            "W": 0.0,
+            "X": 0.0,
+            "Y": 0.0,
+            "Z": 3.3684210777282715
+          },
+          "WPlane": {
+            "W": 1.0,
+            "X": 0.046875,
+            "Y": 0.0,
+            "Z": 377922.84375
+          }
+        },
+        "k_friction": 32768.0,
+        "k_restitution": -9567.0517578125,
+        "layer_weight_map": 0,
+        "use_alpha": false
+      },
+      {
+        "slot": 1,
+        "texture": null,
+        "alpha_map": null,
+        "u_scale": 0.0,
+        "v_scale": 0.0,
+        "u_pan": 0.0,
+        "v_pan": 0.0,
+        "texture_map_axis": 0,
+        "texture_rotation": 0.0,
+        "layer_rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          32.0,
+          32.0,
+          76.0
+        ],
+        "terrain_matrix": {
+          "XPlane": {
+            "W": 0.0,
+            "X": 0.0078125,
+            "Y": 0.0,
+            "Z": 0.0
+          },
+          "YPlane": {
+            "W": 0.0,
+            "X": 0.0,
+            "Y": 0.0078125,
+            "Z": 0.0
+          },
+          "ZPlane": {
+            "W": 0.0,
+            "X": 0.0,
+            "Y": 0.0,
+            "Z": 3.3684210777282715
+          },
+          "WPlane": {
+            "W": 1.0,
+            "X": 0.0625,
+            "Y": -0.0625,
+            "Z": 365667.875
+          }
+        },
+        "k_friction": 32768.0,
+        "k_restitution": -9567.0517578125,
+        "layer_weight_map": 0,
+        "use_alpha": false
+      },
+      {
+        "slot": 2,
+        "texture": null,
+        "alpha_map": null,
+        "u_scale": 0.0,
+        "v_scale": 0.0,
+        "u_pan": 0.0,
+        "v_pan": 0.0,
+        "texture_map_axis": 0,
+        "texture_rotation": 0.0,
+        "layer_rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          32.0,
+          32.0,
+          76.0
+        ],
+        "terrain_matrix": {
+          "XPlane": {
+            "W": 0.0,
+            "X": 0.0078125,
+            "Y": 0.0,
+            "Z": 0.0
+          },
+          "YPlane": {
+            "W": 0.0,
+            "X": 0.0,
+            "Y": 0.0078125,
+            "Z": 0.0
+          },
+          "ZPlane": {
+            "W": 0.0,
+            "X": 0.0,
+            "Y": 0.0,
+            "Z": 3.3684210777282715
+          },
+          "WPlane": {
+            "W": 1.0,
+            "X": 0.0625,
+            "Y": -0.0625,
+            "Z": 365667.875
+          }
+        },
+        "k_friction": 32768.0,
+        "k_restitution": -9567.0517578125,
+        "layer_weight_map": 0,
+        "use_alpha": false
+      },
+      {
+        "slot": 3,
+        "texture": null,
+        "alpha_map": null,
+        "u_scale": 0.0,
+        "v_scale": 0.0,
+        "u_pan": 0.0,
+        "v_pan": 0.0,
+        "texture_map_axis": 0,
+        "texture_rotation": 0.0,
+        "layer_rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          32.0,
+          32.0,
+          76.0
+        ],
+        "terrain_matrix": {
+          "XPlane": {
+            "W": 0.0,
+            "X": 0.0078125,
+            "Y": 0.0,
+            "Z": 0.0
+          },
+          "YPlane": {
+            "W": 0.0,
+            "X": 0.0,
+            "Y": 0.0078125,
+            "Z": 0.0
+          },
+          "ZPlane": {
+            "W": 0.0,
+            "X": 0.0,
+            "Y": 0.0,
+            "Z": 3.3684210777282715
+          },
+          "WPlane": {
+            "W": 1.0,
+            "X": 0.0625,
+            "Y": -0.0625,
+            "Z": 365667.875
+          }
+        },
+        "k_friction": 32768.0,
+        "k_restitution": -9567.0517578125,
+        "layer_weight_map": 0,
+        "use_alpha": false
+      },
+      {
+        "slot": 4,
+        "texture": null,
+        "alpha_map": null,
+        "u_scale": 0.0,
+        "v_scale": 0.0,
+        "u_pan": 0.0,
+        "v_pan": 0.0,
+        "texture_map_axis": 0,
+        "texture_rotation": 0.0,
+        "layer_rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          32.0,
+          32.0,
+          76.0
+        ],
+        "terrain_matrix": {
+          "XPlane": {
+            "W": 0.0,
+            "X": 0.0078125,
+            "Y": 0.0,
+            "Z": 0.0
+          },
+          "YPlane": {
+            "W": 0.0,
+            "X": 0.0,
+            "Y": 0.0078125,
+            "Z": 0.0
+          },
+          "ZPlane": {
+            "W": 0.0,
+            "X": 0.0,
+            "Y": 0.0,
+            "Z": 3.3684210777282715
+          },
+          "WPlane": {
+            "W": 1.0,
+            "X": 0.0625,
+            "Y": -0.0625,
+            "Z": 365667.875
+          }
+        },
+        "k_friction": 32768.0,
+        "k_restitution": -9567.0517578125,
+        "layer_weight_map": 0,
+        "use_alpha": false
+      },
+      {
+        "slot": 5,
+        "texture": null,
+        "alpha_map": null,
+        "u_scale": 0.0,
+        "v_scale": 0.0,
+        "u_pan": 0.0,
+        "v_pan": 0.0,
+        "texture_map_axis": 0,
+        "texture_rotation": 0.0,
+        "layer_rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          32.0,
+          32.0,
+          76.0
+        ],
+        "terrain_matrix": {
+          "XPlane": {
+            "W": 0.0,
+            "X": 0.0052083334885537624,
+            "Y": 0.0,
+            "Z": 0.0
+          },
+          "YPlane": {
+            "W": 0.0,
+            "X": 0.0,
+            "Y": 0.0052083334885537624,
+            "Z": 0.0
+          },
+          "ZPlane": {
+            "W": 0.0,
+            "X": 0.0,
+            "Y": 0.0,
+            "Z": 3.3684210777282715
+          },
+          "WPlane": {
+            "W": 1.0,
+            "X": 0.0416666679084301,
+            "Y": -0.0416666679084301,
+            "Z": 365667.875
+          }
+        },
+        "k_friction": 32768.0,
+        "k_restitution": -9567.0517578125,
+        "layer_weight_map": 0,
+        "use_alpha": false
+      },
+      {
+        "slot": 6,
+        "texture": null,
+        "alpha_map": null,
+        "u_scale": 0.0,
+        "v_scale": 0.0,
+        "u_pan": 0.0,
+        "v_pan": 0.0,
+        "texture_map_axis": 0,
+        "texture_rotation": 0.0,
+        "layer_rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          32.0,
+          32.0,
+          76.0
+        ],
+        "terrain_matrix": {
+          "XPlane": {
+            "W": 0.0,
+            "X": 0.0078125,
+            "Y": 0.0,
+            "Z": 0.0
+          },
+          "YPlane": {
+            "W": 0.0,
+            "X": 0.0,
+            "Y": 0.0078125,
+            "Z": 0.0
+          },
+          "ZPlane": {
+            "W": 0.0,
+            "X": 0.0,
+            "Y": 0.0,
+            "Z": 3.3684210777282715
+          },
+          "WPlane": {
+            "W": 1.0,
+            "X": 0.0625,
+            "Y": -0.0625,
+            "Z": 365667.875
+          }
+        },
+        "k_friction": 32768.0,
+        "k_restitution": -9567.0517578125,
+        "layer_weight_map": 0,
+        "use_alpha": false
+      },
+      {
+        "slot": 7,
+        "texture": null,
+        "alpha_map": null,
+        "u_scale": 0.0,
+        "v_scale": 0.0,
+        "u_pan": 0.0,
+        "v_pan": 0.0,
+        "texture_map_axis": 0,
+        "texture_rotation": 0.0,
+        "layer_rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          128.0,
+          128.0,
+          76.0
+        ],
+        "terrain_matrix": {
+          "XPlane": {
+            "W": 0.0,
+            "X": 0.0078125,
+            "Y": 0.0,
+            "Z": 0.0
+          },
+          "YPlane": {
+            "W": 0.0,
+            "X": 0.0,
+            "Y": 0.0078125,
+            "Z": 0.0
+          },
+          "ZPlane": {
+            "W": 0.0,
+            "X": 0.0,
+            "Y": 0.0,
+            "Z": 3.3684210777282715
+          },
+          "WPlane": {
+            "W": 1.0,
+            "X": 0.0625,
+            "Y": -0.0625,
+            "Z": 365667.875
+          }
+        },
+        "k_friction": 32768.0,
+        "k_restitution": -9567.0517578125,
+        "layer_weight_map": 0,
+        "use_alpha": false
+      }
+    ],
+    "layer_count": 8,
+    "valid_layer_count": 1,
+    "quad_visibility_bitmap_b64": "//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8=",
+    "edge_turn_bitmap_b64": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAPAAADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPAPAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAPAfwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYAPwFAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAeAfwAAAAA4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAR4IBAAAAAHwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMDvfwAAAAAAOAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8P8PAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4/wcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP5HAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/wEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMD/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4H8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4HwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPwHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/gMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOAAAAAAAID/AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4AAAAAAAwP8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADwAAAAAADgfwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPAAAAAAAPg/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/B8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/DwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgH8GAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADQHwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPgPAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAA/AMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/AQAAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAAAAwP8AAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAID7fwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA9P8fAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD+/w8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP//AwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACA/3sAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAID3AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAfAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAcAAAB+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADwMwAAAD8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgAAACAHwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAeAABAIAPAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8QAAAgAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADIAAADAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHgAAAIABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAASAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABkAAABwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGAAAGDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAZAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAANAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACgAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHwDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/AIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD8AwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPwDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+AEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADwAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADABwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAD/AAAAAAAAAAAAAAAAAAAAAAAAAAAADwAAAAAAAAAAgP8BAAAAAAAAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAACA/wEAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAID/AQAAAAAAAAAAAAAAAAAAAAAAAACAAwAAAAAAAAAAwP8DAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAACA/wMAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAID/AwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgP8DAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAACA/wcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAID/BwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgP8HAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADA/wcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAID/DwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgP8PAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACA/w8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMD/HwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4P8fAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADg/w8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOD/DwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8P8PAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAADw/wcAAAAAAAAAAAAAAAAAAAAAAAAAHwAAAAAAAAAAAOD/AQAAAAAAAAAAAAAAAAAAAAAAAAD/AQAAAAAAAAAA4P8AAAAAAAAAAAAAAAAAAAAAAAAAgP8BAAAAAAAAAADgfwAAAAAAAAAAAAAAAAAAAAAAAACAfwAAAAAAAAAAAMA/AAAAAAAAAAAAAAAAAAAAAAAAAMD/AAAADAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAAAAAAwP8AAAAGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgfwAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMA/AACAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8B8AAMABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADwHwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPg/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+A8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD+HwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP4PAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/w8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAID/BwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgP8DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADA/wMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAID/AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAoP8BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPg/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/D8YAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4HwwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPgHBwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA9IcDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/4wEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/zAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACA/zkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/HgAAAAAAAAAAAAAsAAAAAAAAAAAAAAAAAAAAAAAAwP8HAAAAAAAAAAAAAH4AAAAAAAAAAAAAAAAAAAAAAADA/wAAAAAAAAAAAAAA/wAAAAAAAAAAAAAAAAAAAAAAAOD/AAAAAAAAAAAAAAD/AAAAAAAAAAAAAAAAAAAAAAAA7H8AAAAAAAAAAAAAAP8AAAAAAAAAAAAAAAAAAAAAAAD/fwAAAAAAAAAAAACAfwAAAAAAAAAAAAAAAAAAAAAAgP8fAAAAAAAAAAAAAMA/AAAAAAAAAAAAAAAAAAAAAACA/wYAAAAAAAAAAAAAwB8AAAAAAAAAAAAAAAAAAAAAAOD/AwAAAAAAAAAAAADgBwAAAAAAAAAAAAAAAAAAAAAA+P8DAAAAAAAAAAAAAOAHAAAAAAAAAAAAAAAAAAAAAAD47wAAAAAAAAAAAAAA4AMAAAAAAAAAAAAAAAAAAAAAAPw/AAAAAAAAAAAAAADAAQAAAAAAAAAAAAAAAAAAAAAA/gcAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAD+BwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP8BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAfgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+A8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4BwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPwHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+gMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAID/AwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgP8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAPwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIgfAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAvg8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD+AwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP8BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIB/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwD8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAHwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPAPAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8AcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4BwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPgBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/AMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/gEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPwBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8AEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPgDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADwAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAfAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+    "trailing_bytes": 262739
+  },
+  "dependencies": {
+    "meshes": {},
+    "textures": {
+      "T_17_18": [
+        "17_18"
+      ],
+      "T_oren": [
+        "Obase_1"
+      ],
+      "T_texture": [
+        "layer0"
+      ]
+    }
+  }
+}

@@ -1,0 +1,329 @@
+{
+  "asset": {
+    "generator": "UE Viewer (umodel) build 1573",
+    "version": "2.0"
+  },
+  "scene": 0,
+  "scenes": [
+    {
+      "nodes": [
+        0
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "Wagon_MagicItem",
+      "mesh": 0
+    }
+  ],
+  "materials": [
+    {
+      "name": "Fdeco_wagon_deco",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.3,
+          0.3,
+          0.3,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    },
+    {
+      "name": "dummy_material_1",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.9,
+          0.3,
+          0.3,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    },
+    {
+      "name": "dummy_material_2",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.3,
+          0.9,
+          0.3,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    },
+    {
+      "name": "dummy_material_3",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.3,
+          0.3,
+          0.9,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    },
+    {
+      "name": "Fdeco_wagon_shelf",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.9,
+          0.9,
+          0.9,
+          1.0
+        ],
+        "metallicFactor": 0.1,
+        "roughnessFactor": 0.5
+      }
+    }
+  ],
+  "meshes": [
+    {
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 1,
+            "NORMAL": 2,
+            "TANGENT": 3,
+            "TEXCOORD_0": 4
+          },
+          "indices": 0,
+          "material": 0
+        },
+        {
+          "attributes": {
+            "POSITION": 6,
+            "NORMAL": 7,
+            "TANGENT": 8,
+            "TEXCOORD_0": 9
+          },
+          "indices": 5,
+          "material": 4
+        }
+      ],
+      "name": "Wagon_MagicItem"
+    }
+  ],
+  "buffers": [
+    {
+      "uri": "Wagon_MagicItem.bin",
+      "byteLength": 18408
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 0,
+      "byteOffset": 0,
+      "byteLength": 336
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 336,
+      "byteLength": 1356
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1692,
+      "byteLength": 1356
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 3048,
+      "byteLength": 1808
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 4856,
+      "byteLength": 904
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 5760,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 5760,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 5760,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 5760,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 5760,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 5760,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 5760,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 5760,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 5760,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 5760,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 5760,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 5760,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 5760,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 5760,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 5760,
+      "byteLength": 0
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 5760,
+      "byteLength": 744
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 6504,
+      "byteLength": 2976
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 9480,
+      "byteLength": 2976
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 12456,
+      "byteLength": 3968
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 16424,
+      "byteLength": 1984
+    }
+  ],
+  "accessors": [
+    {
+      "bufferView": 0,
+      "componentType": 5123,
+      "count": 168,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 1,
+      "min": [
+        -0.130772,
+        -0.078755,
+        -0.09907
+      ],
+      "max": [
+        0.130772,
+        0.07069,
+        0.09907
+      ],
+      "componentType": 5126,
+      "count": 113,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 2,
+      "componentType": 5126,
+      "count": 113,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 3,
+      "componentType": 5126,
+      "count": 113,
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 4,
+      "componentType": 5126,
+      "count": 113,
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 20,
+      "componentType": 5123,
+      "count": 372,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 21,
+      "min": [
+        -0.090268,
+        -0.058282,
+        -0.060447
+      ],
+      "max": [
+        0.123666,
+        0.081642,
+        0.046688
+      ],
+      "componentType": 5126,
+      "count": 248,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 22,
+      "componentType": 5126,
+      "count": 248,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 23,
+      "componentType": 5126,
+      "count": 248,
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 24,
+      "componentType": 5126,
+      "count": 248,
+      "type": "VEC2"
+    }
+  ]
+}

@@ -9,8 +9,9 @@ from pathlib import Path
 from .errors import StageError
 from .extract import extract_map
 from .materials import mesh_material_refs, resolve_map_materials
-from .package import PackageSet
+from .package import Package, PackageError, PackageSet
 from .stage import Stager
+from . import terrain as terrain_mod
 from .terrain import build_terrain
 
 
@@ -32,6 +33,7 @@ def build_map_data(
     map_name: str,
     neighbors: tuple[str, ...] = (),
     expected_counts: dict[str, int] | None = None,
+    skip_bad_actors: bool = False,
 ) -> dict:
     """Stage a map and write strict ``map.json`` and ``materials.json``.
 
@@ -44,7 +46,8 @@ def build_map_data(
     """
     stager = Stager(source_root, os.path.join(work_dir, "decrypted"))
     map_output = stager.stage(map_name, category="MAPS")
-    map_data = extract_map(map_output, expected_counts=expected_counts)
+    map_data = extract_map(map_output, expected_counts=expected_counts,
+                         skip_bad_actors=skip_bad_actors)
     _write_json(os.path.join(work_dir, "map.json"), map_data)
 
     stager.stage_many(
@@ -53,9 +56,29 @@ def build_map_data(
     stager.stage_many(
         map_data["dependencies"]["textures"].keys(), category="Textures"
     )
+    # DEVLOG-222: a neighbour the strict reader cannot open (21_16.unr: an
+    # implausible name-table entry) must not fail the tile — its border
+    # samples clamp and the seams tool reports them. Recorded, never silent.
+    neighbors_ok: list[str] = []
+    neighbors_skipped: list[dict] = []
     for neighbor in neighbors:
-        stager.stage(neighbor, category="MAPS")
-        stager.stage(f"t_{neighbor}", category="Textures")
+        try:
+            staged_map = stager.stage(neighbor, category="MAPS")
+            Package.from_file(staged_map)
+            stager.stage(f"t_{neighbor}", category="Textures")
+        except (StageError, PackageError, ValueError) as exc:
+            neighbors_skipped.append({"neighbor": neighbor, "error": str(exc)})
+            # the unreadable file must not stay in the work dir: PackageSet
+            # loads every staged MAPS/ file
+            for stale in (staged_map, os.path.join(work_dir, "decrypted", "Textures",
+                                                   f"t_{neighbor}.utx")):
+                if stale and os.path.isfile(stale):
+                    os.unlink(stale)
+            continue
+        neighbors_ok.append(neighbor)
+    map_data["neighbors_ok"] = neighbors_ok
+    map_data["neighbors_skipped"] = neighbors_skipped
+    _write_json(os.path.join(work_dir, "map.json"), map_data)
 
     decrypted = stager.destination_root
     pool = PackageSet()
@@ -115,6 +138,7 @@ def build_map(
     neighbors: tuple[str, ...] = (),
     expected_counts: dict[str, int] | None = None,
     assets_dir: str | None = None,
+    skip_bad_actors: bool = False,
 ) -> dict:
     """Run data, terrain, and optional asset-export stages for one map."""
     data = build_map_data(
@@ -123,11 +147,23 @@ def build_map(
         map_name=map_name,
         neighbors=neighbors,
         expected_counts=expected_counts,
+        skip_bad_actors=skip_bad_actors,
     )
     pool = PackageSet()
     pool.add_directory(
         os.path.join(work_dir, "decrypted"), ("MAPS", "StaticMeshes", "Textures")
     )
+    # DEVLOG-222: a neighbour's TerrainMap can live in a package named after
+    # another tile (15_21's heightmap is T_15_20.utx) — stage it on a miss.
+    stager = Stager(source_root, os.path.join(work_dir, "decrypted"))
+
+    def _stage_on_miss(name: str) -> str | None:
+        try:
+            return stager.stage(name, category="Textures")
+        except StageError:
+            return None
+
+    terrain_mod.STAGE_HOOK = _stage_on_miss
     terrain = build_terrain(
         work_dir=work_dir,
         map_data=data["map"],
@@ -137,9 +173,10 @@ def build_map(
                 name,
                 os.path.join(work_dir, "decrypted", "MAPS", f"{name}.unr"),
             )
-            for name in neighbors
+            for name in data["map"]["neighbors_ok"]
         ),
     )
+    terrain_mod.STAGE_HOOK = None
 
     result = {
         "map": data["map"],
